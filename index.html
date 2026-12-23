@@ -404,6 +404,7 @@
       color: #e6ebf2;
     }
 
+    .err-text { color: #ff8a96; font-size: 13px; font-weight: 700; margin: -6px 0 12px; }
     .quick-link { border: 0; background: transparent; color: #6ec1ff; font-weight: 700; cursor: pointer; }
 
     .toast {
@@ -626,7 +627,43 @@
     document.getElementById('btnLoginUser').onclick = () => loginAs('user', false);
     document.getElementById('quickAdmin').onclick = () => loginAs('admin', true);
     document.getElementById('quickUser').onclick = () => loginAs('user', true);
-    document.getElementById('btnSwitchRole').onclick = () => { role = role === 'admin' ? 'user' : 'admin'; renderDash(); toast(`បានប្តូរទៅ ${role.toUpperCase()}`); };
+
+    document.getElementById('btnSwitchRole').onclick = () => {
+      if (role === 'admin') {
+        role = 'user';
+        renderDash();
+        toast('បានប្តូរទៅ USER');
+        return;
+      }
+
+      openModal('ផ្ទៀងផ្ទាត់ពាក្យសម្ងាត់ Admin', `
+        <form id="switchAdminForm">
+          <div class="info-strip">ដើម្បីប្តូរពី <strong>User</strong> ទៅជា <strong>Admin</strong> សូមបញ្ចូលពាក្យសម្ងាត់ Admin។</div>
+          <div class="field">
+            <label for="adminSwitchPass">ពាក្យសម្ងាត់ Admin</label>
+            <input id="adminSwitchPass" name="pass" type="password" required placeholder="បញ្ចូលពាក្យសម្ងាត់ Admin" />
+          </div>
+          <div id="switchErr" class="err-text hidden"></div>
+          <button class="btn-gold" type="submit">បញ្ជាក់ និងប្តូរទៅ Admin</button>
+        </form>
+      `);
+
+      document.getElementById('switchAdminForm').onsubmit = (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('adminSwitchPass').value.trim();
+        if (entered !== db.creds.admin) {
+          const err = document.getElementById('switchErr');
+          err.textContent = 'ពាក្យសម្ងាត់ Admin មិនត្រឹមត្រូវ!';
+          err.classList.remove('hidden');
+          return;
+        }
+        role = 'admin';
+        document.getElementById('modalBackdrop').classList.add('hidden');
+        renderDash();
+        toast('បានប្តូរទៅ ADMIN');
+      };
+    };
+
     document.getElementById('btnLogout').onclick = () => { role = null; document.getElementById('dashView').classList.add('hidden'); document.getElementById('loginView').classList.remove('hidden'); };
     document.getElementById('resetDemoBtn').onclick = () => { db = cloneDefault(); saveDb(); toast('បានកំណត់ទិន្នន័យដើមឡើងវិញ'); };
 
@@ -760,18 +797,81 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'cambo-effect-garage.csv'; a.click(); toast('បាន Export CSV');
     };
 
-    document.getElementById('actChangePass').onclick = () => openResetModal('Change Password');
-    document.getElementById('btnForget').onclick = () => openResetModal('Forget Password');
+    document.getElementById('actChangePass').onclick = () => openChangePassModal();
+    document.getElementById('btnForget').onclick = () => openForgetPassModal();
 
-    function openResetModal(title) {
-      openModal(title, `
-        <form id="passForm">
-          <div class="field"><label>គណនី</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div>
-          <div class="field"><label>ពាក្យសម្ងាត់ថ្មី</label><input name="p" type="password" required minlength="3" /></div>
-          <button class="btn-gold" type="submit">រក្សាទុក</button>
+    function openChangePassModal() {
+      const defaultAcc = role === 'user' ? 'user' : 'admin';
+      openModal('ផ្លាស់ប្តូរពាក្យសម្ងាត់ (Change Password)', `
+        <form id="changePassForm">
+          <div class="field">
+            <label>គណនី</label>
+            <select name="r">
+              <option value="admin" ${defaultAcc === 'admin' ? 'selected' : ''}>Admin</option>
+              <option value="user" ${defaultAcc === 'user' ? 'selected' : ''}>User</option>
+            </select>
+          </div>
+          <div class="field"><label>ពាក្យសម្ងាត់ចាស់ (Old Password)</label><input name="oldP" type="password" required placeholder="បញ្ចូលពាក្យសម្ងាត់ចាស់" /></div>
+          <div class="field"><label>ពាក្យសម្ងាត់ថ្មី (New Password)</label><input name="newP" type="password" required minlength="3" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មី" /></div>
+          <div class="field"><label>បញ្ជាក់ពាក្យសម្ងាត់ថ្មី (Confirm Password)</label><input name="confP" type="password" required minlength="3" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មីម្តងទៀត" /></div>
+          <div id="passErr" class="err-text hidden"></div>
+          <button class="btn-gold" type="submit">រក្សាទុកពាក្យសម្ងាត់ថ្មី</button>
         </form>
       `);
-      document.getElementById('passForm').onsubmit = (e) => { e.preventDefault(); const fd = new FormData(e.target); db.creds[fd.get('r')] = fd.get('p'); saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast('បានប្តូរពាក្យសម្ងាត់'); };
+
+      document.getElementById('changePassForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const acc = fd.get('r');
+        const oldP = fd.get('oldP').trim();
+        const newP = fd.get('newP').trim();
+        const confP = fd.get('confP').trim();
+        const err = document.getElementById('passErr');
+
+        if (oldP !== db.creds[acc]) {
+          err.textContent = 'ពាក្យសម្ងាត់ចាស់មិនត្រឹមត្រូវ!';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (newP !== confP) {
+          err.textContent = 'ពាក្យសម្ងាត់ថ្មី និងការបញ្ជាក់មិនដូចគ្នា!';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        db.creds[acc] = newP;
+        saveDb();
+        document.getElementById('modalBackdrop').classList.add('hidden');
+        toast(`បានប្តូរពាក្យសម្ងាត់ ${acc.toUpperCase()} រួចរាល់`);
+      };
+    }
+
+    function openForgetPassModal() {
+      openModal('ភ្លេចពាក្យសម្ងាត់ (Forget Password)', `
+        <form id="forgetPassForm">
+          <div class="field"><label>គណនី</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div>
+          <div class="field"><label>ពាក្យសម្ងាត់ថ្មី</label><input name="p" type="password" required minlength="3" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មី" /></div>
+          <div class="field"><label>បញ្ជាក់ពាក្យសម្ងាត់ថ្មី</label><input name="c" type="password" required minlength="3" placeholder="បញ្ជាក់ពាក្យសម្ងាត់ថ្មី" /></div>
+          <div id="forgetErr" class="err-text hidden"></div>
+          <button class="btn-gold" type="submit">កំណត់ពាក្យសម្ងាត់ឡើងវិញ</button>
+        </form>
+      `);
+      document.getElementById('forgetPassForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const p = fd.get('p').trim();
+        const c = fd.get('c').trim();
+        if (p !== c) {
+          const err = document.getElementById('forgetErr');
+          err.textContent = 'ពាក្យសម្ងាត់ថ្មីមិនដូចគ្នា!';
+          err.classList.remove('hidden');
+          return;
+        }
+        db.creds[fd.get('r')] = p;
+        saveDb();
+        document.getElementById('modalBackdrop').classList.add('hidden');
+        toast('បានកំណត់ពាក្យសម្ងាត់ឡើងវិញ');
+      };
     }
 
     document.getElementById('actSalary').onclick = () => {
