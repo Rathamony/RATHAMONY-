@@ -322,7 +322,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 580px;
+      max-width: 620px;
       max-height: 88vh;
       overflow-y: auto;
       background: #121826;
@@ -352,7 +352,7 @@
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left; vertical-align: middle; }
     th { color: var(--gold-bright); }
 
     .perm-item {
@@ -373,6 +373,7 @@
       font-weight: 700;
       cursor: pointer;
       margin-right: 4px;
+      margin-bottom: 4px;
     }
 
     .mini-edit { background: #3b2d0d; color: #ffd454; }
@@ -537,7 +538,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const KEY = 'cambo_effect_dark_v5';
+    const KEY = 'cambo_effect_dark_v6';
     const DEFAULT_DB = {
       creds: { admin: 'admin123', user: 'user123' },
       perms: {
@@ -545,9 +546,9 @@
         changePass: true, salary: true, customer: true, edit: false, delete: false
       },
       orders: [
-        { id: 'R1', plate: '2BD-8899', customer: 'សុខ ចាន់ថា', model: 'Prius 2015', service: 'ប្តូរប្រេង & ហ្វ្រាំង', mechanic: 'ជាង វណ្ណា', status: 'កំពុងជួសជុល', price: 145 },
-        { id: 'R2', plate: '2CF-4410', customer: 'ជា ដារ៉ា', model: 'RX350 2018', service: 'ជើងក្រោម', mechanic: 'ជាង ពិសិដ្ឋ', status: 'រួចរាល់', price: 320 },
-        { id: 'R3', plate: '1G-9021', customer: 'លី ស្រីនាង', model: 'CX-5 2020', service: 'ម៉ាស៊ីនត្រជាក់', mechanic: 'ជាង វណ្ណា', status: 'រង់ចាំគ្រឿង', price: 125 }
+        { id: 'R1', plate: '2BD-8899', customer: 'សុខ ចាន់ថា', phone: '012 345 678', model: 'Prius 2015', service: 'ប្តូរប្រេង & ហ្វ្រាំង', mechanic: 'ជាង វណ្ណា', status: 'កំពុងជួសជុល', price: 145 },
+        { id: 'R2', plate: '2CF-4410', customer: 'ជា ដារ៉ា', phone: '017 889 112', model: 'RX350 2018', service: 'ជើងក្រោម', mechanic: 'ជាង ពិសិដ្ឋ', status: 'រួចរាល់', price: 320 },
+        { id: 'R3', plate: '1G-9021', customer: 'លី ស្រីនាង', phone: '096 554 321', model: 'CX-5 2020', service: 'ម៉ាស៊ីនត្រជាក់', mechanic: 'ជាង វណ្ណា', status: 'រង់ចាំគ្រឿង', price: 125 }
       ],
       parts: [
         { name: 'ប្រេងម៉ាស៊ីន 5W-30', price: 35, qty: 25 },
@@ -629,6 +630,7 @@
     document.getElementById('resetDemoBtn').onclick = () => { db = cloneDefault(); saveDb(); toast('បានកំណត់ទិន្នន័យដើមឡើងវិញ'); };
 
     function hasPerm(k) { return role === 'admin' ? true : Boolean(db.perms[k]); }
+    function canEditRecord() { return role === 'admin' || Boolean(db.perms.edit) || Boolean(db.perms.register); }
 
     function renderDash() {
       const isAdmin = role === 'admin';
@@ -648,6 +650,7 @@
         <form id="regForm">
           <div class="field"><label>ស្លាកលេខ</label><input name="plate" required placeholder="2BD-9900" /></div>
           <div class="field"><label>ឈ្មោះអតិថិជន</label><input name="customer" required placeholder="សុខ សម្បត្តិ" /></div>
+          <div class="field"><label>លេខទូរស័ព្ទ (Phone)</label><input name="phone" type="tel" required placeholder="012 345 678" /></div>
           <div class="field"><label>ម៉ូដែល</label><input name="model" required placeholder="Camry 2018" /></div>
           <div class="field"><label>សេវាកម្ម</label><input name="service" required placeholder="ប្តូរប្រេងម៉ាស៊ីន" /></div>
           <div class="field"><label>តម្លៃ ($)</label><input name="price" type="number" required value="100" /></div>
@@ -658,29 +661,74 @@
         e.preventDefault();
         const fd = new FormData(e.target);
         const customer = fd.get('customer').trim();
-        db.orders.unshift({ id: 'R' + Date.now().toString().slice(-4), plate: fd.get('plate').trim(), customer, model: fd.get('model').trim(), service: fd.get('service').trim(), mechanic: 'ជាង វណ្ណា', status: 'កំពុងជួសជុល', price: Number(fd.get('price') || 0) });
+        const phone = fd.get('phone').trim();
+        db.orders.unshift({
+          id: 'R' + Date.now().toString().slice(-4),
+          plate: fd.get('plate').trim(),
+          customer,
+          phone,
+          model: fd.get('model').trim(),
+          service: fd.get('service').trim(),
+          mechanic: 'ជាង វណ្ណា',
+          status: 'កំពុងជួសជុល',
+          price: Number(fd.get('price') || 0)
+        });
+        db.orders.forEach(o => { if (o.customer === customer) o.phone = phone; });
         db.histories[customer] = db.histories[customer] || [];
         db.custOrders[customer] = db.custOrders[customer] || [];
         saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast('បានចុះឈ្មោះរថយន្តថ្មី');
       };
     };
 
+    function openEditOrderModal(orderId, onSaved) {
+      const item = db.orders.find(x => x.id === orderId);
+      if (!item) return;
+      openModal('កែប្រែព័ត៌មានរថយន្ត & លេខទូរស័ព្ទ', `
+        <form id="editOrderForm">
+          <div class="field"><label>ស្លាកលេខ</label><input name="plate" required value="${esc(item.plate)}" /></div>
+          <div class="field"><label>ឈ្មោះអតិថិជន</label><input name="customer" required value="${esc(item.customer)}" /></div>
+          <div class="field"><label>លេខទូរស័ព្ទ (Phone)</label><input name="phone" type="tel" required value="${esc(item.phone || '')}" /></div>
+          <div class="field"><label>តម្លៃ ($)</label><input name="price" type="number" required value="${esc(item.price)}" /></div>
+          <button class="btn-gold" type="submit">រក្សាទុកការកែប្រែ</button>
+        </form>
+      `);
+      document.getElementById('editOrderForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const oldName = item.customer;
+        const newName = fd.get('customer').trim();
+        const newPhone = fd.get('phone').trim();
+        item.plate = fd.get('plate').trim();
+        item.customer = newName;
+        item.phone = newPhone;
+        item.price = Number(fd.get('price') || 0);
+        db.orders.forEach(o => { if (o.customer === newName || o.customer === oldName) o.phone = newPhone; });
+        if (oldName !== newName) {
+          db.histories[newName] = [...(db.histories[newName] || []), ...(db.histories[oldName] || [])];
+          db.custOrders[newName] = [...(db.custOrders[newName] || []), ...(db.custOrders[oldName] || [])];
+        }
+        saveDb();
+        toast('បានកែប្រែលេខទូរស័ព្ទ និងទិន្នន័យ');
+        if (typeof onSaved === 'function') onSaved();
+      };
+    }
+
     document.getElementById('actSearch').onclick = () => {
-      openModal('ស្វែងរក (Search)', `<input id="qInp" placeholder="វាយឈ្មោះ ឬស្លាកលេខ..." style="margin-bottom:10px" /><div id="qRes"></div>`);
+      openModal('ស្វែងរក (Search)', `<input id="qInp" placeholder="វាយឈ្មោះ លេខទូរស័ព្ទ ឬស្លាកលេខ..." style="margin-bottom:10px" /><div id="qRes"></div>`);
       const draw = () => {
         const q = document.getElementById('qInp').value.toLowerCase();
-        const rows = db.orders.filter(o => `${o.plate} ${o.customer} ${o.model}`.toLowerCase().includes(q));
-        document.getElementById('qRes').innerHTML = `<table><thead><tr><th>ស្លាកលេខ</th><th>អតិថិជន</th><th>តម្លៃ</th><th>សកម្មភាព</th></tr></thead><tbody>${
-          rows.map(r => `<tr><td>${esc(r.plate)}</td><td><button class="quick-link" data-open-cust="${esc(r.customer)}">${esc(r.customer)}</button></td><td>$${esc(r.price)}</td><td>${hasPerm('edit') ? `<button class="mini-btn mini-edit" data-edit="${esc(r.id)}">កែ</button>` : ''}${hasPerm('delete') ? `<button class="mini-btn mini-del" data-del="${esc(r.id)}">លុប</button>` : ''}</td></tr>`).join('')
+        const rows = db.orders.filter(o => `${o.plate} ${o.customer} ${o.phone || ''} ${o.model}`.toLowerCase().includes(q));
+        document.getElementById('qRes').innerHTML = `<table><thead><tr><th>ស្លាកលេខ</th><th>អតិថិជន</th><th>លេខទូរស័ព្ទ</th><th>តម្លៃ</th><th>សកម្មភាព</th></tr></thead><tbody>${
+          rows.map(r => `<tr><td>${esc(r.plate)}</td><td><button class="quick-link" data-open-cust="${esc(r.customer)}">${esc(r.customer)}</button></td><td>${esc(r.phone || '—')}</td><td>$${esc(r.price)}</td><td>${canEditRecord() ? `<button class="mini-btn mini-edit" data-edit="${esc(r.id)}">កែ</button>` : ''}${hasPerm('delete') ? `<button class="mini-btn mini-del" data-del="${esc(r.id)}">លុប</button>` : ''}</td></tr>`).join('')
         }</tbody></table>`;
         document.querySelectorAll('[data-open-cust]').forEach(b => b.onclick = () => openCustomerView('history', b.dataset.openCust));
         document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { db.orders = db.orders.filter(x => x.id !== b.dataset.del); saveDb(); draw(); toast('បានលុប'); });
-        document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
-          const item = db.orders.find(x => x.id === b.dataset.edit);
-          if (!item) return;
-          const nextPrice = prompt('តម្លៃថ្មី ($):', item.price);
-          if (nextPrice !== null && !Number.isNaN(Number(nextPrice))) { item.price = Number(nextPrice); saveDb(); draw(); toast('បានកែតម្លៃ'); }
-        });
+        document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditOrderModal(b.dataset.edit, () => {
+          document.getElementById('modalTitle').textContent = 'ស្វែងរក (Search)';
+          document.getElementById('modalBody').innerHTML = `<input id="qInp" placeholder="វាយឈ្មោះ លេខទូរស័ព្ទ ឬស្លាកលេខ..." style="margin-bottom:10px" /><div id="qRes"></div>`;
+          document.getElementById('qInp').oninput = draw;
+          draw();
+        }));
       };
       document.getElementById('qInp').oninput = draw; draw();
     };
@@ -702,7 +750,7 @@
     };
 
     document.getElementById('actExport').onclick = () => {
-      const csv = ['Plate,Customer,Model,Service,Price', ...db.orders.map(o => `${o.plate},"${o.customer}","${o.model}","${o.service}",${o.price}`)].join('\n');
+      const csv = ['Plate,Customer,Phone,Model,Service,Price', ...db.orders.map(o => `${o.plate},"${o.customer}","${o.phone || ''}","${o.model}","${o.service}",${o.price}`)].join('\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'cambo-effect-garage.csv'; a.click(); toast('បាន Export CSV');
     };
 
@@ -758,8 +806,22 @@
       const renderCust = () => {
         const c = sel.value; db.histories[c] = db.histories[c] || []; db.custOrders[c] = db.custOrders[c] || [];
         const box = document.getElementById('custContent'); const cars = db.orders.filter(o => o.customer === c);
+        const latestPhone = (cars.find(r => r.phone) || {}).phone || '—';
         if (activeTab === 'parts') { box.innerHTML = `<table><thead><tr><th>គ្រឿងបន្លាស់</th><th>តម្លៃ</th><th>ស្តុក</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table>`; return; }
-        if (activeTab === 'info') { box.innerHTML = `<div class="info-strip">អតិថិជន៖ <strong>${esc(c)}</strong> • រថយន្តចុះឈ្មោះ៖ <strong>${cars.length}</strong></div><table><thead><tr><th>ស្លាកលេខ</th><th>ម៉ូដែល</th><th>ស្ថានភាព</th><th>តម្លៃ</th></tr></thead><tbody>${cars.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.model)}</td><td>${esc(r.status)}</td><td>$${esc(r.price)}</td></tr>`).join('') || '<tr><td colspan="4">មិនមានរថយន្ត</td></tr>'}</tbody></table>`; return; }
+        if (activeTab === 'info') {
+          box.innerHTML = `
+            <div class="info-strip" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>អតិថិជន៖ <strong>${esc(c)}</strong> • លេខទូរស័ព្ទ៖ <strong>${esc(latestPhone)}</strong> • រថយន្ត៖ <strong>${cars.length}</strong></div>
+              ${canEditRecord() && cars[0] ? `<button type="button" class="mini-btn mini-edit" id="btnEditCustPhone">កែលេខទូរស័ព្ទ</button>` : ''}
+            </div>
+            <table><thead><tr><th>ស្លាកលេខ</th><th>លេខទូរស័ព្ទ</th><th>ម៉ូដែល</th><th>ស្ថានភាព</th><th>តម្លៃ</th></tr></thead><tbody>${cars.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.phone || latestPhone)}</td><td>${esc(r.model)}</td><td>${esc(r.status)}</td><td>$${esc(r.price)}</td></tr>`).join('') || '<tr><td colspan="5">មិនមានរថយន្ត</td></tr>'}</tbody></table>
+          `;
+          const btnEditPhone = document.getElementById('btnEditCustPhone');
+          if (btnEditPhone && cars[0]) {
+            btnEditPhone.onclick = () => openEditOrderModal(cars[0].id, () => openCustomerView('info', c));
+          }
+          return;
+        }
         if (activeTab === 'orders') {
           box.innerHTML = `<form id="addCustOrder" style="display:flex;gap:8px;margin-bottom:10px"><select id="partPick">${db.parts.map((p,i)=>`<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}</select><input id="qtyPick" type="number" min="1" value="1" style="width:90px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">កម្ម៉ង់</button></form><table><thead><tr><th>គ្រឿងបន្លាស់</th><th>ចំនួន</th><th>សរុប</th></tr></thead><tbody>${db.custOrders[c].map(o => `<tr><td>${esc(o.name)}</td><td>${esc(o.qty)}</td><td>$${esc(o.total)}</td></tr>`).join('') || '<tr><td colspan="3">មិនទាន់មានការកម្ម៉ង់</td></tr>'}</tbody></table>`;
           document.getElementById('addCustOrder').onsubmit = (e) => { e.preventDefault(); const idx = Number(document.getElementById('partPick').value); const qty = Number(document.getElementById('qtyPick').value || 1); const part = db.parts[idx]; if (!part || part.qty < qty) return toast('ស្តុកមិនគ្រប់គ្រាន់'); part.qty -= qty; db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty }); saveDb(); renderCust(); toast('បានកម្ម៉ង់គ្រឿងបន្លាស់'); };
