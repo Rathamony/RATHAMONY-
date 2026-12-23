@@ -10,7 +10,6 @@
   <style>
     :root {
       --bg-dark: #0e1116;
-      --panel-dark: #151923;
       --card-dark: #111622;
       --input-dark: #181d29;
       --gold: #f5b921;
@@ -18,7 +17,6 @@
       --gold-line: rgba(245, 185, 33, 0.25);
       --text: #f3f5f8;
       --muted: #9aa4b2;
-      --crimson: #5d1822;
       --emerald: #19b676;
     }
 
@@ -276,7 +274,6 @@
       cursor: pointer;
     }
 
-    /* Dashboard */
     .hidden { display: none !important; }
 
     .role-banner {
@@ -347,9 +344,7 @@
       cursor: pointer;
     }
 
-    .section-card {
-      margin-top: 16px;
-    }
+    .section-card { margin-top: 16px; }
 
     .section-head {
       display: flex;
@@ -359,16 +354,8 @@
       margin-bottom: 14px;
     }
 
-    .section-head h4 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .section-head span {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .section-head h4 { margin: 0; font-size: 18px; font-weight: 800; }
+    .section-head span { font-size: 12px; color: var(--muted); }
 
     .grid-2x4 {
       display: grid;
@@ -413,35 +400,15 @@
       padding: 18px 16px;
     }
 
-    .kpi-label {
-      font-size: 13px;
-      color: #cbd3df;
-      margin-bottom: 10px;
-    }
-
-    .kpi-val {
-      font-size: 32px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
+    .kpi-label { font-size: 13px; color: #cbd3df; margin-bottom: 10px; }
+    .kpi-val { font-size: 32px; font-weight: 900; line-height: 1; }
     .c-white { color: #ffffff; }
     .c-green { color: var(--emerald); }
     .c-cyan { color: #54c7ff; }
     .c-violet { color: #b57bff; }
 
-    .history-cta h4 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .history-cta p {
-      margin: 0 0 16px;
-      font-size: 13px;
-      color: #c2cbd7;
-      line-height: 1.55;
-    }
+    .history-cta h4 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+    .history-cta p { margin: 0 0 16px; font-size: 13px; color: #c2cbd7; line-height: 1.55; }
 
     .btn-open-history {
       width: 100%;
@@ -468,7 +435,6 @@
       cursor: pointer;
     }
 
-    /* Modals */
     .modal {
       position: fixed;
       inset: 0;
@@ -483,7 +449,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 88vh;
       overflow-y: auto;
       background: #131823;
@@ -512,19 +478,8 @@
       cursor: pointer;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    th, td {
-      padding: 9px 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: left;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left; }
     th { color: var(--gold); }
 
     .perm-item {
@@ -536,6 +491,32 @@
       background: #181f2e;
       margin-bottom: 8px;
     }
+
+    .mini-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .mini-edit { background: #3b2d0d; color: #ffd454; }
+    .mini-del { background: #3d141c; color: #ffb3c1; }
+
+    .tab-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      flex: 1;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #181f2e;
+      color: #cbd3df;
+      border-radius: 10px;
+      padding: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold); color: #161206; border-color: var(--gold); }
 
     .toast {
       position: fixed;
@@ -699,7 +680,6 @@
     </section>
   </div>
 
-  <!-- MODAL: REGISTER / SEARCH / IMPORT / PASSWORD / SALARY / PERMISSIONS / CUSTOMER -->
   <div id="modalBackdrop" class="modal hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -731,13 +711,17 @@
         { name: 'តម្រងខ្យល់', price: 20, qty: 20 }
       ],
       histories: {
-        'សុខ ចាន់ថា': [{ date: '2026-12-10', service: 'ប្តូរប្រេងម៉ាស៊ីន', cost: 65 }],
-        'ជា ដារ៉ា': [{ date: '2026-12-15', service: 'ជួសជុលជើងក្រោម', cost: 320 }],
+        'សុខ ចាន់ថា': [{ id: 'H1', date: '2026-12-10', service: 'ប្តូរប្រេងម៉ាស៊ីន', cost: 65 }],
+        'ជា ដារ៉ា': [{ id: 'H2', date: '2026-12-15', service: 'ជួសជុលជើងក្រោម', cost: 320 }],
         'លី ស្រីនាង': []
       },
       custOrders: { 'សុខ ចាន់ថា': [], 'ជា ដារ៉ា': [], 'លី ស្រីនាង': [] },
       salaries: [{ mechanic: 'ជាង វណ្ណា', total: 480 }]
     };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
 
     let db = loadDb();
     let role = null;
@@ -745,15 +729,27 @@
     function loadDb() {
       try {
         const raw = localStorage.getItem(KEY);
-        return raw ? { ...structuredClone(DEFAULT_DB), ...JSON.parse(raw) } : structuredClone(DEFAULT_DB);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        const base = cloneDefault();
+        return {
+          ...base,
+          ...parsed,
+          creds: { ...base.creds, ...(parsed.creds || {}) },
+          perms: { ...base.perms, ...(parsed.perms || {}) }
+        };
       } catch {
-        return structuredClone(DEFAULT_DB);
+        return cloneDefault();
       }
     }
 
     function saveDb() {
       localStorage.setItem(KEY, JSON.stringify(db));
       syncDemoTexts();
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
     function syncDemoTexts() {
@@ -795,6 +791,12 @@
       toast(`ចូលក្នុងនាម ${role.toUpperCase()}`);
     }
 
+    document.getElementById('loginForm').onsubmit = (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim().toLowerCase();
+      loginAs(u.includes('user') ? 'user' : 'admin', false);
+    };
+
     document.getElementById('btnLoginAdmin').onclick = () => loginAs('admin', false);
     document.getElementById('btnLoginUser').onclick = () => loginAs('user', false);
     document.getElementById('quickAdmin').onclick = () => loginAs('admin', true);
@@ -811,7 +813,7 @@
     };
 
     document.getElementById('resetDemoBtn').onclick = () => {
-      db = structuredClone(DEFAULT_DB);
+      db = cloneDefault();
       saveDb();
       toast('បានកំណត់ទិន្នន័យដើមឡើងវិញ');
     };
@@ -843,7 +845,6 @@
       document.getElementById('kpiSalary').textContent = db.salaries.length;
     }
 
-    // Actions
     document.getElementById('actRegister').onclick = () => {
       openModal('ចុះឈ្មោះរថយន្ត (Register)', `
         <form id="regForm">
@@ -885,9 +886,30 @@
       const draw = () => {
         const q = document.getElementById('qInp').value.toLowerCase();
         const rows = db.orders.filter(o => `${o.plate} ${o.customer} ${o.model}`.toLowerCase().includes(q));
-        document.getElementById('qRes').innerHTML = `<table><thead><tr><th>ស្លាកលេខ</th><th>អតិថិជន</th><th>តម្លៃ</th></tr></thead><tbody>${
-          rows.map(r => `<tr><td>${r.plate}</td><td>${r.customer}</td><td>$${r.price}</td></tr>`).join('')
+        document.getElementById('qRes').innerHTML = `<table><thead><tr><th>ស្លាកលេខ</th><th>អតិថិជន</th><th>តម្លៃ</th><th>សកម្មភាព</th></tr></thead><tbody>${
+          rows.map(r => `<tr>
+            <td>${esc(r.plate)}</td>
+            <td>${esc(r.customer)}</td>
+            <td>$${esc(r.price)}</td>
+            <td>
+              ${hasPerm('edit') ? `<button class="mini-btn mini-edit" data-edit="${esc(r.id)}">កែ</button>` : ''}
+              ${hasPerm('delete') ? `<button class="mini-btn mini-del" data-del="${esc(r.id)}">លុប</button>` : ''}
+            </td>
+          </tr>`).join('')
         }</tbody></table>`;
+        document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+          db.orders = db.orders.filter(x => x.id !== b.dataset.del);
+          saveDb(); renderDash(); draw(); toast('បានលុប');
+        });
+        document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+          const item = db.orders.find(x => x.id === b.dataset.edit);
+          if (!item) return;
+          const nextPrice = prompt('តម្លៃថ្មី ($):', item.price);
+          if (nextPrice !== null && !Number.isNaN(Number(nextPrice))) {
+            item.price = Number(nextPrice);
+            saveDb(); renderDash(); draw(); toast('បានកែតម្លៃ');
+          }
+        });
       };
       document.getElementById('qInp').oninput = draw;
       draw();
@@ -951,7 +973,7 @@
           <button class="btn-gold" type="submit">គណនា &amp; រក្សាទុក</button>
         </form>
         <table><thead><tr><th>ជាង</th><th>សរុប</th></tr></thead><tbody>${
-          db.salaries.map(s => `<tr><td>${s.mechanic}</td><td>$${s.total}</td></tr>`).join('')
+          db.salaries.map(s => `<tr><td>${esc(s.mechanic)}</td><td>$${esc(s.total)}</td></tr>`).join('')
         }</tbody></table>
       `);
       document.getElementById('salForm').onsubmit = (e) => {
@@ -979,21 +1001,94 @@
       };
     };
 
-    function openCustomerView(tab = 'history') {
+    function openCustomerView(initialTab = 'history') {
       const names = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
+      let activeTab = initialTab;
       openModal('Customer History & Orders', `
-        <div class="field"><label>ជ្រើសរើសអតិថិជន / User</label><select id="custSel">${names.map(n => `<option>${n}</option>`).join('')}</select></div>
+        <div class="field"><label>ជ្រើសរើសអតិថិជន / User</label><select id="custSel">${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>
+        <div class="tab-row">
+          <button type="button" class="tab-btn ${activeTab==='history'?'active':''}" data-t="history">ប្រវត្តិជួសជុល</button>
+          <button type="button" class="tab-btn ${activeTab==='orders'?'active':''}" data-t="orders">Product Orders</button>
+          <button type="button" class="tab-btn ${activeTab==='parts'?'active':''}" data-t="parts">ស្តុកគ្រឿងបន្លាស់</button>
+        </div>
         <div id="custContent"></div>
       `);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.onclick = () => {
+          activeTab = btn.dataset.t;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderCust();
+        };
+      });
+
       const renderCust = () => {
         const c = document.getElementById('custSel').value;
-        const h = db.histories[c] || [];
-        const ord = db.custOrders[c] || [];
-        document.getElementById('custContent').innerHTML = tab === 'parts'
-          ? `<table><thead><tr><th>គ្រឿងបន្លាស់</th><th>តម្លៃ</th><th>ស្តុក</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${p.name}</td><td>$${p.price}</td><td>${p.qty}</td></tr>`).join('')}</tbody></table>`
-          : `<table><thead><tr><th>កាលបរិច្ឆេទ</th><th>សេវាកម្ម</th><th>តម្លៃ</th></tr></thead><tbody>${h.map(x => `<tr><td>${x.date}</td><td>${x.service}</td><td>$${x.cost}</td></tr>`).join('')}</tbody></table>
-             <p style="margin-top:10px;color:var(--muted);font-size:12px">Product Orders: ${ord.length} รายការ</p>`;
+        db.histories[c] = db.histories[c] || [];
+        db.custOrders[c] = db.custOrders[c] || [];
+        const box = document.getElementById('custContent');
+
+        if (activeTab === 'parts') {
+          box.innerHTML = `<table><thead><tr><th>គ្រឿងបន្លាស់</th><th>តម្លៃ</th><th>ស្តុក</th></tr></thead><tbody>${
+            db.parts.map(p => `<tr><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')
+          }</tbody></table>`;
+          return;
+        }
+
+        if (activeTab === 'orders') {
+          box.innerHTML = `
+            <form id="addCustOrder" style="display:flex;gap:8px;margin-bottom:10px">
+              <select id="partPick">${db.parts.map((p,i)=>`<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}</select>
+              <input id="qtyPick" type="number" min="1" value="1" style="width:90px" />
+              <button class="btn-gold" type="submit" style="width:auto;padding:0 14px">កម្ម៉ង់</button>
+            </form>
+            <table><thead><tr><th>គ្រឿងបន្លាស់</th><th>ចំនួន</th><th>សរុប</th></tr></thead><tbody>${
+              db.custOrders[c].map(o => `<tr><td>${esc(o.name)}</td><td>${esc(o.qty)}</td><td>$${esc(o.total)}</td></tr>`).join('') || '<tr><td colspan="3">មិនទាន់មានការកម្ម៉ង់</td></tr>'
+            }</tbody></table>
+          `;
+          document.getElementById('addCustOrder').onsubmit = (e) => {
+            e.preventDefault();
+            const idx = Number(document.getElementById('partPick').value);
+            const qty = Number(document.getElementById('qtyPick').value || 1);
+            const part = db.parts[idx];
+            if (!part || part.qty < qty) return toast('ស្តុកមិនគ្រប់គ្រាន់');
+            part.qty -= qty;
+            db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty });
+            saveDb(); renderDash(); renderCust(); toast('បានកម្ម៉ង់គ្រឿងបន្លាស់');
+          };
+          return;
+        }
+
+        box.innerHTML = `
+          <form id="addHist" style="display:flex;gap:8px;margin-bottom:10px">
+            <input id="hSrv" placeholder="សេវាកម្មជួសជុល..." required />
+            <input id="hCost" type="number" placeholder="$" required style="width:100px" />
+            <button class="btn-gold" type="submit" style="width:auto;padding:0 14px">+ បន្ថែម</button>
+          </form>
+          <table><thead><tr><th>កាលបរិច្ឆេទ</th><th>សេវាកម្ម</th><th>តម្លៃ</th><th>លុប</th></tr></thead><tbody>${
+            db.histories[c].map((x,i) => `<tr>
+              <td>${esc(x.date)}</td>
+              <td>${esc(x.service)}</td>
+              <td>$${esc(x.cost)}</td>
+              <td>${hasPerm('delete') ? `<button class="mini-btn mini-del" data-hi="${i}">លុប</button>` : '—'}</td>
+            </tr>`).join('') || '<tr><td colspan="4">មិនទាន់មានប្រវត្តិ</td></tr>'
+          }</tbody></table>
+        `;
+        document.getElementById('addHist').onsubmit = (e) => {
+          e.preventDefault();
+          db.histories[c].unshift({
+            date: new Date().toISOString().slice(0, 10),
+            service: document.getElementById('hSrv').value.trim(),
+            cost: Number(document.getElementById('hCost').value || 0)
+          });
+          saveDb(); renderCust(); toast('បានបន្ថែមប្រវត្តិ');
+        };
+        document.querySelectorAll('[data-hi]').forEach(b => b.onclick = () => {
+          db.histories[c].splice(Number(b.dataset.hi), 1);
+          saveDb(); renderCust(); toast('បានលុបប្រវត្តិ');
+        });
       };
+
       document.getElementById('custSel').onchange = renderCust;
       renderCust();
     }
