@@ -56,6 +56,15 @@
 
     .brand-header { text-align: center; margin-bottom: 14px; }
 
+    .top-bar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
     .pill-tag {
       display: inline-flex;
       align-items: center;
@@ -67,8 +76,22 @@
       color: var(--gold-bright);
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 14px;
     }
+
+    .btn-lang {
+      border: 1px solid rgba(245, 185, 33, 0.45);
+      background: linear-gradient(180deg, #222b3f, #141b29);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-lang:hover { border-color: var(--gold); }
 
     .brand-title {
       margin: 0;
@@ -489,24 +512,28 @@
   <div class="app-wrap">
     <!-- STEP 1: LOGIN -->
     <section id="loginView" class="outer-shell">
+      <div class="top-bar-row">
+        <span class="pill-tag"><span style="color:var(--gold)">●</span> <span id="loginPillText">ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</span></span>
+        <button type="button" class="btn-lang" data-lang-toggle>🌐 EN / ខ្មែរ</button>
+      </div>
       <div class="brand-header">
-        <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
+        <h1 class="brand-title" id="brandTitleLogin">ខេមបូ អេហ្វិច</h1>
         <p class="brand-sub">CAMBO EFFECT</p>
         <div class="gold-rule"></div>
       </div>
 
       <div class="login-panel">
         <div class="wrench-badge">🔧</div>
-        <h2 class="login-heading">ចូលប្រើប្រាស់ប្រព័ន្ធ</h2>
-        <p class="login-sub">ជំហានទី១ — ជ្រើសរើស Admin, User ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ</p>
+        <h2 class="login-heading" id="loginHeading">ចូលប្រើប្រាស់ប្រព័ន្ធ</h2>
+        <p class="login-sub" id="loginSub">ជំហានទី១ — ជ្រើសរើស Admin, User ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ</p>
 
         <form id="loginForm">
           <div class="field">
-            <label for="loginUser">ឈ្មោះគណនី (Username)</label>
+            <label for="loginUser" id="lblLoginUser">ឈ្មោះគណនី (Username)</label>
             <input id="loginUser" type="text" placeholder="admin ឬ user" required />
           </div>
           <div class="field">
-            <label for="loginPass">ពាក្យសម្ងាត់ (Password)</label>
+            <label for="loginPass" id="lblLoginPass">ពាក្យសម្ងាត់ (Password)</label>
             <div class="input-wrap">
               <input id="loginPass" type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់" required />
               <button type="button" id="toggleEye" class="eye-btn" aria-label="Show password">👁</button>
@@ -534,11 +561,14 @@
     <!-- STEP 2: DASHBOARD -->
     <section id="dashView" class="hidden">
       <div class="frame-card">
-        <div class="pill-tag" style="margin:0 auto 14px;display:flex;width:max-content">
-          <span style="color:var(--gold)">●</span> ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត
+        <div class="top-bar-row">
+          <div class="pill-tag">
+            <span style="color:var(--gold)">●</span> <span id="dashPillText">ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</span>
+          </div>
+          <button type="button" class="btn-lang" data-lang-toggle>🌐 EN / ខ្មែរ</button>
         </div>
         <div class="brand-header" style="margin-bottom:0">
-          <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
+          <h1 class="brand-title" id="brandTitleDash">ខេមបូ អេហ្វិច</h1>
           <p class="brand-sub">CAMBO EFFECT</p>
           <div class="gold-rule"></div>
         </div>
@@ -565,7 +595,7 @@
 
       <div class="frame-card section-card">
         <div class="section-head">
-          <h4>ប៊ូតុងមុខងារគ្រប់គ្រងការ៉ាស់</h4>
+          <h4 id="funcHeading">ប៊ូតុងមុខងារគ្រប់គ្រងការ៉ាស់</h4>
           <span id="roleHint">Admin មានសិទ្ធិគ្រប់មុខងារ</span>
         </div>
         <div class="grid-2x4">
@@ -581,8 +611,8 @@
       </div>
 
       <div class="frame-card section-card history-cta">
-        <h4>ប្រវត្តិជួសជុលតាមអតិថិជន &amp; គ្រឿងបន្លាស់</h4>
-        <p>ចុចប៊ូតុង Customer ដើម្បីជ្រើសរើសអតិថិជន/User ម្នាក់ៗ មើលប្រវត្តិជួសជុល បញ្ជាទិញគ្រឿងបន្លាស់ កែសម្រួល ឬលុបទិន្នន័យ។</p>
+        <h4 id="histHeading">ប្រវត្តិជួសជុលតាមអតិថិជន &amp; គ្រឿងបន្លាស់</h4>
+        <p id="histDesc">ចុចប៊ូតុង Customer ដើម្បីជ្រើសរើសអតិថិជន/User ម្នាក់ៗ មើលប្រវត្តិជួសជុល បញ្ជាទិញគ្រឿងបន្លាស់ កែសម្រួល ឬលុបទិន្នន័យ។</p>
         <button type="button" id="openHistoryBtn" class="btn-open-history">បើក Customer History</button>
         <button type="button" id="openPartsBtn" class="btn-open-parts">មើលស្តុកគ្រឿងបន្លាស់</button>
       </div>
@@ -604,6 +634,7 @@
 
   <script>
     const KEY = 'cambo_effect_dark_v7';
+    const LANG_KEY = 'cambo_effect_lang';
     const DEFAULT_DB = {
       creds: { admin: 'admin123', user: 'user123' },
       perms: {
@@ -629,6 +660,80 @@
       salaries: [{ mechanic: 'ជាង វណ្ណា', base: 300, commission: 180, ot: 0, deduction: 0, total: 480 }],
       orderCalcLogs: []
     };
+
+    const I18N = {
+      km: {
+        docTitle: 'ខេមបូ អេហ្វិច — ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត',
+        langBtn: '🌐 EN / ខ្មែរ',
+        pill: 'ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត',
+        brandTitle: 'ខេមបូ អេហ្វិច',
+        loginHeading: 'ចូលប្រើប្រាស់ប្រព័ន្ធ',
+        loginSub: 'ជំហានទី១ — ជ្រើសរើស Admin, User ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ',
+        lblUser: 'ឈ្មោះគណនី (Username)',
+        lblPass: 'ពាក្យសម្ងាត់ (Password)',
+        passPlaceholder: 'បញ្ចូលពាក្យសម្ងាត់',
+        forget: 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)',
+        adminHeading: 'ផ្ទាំងគ្រប់គ្រង Admin',
+        userHeading: 'ផ្ទាំងគ្រប់គ្រង User',
+        adminDesc: 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Calculator, Edit, Delete, កំណត់សិទ្ធិ)',
+        userDesc: 'អ្នកប្រើប្រាស់៖ user • សិទ្ធិ៖ កំណត់ដោយ Admin',
+        switchRole: '↻ ប្តូរ Role',
+        logout: '🚪 ចាកចេញ',
+        funcHeading: 'ប៊ូតុងមុខងារគ្រប់គ្រងការ៉ាស់',
+        adminHint: 'Admin មានសិទ្ធិគ្រប់មុខងារ',
+        userHint: 'សិទ្ធិតាមការកំណត់',
+        actRegister: '➕ Register',
+        actSearch: '🔍 Search',
+        actImport: '📥 Products Import',
+        actExport: '📤 Products Export',
+        actChangePass: '🔑 Change Password',
+        actCalculator: '🧮 Calculator',
+        actPerm: '⚙️ កំណត់សិទ្ធិ User',
+        actCustomer: '👥 Customer',
+        histHeading: 'ប្រវត្តិជួសជុលតាមអតិថិជន & គ្រឿងបន្លាស់',
+        histDesc: 'ចុចប៊ូតុង Customer ដើម្បីជ្រើសរើសអតិថិជន/User ម្នាក់ៗ មើលប្រវត្តិជួសជុល បញ្ជាទិញគ្រឿងបន្លាស់ កែសម្រួល ឬលុបទិន្នន័យ។',
+        openHistoryBtn: 'បើក Customer History',
+        openPartsBtn: 'មើលស្តុកគ្រឿងបន្លាស់',
+        toastLang: 'បានប្តូរទៅភាសាខ្មែរ'
+      },
+      en: {
+        docTitle: 'CAMBO EFFECT — Auto Repair Garage Management',
+        langBtn: '🌐 ខ្មែរ / EN',
+        pill: 'Auto Repair Garage Management',
+        brandTitle: 'CAMBO EFFECT',
+        loginHeading: 'System Login',
+        loginSub: 'Step 1 — Sign in as Admin, User, or reset password',
+        lblUser: 'Username',
+        lblPass: 'Password',
+        passPlaceholder: 'Enter password',
+        forget: 'Forget Password',
+        adminHeading: 'Admin Dashboard',
+        userHeading: 'User Dashboard',
+        adminDesc: 'User: admin • Access: Full (Register, Search, Import, Export, Calculator, Edit, Delete, Permissions)',
+        userDesc: 'User: user • Access: Configured by Admin',
+        switchRole: '↻ Switch Role',
+        logout: '🚪 Logout',
+        funcHeading: 'Garage Management Controls',
+        adminHint: 'Admin has full access',
+        userHint: 'Role-based permissions',
+        actRegister: '➕ Register',
+        actSearch: '🔍 Search',
+        actImport: '📥 Products Import',
+        actExport: '📤 Products Export',
+        actChangePass: '🔑 Change Password',
+        actCalculator: '🧮 Calculator',
+        actPerm: '⚙️ User Permissions',
+        actCustomer: '👥 Customer',
+        histHeading: 'Customer Service History & Spare Parts',
+        histDesc: 'Click Customer to select a customer/User, view repair history, order parts, edit, or delete records.',
+        openHistoryBtn: 'Open Customer History',
+        openPartsBtn: 'View Spare Parts Stock',
+        toastLang: 'Switched to English'
+      }
+    };
+
+    let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
+    function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.km[k] || k; }
 
     function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DB)); }
     let db = loadDb();
@@ -659,6 +764,47 @@
       toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      document.title = t('docTitle');
+      document.querySelectorAll('[data-lang-toggle]').forEach(b => { b.textContent = t('langBtn'); });
+      document.getElementById('loginPillText').textContent = t('pill');
+      document.getElementById('dashPillText').textContent = t('pill');
+      document.getElementById('brandTitleLogin').textContent = t('brandTitle');
+      document.getElementById('brandTitleDash').textContent = t('brandTitle');
+      document.getElementById('loginHeading').textContent = t('loginHeading');
+      document.getElementById('loginSub').textContent = t('loginSub');
+      document.getElementById('lblLoginUser').textContent = t('lblUser');
+      document.getElementById('lblLoginPass').textContent = t('lblPass');
+      document.getElementById('loginPass').placeholder = t('passPlaceholder');
+      document.getElementById('btnForget').textContent = t('forget');
+      document.getElementById('btnSwitchRole').textContent = t('switchRole');
+      document.getElementById('btnLogout').textContent = t('logout');
+      document.getElementById('funcHeading').textContent = t('funcHeading');
+      document.getElementById('actRegister').textContent = t('actRegister');
+      document.getElementById('actSearch').textContent = t('actSearch');
+      document.getElementById('actImport').textContent = t('actImport');
+      document.getElementById('actExport').textContent = t('actExport');
+      document.getElementById('actChangePass').textContent = t('actChangePass');
+      document.getElementById('actCalculator').textContent = t('actCalculator');
+      document.getElementById('actPerm').textContent = t('actPerm');
+      document.getElementById('actCustomer').textContent = t('actCustomer');
+      document.getElementById('histHeading').textContent = t('histHeading');
+      document.getElementById('histDesc').textContent = t('histDesc');
+      document.getElementById('openHistoryBtn').textContent = t('openHistoryBtn');
+      document.getElementById('openPartsBtn').textContent = t('openPartsBtn');
+      if (role) renderDash();
+    }
+
+    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+      btn.onclick = () => {
+        lang = lang === 'km' ? 'en' : 'km';
+        localStorage.setItem(LANG_KEY, lang);
+        applyLanguage();
+        toast(t('toastLang'));
+      };
+    });
+
     function openModal(title, html) {
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = html;
@@ -673,12 +819,12 @@
 
     function loginAs(targetRole, skipCheck = false) {
       const pass = document.getElementById('loginPass').value.trim();
-      if (!skipCheck && pass !== db.creds[targetRole]) return toast(`ពាក្យសម្ងាត់ ${targetRole.toUpperCase()} មិនត្រឹមត្រូវ`);
+      if (!skipCheck && pass !== db.creds[targetRole]) return toast(lang === 'en' ? `Invalid ${targetRole.toUpperCase()} password` : `ពាក្យសម្ងាត់ ${targetRole.toUpperCase()} មិនត្រឹមត្រូវ`);
       role = targetRole;
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('dashView').classList.remove('hidden');
       renderDash();
-      toast(`ចូលក្នុងនាម ${role.toUpperCase()}`);
+      toast(lang === 'en' ? `Signed in as ${role.toUpperCase()}` : `ចូលក្នុងនាម ${role.toUpperCase()}`);
     }
 
     document.getElementById('loginForm').onsubmit = (e) => {
@@ -696,19 +842,19 @@
       if (role === 'admin') {
         role = 'user';
         renderDash();
-        toast('បានប្តូរទៅ USER');
+        toast(lang === 'en' ? 'Switched to USER' : 'បានប្តូរទៅ USER');
         return;
       }
 
-      openModal('ផ្ទៀងផ្ទាត់ពាក្យសម្ងាត់ Admin', `
+      openModal(lang === 'en' ? 'Verify Admin Password' : 'ផ្ទៀងផ្ទាត់ពាក្យសម្ងាត់ Admin', `
         <form id="switchAdminForm">
-          <div class="info-strip">ដើម្បីប្តូរពី <strong>User</strong> ទៅជា <strong>Admin</strong> សូមបញ្ចូលពាក្យសម្ងាត់ Admin។</div>
+          <div class="info-strip">${lang === 'en' ? 'Enter the <strong>Admin</strong> password to switch from <strong>User</strong>.' : 'ដើម្បីប្តូរពី <strong>User</strong> ទៅជា <strong>Admin</strong> សូមបញ្ចូលពាក្យសម្ងាត់ Admin។'}</div>
           <div class="field">
-            <label for="adminSwitchPass">ពាក្យសម្ងាត់ Admin</label>
-            <input id="adminSwitchPass" name="pass" type="password" required placeholder="បញ្ចូលពាក្យសម្ងាត់ Admin" />
+            <label for="adminSwitchPass">${lang === 'en' ? 'Admin Password' : 'ពាក្យសម្ងាត់ Admin'}</label>
+            <input id="adminSwitchPass" name="pass" type="password" required placeholder="${lang === 'en' ? 'Enter Admin password' : 'បញ្ចូលពាក្យសម្ងាត់ Admin'}" />
           </div>
           <div id="switchErr" class="err-text hidden"></div>
-          <button class="btn-gold" type="submit">បញ្ជាក់ និងប្តូរទៅ Admin</button>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Confirm & Switch to Admin' : 'បញ្ជាក់ និងប្តូរទៅ Admin'}</button>
         </form>
       `);
 
@@ -717,14 +863,14 @@
         const entered = document.getElementById('adminSwitchPass').value.trim();
         if (entered !== db.creds.admin) {
           const err = document.getElementById('switchErr');
-          err.textContent = 'ពាក្យសម្ងាត់ Admin មិនត្រឹមត្រូវ!';
+          err.textContent = lang === 'en' ? 'Incorrect Admin password!' : 'ពាក្យសម្ងាត់ Admin មិនត្រឹមត្រូវ!';
           err.classList.remove('hidden');
           return;
         }
         role = 'admin';
         document.getElementById('modalBackdrop').classList.add('hidden');
         renderDash();
-        toast('បានប្តូរទៅ ADMIN');
+        toast(lang === 'en' ? 'Switched to ADMIN' : 'បានប្តូរទៅ ADMIN');
       };
     };
 
@@ -737,12 +883,10 @@
     function renderDash() {
       const isAdmin = role === 'admin';
       document.getElementById('roleIcon').textContent = isAdmin ? '🛡️' : '👤';
-      document.getElementById('roleHeading').textContent = isAdmin ? 'ផ្ទាំងគ្រប់គ្រង Admin' : 'ផ្ទាំងគ្រប់គ្រង User';
+      document.getElementById('roleHeading').textContent = isAdmin ? t('adminHeading') : t('userHeading');
       document.getElementById('rolePill').textContent = isAdmin ? 'ADMIN' : 'USER';
-      document.getElementById('roleDesc').textContent = isAdmin
-        ? 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Calculator, Edit, Delete, កំណត់សិទ្ធិ)'
-        : 'អ្នកប្រើប្រាស់៖ user • សិទ្ធិ៖ កំណត់ដោយ Admin';
-      document.getElementById('roleHint').textContent = isAdmin ? 'Admin មានសិទ្ធិគ្រប់មុខងារ' : 'សិទ្ធិតាមការកំណត់';
+      document.getElementById('roleDesc').textContent = isAdmin ? t('adminDesc') : t('userDesc');
+      document.getElementById('roleHint').textContent = isAdmin ? t('adminHint') : t('userHint');
       document.getElementById('actPerm').classList.toggle('hidden', !isAdmin);
       document.querySelectorAll('[data-perm]').forEach(btn => btn.classList.toggle('hidden', !hasPerm(btn.dataset.perm)));
     }
@@ -751,27 +895,27 @@
     document.getElementById('actCalculator').onclick = () => openCalculatorHub();
 
     function openCalculatorHub() {
-      openModal('🧮 Calculator • មជ្ឈមណ្ឌលគណនា & វិក្កយបត្រ', `
-        <div class="info-strip">ជ្រើសរើសមុខងារគណនា ឬបោះពុម្ពវិក្កយបត្រសម្រាប់ការ៉ាស់ <strong>ខេមបូ អេហ្វិច</strong></div>
+      openModal(lang === 'en' ? '🧮 Calculator Hub' : '🧮 Calculator • មជ្ឈមណ្ឌលគណនា & វិក្កយបត្រ', `
+        <div class="info-strip">${lang === 'en' ? 'Select a calculator or invoice tool for <strong>CAMBO EFFECT</strong>' : 'ជ្រើសរើសមុខងារគណនា ឬបោះពុម្ពវិក្កយបត្រសម្រាប់ការ៉ាស់ <strong>ខេមបូ អេហ្វិច</strong>'}</div>
         <div class="calc-menu-grid">
           <button type="button" class="calc-choice" id="calcStaffSalaryBtn">
             <div>
-              <strong>💵 គណនាប្រាក់ខែបុគ្គលិក</strong>
-              <span>គណនាប្រាក់ខែគោល + កម្រៃជើងសារ + OT − កាត់កង និងរក្សាទុក</span>
+              <strong>💵 ${lang === 'en' ? 'Staff Salary Calculator' : 'គណនាប្រាក់ខែបុគ្គលិក'}</strong>
+              <span>${lang === 'en' ? 'Base + Commission + OT − Deduction & save' : 'គណនាប្រាក់ខែគោល + កម្រៃជើងសារ + OT − កាត់កង និងរក្សាទុក'}</span>
             </div>
             <span class="calc-arrow">→</span>
           </button>
           <button type="button" class="calc-choice" id="calcPrintInvoiceBtn">
             <div>
               <strong>🖨️ Print Invoice</strong>
-              <span>ជ្រើសរើសវិក្កយបត្ររថយន្ត/អតិថិជន រួចបោះពុម្ព (Print)</span>
+              <span>${lang === 'en' ? 'Select a vehicle/customer record and print' : 'ជ្រើសរើសវិក្កយបត្ររថយន្ត/អតិថិជន រួចបោះពុម្ព (Print)'}</span>
             </div>
             <span class="calc-arrow">→</span>
           </button>
           <button type="button" class="calc-choice" id="calcProductOrderBtn">
             <div>
-              <strong>📦 គណនា Product Order</strong>
-              <span>គណនាតម្លៃបញ្ជាទិញគ្រឿងបន្លាស់ បញ្ចុះតម្លៃ ពន្ធ និងកាត់ស្តុក</span>
+              <strong>📦 ${lang === 'en' ? 'Product Order Calculator' : 'គណនា Product Order'}</strong>
+              <span>${lang === 'en' ? 'Calculate parts orders, discount, tax & stock' : 'គណនាតម្លៃបញ្ជាទិញគ្រឿងបន្លាស់ បញ្ចុះតម្លៃ ពន្ធ និងកាត់ស្តុក'}</span>
             </div>
             <span class="calc-arrow">→</span>
           </button>
@@ -784,24 +928,24 @@
     }
 
     function openStaffSalaryCalc() {
-      openModal('💵 គណនាប្រាក់ខែបុគ្គលិក', `
-        <button type="button" class="btn-ghost" id="backCalcHub1" style="margin-bottom:12px">← ត្រឡប់ទៅ Calculator</button>
+      openModal(lang === 'en' ? '💵 Staff Salary Calculator' : '💵 គណនាប្រាក់ខែបុគ្គលិក', `
+        <button type="button" class="btn-ghost" id="backCalcHub1" style="margin-bottom:12px">← ${lang === 'en' ? 'Back to Calculator' : 'ត្រឡប់ទៅ Calculator'}</button>
         <form id="salCalcForm">
-          <div class="field"><label>ឈ្មោះបុគ្គលិក / ជាង</label><input name="m" required value="ជាង វណ្ណា" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Staff / Mechanic' : 'ឈ្មោះបុគ្គលិក / ជាង'}</label><input name="m" required value="ជាង វណ្ណា" /></div>
           <div class="two-col">
-            <div class="field"><label>ប្រាក់ខែគោល ($)</label><input id="salBase" name="b" type="number" min="0" step="0.01" value="300" /></div>
-            <div class="field"><label>កម្រៃជើងសារ ($)</label><input id="salComm" name="c" type="number" min="0" step="0.01" value="180" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Base Salary ($)' : 'ប្រាក់ខែគោល ($)'}</label><input id="salBase" name="b" type="number" min="0" step="0.01" value="300" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Commission ($)' : 'កម្រៃជើងសារ ($)'}</label><input id="salComm" name="c" type="number" min="0" step="0.01" value="180" /></div>
           </div>
           <div class="two-col">
-            <div class="field"><label>ប្រាក់បន្ថែម OT ($)</label><input id="salOt" name="ot" type="number" min="0" step="0.01" value="0" /></div>
-            <div class="field"><label>កាត់កង ($)</label><input id="salDed" name="ded" type="number" min="0" step="0.01" value="0" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Overtime / OT ($)' : 'ប្រាក់បន្ថែម OT ($)'}</label><input id="salOt" name="ot" type="number" min="0" step="0.01" value="0" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Deduction ($)' : 'កាត់កង ($)'}</label><input id="salDed" name="ded" type="number" min="0" step="0.01" value="0" /></div>
           </div>
-          <div id="salPreview" class="summary-box">ប្រាក់ខែសរុបប៉ាន់ស្មាន៖ <strong>$480.00</strong></div>
-          <button class="btn-gold" type="submit">គណនា &amp; រក្សាទុក</button>
+          <div id="salPreview" class="summary-box"></div>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Calculate & Save' : 'គណនា &amp; រក្សាទុក'}</button>
         </form>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>ជាង</th><th>គោល</th><th>ជើងសារ</th><th>OT</th><th>កាត់</th><th>សរុប</th></tr></thead>
+            <thead><tr><th>${lang === 'en' ? 'Staff' : 'ជាង'}</th><th>${lang === 'en' ? 'Base' : 'គោល'}</th><th>${lang === 'en' ? 'Comm.' : 'ជើងសារ'}</th><th>OT</th><th>${lang === 'en' ? 'Ded.' : 'កាត់'}</th><th>${lang === 'en' ? 'Total' : 'សរុប'}</th></tr></thead>
             <tbody>${db.salaries.map(s => `<tr><td>${esc(s.mechanic)}</td><td>$${Number(s.base||0).toFixed(2)}</td><td>$${Number(s.commission||0).toFixed(2)}</td><td>$${Number(s.ot||0).toFixed(2)}</td><td>$${Number(s.deduction||0).toFixed(2)}</td><td><strong>$${Number(s.total||0).toFixed(2)}</strong></td></tr>`).join('')}</tbody>
           </table>
         </div>
@@ -813,10 +957,11 @@
         const ot = Number(document.getElementById('salOt').value || 0);
         const ded = Number(document.getElementById('salDed').value || 0);
         const total = Math.max(0, b + c + ot - ded);
-        document.getElementById('salPreview').innerHTML = `ប្រាក់ខែសរុបប៉ាន់ស្មាន៖ <strong>$${total.toFixed(2)}</strong>`;
+        document.getElementById('salPreview').innerHTML = `${lang === 'en' ? 'Estimated Total Salary' : 'ប្រាក់ខែសរុបប៉ាន់ស្មាន'}៖ <strong>$${total.toFixed(2)}</strong>`;
         return { b, c, ot, ded, total };
       };
       ['salBase', 'salComm', 'salOt', 'salDed'].forEach(id => document.getElementById(id).oninput = calcLive);
+      calcLive();
 
       document.getElementById('backCalcHub1').onclick = openCalculatorHub;
       document.getElementById('salCalcForm').onsubmit = (e) => {
@@ -825,7 +970,7 @@
         const v = calcLive();
         db.salaries.unshift({ mechanic: fd.get('m').trim(), base: v.b, commission: v.c, ot: v.ot, deduction: v.ded, total: v.total });
         saveDb();
-        toast(`រក្សាទុកប្រាក់ខែសរុប: $${v.total.toFixed(2)}`);
+        toast(lang === 'en' ? `Saved salary: $${v.total.toFixed(2)}` : `រក្សាទុកប្រាក់ខែសរុប: $${v.total.toFixed(2)}`);
         openStaffSalaryCalc();
       };
     }
@@ -833,19 +978,19 @@
     function openPrintInvoiceCalc() {
       const orders = db.orders;
       openModal('🖨️ Print Invoice', `
-        <button type="button" class="btn-ghost" id="backCalcHub2" style="margin-bottom:12px">← ត្រឡប់ទៅ Calculator</button>
+        <button type="button" class="btn-ghost" id="backCalcHub2" style="margin-bottom:12px">← ${lang === 'en' ? 'Back to Calculator' : 'ត្រឡប់ទៅ Calculator'}</button>
         <div class="field">
-          <label>ជ្រើសរើសកំណត់ត្រារថយន្ត / អតិថិជន</label>
+          <label>${lang === 'en' ? 'Select Vehicle / Customer Record' : 'ជ្រើសរើសកំណត់ត្រារថយន្ត / អតិថិជន'}</label>
           <select id="invOrderSel">
             ${orders.map((o, i) => `<option value="${i}">${esc(o.plate)} — ${esc(o.customer)} ($${esc(o.price)})</option>`).join('')}
           </select>
         </div>
         <div class="two-col">
-          <div class="field"><label>បញ្ចុះតម្លៃ ($)</label><input id="invDisc" type="number" min="0" step="0.01" value="0" /></div>
-          <div class="field"><label>ពន្ធ (%)</label><input id="invTax" type="number" min="0" step="0.1" value="0" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Discount ($)' : 'បញ្ចុះតម្លៃ ($)'}</label><input id="invDisc" type="number" min="0" step="0.01" value="0" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Tax (%)' : 'ពន្ធ (%)'}</label><input id="invTax" type="number" min="0" step="0.1" value="0" /></div>
         </div>
         <div id="invPreviewWrap"></div>
-        <button type="button" class="btn-gold" id="btnTriggerPrint" style="margin-top:12px">🖨️ បោះពុម្ពវិក្កយបត្រ (Print)</button>
+        <button type="button" class="btn-gold" id="btnTriggerPrint" style="margin-top:12px">🖨️ ${lang === 'en' ? 'Print Invoice' : 'បោះពុម្ពវិក្កយបត្រ (Print)'}</button>
       `);
 
       const buildInvoiceHtml = () => {
@@ -863,12 +1008,12 @@
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
               <div>
                 <h4>ខេមបូ អេហ្វិច (CAMBO EFFECT)</h4>
-                <div style="font-size:12px;color:#4b5563">វិក្កយបត្រជួសជុលរថយន្ត • កាលបរិច្ឆេទ៖ ${dateStr}</div>
+                <div style="font-size:12px;color:#4b5563">${lang === 'en' ? 'Repair Invoice' : 'វិក្កយបត្រជួសជុលរថយន្ត'} • ${dateStr}</div>
               </div>
-              <div style="font-size:13px;font-weight:700">លេខ៖ INV-${esc(o?.id || '001')}</div>
+              <div style="font-size:13px;font-weight:700">NO: INV-${esc(o?.id || '001')}</div>
             </div>
             <table>
-              <thead><tr><th>អតិថិជន</th><th>ទូរស័ព្ទ</th><th>ស្លាកលេខ</th><th>លេខតួ (VIN)</th><th>សេវាកម្ម</th></tr></thead>
+              <thead><tr><th>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</th><th>${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}</th><th>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</th><th>VIN</th><th>${lang === 'en' ? 'Service' : 'សេវាកម្ម'}</th></tr></thead>
               <tbody>
                 <tr>
                   <td>${esc(o?.customer || '—')}</td>
@@ -880,10 +1025,10 @@
               </tbody>
             </table>
             <div style="margin-top:12px;text-align:right;font-size:14px;line-height:1.7">
-              <div>តម្លៃសេវាកម្ម៖ <strong>$${base.toFixed(2)}</strong></div>
-              <div>បញ្ចុះតម្លៃ៖ <strong>-$${disc.toFixed(2)}</strong></div>
-              <div>ពន្ធ (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong></div>
-              <div style="font-size:17px;color:#8a5d00;margin-top:4px">សរុបត្រូវបង់៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
+              <div>${lang === 'en' ? 'Service Fee' : 'តម្លៃសេវាកម្ម'}៖ <strong>$${base.toFixed(2)}</strong></div>
+              <div>${lang === 'en' ? 'Discount' : 'បញ្ចុះតម្លៃ'}៖ <strong>-$${disc.toFixed(2)}</strong></div>
+              <div>${lang === 'en' ? 'Tax' : 'ពន្ធ'} (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong></div>
+              <div style="font-size:17px;color:#8a5d00;margin-top:4px">${lang === 'en' ? 'Grand Total' : 'សរុបត្រូវបង់'}៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
             </div>
           </div>
         `;
@@ -902,31 +1047,31 @@
 
     function openProductOrderCalc() {
       const names = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
-      openModal('📦 គណនា Product Order', `
-        <button type="button" class="btn-ghost" id="backCalcHub3" style="margin-bottom:12px">← ត្រឡប់ទៅ Calculator</button>
+      openModal(lang === 'en' ? '📦 Product Order Calculator' : '📦 គណនា Product Order', `
+        <button type="button" class="btn-ghost" id="backCalcHub3" style="margin-bottom:12px">← ${lang === 'en' ? 'Back to Calculator' : 'ត្រឡប់ទៅ Calculator'}</button>
         <form id="poCalcForm">
           <div class="field">
-            <label>អតិថិជន</label>
+            <label>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</label>
             <select id="poCust">${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
           </div>
           <div class="two-col">
             <div class="field">
-              <label>គ្រឿងបន្លាស់</label>
-              <select id="poPart">${db.parts.map((p, i) => `<option value="${i}">${esc(p.name)} ($${p.price} • ស្តុក ${p.qty})</option>`).join('')}</select>
+              <label>${lang === 'en' ? 'Spare Part' : 'គ្រឿងបន្លាស់'}</label>
+              <select id="poPart">${db.parts.map((p, i) => `<option value="${i}">${esc(p.name)} ($${p.price} • ${p.qty})</option>`).join('')}</select>
             </div>
-            <div class="field"><label>ចំនួន</label><input id="poQty" type="number" min="1" value="1" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Qty' : 'ចំនួន'}</label><input id="poQty" type="number" min="1" value="1" /></div>
           </div>
           <div class="two-col">
-            <div class="field"><label>បញ្ចុះតម្លៃ ($)</label><input id="poDisc" type="number" min="0" step="0.01" value="0" /></div>
-            <div class="field"><label>ពន្ធ (%)</label><input id="poTax" type="number" min="0" step="0.1" value="0" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Discount ($)' : 'បញ្ចុះតម្លៃ ($)'}</label><input id="poDisc" type="number" min="0" step="0.01" value="0" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Tax (%)' : 'ពន្ធ (%)'}</label><input id="poTax" type="number" min="0" step="0.1" value="0" /></div>
           </div>
           <div id="poSummary" class="summary-box"></div>
-          <button class="btn-gold" type="submit">គណនា &amp; កត់ចូល Order</button>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Calculate & Record Order' : 'គណនា &amp; កត់ចូល Order'}</button>
         </form>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>កាលបរិច្ឆេទ</th><th>អតិថិជន</th><th>គ្រឿងបន្លាស់</th><th>ចំនួន</th><th>សរុប</th></tr></thead>
-            <tbody>${db.orderCalcLogs.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.customer)}</td><td>${esc(x.partName)}</td><td>${esc(x.qty)}</td><td><strong>$${Number(x.total).toFixed(2)}</strong></td></tr>`).join('') || '<tr><td colspan="5">មិនទាន់មានកំណត់ត្រា</td></tr>'}</tbody>
+            <thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</th><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Total' : 'សរុប'}</th></tr></thead>
+            <tbody>${db.orderCalcLogs.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.customer)}</td><td>${esc(x.partName)}</td><td>${esc(x.qty)}</td><td><strong>$${Number(x.total).toFixed(2)}</strong></td></tr>`).join('') || `<tr><td colspan="5">${lang === 'en' ? 'No records yet' : 'មិនទាន់មានកំណត់ត្រា'}</td></tr>`}</tbody>
           </table>
         </div>
       `);
@@ -941,8 +1086,8 @@
         const taxAmt = afterDisc * (taxPct / 100);
         const total = afterDisc + taxAmt;
         document.getElementById('poSummary').innerHTML = `
-          តម្លៃមុនបញ្ចុះ៖ <strong>$${sub.toFixed(2)}</strong> • ពន្ធ (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong><br/>
-          សរុប Product Order៖ <strong style="color:var(--gold-bright)">$${total.toFixed(2)}</strong>
+          ${lang === 'en' ? 'Subtotal' : 'តម្លៃមុនបញ្ចុះ'}៖ <strong>$${sub.toFixed(2)}</strong> • ${lang === 'en' ? 'Tax' : 'ពន្ធ'} (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong><br/>
+          ${lang === 'en' ? 'Order Total' : 'សរុប Product Order'}៖ <strong style="color:var(--gold-bright)">$${total.toFixed(2)}</strong>
         `;
         return { part, qty, total };
       };
@@ -955,28 +1100,28 @@
         e.preventDefault();
         const cust = document.getElementById('poCust').value;
         const { part, qty, total } = calcPo();
-        if (!part || part.qty < qty) return toast('ស្តុកគ្រឿងបន្លាស់មិនគ្រប់គ្រាន់');
+        if (!part || part.qty < qty) return toast(lang === 'en' ? 'Insufficient stock' : 'ស្តុកគ្រឿងបន្លាស់មិនគ្រប់គ្រាន់');
         part.qty -= qty;
         db.custOrders[cust] = db.custOrders[cust] || [];
         db.custOrders[cust].unshift({ name: part.name, qty, total: Number(total.toFixed(2)) });
         db.orderCalcLogs.unshift({ date: new Date().toISOString().slice(0, 10), customer: cust, partName: part.name, qty, total: Number(total.toFixed(2)) });
         saveDb();
-        toast(`បានកត់ Product Order សរុប $${total.toFixed(2)}`);
+        toast(lang === 'en' ? `Recorded order: $${total.toFixed(2)}` : `បានកត់ Product Order សរុប $${total.toFixed(2)}`);
         openProductOrderCalc();
       };
     }
 
     document.getElementById('actRegister').onclick = () => {
-      openModal('ចុះឈ្មោះរថយន្ត (Register)', `
+      openModal(lang === 'en' ? 'Register Vehicle' : 'ចុះឈ្មោះរថយន្ត (Register)', `
         <form id="regForm">
-          <div class="field"><label>ស្លាកលេខ</label><input name="plate" required placeholder="2BD-9900" /></div>
-          <div class="field"><label>លេខតួ (VIN / Chassis No.)</label><input name="vin" required placeholder="JTDKB3FU9F3001122" /></div>
-          <div class="field"><label>ឈ្មោះអតិថិជន</label><input name="customer" required placeholder="សុខ សម្បត្តិ" /></div>
-          <div class="field"><label>លេខទូរស័ព្ទ (Phone)</label><input name="phone" type="tel" required placeholder="012 345 678" /></div>
-          <div class="field"><label>ម៉ូដែល</label><input name="model" required placeholder="Camry 2018" /></div>
-          <div class="field"><label>សេវាកម្ម</label><input name="service" required placeholder="ប្តូរប្រេងម៉ាស៊ីន" /></div>
-          <div class="field"><label>តម្លៃ ($)</label><input name="price" type="number" required value="100" /></div>
-          <button class="btn-gold" type="submit">រក្សាទុក</button>
+          <div class="field"><label>${lang === 'en' ? 'Plate Number' : 'ស្លាកលេខ'}</label><input name="plate" required placeholder="2BD-9900" /></div>
+          <div class="field"><label>${lang === 'en' ? 'VIN / Chassis No.' : 'លេខតួ (VIN / Chassis No.)'}</label><input name="vin" required placeholder="JTDKB3FU9F3001122" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label><input name="customer" required placeholder="សុខ សម្បត្តិ" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ (Phone)'}</label><input name="phone" type="tel" required placeholder="012 345 678" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Model' : 'ម៉ូដែល'}</label><input name="model" required placeholder="Camry 2018" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Service' : 'សេវាកម្ម'}</label><input name="service" required placeholder="ប្តូរប្រេងម៉ាស៊ីន" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" required value="100" /></div>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Save' : 'រក្សាទុក'}</button>
         </form>
       `);
       document.getElementById('regForm').onsubmit = (e) => {
@@ -1000,21 +1145,21 @@
         db.orders.forEach(o => { if (o.customer === customer) o.phone = phone; });
         db.histories[customer] = db.histories[customer] || [];
         db.custOrders[customer] = db.custOrders[customer] || [];
-        saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast('បានចុះឈ្មោះរថយន្តថ្មី');
+        saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast(lang === 'en' ? 'Vehicle registered' : 'បានចុះឈ្មោះរថយន្តថ្មី');
       };
     };
 
     function openEditOrderModal(orderId, onSaved) {
       const item = db.orders.find(x => x.id === orderId);
       if (!item) return;
-      openModal('កែប្រែ / ផ្លាស់ប្តូរព័ត៌មានរថយន្ត', `
+      openModal(lang === 'en' ? 'Edit Vehicle & Phone' : 'កែប្រែ / ផ្លាស់ប្តូរព័ត៌មានរថយន្ត', `
         <form id="editOrderForm">
-          <div class="field"><label>ស្លាកលេខ</label><input name="plate" required value="${esc(item.plate)}" /></div>
-          <div class="field"><label>លេខតួ (VIN / Chassis No.)</label><input name="vin" required value="${esc(item.vin || '')}" /></div>
-          <div class="field"><label>ឈ្មោះអតិថិជន</label><input name="customer" required value="${esc(item.customer)}" /></div>
-          <div class="field"><label>លេខទូរស័ព្ទ (Phone)</label><input name="phone" type="tel" required value="${esc(item.phone || '')}" /></div>
-          <div class="field"><label>តម្លៃ ($)</label><input name="price" type="number" required value="${esc(item.price)}" /></div>
-          <button class="btn-gold" type="submit">រក្សាទុកការកែប្រែ</button>
+          <div class="field"><label>${lang === 'en' ? 'Plate Number' : 'ស្លាកលេខ'}</label><input name="plate" required value="${esc(item.plate)}" /></div>
+          <div class="field"><label>${lang === 'en' ? 'VIN / Chassis No.' : 'លេខតួ (VIN / Chassis No.)'}</label><input name="vin" required value="${esc(item.vin || '')}" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label><input name="customer" required value="${esc(item.customer)}" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ (Phone)'}</label><input name="phone" type="tel" required value="${esc(item.phone || '')}" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" required value="${esc(item.price)}" /></div>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Save Changes' : 'រក្សាទុកការកែប្រែ'}</button>
         </form>
       `);
       document.getElementById('editOrderForm').onsubmit = (e) => {
@@ -1034,27 +1179,22 @@
           db.custOrders[newName] = [...(db.custOrders[newName] || []), ...(db.custOrders[oldName] || [])];
         }
         saveDb();
-        toast('បានកែប្រែលេខទូរស័ព្ទ និងលេខតួ');
+        toast(lang === 'en' ? 'Updated phone & VIN' : 'បានកែប្រែលេខទូរស័ព្ទ និងលេខតួ');
         if (typeof onSaved === 'function') onSaved();
       };
     }
 
     document.getElementById('actSearch').onclick = () => {
-      openModal('ស្វែងរក (Search)', `<input id="qInp" placeholder="វាយឈ្មោះ លេខតួ លេខទូរស័ព្ទ ឬស្លាកលេខ..." style="margin-bottom:10px" /><div id="qRes"></div>`);
+      openModal(lang === 'en' ? 'Search' : 'ស្វែងរក (Search)', `<input id="qInp" placeholder="${lang === 'en' ? 'Search name, VIN, phone, plate...' : 'វាយឈ្មោះ លេខតួ លេខទូរស័ព្ទ ឬស្លាកលេខ...'}" style="margin-bottom:10px" /><div id="qRes"></div>`);
       const draw = () => {
         const q = document.getElementById('qInp').value.toLowerCase();
         const rows = db.orders.filter(o => `${o.plate} ${o.vin || ''} ${o.customer} ${o.phone || ''} ${o.model}`.toLowerCase().includes(q));
-        document.getElementById('qRes').innerHTML = `<div class="table-wrap"><table><thead><tr><th>ស្លាកលេខ</th><th>លេខតួ</th><th>អតិថិជន</th><th>លេខទូរស័ព្ទ</th><th>តម្លៃ</th><th>សកម្មភាព</th></tr></thead><tbody>${
-          rows.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.vin || '—')}</td><td><button class="quick-link" data-open-cust="${esc(r.customer)}">${esc(r.customer)}</button></td><td>${esc(r.phone || '—')}</td><td>$${esc(r.price)}</td><td>${canEditRecord() ? `<button class="mini-btn mini-edit" data-edit="${esc(r.id)}">កែ</button>` : ''}${hasPerm('delete') ? `<button class="mini-btn mini-del" data-del="${esc(r.id)}">លុប</button>` : ''}</td></tr>`).join('')
+        document.getElementById('qRes').innerHTML = `<div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</th><th>VIN</th><th>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</th><th>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th></tr></thead><tbody>${
+          rows.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.vin || '—')}</td><td><button class="quick-link" data-open-cust="${esc(r.customer)}">${esc(r.customer)}</button></td><td>${esc(r.phone || '—')}</td><td>$${esc(r.price)}</td><td>${canEditRecord() ? `<button class="mini-btn mini-edit" data-edit="${esc(r.id)}">${lang === 'en' ? 'Edit' : 'កែ'}</button>` : ''}${hasPerm('delete') ? `<button class="mini-btn mini-del" data-del="${esc(r.id)}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : ''}</td></tr>`).join('')
         }</tbody></table></div>`;
         document.querySelectorAll('[data-open-cust]').forEach(b => b.onclick = () => openCustomerView('history', b.dataset.openCust));
-        document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { db.orders = db.orders.filter(x => x.id !== b.dataset.del); saveDb(); draw(); toast('បានលុប'); });
-        document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditOrderModal(b.dataset.edit, () => {
-          document.getElementById('modalTitle').textContent = 'ស្វែងរក (Search)';
-          document.getElementById('modalBody').innerHTML = `<input id="qInp" placeholder="វាយឈ្មោះ លេខតួ លេខទូរស័ព្ទ ឬស្លាកលេខ..." style="margin-bottom:10px" /><div id="qRes"></div>`;
-          document.getElementById('qInp').oninput = draw;
-          draw();
-        }));
+        document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { db.orders = db.orders.filter(x => x.id !== b.dataset.del); saveDb(); draw(); toast(lang === 'en' ? 'Deleted' : 'បានលុប'); });
+        document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditOrderModal(b.dataset.edit, () => document.getElementById('actSearch').click()));
       };
       document.getElementById('qInp').oninput = draw; draw();
     };
@@ -1062,22 +1202,22 @@
     document.getElementById('actImport').onclick = () => {
       openModal('Products Import', `
         <form id="impForm">
-          <div class="field"><label>ឈ្មោះគ្រឿងបន្លាស់</label><input name="name" required /></div>
-          <div class="field"><label>តម្លៃ ($)</label><input name="price" type="number" required value="30" /></div>
-          <div class="field"><label>ចំនួន</label><input name="qty" type="number" required value="10" /></div>
-          <button class="btn-gold" type="submit">បញ្ចូលស្តុក</button>
+          <div class="field"><label>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</label><input name="name" required /></div>
+          <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" required value="30" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Qty' : 'ចំនួន'}</label><input name="qty" type="number" required value="10" /></div>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Add Stock' : 'បញ្ចូលស្តុក'}</button>
         </form>
       `);
       document.getElementById('impForm').onsubmit = (e) => {
         e.preventDefault(); const fd = new FormData(e.target);
         db.parts.push({ name: fd.get('name').trim(), price: Number(fd.get('price')), qty: Number(fd.get('qty')) });
-        saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast('បានបញ្ចូលគ្រឿងបន្លាស់');
+        saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast(lang === 'en' ? 'Part added' : 'បានបញ្ចូលគ្រឿងបន្លាស់');
       };
     };
 
     document.getElementById('actExport').onclick = () => {
       const csv = ['Plate,VIN,Customer,Phone,Model,Service,Price', ...db.orders.map(o => `${o.plate},"${o.vin || ''}","${o.customer}","${o.phone || ''}","${o.model}","${o.service}",${o.price}`)].join('\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'cambo-effect-garage.csv'; a.click(); toast('បាន Export CSV');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'cambo-effect-garage.csv'; a.click(); toast('Exported CSV');
     };
 
     document.getElementById('actChangePass').onclick = () => openChangePassModal();
@@ -1085,20 +1225,20 @@
 
     function openChangePassModal() {
       const defaultAcc = role === 'user' ? 'user' : 'admin';
-      openModal('ផ្លាស់ប្តូរពាក្យសម្ងាត់ (Change Password)', `
+      openModal(lang === 'en' ? 'Change Password' : 'ផ្លាស់ប្តូរពាក្យសម្ងាត់ (Change Password)', `
         <form id="changePassForm">
           <div class="field">
-            <label>គណនី</label>
+            <label>${lang === 'en' ? 'Account' : 'គណនី'}</label>
             <select name="r">
               <option value="admin" ${defaultAcc === 'admin' ? 'selected' : ''}>Admin</option>
               <option value="user" ${defaultAcc === 'user' ? 'selected' : ''}>User</option>
             </select>
           </div>
-          <div class="field"><label>ពាក្យសម្ងាត់ចាស់ (Old Password)</label><input name="oldP" type="password" required placeholder="បញ្ចូលពាក្យសម្ងាត់ចាស់" /></div>
-          <div class="field"><label>ពាក្យសម្ងាត់ថ្មី (New Password)</label><input name="newP" type="password" required minlength="3" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មី" /></div>
-          <div class="field"><label>បញ្ជាក់ពាក្យសម្ងាត់ថ្មី (Confirm Password)</label><input name="confP" type="password" required minlength="3" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មីម្តងទៀត" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Old Password' : 'ពាក្យសម្ងាត់ចាស់'}</label><input name="oldP" type="password" required /></div>
+          <div class="field"><label>${lang === 'en' ? 'New Password' : 'ពាក្យសម្ងាត់ថ្មី'}</label><input name="newP" type="password" required minlength="3" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Confirm New Password' : 'បញ្ជាក់ពាក្យសម្ងាត់ថ្មី'}</label><input name="confP" type="password" required minlength="3" /></div>
           <div id="passErr" class="err-text hidden"></div>
-          <button class="btn-gold" type="submit">រក្សាទុកពាក្យសម្ងាត់ថ្មី</button>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Save Password' : 'រក្សាទុកពាក្យសម្ងាត់ថ្មី'}</button>
         </form>
       `);
 
@@ -1112,12 +1252,12 @@
         const err = document.getElementById('passErr');
 
         if (oldP !== db.creds[acc]) {
-          err.textContent = 'ពាក្យសម្ងាត់ចាស់មិនត្រឹមត្រូវ!';
+          err.textContent = lang === 'en' ? 'Old password is incorrect!' : 'ពាក្យសម្ងាត់ចាស់មិនត្រឹមត្រូវ!';
           err.classList.remove('hidden');
           return;
         }
         if (newP !== confP) {
-          err.textContent = 'ពាក្យសម្ងាត់ថ្មី និងការបញ្ជាក់មិនដូចគ្នា!';
+          err.textContent = lang === 'en' ? 'New passwords do not match!' : 'ពាក្យសម្ងាត់ថ្មី និងការបញ្ជាក់មិនដូចគ្នា!';
           err.classList.remove('hidden');
           return;
         }
@@ -1125,18 +1265,18 @@
         db.creds[acc] = newP;
         saveDb();
         document.getElementById('modalBackdrop').classList.add('hidden');
-        toast(`បានប្តូរពាក្យសម្ងាត់ ${acc.toUpperCase()} រួចរាល់`);
+        toast(lang === 'en' ? `Updated ${acc.toUpperCase()} password` : `បានប្តូរពាក្យសម្ងាត់ ${acc.toUpperCase()} រួចរាល់`);
       };
     }
 
     function openForgetPassModal() {
-      openModal('ភ្លេចពាក្យសម្ងាត់ (Forget Password)', `
+      openModal(lang === 'en' ? 'Forget Password' : 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)', `
         <form id="forgetPassForm">
-          <div class="field"><label>គណនី</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div>
-          <div class="field"><label>ពាក្យសម្ងាត់ថ្មី</label><input name="p" type="password" required minlength="3" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មី" /></div>
-          <div class="field"><label>បញ្ជាក់ពាក្យសម្ងាត់ថ្មី</label><input name="c" type="password" required minlength="3" placeholder="បញ្ជាក់ពាក្យសម្ងាត់ថ្មី" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Account' : 'គណនី'}</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div>
+          <div class="field"><label>${lang === 'en' ? 'New Password' : 'ពាក្យសម្ងាត់ថ្មី'}</label><input name="p" type="password" required minlength="3" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Confirm Password' : 'បញ្ជាក់ពាក្យសម្ងាត់ថ្មី'}</label><input name="c" type="password" required minlength="3" /></div>
           <div id="forgetErr" class="err-text hidden"></div>
-          <button class="btn-gold" type="submit">កំណត់ពាក្យសម្ងាត់ឡើងវិញ</button>
+          <button class="btn-gold" type="submit">${lang === 'en' ? 'Reset Password' : 'កំណត់ពាក្យសម្ងាត់ឡើងវិញ'}</button>
         </form>
       `);
       document.getElementById('forgetPassForm').onsubmit = (e) => {
@@ -1146,33 +1286,33 @@
         const c = fd.get('c').trim();
         if (p !== c) {
           const err = document.getElementById('forgetErr');
-          err.textContent = 'ពាក្យសម្ងាត់ថ្មីមិនដូចគ្នា!';
+          err.textContent = lang === 'en' ? 'Passwords do not match!' : 'ពាក្យសម្ងាត់ថ្មីមិនដូចគ្នា!';
           err.classList.remove('hidden');
           return;
         }
         db.creds[fd.get('r')] = p;
         saveDb();
         document.getElementById('modalBackdrop').classList.add('hidden');
-        toast('បានកំណត់ពាក្យសម្ងាត់ឡើងវិញ');
+        toast(lang === 'en' ? 'Password reset' : 'បានកំណត់ពាក្យសម្ងាត់ឡើងវិញ');
       };
     }
 
     document.getElementById('actPerm').onclick = () => {
       const keys = [['register','Register'],['search','Search'],['import','Products Import'],['export','Products Export'],['changePass','Change Password'],['salary','Calculator'],['customer','Customer'],['edit','Edit'],['delete','Delete']];
-      openModal('កំណត់សិទ្ធិ User', `${keys.map(([k, lbl]) => `<div class="perm-item"><span>${lbl}</span><input type="checkbox" data-k="${k}" ${db.perms[k] ? 'checked' : ''} style="width:auto" /></div>`).join('')}<button id="savePermBtn" class="btn-gold" style="margin-top:10px">រក្សាទុកសិទ្ធិ</button>`);
-      document.getElementById('savePermBtn').onclick = () => { document.querySelectorAll('[data-k]').forEach(chk => { db.perms[chk.dataset.k] = chk.checked; }); saveDb(); renderDash(); document.getElementById('modalBackdrop').classList.add('hidden'); toast('បានរក្សាទុកសិទ្ធិ User'); };
+      openModal(lang === 'en' ? 'User Permissions' : 'កំណត់សិទ្ធិ User', `${keys.map(([k, lbl]) => `<div class="perm-item"><span>${lbl}</span><input type="checkbox" data-k="${k}" ${db.perms[k] ? 'checked' : ''} style="width:auto" /></div>`).join('')}<button id="savePermBtn" class="btn-gold" style="margin-top:10px">${lang === 'en' ? 'Save Permissions' : 'រក្សាទុកសិទ្ធិ'}</button>`);
+      document.getElementById('savePermBtn').onclick = () => { document.querySelectorAll('[data-k]').forEach(chk => { db.perms[chk.dataset.k] = chk.checked; }); saveDb(); renderDash(); document.getElementById('modalBackdrop').classList.add('hidden'); toast(lang === 'en' ? 'Permissions saved' : 'បានរក្សាទុកសិទ្ធិ User'); };
     };
 
     function openCustomerView(initialTab = 'history', preselect = '') {
       const names = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
       let activeTab = initialTab;
-      openModal('Customer • ព័ត៌មានអតិថិជន & ប្រវត្តិជួសជុល', `
-        <div class="field"><label>ជ្រើសរើសអតិថិជន / User</label><select id="custSel">${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>
+      openModal(lang === 'en' ? 'Customer • Info & History' : 'Customer • ព័ត៌មានអតិថិជន & ប្រវត្តិជួសជុល', `
+        <div class="field"><label>${lang === 'en' ? 'Select Customer / User' : 'ជ្រើសរើសអតិថិជន / User'}</label><select id="custSel">${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>
         <div class="tab-row">
-          <button type="button" class="tab-btn ${activeTab==='history'?'active':''}" data-t="history">ប្រវត្តិជួសជុល</button>
+          <button type="button" class="tab-btn ${activeTab==='history'?'active':''}" data-t="history">${lang === 'en' ? 'History' : 'ប្រវត្តិជួសជុល'}</button>
           <button type="button" class="tab-btn ${activeTab==='orders'?'active':''}" data-t="orders">Product Orders</button>
-          <button type="button" class="tab-btn ${activeTab==='info'?'active':''}" data-t="info">រថយន្តអតិថិជន</button>
-          <button type="button" class="tab-btn ${activeTab==='parts'?'active':''}" data-t="parts">ស្តុកគ្រឿងបន្លាស់</button>
+          <button type="button" class="tab-btn ${activeTab==='info'?'active':''}" data-t="info">${lang === 'en' ? 'Vehicles' : 'រថយន្តអតិថិជន'}</button>
+          <button type="button" class="tab-btn ${activeTab==='parts'?'active':''}" data-t="parts">${lang === 'en' ? 'Parts Stock' : 'ស្តុកគ្រឿងបន្លាស់'}</button>
         </div>
         <div id="custContent"></div>
       `);
@@ -1183,14 +1323,14 @@
         const c = sel.value; db.histories[c] = db.histories[c] || []; db.custOrders[c] = db.custOrders[c] || [];
         const box = document.getElementById('custContent'); const cars = db.orders.filter(o => o.customer === c);
         const latestPhone = (cars.find(r => r.phone) || {}).phone || '—';
-        if (activeTab === 'parts') { box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>គ្រឿងបន្លាស់</th><th>តម្លៃ</th><th>ស្តុក</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table></div>`; return; }
+        if (activeTab === 'parts') { box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Stock' : 'ស្តុក'}</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table></div>`; return; }
         if (activeTab === 'info') {
           box.innerHTML = `
             <div class="info-strip" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <div>អតិថិជន៖ <strong>${esc(c)}</strong> • លេខទូរស័ព្ទ៖ <strong>${esc(latestPhone)}</strong> • រថយន្ត៖ <strong>${cars.length}</strong></div>
-              ${canEditRecord() && cars[0] ? `<button type="button" class="mini-btn mini-edit" id="btnEditCustPhone">កែលេខទូរស័ព្ទ</button>` : ''}
+              <div>${lang === 'en' ? 'Customer' : 'អតិថិជន'}៖ <strong>${esc(c)}</strong> • ${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}៖ <strong>${esc(latestPhone)}</strong> • ${lang === 'en' ? 'Vehicles' : 'រថយន្ត'}៖ <strong>${cars.length}</strong></div>
+              ${canEditRecord() && cars[0] ? `<button type="button" class="mini-btn mini-edit" id="btnEditCustPhone">${lang === 'en' ? 'Edit Phone' : 'កែលេខទូរស័ព្ទ'}</button>` : ''}
             </div>
-            <div class="table-wrap"><table><thead><tr><th>ស្លាកលេខ</th><th>លេខតួ</th><th>លេខទូរស័ព្ទ</th><th>ម៉ូដែល</th><th>ស្ថានភាព</th><th>តម្លៃ</th></tr></thead><tbody>${cars.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.vin || '—')}</td><td>${esc(r.phone || latestPhone)}</td><td>${esc(r.model)}</td><td>${esc(r.status)}</td><td>$${esc(r.price)}</td></tr>`).join('') || '<tr><td colspan="6">មិនមានរថយន្ត</td></tr>'}</tbody></table></div>
+            <div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</th><th>VIN</th><th>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}</th><th>${lang === 'en' ? 'Model' : 'ម៉ូដែល'}</th><th>${lang === 'en' ? 'Status' : 'ស្ថានភាព'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th></tr></thead><tbody>${cars.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.vin || '—')}</td><td>${esc(r.phone || latestPhone)}</td><td>${esc(r.model)}</td><td>${esc(r.status)}</td><td>$${esc(r.price)}</td></tr>`).join('') || `<tr><td colspan="6">${lang === 'en' ? 'No vehicles' : 'មិនមានរថយន្ត'}</td></tr>`}</tbody></table></div>
           `;
           const btnEditPhone = document.getElementById('btnEditCustPhone');
           if (btnEditPhone && cars[0]) {
@@ -1199,13 +1339,13 @@
           return;
         }
         if (activeTab === 'orders') {
-          box.innerHTML = `<form id="addCustOrder" style="display:flex;gap:8px;margin-bottom:10px"><select id="partPick">${db.parts.map((p,i)=>`<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}</select><input id="qtyPick" type="number" min="1" value="1" style="width:90px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">កម្ម៉ង់</button></form><div class="table-wrap"><table><thead><tr><th>គ្រឿងបន្លាស់</th><th>ចំនួន</th><th>សរុប</th></tr></thead><tbody>${db.custOrders[c].map(o => `<tr><td>${esc(o.name)}</td><td>${esc(o.qty)}</td><td>$${esc(o.total)}</td></tr>`).join('') || '<tr><td colspan="3">មិនទាន់មានការកម្ម៉ង់</td></tr>'}</tbody></table></div>`;
-          document.getElementById('addCustOrder').onsubmit = (e) => { e.preventDefault(); const idx = Number(document.getElementById('partPick').value); const qty = Number(document.getElementById('qtyPick').value || 1); const part = db.parts[idx]; if (!part || part.qty < qty) return toast('ស្តុកមិនគ្រប់គ្រាន់'); part.qty -= qty; db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty }); saveDb(); renderCust(); toast('បានកម្ម៉ង់គ្រឿងបន្លាស់'); };
+          box.innerHTML = `<form id="addCustOrder" style="display:flex;gap:8px;margin-bottom:10px"><select id="partPick">${db.parts.map((p,i)=>`<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}</select><input id="qtyPick" type="number" min="1" value="1" style="width:90px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">${lang === 'en' ? 'Order' : 'កម្ម៉ង់'}</button></form><div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Total' : 'សរុប'}</th></tr></thead><tbody>${db.custOrders[c].map(o => `<tr><td>${esc(o.name)}</td><td>${esc(o.qty)}</td><td>$${esc(o.total)}</td></tr>`).join('') || `<tr><td colspan="3">${lang === 'en' ? 'No orders yet' : 'មិនទាន់មានការកម្ម៉ង់'}</td></tr>`}</tbody></table></div>`;
+          document.getElementById('addCustOrder').onsubmit = (e) => { e.preventDefault(); const idx = Number(document.getElementById('partPick').value); const qty = Number(document.getElementById('qtyPick').value || 1); const part = db.parts[idx]; if (!part || part.qty < qty) return toast(lang === 'en' ? 'Insufficient stock' : 'ស្តុកមិនគ្រប់គ្រាន់'); part.qty -= qty; db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty }); saveDb(); renderCust(); toast(lang === 'en' ? 'Part ordered' : 'បានកម្ម៉ង់គ្រឿងបន្លាស់'); };
           return;
         }
-        box.innerHTML = `<form id="addHist" style="display:flex;gap:8px;margin-bottom:10px"><input id="hSrv" placeholder="សេវាកម្មជួសជុល..." required /><input id="hCost" type="number" placeholder="$" required style="width:100px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">+ បន្ថែម</button></form><div class="table-wrap"><table><thead><tr><th>កាលបរិច្ឆេទ</th><th>សេវាកម្ម</th><th>តម្លៃ</th><th>លុប</th></tr></thead><tbody>${db.histories[c].map((x,i) => `<tr><td>${esc(x.date)}</td><td>${esc(x.service)}</td><td>$${esc(x.cost)}</td><td>${hasPerm('delete') ? `<button class="mini-btn mini-del" data-hi="${i}">លុប</button>` : '—'}</td></tr>`).join('') || '<tr><td colspan="4">មិនទាន់មានប្រវត្តិ</td></tr>'}</tbody></table></div>`;
-        document.getElementById('addHist').onsubmit = (e) => { e.preventDefault(); db.histories[c].unshift({ date: new Date().toISOString().slice(0, 10), service: document.getElementById('hSrv').value.trim(), cost: Number(document.getElementById('hCost').value || 0) }); saveDb(); renderCust(); toast('បានបន្ថែមប្រវត្តិ'); };
-        document.querySelectorAll('[data-hi]').forEach(b => b.onclick = () => { db.histories[c].splice(Number(b.dataset.hi), 1); saveDb(); renderCust(); toast('បានលុបប្រវត្តិ'); });
+        box.innerHTML = `<form id="addHist" style="display:flex;gap:8px;margin-bottom:10px"><input id="hSrv" placeholder="${lang === 'en' ? 'Service...' : 'សេវាកម្មជួសជុល...'}" required /><input id="hCost" type="number" placeholder="$" required style="width:100px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">+ ${lang === 'en' ? 'Add' : 'បន្ថែម'}</button></form><div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Service' : 'សេវាកម្ម'}</th><th>${lang === 'en' ? 'Cost' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Delete' : 'លុប'}</th></tr></thead><tbody>${db.histories[c].map((x,i) => `<tr><td>${esc(x.date)}</td><td>${esc(x.service)}</td><td>$${esc(x.cost)}</td><td>${hasPerm('delete') ? `<button class="mini-btn mini-del" data-hi="${i}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : '—'}</td></tr>`).join('') || `<tr><td colspan="4">${lang === 'en' ? 'No history yet' : 'មិនទាន់មានប្រវត្តិ'}</td></tr>`}</tbody></table></div>`;
+        document.getElementById('addHist').onsubmit = (e) => { e.preventDefault(); db.histories[c].unshift({ date: new Date().toISOString().slice(0, 10), service: document.getElementById('hSrv').value.trim(), cost: Number(document.getElementById('hCost').value || 0) }); saveDb(); renderCust(); toast(lang === 'en' ? 'History added' : 'បានបន្ថែមប្រវត្តិ'); };
+        document.querySelectorAll('[data-hi]').forEach(b => b.onclick = () => { db.histories[c].splice(Number(b.dataset.hi), 1); saveDb(); renderCust(); toast(lang === 'en' ? 'History deleted' : 'បានលុបប្រវត្តិ'); });
       };
       sel.onchange = renderCust; renderCust();
     }
@@ -1214,6 +1354,7 @@
     document.getElementById('openHistoryBtn').onclick = () => openCustomerView('history');
     document.getElementById('openPartsBtn').onclick = () => openCustomerView('parts');
     syncDemoTexts();
+    applyLanguage();
   </script>
 </body>
 </html>
