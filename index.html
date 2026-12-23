@@ -159,12 +159,12 @@
 
     input, select {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: 13px;
+      padding: 12px 13px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--input-dark);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14px;
       font-family: inherit;
       outline: none;
     }
@@ -190,8 +190,8 @@
 
     .btn-gold {
       border: 0;
-      border-radius: 14px;
-      padding: 13px 16px;
+      border-radius: 13px;
+      padding: 12px 15px;
       font-size: 15px;
       font-weight: 800;
       color: #161206;
@@ -261,9 +261,10 @@
       background: #172033;
       color: var(--text);
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-weight: 700;
       cursor: pointer;
+      font-size: 13px;
     }
 
     .btn-logout {
@@ -335,6 +336,49 @@
       line-height: 1.7;
     }
 
+    .inv-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .inv-items-box {
+      background: #0e1420;
+      border: 1px solid rgba(245, 185, 33, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .inv-item-row {
+      display: grid;
+      grid-template-columns: 1.6fr 0.75fr 0.65fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .inv-history-card {
+      background: #172133;
+      border: 1px solid rgba(245, 185, 33, 0.24);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .inv-history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+    }
+    .inv-history-row:last-child { border-bottom: 0; }
+
     .invoice-preview {
       background: #ffffff;
       color: #111827;
@@ -389,7 +433,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       max-height: 88vh;
       overflow-y: auto;
       background: #121826;
@@ -438,7 +482,7 @@
     .mini-btn {
       border: 0;
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -658,7 +702,20 @@
       },
       custOrders: { 'សុខ ចាន់ថា': [], 'ជា ដារ៉ា': [], 'លី ស្រីនាង': [] },
       salaries: [{ mechanic: 'ជាង វណ្ណា', base: 300, commission: 180, ot: 0, deduction: 0, total: 480 }],
-      orderCalcLogs: []
+      orderCalcLogs: [],
+      invoices: [
+        {
+          no: 'INV-R1',
+          date: '2026-12-23',
+          customer: 'សុខ ចាន់ថា',
+          phone: '012 345 678',
+          plate: '2BD-8899',
+          vin: 'JTDKB3FU9F3001122',
+          items: [{ name: 'ប្តូរប្រេង & ហ្វ្រាំង', unitPrice: 145, qty: 1 }],
+          discount: 0,
+          taxPct: 0
+        }
+      ]
     };
 
     const I18N = {
@@ -908,7 +965,7 @@
           <button type="button" class="calc-choice" id="calcPrintInvoiceBtn">
             <div>
               <strong>🖨️ Print Invoice</strong>
-              <span>${lang === 'en' ? 'Select a vehicle/customer record and print' : 'ជ្រើសរើសវិក្កយបត្ររថយន្ត/អតិថិជន រួចបោះពុម្ព (Print)'}</span>
+              <span>${lang === 'en' ? 'Search customer, view old invoices, create multi-item new invoice & print' : 'Search អតិថិជន មើល Invoice ចាស់ បង្កើត Invoice ថ្មីច្រើនជួរ &amp; Print'}</span>
             </div>
             <span class="calc-arrow">→</span>
           </button>
@@ -976,71 +1033,303 @@
     }
 
     function openPrintInvoiceCalc() {
-      const orders = db.orders;
+      db.invoices = db.invoices || [];
+      let state = {
+        no: 'INV-' + Date.now().toString().slice(-5),
+        date: new Date().toISOString().slice(0, 10),
+        customer: db.orders[0]?.customer || 'សុខ ចាន់ថា',
+        phone: db.orders[0]?.phone || '012 345 678',
+        plate: db.orders[0]?.plate || '2BD-8899',
+        vin: db.orders[0]?.vin || 'JTDKB3FU9F3001122',
+        items: [{ name: db.orders[0]?.service || 'ប្តូរប្រេង & ហ្វ្រាំង', unitPrice: Number(db.orders[0]?.price || 145), qty: 1 }],
+        discount: 0,
+        taxPct: 0
+      };
+
       openModal('🖨️ Print Invoice', `
-        <button type="button" class="btn-ghost" id="backCalcHub2" style="margin-bottom:12px">← ${lang === 'en' ? 'Back to Calculator' : 'ត្រឡប់ទៅ Calculator'}</button>
+        <div class="inv-toolbar">
+          <button type="button" class="btn-ghost" id="backCalcHub2">← ${lang === 'en' ? 'Back' : 'ត្រឡប់'}</button>
+          <button type="button" class="btn-gold" id="btnNewInvoice" style="width:auto;padding:10px 14px;font-size:13px">+ ${lang === 'en' ? 'New Invoice' : 'Invoice ថ្មី'}</button>
+          <button type="button" class="btn-ghost" id="btnSaveInvoice">💾 ${lang === 'en' ? 'Save Invoice' : 'រក្សាទុក Invoice'}</button>
+        </div>
+
         <div class="field">
-          <label>${lang === 'en' ? 'Select Vehicle / Customer Record' : 'ជ្រើសរើសកំណត់ត្រារថយន្ត / អតិថិជន'}</label>
-          <select id="invOrderSel">
-            ${orders.map((o, i) => `<option value="${i}">${esc(o.plate)} — ${esc(o.customer)} ($${esc(o.price)})</option>`).join('')}
-          </select>
+          <label>🔍 ${lang === 'en' ? 'Search Customer / Plate / Phone / VIN' : 'ស្វែងរកអតិថិជន / ស្លាកលេខ / ទូរស័ព្ទ / VIN'}</label>
+          <input id="invCustSearch" placeholder="${lang === 'en' ? 'Type to search customer...' : 'វាយឈ្មោះ លេខទូរស័ព្ទ ឬស្លាកលេខ...'}" />
         </div>
+
+        <div class="field">
+          <label>${lang === 'en' ? 'Select Customer Record' : 'ជ្រើសរើសអតិថិជន / កំណត់ត្រារថយន្ត'}</label>
+          <select id="invCustPick"></select>
+        </div>
+
         <div class="two-col">
-          <div class="field"><label>${lang === 'en' ? 'Discount ($)' : 'បញ្ចុះតម្លៃ ($)'}</label><input id="invDisc" type="number" min="0" step="0.01" value="0" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Tax (%)' : 'ពន្ធ (%)'}</label><input id="invTax" type="number" min="0" step="0.1" value="0" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Invoice No.' : 'លេខ Invoice'}</label><input id="invNo" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input id="invDate" type="date" /></div>
         </div>
+
+        <div class="two-col">
+          <div class="field"><label>${lang === 'en' ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label><input id="invCustName" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}</label><input id="invPhone" /></div>
+        </div>
+
+        <div class="two-col">
+          <div class="field"><label>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</label><input id="invPlate" /></div>
+          <div class="field"><label>VIN</label><input id="invVin" /></div>
+        </div>
+
+        <div class="inv-items-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <strong style="color:var(--gold-bright)">${lang === 'en' ? 'Repair Items (Unit Price & Qty)' : 'បញ្ជីជួសជុល (តម្លៃរាយ / ឯកតា &amp; ចំនួន)'}</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <select id="invPartPreset" style="width:auto;padding:6px 10px;font-size:12px">
+                <option value="">${lang === 'en' ? '+ From Stock' : '+ ពីស្តុកគ្រឿងបន្លាស់'}</option>
+                ${db.parts.map((p, i) => `<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}
+              </select>
+              <button type="button" class="mini-btn mini-edit" id="btnAddInvRow">+ ${lang === 'en' ? 'Add Row' : 'បន្ថែមជួរ'}</button>
+            </div>
+          </div>
+          <div id="invItemsList"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="field"><label>${lang === 'en' ? 'Discount ($)' : 'បញ្ចុះតម្លៃ ($)'}</label><input id="invDisc" type="number" min="0" step="0.01" /></div>
+          <div class="field"><label>${lang === 'en' ? 'Tax (%)' : 'ពន្ធ (%)'}</label><input id="invTax" type="number" min="0" step="0.1" /></div>
+        </div>
+
         <div id="invPreviewWrap"></div>
         <button type="button" class="btn-gold" id="btnTriggerPrint" style="margin-top:12px">🖨️ ${lang === 'en' ? 'Print Invoice' : 'បោះពុម្ពវិក្កយបត្រ (Print)'}</button>
+
+        <div class="inv-history-card">
+          <div style="font-weight:800;color:var(--gold-bright);margin-bottom:6px">📜 ${lang === 'en' ? 'Customer Old Invoices & Repair History' : 'ប្រវត្តិ Invoice ចាស់ៗរបស់អតិថិជន'}</div>
+          <div id="invOldList"></div>
+        </div>
       `);
 
-      const buildInvoiceHtml = () => {
-        const o = orders[Number(document.getElementById('invOrderSel').value || 0)] || orders[0];
-        const disc = Number(document.getElementById('invDisc').value || 0);
-        const taxPct = Number(document.getElementById('invTax').value || 0);
-        const base = Number(o?.price || 0);
-        const afterDisc = Math.max(0, base - disc);
+      const refreshCustDropdown = () => {
+        const q = (document.getElementById('invCustSearch').value || '').toLowerCase();
+        const matches = db.orders.filter(o => `${o.customer} ${o.phone || ''} ${o.plate} ${o.vin || ''}`.toLowerCase().includes(q));
+        const sel = document.getElementById('invCustPick');
+        sel.innerHTML = matches.map((o, i) => `<option value="${esc(o.id)}">${esc(o.plate)} — ${esc(o.customer)} (${esc(o.phone || '—')})</option>`).join('') || `<option value="">—</option>`;
+      };
+
+      const renderItemsEditor = () => {
+        const wrap = document.getElementById('invItemsList');
+        wrap.innerHTML = state.items.map((it, idx) => `
+          <div class="inv-item-row">
+            <input data-iname="${idx}" placeholder="${lang === 'en' ? 'Service / Part name' : 'សេវាកម្ម / គ្រឿងបន្លាស់'}" value="${esc(it.name)}" />
+            <input data-iprice="${idx}" type="number" min="0" step="0.01" placeholder="${lang === 'en' ? 'Unit $' : 'តម្លៃរាយ $'}" value="${Number(it.unitPrice || 0)}" />
+            <input data-iqty="${idx}" type="number" min="1" step="1" placeholder="${lang === 'en' ? 'Qty' : 'ចំនួន'}" value="${Number(it.qty || 1)}" />
+            <button type="button" class="mini-btn mini-del" data-idel="${idx}">✕</button>
+          </div>
+        `).join('');
+
+        wrap.querySelectorAll('[data-iname]').forEach(el => el.oninput = () => { state.items[Number(el.dataset.iname)].name = el.value; renderPreview(); });
+        wrap.querySelectorAll('[data-iprice]').forEach(el => el.oninput = () => { state.items[Number(el.dataset.iprice)].unitPrice = Number(el.value || 0); renderPreview(); });
+        wrap.querySelectorAll('[data-iqty]').forEach(el => el.oninput = () => { state.items[Number(el.dataset.iqty)].qty = Math.max(1, Number(el.value || 1)); renderPreview(); });
+        wrap.querySelectorAll('[data-idel]').forEach(el => el.onclick = () => {
+          if (state.items.length <= 1) return toast(lang === 'en' ? 'At least 1 item required' : 'ត្រូវមានយ៉ាងហោចណាស់ ១ ជួរ');
+          state.items.splice(Number(el.dataset.idel), 1);
+          renderItemsEditor();
+          renderPreview();
+        });
+      };
+
+      const renderOldInvoices = () => {
+        const custKey = (state.customer || '').trim();
+        const savedInvs = db.invoices.filter(x => x.customer === custKey);
+        const histRows = (db.histories[custKey] || []).map((h, i) => ({
+          no: `HIST-${h.id || (i + 1)}`,
+          date: h.date,
+          customer: custKey,
+          phone: state.phone,
+          plate: state.plate,
+          vin: state.vin,
+          items: [{ name: h.service, unitPrice: Number(h.cost || 0), qty: 1 }],
+          discount: 0,
+          taxPct: 0
+        }));
+        const allOld = [...savedInvs, ...histRows];
+        const box = document.getElementById('invOldList');
+        if (!allOld.length) {
+          box.innerHTML = `<div style="font-size:13px;color:var(--muted)">${lang === 'en' ? 'No past invoices for this customer' : 'មិនទាន់មាន Invoice ចាស់សម្រាប់អតិថិជននេះ'}</div>`;
+          return;
+        }
+        box.innerHTML = allOld.map((inv, idx) => {
+          const sub = (inv.items || []).reduce((s, x) => s + Number(x.unitPrice || 0) * Number(x.qty || 1), 0);
+          const total = Math.max(0, sub - Number(inv.discount || 0)) * (1 + Number(inv.taxPct || 0) / 100);
+          return `
+            <div class="inv-history-row">
+              <div><strong>${esc(inv.no)}</strong> • ${esc(inv.date)} • <strong>$${total.toFixed(2)}</strong></div>
+              <div>
+                <button type="button" class="mini-btn mini-edit" data-load-inv="${idx}">${lang === 'en' ? 'View' : 'មើល'}</button>
+                <button type="button" class="mini-btn mini-edit" data-print-inv="${idx}">🖨️</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        box.querySelectorAll('[data-load-inv]').forEach(btn => btn.onclick = () => {
+          const picked = allOld[Number(btn.dataset.loadInv)];
+          state = JSON.parse(JSON.stringify(picked));
+          syncInputsFromState();
+          renderItemsEditor();
+          renderPreview();
+          toast(lang === 'en' ? `Loaded ${state.no}` : `បានផ្ទុក ${state.no}`);
+        });
+
+        box.querySelectorAll('[data-print-inv]').forEach(btn => btn.onclick = () => {
+          const picked = allOld[Number(btn.dataset.printInv)];
+          document.getElementById('printArea').innerHTML = buildInvoiceHtml(picked);
+          window.print();
+        });
+      };
+
+      const buildInvoiceHtml = (inv = state) => {
+        const rowsHtml = (inv.items || []).map(it => {
+          const up = Number(it.unitPrice || 0);
+          const q = Number(it.qty || 1);
+          const lineTotal = up * q;
+          return `<tr><td>${esc(it.name || '—')}</td><td style="text-align:right">$${up.toFixed(2)}</td><td style="text-align:center">${q}</td><td style="text-align:right">$${lineTotal.toFixed(2)}</td></tr>`;
+        }).join('');
+        const sub = (inv.items || []).reduce((s, it) => s + Number(it.unitPrice || 0) * Number(it.qty || 1), 0);
+        const disc = Number(inv.discount || 0);
+        const taxPct = Number(inv.taxPct || 0);
+        const afterDisc = Math.max(0, sub - disc);
         const taxAmt = afterDisc * (taxPct / 100);
         const grandTotal = afterDisc + taxAmt;
-        const dateStr = new Date().toISOString().slice(0, 10);
 
         return `
           <div class="invoice-preview">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
               <div>
                 <h4>ខេមបូ អេហ្វិច (CAMBO EFFECT)</h4>
-                <div style="font-size:12px;color:#4b5563">${lang === 'en' ? 'Repair Invoice' : 'វិក្កយបត្រជួសជុលរថយន្ត'} • ${dateStr}</div>
+                <div style="font-size:12px;color:#4b5563">${lang === 'en' ? 'Repair Invoice' : 'វិក្កយបត្រជួសជុលរថយន្ត'} • ${esc(inv.date)}</div>
               </div>
-              <div style="font-size:13px;font-weight:700">NO: INV-${esc(o?.id || '001')}</div>
+              <div style="font-size:13px;font-weight:700">NO: ${esc(inv.no)}</div>
+            </div>
+            <div style="margin-top:10px;font-size:13px;line-height:1.6">
+              <strong>${lang === 'en' ? 'Customer' : 'អតិថិជន'}:</strong> ${esc(inv.customer)} •
+              <strong>${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}:</strong> ${esc(inv.phone || '—')} •
+              <strong>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}:</strong> ${esc(inv.plate || '—')} •
+              <strong>VIN:</strong> ${esc(inv.vin || '—')}
             </div>
             <table>
-              <thead><tr><th>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</th><th>${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}</th><th>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</th><th>VIN</th><th>${lang === 'en' ? 'Service' : 'សេវាកម្ម'}</th></tr></thead>
-              <tbody>
+              <thead>
                 <tr>
-                  <td>${esc(o?.customer || '—')}</td>
-                  <td>${esc(o?.phone || '—')}</td>
-                  <td>${esc(o?.plate || '—')}</td>
-                  <td>${esc(o?.vin || '—')}</td>
-                  <td>${esc(o?.service || '—')}</td>
+                  <th>${lang === 'en' ? 'Item / Service' : 'បរិយាយជួសជុល'}</th>
+                  <th style="text-align:right">${lang === 'en' ? 'Unit' : 'តម្លៃរាយ'}</th>
+                  <th style="text-align:center">${lang === 'en' ? 'Qty' : 'ចំនួន'}</th>
+                  <th style="text-align:right">${lang === 'en' ? 'Total' : 'សរុប'}</th>
                 </tr>
-              </tbody>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
             </table>
             <div style="margin-top:12px;text-align:right;font-size:14px;line-height:1.7">
-              <div>${lang === 'en' ? 'Service Fee' : 'តម្លៃសេវាកម្ម'}៖ <strong>$${base.toFixed(2)}</strong></div>
+              <div>${lang === 'en' ? 'Subtotal' : 'តម្លៃសរុបមុនបញ្ចុះ'}៖ <strong>$${sub.toFixed(2)}</strong></div>
               <div>${lang === 'en' ? 'Discount' : 'បញ្ចុះតម្លៃ'}៖ <strong>-$${disc.toFixed(2)}</strong></div>
               <div>${lang === 'en' ? 'Tax' : 'ពន្ធ'} (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong></div>
-              <div style="font-size:17px;color:#8a5d00;margin-top:4px">${lang === 'en' ? 'Grand Total' : 'សរុបត្រូវបង់'}៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
+              <div style="font-size:17px;color:#8a5d00;margin-top:4px">${lang === 'en' ? 'Grand Total' : 'តម្លៃសរុបចុងក្រោយ'}៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
             </div>
           </div>
         `;
       };
 
-      const renderInv = () => { document.getElementById('invPreviewWrap').innerHTML = buildInvoiceHtml(); };
-      ['invOrderSel', 'invDisc', 'invTax'].forEach(id => document.getElementById(id).oninput = renderInv);
-      renderInv();
+      const renderPreview = () => {
+        document.getElementById('invPreviewWrap').innerHTML = buildInvoiceHtml(state);
+        renderOldInvoices();
+      };
+
+      const syncInputsFromState = () => {
+        document.getElementById('invNo').value = state.no;
+        document.getElementById('invDate').value = state.date;
+        document.getElementById('invCustName').value = state.customer;
+        document.getElementById('invPhone').value = state.phone;
+        document.getElementById('invPlate').value = state.plate;
+        document.getElementById('invVin').value = state.vin;
+        document.getElementById('invDisc').value = state.discount;
+        document.getElementById('invTax').value = state.taxPct;
+      };
+
+      refreshCustDropdown();
+      syncInputsFromState();
+      renderItemsEditor();
+      renderPreview();
 
       document.getElementById('backCalcHub2').onclick = openCalculatorHub;
+      document.getElementById('invCustSearch').oninput = refreshCustDropdown;
+      document.getElementById('invCustPick').onchange = (e) => {
+        const o = db.orders.find(x => x.id === e.target.value);
+        if (!o) return;
+        state.customer = o.customer;
+        state.phone = o.phone || '';
+        state.plate = o.plate || '';
+        state.vin = o.vin || '';
+        syncInputsFromState();
+        renderPreview();
+      };
+
+      ['invNo', 'invDate', 'invCustName', 'invPhone', 'invPlate', 'invVin'].forEach(id => {
+        document.getElementById(id).oninput = () => {
+          state.no = document.getElementById('invNo').value.trim();
+          state.date = document.getElementById('invDate').value;
+          state.customer = document.getElementById('invCustName').value.trim();
+          state.phone = document.getElementById('invPhone').value.trim();
+          state.plate = document.getElementById('invPlate').value.trim();
+          state.vin = document.getElementById('invVin').value.trim();
+          renderPreview();
+        };
+      });
+
+      document.getElementById('invDisc').oninput = (e) => { state.discount = Number(e.target.value || 0); renderPreview(); };
+      document.getElementById('invTax').oninput = (e) => { state.taxPct = Number(e.target.value || 0); renderPreview(); };
+
+      document.getElementById('btnAddInvRow').onclick = () => {
+        state.items.push({ name: '', unitPrice: 0, qty: 1 });
+        renderItemsEditor();
+        renderPreview();
+      };
+
+      document.getElementById('invPartPreset').onchange = (e) => {
+        const idx = Number(e.target.value);
+        if (Number.isNaN(idx) || !db.parts[idx]) return;
+        state.items.push({ name: db.parts[idx].name, unitPrice: Number(db.parts[idx].price || 0), qty: 1 });
+        e.target.value = '';
+        renderItemsEditor();
+        renderPreview();
+      };
+
+      document.getElementById('btnNewInvoice').onclick = () => {
+        state = {
+          no: 'INV-' + Date.now().toString().slice(-5),
+          date: new Date().toISOString().slice(0, 10),
+          customer: state.customer,
+          phone: state.phone,
+          plate: state.plate,
+          vin: state.vin,
+          items: [{ name: '', unitPrice: 0, qty: 1 }],
+          discount: 0,
+          taxPct: 0
+        };
+        syncInputsFromState();
+        renderItemsEditor();
+        renderPreview();
+        toast(lang === 'en' ? 'Created new invoice draft' : 'បានបង្កើត Invoice ថ្មី');
+      };
+
+      document.getElementById('btnSaveInvoice').onclick = () => {
+        if (!state.customer) return toast(lang === 'en' ? 'Enter customer name' : 'សូមបញ្ចូលឈ្មោះអតិថិជន');
+        const copy = JSON.parse(JSON.stringify(state));
+        const existingIdx = db.invoices.findIndex(x => x.no === copy.no);
+        if (existingIdx >= 0) db.invoices[existingIdx] = copy;
+        else db.invoices.unshift(copy);
+        saveDb();
+        renderOldInvoices();
+        toast(lang === 'en' ? `Saved ${copy.no}` : `បានរក្សាទុក ${copy.no}`);
+      };
+
       document.getElementById('btnTriggerPrint').onclick = () => {
-        document.getElementById('printArea').innerHTML = buildInvoiceHtml();
+        document.getElementById('printArea').innerHTML = buildInvoiceHtml(state);
         window.print();
       };
     }
