@@ -2,7 +2,7 @@
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,18 +22,21 @@
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
-      font-family: "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-family: "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
     }
 
     .app {
-      max-width: 540px;
+      max-width: 640px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -47,26 +50,31 @@
       margin-bottom: 14px;
     }
 
-    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3, p {
+      margin: 0;
+    }
 
-    .title { font-size: 20px; font-weight: 700; }
-    .subtitle { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
-    .role-switch {
+    .role-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #eef0f4;
-      padding: 5px;
-      border-radius: 12px;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
       margin: 14px 0;
     }
 
-    .role-btn {
-      border: 0;
+    .role-tab {
+      border: none;
       background: transparent;
       padding: 10px;
-      border-radius: 9px;
+      border-radius: 8px;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
@@ -74,18 +82,18 @@
       cursor: pointer;
     }
 
-    .role-btn.active {
+    .role-tab.active {
       background: var(--card);
       color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
 
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
+      margin-top: 12px;
       margin-bottom: 6px;
-      color: #374151;
     }
 
     input, select, textarea {
@@ -99,275 +107,343 @@
       color: var(--text);
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
+    textarea {
+      min-height: 76px;
+      resize: vertical;
     }
 
-    .field { margin-bottom: 12px; }
-
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 14px;
+    button {
       font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:active { background: var(--primary-dark); }
-    .btn-ghost { background: #eef2f7; color: var(--text); }
-    .btn-danger { background: #fee2e2; color: #b91c1c; }
-    .btn-sm { width: auto; padding: 7px 11px; font-size: 13px; border-radius: 9px; }
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      margin-top: 14px;
+    }
+
+    .btn-primary:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: #eef2ff;
+      color: #1d4ed8;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-ghost {
+      background: var(--bg);
+      color: var(--text);
+    }
 
     .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-block;
+      margin-top: 8px;
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      background: #dbeafe;
+      color: #1d4ed8;
     }
 
-    .badge-admin { background: #dbeafe; color: #1d4ed8; }
-    .badge-user { background: #fef3c7; color: #b45309; }
+    .badge.viewer {
+      background: #f3f4f6;
+      color: #374151;
+    }
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
     }
 
-    .stat {
+    .stat-box {
       background: var(--card);
-      border-radius: 12px;
-      padding: 12px;
-      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
 
-    .item {
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .car-item {
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
-      margin-bottom: 10px;
-      background: #fff;
+      margin-top: 10px;
+      background: #fafafa;
     }
 
-    .item-head {
+    .car-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
     }
-
-    .plate { font-size: 15px; font-weight: 700; }
-    .meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
     .status {
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
-    .st-pending { background: #fef3c7; color: #92400e; }
-    .st-doing { background: #dbeafe; color: #1e40af; }
-    .st-done { background: #dcfce7; color: #166534; }
+    .st-pending { background: #fef3c7; color: #b45309; }
+    .st-repairing { background: #dbeafe; color: #1d4ed8; }
+    .st-done { background: #dcfce7; color: #15803d; }
 
-    .error { color: var(--danger); font-size: 13px; margin-top: 8px; }
-    .hidden { display: none; }
-    .readonly-note {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 10px 12px;
-      border-radius: 10px;
+    .car-meta {
       font-size: 13px;
-      margin-bottom: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .car-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none; }
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- LOGIN VIEW -->
-    <section id="loginView" class="card">
-      <div class="title">ការ៉ាស់ជួសជុលរថយន្ត</div>
-      <div class="subtitle">ចូលប្រើប្រាស់ប្រព័ន្ធ (កំណត់សិទ្ធិតាមតួនាទី)</div>
+    <!-- Login Card -->
+    <div id="loginCard" class="card">
+      <h1>ការ៉ាស់ជួសជុលរថយន្ត</h1>
+      <p class="subtitle">ចូលប្រើប្រាស់ប្រព័ន្ធ (កំណត់សិទ្ធិតាមតួនាទី)</p>
 
-      <div class="role-switch" role="tablist">
-        <button type="button" class="role-btn active" data-role="admin" onclick="selectRole('admin')">Admin (កែប្រែបាន)</button>
-        <button type="button" class="role-btn" data-role="user" onclick="selectRole('user')">User (មើលបានប៉ុណ្ណោះ)</button>
+      <div class="role-tabs">
+        <button type="button" id="tabAdmin" class="role-tab active" onclick="selectRole('admin')">Admin (កែប្រែបាន)</button>
+        <button type="button" id="tabUser" class="role-tab" onclick="selectRole('user')">User (មើលបានប៉ុណ្ណោះ)</button>
       </div>
 
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="field">
-          <label for="username">ឈ្មោះគណនី</label>
-          <input id="username" type="text" required autocomplete="username" placeholder="ឧ. admin ឬ user" />
-        </div>
-        <div class="field">
-          <label for="password">ពាក្យសម្ងាត់</label>
-          <input id="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn btn-primary">ចូលប្រើប្រាស់</button>
-        <div id="loginError" class="error hidden"></div>
-      </form>
+      <label for="username">ឈ្មោះគណនី</label>
+      <input id="username" type="text" placeholder="ឧ. admin ឬ user" autocomplete="username" />
 
-      <div class="row-actions">
-        <button type="button" class="btn btn-ghost btn-sm" onclick="quickDemo('admin')">Demo Admin (admin / 1234)</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="quickDemo('user')">Demo User (user / 1234)</button>
-      </div>
-    </section>
+      <label for="password">ពាក្យសម្ងាត់</label>
+      <input id="password" type="password" placeholder="••••" autocomplete="current-password" />
 
-    <!-- DASHBOARD VIEW -->
-    <section id="dashView" class="hidden">
+      <div id="loginError" class="error-msg"></div>
+
+      <button type="button" class="btn-primary" onclick="handleLogin()">ចូលប្រើប្រាស់</button>
+      <button type="button" class="btn-soft" onclick="demoLogin('admin', '1234')">Demo Admin (admin / 1234)</button>
+      <button type="button" class="btn-soft" onclick="demoLogin('user', '1234')">Demo User (user / 1234)</button>
+    </div>
+
+    <!-- App Card -->
+    <div id="appSection" class="hidden">
       <div class="card">
         <div class="topbar">
           <div>
-            <div class="title">បញ្ជីរថយន្តជួសជុល</div>
-            <div id="sessionInfo" class="subtitle"></div>
+            <h2>បញ្ជីរថយន្តជួសជុល</h2>
+            <p id="roleSubtitle" class="subtitle">តួនាទី៖ Admin</p>
+            <span id="roleBadge" class="badge">ADMIN MODE — អាចបន្ថែម កែប្រែ និងលុប</span>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="logout()">ចាកចេញ</button>
+          <button type="button" class="btn-ghost" onclick="logout()">ចាកចេញ</button>
         </div>
-        <div id="roleBanner"></div>
+
+        <div id="adminTools" class="toolbar">
+          <button type="button" class="btn-soft" style="width:auto;margin:0;" onclick="exportJSON()">Backup JSON</button>
+          <button type="button" class="btn-soft" style="width:auto;margin:0;" onclick="exportCSV()">Export CSV</button>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('importFile').click()">Import JSON</button>
+          <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+        </div>
       </div>
 
-      <div class="stats" id="statsGrid"></div>
-
-      <!-- ADMIN FORM -->
-      <div id="adminFormCard" class="card hidden">
-        <h3 id="formTitle" style="font-size:16px; margin-bottom:10px;">ចុះឈ្មោះរថយន្តថ្មី</h3>
-        <form id="carForm" onsubmit="saveCar(event)">
-          <input type="hidden" id="editId" />
-          <div class="field">
-            <label for="plate">ស្លាកលេខរថយន្ត</label>
-            <input id="plate" type="text" required placeholder="ឧ. ភ្នំពេញ 2CD-8899" />
-          </div>
-          <div class="field">
-            <label for="owner">ឈ្មោះម្ចាស់ / ទូរសព្ទ</label>
-            <input id="owner" type="text" required placeholder="ឧ. សុខ វិបុល - 012345678" />
-          </div>
-          <div class="field">
-            <label for="model">ម៉ូដែលរថយន្ត</label>
-            <input id="model" type="text" required placeholder="ឧ. Toyota Prius 2012" />
-          </div>
-          <div class="field">
-            <label for="issue">បញ្ហា / ការជួសជុល</label>
-            <textarea id="issue" rows="2" required placeholder="ប្តូរប្រេងម៉ាស៊ីន, ហ្វ្រាំង..."></textarea>
-          </div>
-          <div class="field">
-            <label for="status">ស្ថានភាព</label>
-            <select id="status">
-              <option value="pending">រង់ចាំ</option>
-              <option value="doing">កំពុងជួសជុល</option>
-              <option value="done">រួចរាល់</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cost">តម្លៃប៉ាន់ស្មាន ($)</label>
-            <input id="cost" type="number" min="0" step="0.01" value="0" required />
-          </div>
-          <div class="row-actions">
-            <button type="submit" class="btn btn-primary btn-sm" id="submitCarBtn">រក្សាទុក</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="resetForm()">សម្អាត</button>
-          </div>
-        </form>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">រថយន្តសរុប</div>
+          <div id="statTotal" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">កំពុងជួសជុល</div>
+          <div id="statRepairing" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">រួចរាល់</div>
+          <div id="statDone" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">តម្លៃសរុប</div>
+          <div id="statCost" class="stat-val">$0.00</div>
+        </div>
       </div>
 
-      <!-- SEARCH & LIST -->
+      <div id="formCard" class="card">
+        <h3 id="formTitle">ចុះឈ្មោះរថយន្តថ្មី</h3>
+        <input id="editId" type="hidden" />
+
+        <label for="plate">ស្លាកលេខរថយន្ត</label>
+        <input id="plate" type="text" placeholder="ឧ. ភ្នំពេញ 2CD-8899" />
+
+        <label for="owner">ឈ្មោះម្ចាស់ / ទូរសព្ទ</label>
+        <input id="owner" type="text" placeholder="ឧ. សុខ វិបុល - 012345678" />
+
+        <label for="model">ម៉ូដែលរថយន្ត</label>
+        <input id="model" type="text" placeholder="ឧ. Toyota Prius 2012" />
+
+        <label for="issue">បញ្ហា / ការជួសជុល</label>
+        <textarea id="issue" placeholder="ប្តូរប្រេងម៉ាស៊ីន, ហ្វ្រាំង..."></textarea>
+
+        <label for="status">ស្ថានភាព</label>
+        <select id="status">
+          <option value="pending">រង់ចាំ</option>
+          <option value="repairing">កំពុងជួសជុល</option>
+          <option value="done">រួចរាល់</option>
+        </select>
+
+        <label for="cost">តម្លៃប៉ាន់ស្មាន ($)</label>
+        <input id="cost" type="number" step="0.01" min="0" value="0" />
+
+        <div class="toolbar">
+          <button type="button" id="submitBtn" class="btn-primary" style="width:auto;flex:1;margin:0;" onclick="saveCar()">រក្សាទុក</button>
+          <button type="button" class="btn-ghost" onclick="resetForm()">សម្អាត</button>
+        </div>
+      </div>
+
       <div class="card">
-        <div class="field">
-          <label for="searchInput">ស្វែងរក (ស្លាកលេខ, ម្ចាស់, ម៉ូដែល)</label>
-          <input id="searchInput" type="search" oninput="renderList()" placeholder="វាយពាក្យស្វែងរក..." />
-        </div>
+        <h3>បញ្ជីកំណត់ត្រា</h3>
+        <input id="searchInput" type="text" placeholder="ស្វែងរកស្លាកលេខ ឬឈ្មោះម្ចាស់..." style="margin-top:10px;" oninput="renderList()" />
         <div id="carList"></div>
       </div>
-    </section>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "garage_records_v1";
-    const CREDENTIALS = {
-      admin: { user: "admin", pass: "1234" },
-      user:  { user: "user",  pass: "1234" }
+    const STORAGE_KEY = "rathamony_garage_cars_v1";
+    const SESSION_KEY = "rathamony_garage_role_v1";
+
+    const USERS = {
+      admin: "1234",
+      user: "1234"
     };
 
     let selectedRole = "admin";
     let currentRole = null;
 
-    function loadCars() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      const seed = [
-        { id: "1", plate: "2BC-4512", owner: "ជា សុខា - 012889911", model: "Lexus RX350", issue: "ពិនិត្យប្រព័ន្ធម៉ាស៊ីនត្រជាក់", status: "doing", cost: 65 },
-        { id: "2", plate: "2CD-9021", owner: "លី ម៉េង - 096771122", model: "Toyota Camry", issue: "ប្តូរប្រេងម៉ាស៊ីន និងតម្រង", status: "done", cost: 40 }
-      ];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-      return seed;
+    function seedDataIfEmpty() {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        const sample = [
+          {
+            id: "car-1",
+            plate: "ភ្នំពេញ 2CD-8899",
+            owner: "សុខ វិបុល - 012345678",
+            model: "Toyota Prius 2012",
+            issue: "ប្តូរប្រេងម៉ាស៊ីន និងតម្រងខ្យល់",
+            status: "repairing",
+            cost: 45
+          },
+          {
+            id: "car-2",
+            plate: "កណ្តាល 1F-4510",
+            owner: "ចាន់ ធីតា - 098765432",
+            model: "Lexus RX350 2010",
+            issue: "ពិនិត្យហ្វ្រាំងមុខក្រោយ",
+            status: "done",
+            cost: 60
+          }
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
+      }
     }
 
-    function saveCars(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function loadCars() {
+      seedDataIfEmpty();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCars(cars) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cars));
     }
 
     function selectRole(role) {
       selectedRole = role;
-      document.querySelectorAll(".role-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.role === role);
-      });
-      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("tabAdmin").classList.toggle("active", role === "admin");
+      document.getElementById("tabUser").classList.toggle("active", role === "user");
+      document.getElementById("username").value = role;
+      document.getElementById("loginError").textContent = "";
     }
 
-    function quickDemo(role) {
-      selectRole(role);
-      document.getElementById("username").value = CREDENTIALS[role].user;
-      document.getElementById("password").value = CREDENTIALS[role].pass;
+    function demoLogin(user, pass) {
+      document.getElementById("username").value = user;
+      document.getElementById("password").value = pass;
+      handleLogin();
     }
 
-    function handleLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById("username").value.trim();
+    function handleLogin() {
+      const u = document.getElementById("username").value.trim().toLowerCase();
       const p = document.getElementById("password").value;
-      const expected = CREDENTIALS[selectedRole];
       const err = document.getElementById("loginError");
 
-      if (u === expected.user && p === expected.pass) {
-        currentRole = selectedRole;
-        err.classList.add("hidden");
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("dashView").classList.remove("hidden");
-        renderDashboard();
+      if (USERS[u] && USERS[u] === p) {
+        currentRole = u;
+        sessionStorage.setItem(SESSION_KEY, u);
+        err.textContent = "";
+        showApp();
       } else {
-        err.textContent = "ឈ្មោះគណនី ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវសម្រាប់តួនាទី " + selectedRole.toUpperCase();
-        err.classList.remove("hidden");
+        err.textContent = "ឈ្មោះគណនី ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។";
       }
     }
 
     function logout() {
       currentRole = null;
-      resetForm();
-      document.getElementById("dashView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("loginCard").classList.remove("hidden");
       document.getElementById("password").value = "";
     }
 
@@ -375,98 +451,66 @@
       return currentRole === "admin";
     }
 
-    function renderDashboard() {
-      const admin = isAdmin();
-      document.getElementById("sessionInfo").textContent =
-        "តួនាទី៖ " + (admin ? "Admin (សិទ្ធិពេញលេញ)" : "User (អានតែប៉ុណ្ណោះ)");
+    function showApp() {
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
 
-      document.getElementById("roleBanner").innerHTML = admin
-        ? '<span class="badge badge-admin">ADMIN MODE — អាចបន្ថែម កែប្រែ និងលុប</span>'
-        : '<div class="readonly-note">អ្នកកំពុងចូលជា <strong>User</strong> — មិនមានសិទ្ធិបន្ថែម កែប្រែ ឬលុបទិន្នន័យទេ។</div>';
+      const badge = document.getElementById("roleBadge");
+      const sub = document.getElementById("roleSubtitle");
+      const formCard = document.getElementById("formCard");
+      const adminTools = document.getElementById("adminTools");
 
-      document.getElementById("adminFormCard").classList.toggle("hidden", !admin);
+      if (isAdmin()) {
+        sub.textContent = "តួនាទី៖ Admin (សិទ្ធិពេញលេញ)";
+        badge.textContent = "ADMIN MODE — អាចបន្ថែម កែប្រែ និងលុប";
+        badge.classList.remove("viewer");
+        formCard.classList.remove("hidden");
+        adminTools.classList.remove("hidden");
+      } else {
+        sub.textContent = "តួនាទី៖ User (មើលបានប៉ុណ្ណោះ)";
+        badge.textContent = "USER MODE — មើលបានប៉ុណ្ណោះ";
+        badge.classList.add("viewer");
+        formCard.classList.add("hidden");
+        adminTools.classList.add("hidden");
+      }
+
       renderStats();
       renderList();
     }
 
-    function renderStats() {
-      const cars = loadCars();
-      const doing = cars.filter((c) => c.status === "doing").length;
-      const done = cars.filter((c) => c.status === "done").length;
-      const totalCost = cars.reduce((sum, c) => sum + Number(c.cost || 0), 0);
+    function saveCar() {
+      if (!isAdmin()) return;
 
-      document.getElementById("statsGrid").innerHTML = `
-        <div class="stat"><div class="stat-label">រថយន្តសរុប</div><div class="stat-val">${cars.length}</div></div>
-        <div class="stat"><div class="stat-label">កំពុងជួសជុល</div><div class="stat-val">${doing}</div></div>
-        <div class="stat"><div class="stat-label">រួចរាល់</div><div class="stat-val">${done}</div></div>
-        <div class="stat"><div class="stat-label">តម្លៃសរុប</div><div class="stat-val">$${totalCost.toFixed(2)}</div></div>
-      `;
-    }
+      const editId = document.getElementById("editId").value;
+      const plate = document.getElementById("plate").value.trim();
+      const owner = document.getElementById("owner").value.trim();
+      const model = document.getElementById("model").value.trim();
+      const issue = document.getElementById("issue").value.trim();
+      const status = document.getElementById("status").value;
+      const cost = parseFloat(document.getElementById("cost").value) || 0;
 
-    function statusBadge(status) {
-      if (status === "done") return '<span class="status st-done">រួចរាល់</span>';
-      if (status === "doing") return '<span class="status st-doing">កំពុងជួសជុល</span>';
-      return '<span class="status st-pending">រង់ចាំ</span>';
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function renderList() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const cars = loadCars().filter((c) =>
-        [c.plate, c.owner, c.model, c.issue].some((v) => String(v).toLowerCase().includes(q))
-      );
-
-      const admin = isAdmin();
-      const container = document.getElementById("carList");
-
-      if (!cars.length) {
-        container.innerHTML = '<p class="subtitle">មិនមានទិន្នន័យរថយន្តទេ។</p>';
+      if (!plate || !owner) {
+        alert("សូមបំពេញស្លាកលេខរថយន្ត និងឈ្មោះម្ចាស់។");
         return;
       }
 
-      container.innerHTML = cars.map((c) => `
-        <div class="item">
-          <div class="item-head">
-            <div class="plate">${escapeHtml(c.plate)} — ${escapeHtml(c.model)}</div>
-            ${statusBadge(c.status)}
-          </div>
-          <div class="meta">ម្ចាស់៖ ${escapeHtml(c.owner)}</div>
-          <div class="meta">បញ្ហា៖ ${escapeHtml(c.issue)}</div>
-          <div class="meta">តម្លៃ៖ <strong>$${Number(c.cost || 0).toFixed(2)}</strong></div>
-          ${admin ? `
-            <div class="row-actions">
-              <button type="button" class="btn btn-ghost btn-sm" onclick="editCar('${c.id}')">កែប្រែ</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteCar('${c.id}')">លុប</button>
-            </div>
-          ` : ""}
-        </div>
-      `).join("");
-    }
-
-    function saveCar(e) {
-      e.preventDefault();
-      if (!isAdmin()) return;
-
-      const id = document.getElementById("editId").value;
-      const record = {
-        id: id || String(Date.now()),
-        plate: document.getElementById("plate").value.trim(),
-        owner: document.getElementById("owner").value.trim(),
-        model: document.getElementById("model").value.trim(),
-        issue: document.getElementById("issue").value.trim(),
-        status: document.getElementById("status").value,
-        cost: Number(document.getElementById("cost").value || 0)
-      };
-
       const cars = loadCars();
-      const idx = cars.findIndex((c) => c.id === id);
-      if (idx >= 0) cars[idx] = record;
-      else cars.unshift(record);
+      if (editId) {
+        const idx = cars.findIndex(c => c.id === editId);
+        if (idx !== -1) {
+          cars[idx] = { id: editId, plate, owner, model, issue, status, cost };
+        }
+      } else {
+        cars.unshift({
+          id: "car-" + Date.now(),
+          plate,
+          owner,
+          model,
+          issue,
+          status,
+          cost
+        });
+      }
 
       saveCars(cars);
       resetForm();
@@ -476,87 +520,173 @@
 
     function editCar(id) {
       if (!isAdmin()) return;
-      const car = loadCars().find((c) => c.id === id);
+      const car = loadCars().find(c => c.id === id);
       if (!car) return;
 
       document.getElementById("editId").value = car.id;
       document.getElementById("plate").value = car.plate;
       document.getElementById("owner").value = car.owner;
-      document.getElementById("model").value = car.model;
-      document.getElementById("issue").value = car.issue;
-      document.getElementById("status").value = car.status;
-      document.getElementById("cost").value = car.cost;
-      document.getElementById("formTitle").textContent = "កែប្រែព័ត៌មានរថយន្ត";
-      document.getElementById("submitCarBtn").textContent = "ធ្វើបច្ចុប្បន្នភាព";
-      document.getElementById("adminFormCard").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("model").value = car.model || "";
+      document.getElementById("issue").value = car.issue || "";
+      document.getElementById("status").value = car.status || "pending";
+      document.getElementById("cost").value = car.cost ?? 0;
+      document.getElementById("formTitle").textContent = "កែសម្រួលរថយន្ត";
+      document.getElementById("submitBtn").textContent = "ធ្វើបច្ចុប្បន្នភាព";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function deleteCar(id) {
       if (!isAdmin()) return;
-      if (!confirm("តើអ្នកពិតជាចង់លុបទិន្នន័យរថយន្តនេះមែនទេ?")) return;
-      const cars = loadCars().filter((c) => c.id !== id);
+      if (!confirm("តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?")) return;
+
+      const cars = loadCars().filter(c => c.id !== id);
       saveCars(cars);
       renderStats();
       renderList();
     }
 
     function resetForm() {
-      document.getElementById("carForm").reset();
       document.getElementById("editId").value = "";
+      document.getElementById("plate").value = "";
+      document.getElementById("owner").value = "";
+      document.getElementById("model").value = "";
+      document.getElementById("issue").value = "";
+      document.getElementById("status").value = "pending";
       document.getElementById("cost").value = "0";
       document.getElementById("formTitle").textContent = "ចុះឈ្មោះរថយន្តថ្មី";
-      document.getElementById("submitCarBtn").textContent = "រក្សាទុក";
+      document.getElementById("submitBtn").textContent = "រក្សាទុក";
+    }
+
+    function renderStats() {
+      const cars = loadCars();
+      const total = cars.length;
+      const repairing = cars.filter(c => c.status === "repairing").length;
+      const done = cars.filter(c => c.status === "done").length;
+      const cost = cars.reduce((sum, c) => sum + (parseFloat(c.cost) || 0), 0);
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statRepairing").textContent = repairing;
+      document.getElementById("statDone").textContent = done;
+      document.getElementById("statCost").textContent = "$" + cost.toFixed(2);
+    }
+
+    function statusLabel(st) {
+      if (st === "done") return { text: "រួចរាល់", cls: "st-done" };
+      if (st === "repairing") return { text: "កំពុងជួសជុល", cls: "st-repairing" };
+      return { text: "រង់ចាំ", cls: "st-pending" };
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderList() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const cars = loadCars().filter(c =>
+        (c.plate || "").toLowerCase().includes(q) ||
+        (c.owner || "").toLowerCase().includes(q) ||
+        (c.model || "").toLowerCase().includes(q)
+      );
+
+      const container = document.getElementById("carList");
+      if (!cars.length) {
+        container.innerHTML = '<p class="subtitle" style="margin-top:12px;">មិនមានទិន្នន័យរថយន្តទេ។</p>';
+        return;
+      }
+
+      container.innerHTML = cars.map(c => {
+        const st = statusLabel(c.status);
+        const actions = isAdmin()
+          ? `<div class="car-actions">
+               <button type="button" class="btn-ghost" onclick="editCar('${c.id}')">កែសម្រួល</button>
+               <button type="button" class="btn-danger" onclick="deleteCar('${c.id}')">លុប</button>
+             </div>`
+          : "";
+        return `
+          <div class="car-item">
+            <div class="car-head">
+              <strong>${escapeHTML(c.plate)}</strong>
+              <span class="status ${st.cls}">${st.text}</span>
+            </div>
+            <div class="car-meta">
+              ម្ចាស់៖ ${escapeHTML(c.owner)}<br />
+              ម៉ូដែល៖ ${escapeHTML(c.model || "-")} | តម្លៃ៖ $${Number(c.cost || 0).toFixed(2)}<br />
+              បញ្ហា៖ ${escapeHTML(c.issue || "-")}
+            </div>
+            ${actions}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportJSON() {
+      const cars = loadCars();
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadFile(JSON.stringify(cars, null, 2), `garage-backup-${stamp}.json`, "application/json");
+    }
+
+    function exportCSV() {
+      const cars = loadCars();
+      if (!cars.length) {
+        alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ។");
+        return;
+      }
+      const headers = ["id", "plate", "owner", "model", "issue", "status", "cost"];
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = [
+        headers.join(","),
+        ...cars.map(c => headers.map(h => esc(c[h])).join(","))
+      ].join("\n");
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadFile("\uFEFF" + csv, `garage-report-${stamp}.csv`, "text/csv;charset=utf-8;");
+    }
+
+    function importJSON(event) {
+      if (!isAdmin()) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid format");
+          saveCars(parsed);
+          renderStats();
+          renderList();
+          alert("បាននាំចូលទិន្នន័យ Backup រួចរាល់។");
+        } catch {
+          alert("ឯកសារ JSON មិនត្រឹមត្រូវទេ។");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    // Restore session if present
+    const savedRole = sessionStorage.getItem(SESSION_KEY);
+    if (savedRole && USERS[savedRole]) {
+      currentRole = savedRole;
+      showApp();
+    } else {
+      selectRole("admin");
     }
   </script>
-
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
-  <button type="button" onclick="exportGarageJSON()">Backup JSON</button>
-  <button type="button" onclick="exportGarageCSV()">Export CSV</button>
-</div>
-
-  <script>
-  function getGarageData() {
-    const keys = Object.keys(localStorage);
-    const key = keys.find(k => k.toLowerCase().includes("garage") || k.toLowerCase().includes("car")) || "garage_cars_v1";
-    const raw = localStorage.getItem(key);
-    return { key, data: raw ? JSON.parse(raw) : [] };
-  }
-
-  function downloadFile(content, filename, mimeType) {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function exportGarageJSON() {
-    const { data } = getGarageData();
-    const stamp = new Date().toISOString().slice(0, 10);
-    downloadFile(JSON.stringify(data, null, 2), `garage-backup-${stamp}.json`, "application/json");
-  }
-
-  function exportGarageCSV() {
-    const { data } = getGarageData();
-    const rows = Array.isArray(data) ? data : (data.cars || data.records || []);
-    if (!rows.length) {
-      alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ។");
-      return;
-    }
-    const headers = Object.keys(rows[0]);
-    const escapeCSV = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const csv = [
-      headers.map(escapeCSV).join(","),
-      ...rows.map(r => headers.map(h => escapeCSV(r[h])).join(","))
-    ].join("\n");
-    const stamp = new Date().toISOString().slice(0, 10);
-    downloadFile("\uFEFF" + csv, `garage-report-${stamp}.csv`, "text/csv;charset=utf-8;");
-  }
-</script>
-  
 </body>
 </html>
