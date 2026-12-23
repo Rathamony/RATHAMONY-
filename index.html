@@ -513,6 +513,50 @@
   <button type="button" onclick="exportGarageJSON()">Backup JSON</button>
   <button type="button" onclick="exportGarageCSV()">Export CSV</button>
 </div>
+
+  <script>
+  function getGarageData() {
+    const keys = Object.keys(localStorage);
+    const key = keys.find(k => k.toLowerCase().includes("garage") || k.toLowerCase().includes("car")) || "garage_cars_v1";
+    const raw = localStorage.getItem(key);
+    return { key, data: raw ? JSON.parse(raw) : [] };
+  }
+
+  function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportGarageJSON() {
+    const { data } = getGarageData();
+    const stamp = new Date().toISOString().slice(0, 10);
+    downloadFile(JSON.stringify(data, null, 2), `garage-backup-${stamp}.json`, "application/json");
+  }
+
+  function exportGarageCSV() {
+    const { data } = getGarageData();
+    const rows = Array.isArray(data) ? data : (data.cars || data.records || []);
+    if (!rows.length) {
+      alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ។");
+      return;
+    }
+    const headers = Object.keys(rows[0]);
+    const escapeCSV = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [
+      headers.map(escapeCSV).join(","),
+      ...rows.map(r => headers.map(h => escapeCSV(r[h])).join(","))
+    ].join("\n");
+    const stamp = new Date().toISOString().slice(0, 10);
+    downloadFile("\uFEFF" + csv, `garage-report-${stamp}.csv`, "text/csv;charset=utf-8;");
+  }
+</script>
   
 </body>
 </html>
