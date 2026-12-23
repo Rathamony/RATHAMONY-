@@ -3,690 +3,1248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</title>
+  <title>ខេមបូ អេហ្វិច (Cambo Effect) - ប្រព័ន្ធគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Noto+Sans+Khmer:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg: #f2f2f7;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --primary: #0a84ff;
-      --primary-dark: #0066cc;
-      --danger: #ff3b30;
-      --ok: #34c759;
-      --warn: #ff9500;
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      --kh-gold: #d4a017;
+      --kh-gold-light: #f3d27a;
+      --kh-crimson: #8b1e24;
+      --kh-crimson-dark: #5e1116;
+      --kh-ink: #1e1b18;
+      --kh-paper: #fbf8f1;
     }
 
     body {
-      margin: 0;
-      font-family: "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: max(28px, env(safe-area-inset-bottom));
+      font-family: 'Noto Sans Khmer', 'Battambang', 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(212, 160, 23, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(139, 30, 36, 0.12), transparent 38%),
+        linear-gradient(180deg, #f8f3e8 0%, #f1eadb 100%);
+      color: var(--kh-ink);
+      min-height: 100vh;
     }
 
-    .app {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 16px;
+    .khmer-title {
+      font-family: 'Battambang', 'Noto Sans Khmer', serif;
+      background: linear-gradient(135deg, #5e1116 0%, #a5242b 45%, #b8840c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
     }
 
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(0, 0, 0, 0.04);
-      margin-bottom: 14px;
+    .khmer-frame {
+      border: 2px solid rgba(212, 160, 23, 0.55);
+      box-shadow:
+        0 14px 36px rgba(62, 24, 18, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
     }
 
-    h1, h2, h3, p {
-      margin: 0;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 10px;
-      margin: 14px 0;
-    }
-
-    .role-tab {
-      border: none;
-      background: transparent;
-      padding: 10px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .role-tab.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 12px;
-      margin-bottom: 6px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 15px;
-      background: #fff;
-      color: var(--text);
-    }
-
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    button {
-      font-family: inherit;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      margin-top: 14px;
-    }
-
-    .btn-primary:active {
-      background: var(--primary-dark);
-    }
-
-    .btn-soft {
-      background: #eef2ff;
-      color: #1d4ed8;
-      margin-top: 8px;
-      width: 100%;
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .btn-ghost {
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .topbar {
+    .khmer-divider {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .badge.viewer {
-      background: #f3f4f6;
-      color: #374151;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .car-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      background: #fafafa;
-    }
-
-    .car-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      color: #9e7310;
+    }
+    .khmer-divider::before,
+    .khmer-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.7), transparent);
     }
 
-    .status {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .modal-backdrop {
+      background: rgba(24, 16, 13, 0.58);
+      backdrop-filter: blur(4px);
     }
 
-    .st-pending { background: #fef3c7; color: #b45309; }
-    .st-repairing { background: #dbeafe; color: #1d4ed8; }
-    .st-done { background: #dcfce7; color: #15803d; }
-
-    .car-meta {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.5;
+    .table-scroll {
+      max-height: 440px;
+      overflow: auto;
     }
-
-    .car-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .hidden { display: none; }
-    .error-msg {
-      color: var(--danger);
-      font-size: 13px;
-      margin-top: 8px;
-      min-height: 18px;
+    .table-scroll thead th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
   </style>
 </head>
-<body>
-  <div class="app">
-    <!-- Login Card -->
-    <div id="loginCard" class="card">
-      <h1>ការ៉ាស់ជួសជុលរថយន្ត</h1>
-      <p class="subtitle">ចូលប្រើប្រាស់ប្រព័ន្ធ (កំណត់សិទ្ធិតាមតួនាទី)</p>
+<body class="antialiased selection:bg-amber-200 selection:text-stone-900">
 
-      <div class="role-tabs">
-        <button type="button" id="tabAdmin" class="role-tab active" onclick="selectRole('admin')">Admin (កែប្រែបាន)</button>
-        <button type="button" id="tabUser" class="role-tab" onclick="selectRole('user')">User (មើលបានប៉ុណ្ណោះ)</button>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 right-5 z-[100] hidden max-w-sm rounded-xl border border-amber-400/60 bg-stone-900 px-4 py-3 text-sm font-medium text-amber-50 shadow-2xl transition-all"></div>
+
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- Centered Khmer Ornament Header -->
+    <header class="mb-7 text-center">
+      <div class="mx-auto inline-flex flex-col items-center rounded-3xl border border-amber-400/50 bg-white/80 px-8 py-5 shadow-md backdrop-blur-sm">
+        <div class="mb-1 flex items-center gap-3 text-amber-700" aria-hidden="true">
+          <svg width="28" height="18" viewBox="0 0 28 18" fill="none">
+            <path d="M1 16C7 16 9 4 14 2C19 4 21 16 27 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="11" r="2.2" fill="#8b1e24"/>
+          </svg>
+          <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#8b1e24]">សិល្បៈខ្មែរ • GARAGE SYSTEM</span>
+          <svg width="28" height="18" viewBox="0 0 28 18" fill="none">
+            <path d="M1 16C7 16 9 4 14 2C19 4 21 16 27 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="11" r="2.2" fill="#8b1e24"/>
+          </svg>
+        </div>
+
+        <h1 class="khmer-title text-3xl font-black tracking-wide sm:text-5xl">ខេមបូ អេហ្វិច</h1>
+        <p class="mt-1 font-['Plus_Jakarta_Sans'] text-sm font-extrabold tracking-[0.28em] uppercase text-stone-700 sm:text-base">
+          cambo effect
+        </p>
+
+        <div class="khmer-divider mt-2 w-56 text-xs font-semibold">
+          <span>❖</span>
+          <span class="text-stone-600">ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</span>
+          <span>❖</span>
+        </div>
       </div>
+    </header>
 
-      <label for="username">ឈ្មោះគណនី</label>
-      <input id="username" type="text" placeholder="ឧ. admin ឬ user" autocomplete="username" />
+    <!-- STEP 1: LOGIN VIEW -->
+    <section id="loginView" class="mx-auto max-w-md">
+      <div class="khmer-frame rounded-3xl bg-white/95 p-7 sm:p-8">
+        <div class="mb-6 text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-[#8b1e24]">
+            ជំហានទី១ • ចូលប្រើប្រព័ន្ធ
+          </span>
+          <h2 class="mt-2 text-2xl font-extrabold text-stone-900">ចូលគណនី (Login)</h2>
+          <p class="mt-1 text-xs text-stone-500">ជ្រើសរើស Admin ឬ User ដើម្បីចូលគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</p>
+        </div>
 
-      <label for="password">ពាក្យសម្ងាត់</label>
-      <input id="password" type="password" placeholder="••••" autocomplete="current-password" />
-
-      <div id="loginError" class="error-msg"></div>
-
-      <button type="button" class="btn-primary" onclick="handleLogin()">ចូលប្រើប្រាស់</button>
-      <button type="button" class="btn-soft" onclick="demoLogin('admin', '1234')">Demo Admin (admin / 1234)</button>
-      <button type="button" class="btn-soft" onclick="demoLogin('user', '1234')">Demo User (user / 1234)</button>
-    </div>
-
-    <!-- App Card -->
-    <div id="appSection" class="hidden">
-      <div class="card">
-        <div class="topbar">
+        <form id="loginForm" class="space-y-4">
           <div>
-            <h2>បញ្ជីរថយន្តជួសជុល</h2>
-            <p id="roleSubtitle" class="subtitle">តួនាទី៖ Admin</p>
-            <span id="roleBadge" class="badge">ADMIN MODE — អាចបន្ថែម កែប្រែ និងលុប</span>
+            <label for="loginUsername" class="mb-1 block text-sm font-bold text-stone-700">ឈ្មោះអ្នកប្រើប្រាស់ (Username)</label>
+            <input id="loginUsername" type="text" required value="admin"
+              class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-900 outline-none transition focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-200"
+              placeholder="បញ្ចូលឈ្មោះគណនី..." />
           </div>
-          <button type="button" class="btn-ghost" onclick="logout()">ចាកចេញ</button>
+
+          <div>
+            <label for="loginPassword" class="mb-1 block text-sm font-bold text-stone-700">ពាក្យសម្ងាត់ (Password)</label>
+            <div class="relative">
+              <input id="loginPassword" type="password" required value="1234"
+                class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 pr-12 text-sm text-stone-900 outline-none transition focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-200"
+                placeholder="បញ្ចូលពាក្យសម្ងាត់..." />
+              <button type="button" id="togglePasswordBtn"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-xs font-bold text-stone-500 hover:text-stone-900">
+                បង្ហាញ
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Requested Options: Admin Button, User Button, Forget Password Link -->
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button type="button" id="btnLoginAdmin"
+              class="flex items-center justify-center gap-2 rounded-xl bg-[#8b1e24] px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#6e161b] active:scale-[0.99]">
+              <span>🛡️</span>
+              <span>Admin</span>
+            </button>
+
+            <button type="button" id="btnLoginUser"
+              class="flex items-center justify-center gap-2 rounded-xl border-2 border-amber-600 bg-amber-50 px-4 py-3 text-sm font-bold text-stone-900 shadow-sm transition hover:bg-amber-100 active:scale-[0.99]">
+              <span>👤</span>
+              <span>User</span>
+            </button>
+          </div>
+
+          <div class="pt-2 text-center">
+            <button type="button" id="btnForgetPassword"
+              class="text-sm font-bold text-[#8b1e24] underline decoration-amber-500/70 underline-offset-4 hover:text-amber-700">
+              ភ្លេចពាក្យសម្ងាត់ (Forget Password)
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs text-stone-600">
+          <p class="font-bold text-stone-800">គណនីគំរូ (Demo Credentials):</p>
+          <p class="mt-1">• Admin: <code class="rounded bg-white px-1.5 py-0.5 font-semibold">admin</code> / <span id="demoAdminPass" class="font-semibold">1234</span></p>
+          <p class="mt-0.5">• User: <code class="rounded bg-white px-1.5 py-0.5 font-semibold">user</code> / <span id="demoUserPass" class="font-semibold">1234</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: DASHBOARD VIEW (ADMIN & USER) -->
+    <section id="dashboardView" class="hidden space-y-6">
+      <!-- Top Role Bar & Action Buttons -->
+      <div class="khmer-frame rounded-3xl bg-white/95 p-5 sm:p-6">
+        <div class="flex flex-col justify-between gap-4 border-b border-stone-200 pb-4 lg:flex-row lg:items-center">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="roleBadge" class="rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide"></span>
+              <span id="activeUserLabel" class="text-sm font-bold text-stone-700"></span>
+            </div>
+            <p class="mt-1 text-xs text-stone-500">
+              ចុចលើឈ្មោះអតិថិជនក្នុងតារាង ដើម្បីបើក Form ជួសជុល ប្រវត្តិជួសជុល និង Product Orders របស់អតិថិជនម្នាក់ៗ។
+            </p>
+          </div>
+
+          <button type="button" id="btnLogout"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-stone-100 px-4 py-2.5 text-sm font-bold text-stone-800 transition hover:bg-stone-200">
+            <span>↩</span>
+            <span>ចាកចេញ (Logout)</span>
+          </button>
         </div>
 
-        <div id="adminTools" class="toolbar">
-          <button type="button" class="btn-soft" style="width:auto;margin:0;" onclick="exportJSON()">Backup JSON</button>
-          <button type="button" class="btn-soft" style="width:auto;margin:0;" onclick="exportCSV()">Export CSV</button>
-          <button type="button" class="btn-ghost" onclick="document.getElementById('importFile').click()">Import JSON</button>
-          <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+        <!-- Action Buttons Toolbar -->
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <button type="button" data-perm="register" id="btnRegister"
+            class="rounded-xl bg-[#8b1e24] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#6e161b]">
+            ➕ Register
+          </button>
+
+          <button type="button" data-perm="search" id="btnSearch"
+            class="rounded-xl bg-stone-800 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-stone-900">
+            🔍 Search
+          </button>
+
+          <button type="button" data-perm="import" id="btnImport"
+            class="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800">
+            📥 Products Import
+          </button>
+
+          <button type="button" data-perm="export" id="btnExport"
+            class="rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-sky-800">
+            📤 Products Export
+          </button>
+
+          <button type="button" data-perm="changePassword" id="btnChangePassword"
+            class="rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-amber-700">
+            🔑 Change Password
+          </button>
+
+          <button type="button" data-perm="salary" id="btnSalary"
+            class="rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-800">
+            💰 Salary Calculator
+          </button>
+
+          <!-- Admin-only Permission Button + Customer Button right beside it -->
+          <button type="button" id="btnPermissions"
+            class="rounded-xl border-2 border-[#8b1e24] bg-rose-50 px-4 py-2.5 text-sm font-bold text-[#8b1e24] transition hover:bg-rose-100">
+            ⚙️ កំណត់សិទ្ធិ User
+          </button>
+
+          <button type="button" data-perm="customer" id="btnCustomer"
+            class="rounded-xl border-2 border-amber-600 bg-amber-100 px-4 py-2.5 text-sm font-bold text-stone-900 transition hover:bg-amber-200">
+            👥 Customer
+          </button>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat-box">
-          <div class="stat-label">រថយន្តសរុប</div>
-          <div id="statTotal" class="stat-val">0</div>
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="rounded-2xl border border-amber-300/60 bg-white p-4 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">រថយន្តកំពុងជួសជុល / សរុប</p>
+          <p id="kpiOrders" class="mt-1 text-2xl font-black text-stone-900">0</p>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">កំពុងជួសជុល</div>
-          <div id="statRepairing" class="stat-val">0</div>
+        <div class="rounded-2xl border border-amber-300/60 bg-white p-4 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">រួចរាល់ប្រគល់ជូន</p>
+          <p id="kpiCompleted" class="mt-1 text-2xl font-black text-emerald-700">0</p>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">រួចរាល់</div>
-          <div id="statDone" class="stat-val">0</div>
+        <div class="rounded-2xl border border-amber-300/60 bg-white p-4 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">ចំណូលជួសជុលសរុប ($)</p>
+          <p id="kpiRevenue" class="mt-1 text-2xl font-black text-[#8b1e24]">$0.00</p>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">តម្លៃសរុប</div>
-          <div id="statCost" class="stat-val">$0.00</div>
-        </div>
-      </div>
-
-      <div id="formCard" class="card">
-        <h3 id="formTitle">ចុះឈ្មោះរថយន្តថ្មី</h3>
-        <input id="editId" type="hidden" />
-
-        <label for="plate">ស្លាកលេខរថយន្ត</label>
-        <input id="plate" type="text" placeholder="ឧ. ភ្នំពេញ 2CD-8899" />
-
-        <label for="owner">ឈ្មោះម្ចាស់ / ទូរសព្ទ</label>
-        <input id="owner" type="text" placeholder="ឧ. សុខ វិបុល - 012345678" />
-
-        <label for="model">ម៉ូដែលរថយន្ត</label>
-        <input id="model" type="text" placeholder="ឧ. Toyota Prius 2012" />
-
-        <label for="issue">បញ្ហា / ការជួសជុល</label>
-        <textarea id="issue" placeholder="ប្តូរប្រេងម៉ាស៊ីន, ហ្វ្រាំង..."></textarea>
-
-        <label for="status">ស្ថានភាព</label>
-        <select id="status">
-          <option value="pending">រង់ចាំ</option>
-          <option value="repairing">កំពុងជួសជុល</option>
-          <option value="done">រួចរាល់</option>
-        </select>
-
-        <label for="cost">តម្លៃប៉ាន់ស្មាន ($)</label>
-        <input id="cost" type="number" step="0.01" min="0" value="0" />
-
-        <div class="toolbar">
-          <button type="button" id="submitBtn" class="btn-primary" style="width:auto;flex:1;margin:0;" onclick="saveCar()">រក្សាទុក</button>
-          <button type="button" class="btn-ghost" onclick="resetForm()">សម្អាត</button>
+        <div class="rounded-2xl border border-amber-300/60 bg-white p-4 shadow-sm">
+          <p class="text-xs font-bold text-stone-500">គ្រឿងបន្លាស់ក្នុងស្តុក</p>
+          <p id="kpiParts" class="mt-1 text-2xl font-black text-indigo-700">0</p>
         </div>
       </div>
 
-      <div class="card">
-        <h3>បញ្ជីកំណត់ត្រា</h3>
-        <input id="searchInput" type="text" placeholder="ស្វែងរកស្លាកលេខ ឬឈ្មោះម្ចាស់..." style="margin-top:10px;" oninput="renderList()" />
-        <div id="carList"></div>
+      <!-- Repair Orders Table (Compact Scrollable Container) -->
+      <div class="khmer-frame rounded-3xl bg-white/95 p-5 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-stone-900">បញ្ជីរថយន្ត និងអតិថិជន (Repair Orders)</h3>
+            <p class="text-xs text-stone-500">ចុចលើឈ្មោះអតិថិជន ដើម្បីមើលប្រវត្តិជួសជុល និងកម្ម៉ង់គ្រឿងបន្លាស់</p>
+          </div>
+
+          <div id="activeFilterBar" class="hidden items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-stone-800">
+            <span id="activeFilterText"></span>
+            <button type="button" id="btnClearFilter" class="ml-1 rounded-full bg-stone-800 px-2 py-0.5 text-[11px] text-white hover:bg-stone-900">
+              សម្អាត
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll rounded-2xl border border-stone-200">
+          <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+            <thead class="bg-stone-900 text-xs font-bold uppercase tracking-wider text-amber-200">
+              <tr>
+                <th class="px-4 py-3">ស្លាកលេខ</th>
+                <th class="px-4 py-3">ឈ្មោះអតិថិជន</th>
+                <th class="px-4 py-3">ម៉ូដែលរថយន្ត</th>
+                <th class="px-4 py-3">សេវាកម្ម</th>
+                <th class="px-4 py-3">ជាងទទួល</th>
+                <th class="px-4 py-3">ស្ថានភាព</th>
+                <th class="px-4 py-3 text-right">តម្លៃ ($)</th>
+                <th id="actionsHeader" class="px-4 py-3 text-center">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody" class="divide-y divide-stone-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL 1: REGISTER / EDIT REPAIR ORDER -->
+  <div id="orderModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 id="orderModalTitle" class="text-lg font-extrabold text-stone-900">ចុះឈ្មោះរថយន្តចូលជួសជុល</h3>
+        <button type="button" data-close="orderModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <form id="orderForm" class="space-y-3">
+        <input type="hidden" id="orderEditId" />
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-bold text-stone-700">ស្លាកលេខរថយន្ត</label>
+            <input id="orderPlate" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="2BD-8899" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-stone-700">ឈ្មោះអតិថិជន</label>
+            <input id="orderCustomer" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="សុខ ចាន់ថា" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-bold text-stone-700">ម៉ូដែលរថយន្ត</label>
+            <input id="orderModel" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="Toyota Prius 2015" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-stone-700">ជាងទទួលបន្ទុក</label>
+            <input id="orderMechanic" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="ជាង វណ្ណា" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-xs font-bold text-stone-700">សេវាកម្មជួសជុល</label>
+            <input id="orderService" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="ប្តូរប្រេងម៉ាស៊ីន & ហ្វ្រាំង" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-stone-700">តម្លៃ ($)</label>
+            <input id="orderPrice" type="number" step="0.01" min="0" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="120" />
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ស្ថានភាព</label>
+          <select id="orderStatus" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm">
+            <option value="កំពុងជួសជុល">កំពុងជួសជុល</option>
+            <option value="រង់ចាំគ្រឿង">រង់ចាំគ្រឿង</option>
+            <option value="រួចរាល់">រួចរាល់</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" data-close="orderModal" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold text-stone-700">បោះបង់</button>
+          <button type="submit" class="rounded-xl bg-[#8b1e24] px-5 py-2 text-sm font-bold text-white hover:bg-[#6e161b]">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SEARCH & FILTER -->
+  <div id="searchModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-extrabold text-stone-900">🔍 ស្វែងរកទិន្នន័យ (Search)</h3>
+        <button type="button" data-close="searchModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <form id="searchForm" class="space-y-4">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ពាក្យគន្លឹះ (ឈ្មោះ, ស្លាកលេខ, ម៉ូដែល, ជាង)</label>
+          <input id="searchKeyword" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="ឧទាហរណ៍: Prius ឬ 2BD..." />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ស្ថានភាព</label>
+          <select id="searchStatus" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm">
+            <option value="">ទាំងអស់</option>
+            <option value="កំពុងជួសជុល">កំពុងជួសជុល</option>
+            <option value="រង់ចាំគ្រឿង">រង់ចាំគ្រឿង</option>
+            <option value="រួចរាល់">រួចរាល់</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="resetSearchBtn" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold text-stone-700">សម្អាត</button>
+          <button type="submit" class="rounded-xl bg-stone-900 px-5 py-2 text-sm font-bold text-white hover:bg-stone-800">ស្វែងរក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PRODUCTS IMPORT (MANUAL + CSV) -->
+  <div id="importModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-extrabold text-stone-900">📥 នាំចូលគ្រឿងបន្លាស់ (Products Import)</h3>
+        <button type="button" data-close="importModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <form id="importForm" class="space-y-3">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-xs font-bold text-stone-700">ឈ្មោះគ្រឿងបន្លាស់</label>
+            <input id="partName" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="ប្រេងម៉ាស៊ីន 5W-30" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-stone-700">តម្លៃ ($)</label>
+            <input id="partPrice" type="number" step="0.01" min="0" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="35" />
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ចំនួនក្នុងស្តុក</label>
+          <input id="partQty" type="number" min="1" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="10" />
+        </div>
+        <div class="rounded-2xl border border-dashed border-emerald-400 bg-emerald-50/60 p-3">
+          <label class="mb-1 block text-xs font-bold text-emerald-900">ឬ Import តាម CSV (name,price,qty)</label>
+          <input id="csvFileInput" type="file" accept=".csv,text/csv" class="w-full text-xs text-stone-700" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="importModal" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold text-stone-700">បិទ</button>
+          <button type="submit" class="rounded-xl bg-emerald-700 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-800">បញ្ចូលស្តុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CHANGE PASSWORD -->
+  <div id="changePassModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-extrabold text-stone-900">🔑 ប្តូរពាក្យសម្ងាត់ (Change Password)</h3>
+        <button type="button" data-close="changePassModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <form id="changePassForm" class="space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ជ្រើសរើសគណនី</label>
+          <select id="changePassRole" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm">
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ពាក្យសម្ងាត់ថ្មី</label>
+          <input id="newPasswordInput" type="password" required minlength="3" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មី..." />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="changePassModal" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold text-stone-700">បោះបង់</button>
+          <button type="submit" class="rounded-xl bg-amber-600 px-5 py-2 text-sm font-bold text-white hover:bg-amber-700">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: FORGET PASSWORD -->
+  <div id="forgetPassModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-extrabold text-stone-900">ភ្លេចពាក្យសម្ងាត់ (Reset Password)</h3>
+        <button type="button" data-close="forgetPassModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <form id="forgetPassForm" class="space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">គណនីដែលត្រូវ Reset</label>
+          <select id="resetRole" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm">
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ពាក្យសម្ងាត់ថ្មី</label>
+          <input id="resetNewPass" type="password" required minlength="3" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="បញ្ចូលពាក្យសម្ងាត់ថ្មី..." />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="forgetPassModal" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold text-stone-700">បោះបង់</button>
+          <button type="submit" class="rounded-xl bg-[#8b1e24] px-5 py-2 text-sm font-bold text-white hover:bg-[#6e161b]">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: SALARY CALCULATOR + SAVED LOGS -->
+  <div id="salaryModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-extrabold text-stone-900">💰 គណនាប្រាក់ខែជាង (Salary Calculator & Logs)</h3>
+        <button type="button" data-close="salaryModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <form id="salaryForm" class="grid grid-cols-1 gap-3 sm:grid-cols-4">
+        <div class="sm:col-span-2">
+          <label class="mb-1 block text-xs font-bold text-stone-700">ឈ្មោះជាង</label>
+          <input id="salMechanic" type="text" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="ជាង វណ្ណា" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ប្រាក់ខែគោល ($)</label>
+          <input id="salBase" type="number" step="0.01" min="0" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" value="300" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-stone-700">ភាគរយ (%)</label>
+          <input id="salRate" type="number" step="0.1" min="0" max="100" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" value="15" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="mb-1 block text-xs font-bold text-stone-700">ចំណូលជួសជុល ($)</label>
+          <input id="salRevenue" type="number" step="0.01" min="0" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" value="1200" />
+        </div>
+        <div class="sm:col-span-2 flex items-end">
+          <button type="submit" class="w-full rounded-xl bg-indigo-700 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-800">
+            គណនា និងរក្សាទុក
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-5">
+        <h4 class="mb-2 text-sm font-extrabold text-stone-800">កំណត់ត្រាប្រាក់ខែដែលបានរក្សាទុក</h4>
+        <div class="overflow-x-auto rounded-2xl border border-stone-200">
+          <table class="min-w-full divide-y divide-stone-200 text-left text-xs">
+            <thead class="bg-stone-100 font-bold text-stone-700">
+              <tr>
+                <th class="px-3 py-2">ជាង</th>
+                <th class="px-3 py-2 text-right">គោល</th>
+                <th class="px-3 py-2 text-right">កម្រៃជើងសារ</th>
+                <th class="px-3 py-2 text-right">សរុប ($)</th>
+              </tr>
+            </thead>
+            <tbody id="salaryLogsBody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: ADMIN USER PERMISSIONS -->
+  <div id="permissionsModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-extrabold text-stone-900">⚙️ កំណត់សិទ្ធិទៅឱ្យ User</h3>
+        <button type="button" data-close="permissionsModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div id="permissionsList" class="space-y-2.5 text-sm"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" data-close="permissionsModal" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold text-stone-700">បិទ</button>
+        <button type="button" id="savePermissionsBtn" class="rounded-xl bg-[#8b1e24] px-5 py-2 text-sm font-bold text-white hover:bg-[#6e161b]">រក្សាទុកសិទ្ធិ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: CUSTOMER / USER SELECTOR + REPAIR HISTORY + PRODUCT ORDERS + SPARE PARTS -->
+  <div id="customerModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-amber-300 bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-stone-900">👥 Customer • ប្រវត្តិជួសជុល និង Product Orders</h3>
+          <p class="text-xs text-stone-500">ជ្រើសរើសអតិថិជន/User ម្នាក់ៗ ដើម្បីមើលប្រវត្តិជួសជុល កម្ម៉ង់គ្រឿងបន្លាស់ និងស្តុក</p>
+        </div>
+        <button type="button" data-close="customerModal" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+
+      <!-- Selector Bar -->
+      <div class="mb-4 flex flex-col gap-3 rounded-2xl bg-amber-50 p-4 sm:flex-row sm:items-end">
+        <div class="flex-1">
+          <label for="customerSelect" class="mb-1 block text-xs font-bold text-stone-800">ជ្រើសរើស User / អតិថិជន</label>
+          <select id="customerSelect" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-bold text-stone-900"></select>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-cust-tab="history" class="cust-tab rounded-xl bg-[#8b1e24] px-4 py-2 text-xs font-bold text-white">
+            ប្រវត្តិជួសជុល
+          </button>
+          <button type="button" data-cust-tab="orders" class="cust-tab rounded-xl bg-stone-200 px-4 py-2 text-xs font-bold text-stone-800">
+            Product Orders
+          </button>
+          <button type="button" data-cust-tab="parts" class="cust-tab rounded-xl bg-stone-200 px-4 py-2 text-xs font-bold text-stone-800">
+            ស្តុកគ្រឿងបន្លាស់
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Customer Summary -->
+      <div id="customerSummaryCard" class="mb-4 grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:grid-cols-3 text-sm"></div>
+
+      <!-- Tab 1: Repair History + Add Repair Form -->
+      <div id="custTabHistory" class="space-y-4">
+        <form id="customerRepairForm" class="grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 p-4 sm:grid-cols-4">
+          <input id="custRepairService" type="text" required class="sm:col-span-2 rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="បញ្ចូលសេវាកម្មជួសជុលថ្មី..." />
+          <input id="custRepairCost" type="number" step="0.01" min="0" required class="rounded-xl border border-stone-300 px-3 py-2 text-sm" placeholder="តម្លៃ ($)" />
+          <button type="submit" class="rounded-xl bg-[#8b1e24] px-4 py-2 text-sm font-bold text-white hover:bg-[#6e161b]">+ បន្ថែមប្រវត្តិ</button>
+        </form>
+
+        <div class="overflow-x-auto rounded-2xl border border-stone-200">
+          <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+            <thead class="bg-stone-100 text-xs font-bold text-stone-700">
+              <tr>
+                <th class="px-4 py-2.5">កាលបរិច្ឆេទ</th>
+                <th class="px-4 py-2.5">សេវាកម្ម</th>
+                <th class="px-4 py-2.5 text-right">តម្លៃ ($)</th>
+                <th class="px-4 py-2.5 text-center">លុប</th>
+              </tr>
+            </thead>
+            <tbody id="custHistoryBody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Per-Customer Product Orders -->
+      <div id="custTabOrders" class="hidden space-y-4">
+        <form id="customerOrderForm" class="grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 p-4 sm:grid-cols-4">
+          <select id="custOrderPartSelect" class="sm:col-span-2 rounded-xl border border-stone-300 px-3 py-2 text-sm"></select>
+          <input id="custOrderQty" type="number" min="1" value="1" required class="rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+          <button type="submit" class="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800">កម្ម៉ង់គ្រឿង</button>
+        </form>
+
+        <div class="overflow-x-auto rounded-2xl border border-stone-200">
+          <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+            <thead class="bg-stone-100 text-xs font-bold text-stone-700">
+              <tr>
+                <th class="px-4 py-2.5">គ្រឿងបន្លាស់</th>
+                <th class="px-4 py-2.5 text-right">ចំនួន</th>
+                <th class="px-4 py-2.5 text-right">តម្លៃសរុប ($)</th>
+              </tr>
+            </thead>
+            <tbody id="custOrdersBody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Spare Parts Inventory -->
+      <div id="custTabParts" class="hidden">
+        <div class="overflow-x-auto rounded-2xl border border-stone-200">
+          <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+            <thead class="bg-stone-100 text-xs font-bold text-stone-700">
+              <tr>
+                <th class="px-4 py-2.5">ឈ្មោះគ្រឿងបន្លាស់</th>
+                <th class="px-4 py-2.5 text-right">តម្លៃ ($)</th>
+                <th class="px-4 py-2.5 text-right">ស្តុកនៅសល់</th>
+              </tr>
+            </thead>
+            <tbody id="partsInventoryBody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "rathamony_garage_cars_v1";
-    const SESSION_KEY = "rathamony_garage_role_v1";
+    const STORAGE_KEY = 'cambo_effect_garage_v1';
 
-    const USERS = {
-      admin: "1234",
-      user: "1234"
+    const defaultState = {
+      credentials: { admin: '1234', user: '1234' },
+      permissions: {
+        register: true,
+        search: true,
+        import: false,
+        export: true,
+        changePassword: false,
+        salary: false,
+        customer: true,
+        edit: false,
+        delete: false
+      },
+      orders: [
+        { id: 'ORD-101', plate: '2BD-8899', customer: 'សុខ ចាន់ថា', model: 'Toyota Prius 2015', service: 'ប្តូរប្រេងម៉ាស៊ីន & ហ្វ្រាំង', mechanic: 'ជាង វណ្ណា', status: 'កំពុងជួសជុល', price: 145 },
+        { id: 'ORD-102', plate: '2CF-4410', customer: 'ជា ដារ៉ា', model: 'Lexus RX350 2018', service: 'ជួសជុលប្រព័ន្ធជើងក្រោម', mechanic: 'ជាង ពិសិដ្ឋ', status: 'រួចរាល់', price: 320 },
+        { id: 'ORD-103', plate: '1G-9021', customer: 'លី ស្រីនាង', model: 'Mazda CX-5 2020', service: 'ពិនិត្យម៉ាស៊ីនត្រជាក់', mechanic: 'ជាង វណ្ណា', status: 'រង់ចាំគ្រឿង', price: 85 }
+      ],
+      parts: [
+        { id: 'P-1', name: 'ប្រេងម៉ាស៊ីន 5W-30', price: 35, qty: 24 },
+        { id: 'P-2', name: 'ក្រណាត់ហ្វ្រាំងមុខ', price: 48, qty: 14 },
+        { id: 'P-3', name: 'តម្រងខ្យល់ម៉ាស៊ីន', price: 18, qty: 30 }
+      ],
+      histories: {
+        'សុខ ចាន់ថា': [
+          { id: 'H-1', date: '2026-12-10', service: 'ប្តូរប្រេងម៉ាស៊ីន & តម្រង', cost: 65 }
+        ],
+        'ជា ដារ៉ា': [
+          { id: 'H-2', date: '2026-12-15', service: 'ជួសជុលប្រព័ន្ធជើងក្រោម', cost: 320 }
+        ],
+        'លី ស្រីនាង': []
+      },
+      customerOrders: {
+        'សុខ ចាន់ថា': [],
+        'ជា ដារ៉ា': [],
+        'លី ស្រីនាង': []
+      },
+      salaryLogs: [
+        { mechanic: 'ជាង វណ្ណា', base: 300, commission: 180, total: 480 }
+      ]
     };
 
-    let selectedRole = "admin";
-    let currentRole = null;
-
-    function seedDataIfEmpty() {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        const sample = [
-          {
-            id: "car-1",
-            plate: "ភ្នំពេញ 2CD-8899",
-            owner: "សុខ វិបុល - 012345678",
-            model: "Toyota Prius 2012",
-            issue: "ប្តូរប្រេងម៉ាស៊ីន និងតម្រងខ្យល់",
-            status: "repairing",
-            cost: 45
-          },
-          {
-            id: "car-2",
-            plate: "កណ្តាល 1F-4510",
-            owner: "ចាន់ ធីតា - 098765432",
-            model: "Lexus RX350 2010",
-            issue: "ពិនិត្យហ្វ្រាំងមុខក្រោយ",
-            status: "done",
-            cost: 60
-          }
-        ];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
-      }
-    }
-
-    function loadCars() {
-      seedDataIfEmpty();
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          credentials: { ...defaultState.credentials, ...(parsed.credentials || {}) },
+          permissions: { ...defaultState.permissions, ...(parsed.permissions || {}) }
+        };
       } catch {
-        return [];
+        return structuredClone(defaultState);
       }
     }
 
-    function saveCars(cars) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cars));
+    let state = loadState();
+    let currentRole = null; // 'admin' | 'user'
+    let filterKeyword = '';
+    let filterStatus = '';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      syncDemoCredLabels();
     }
 
-    function selectRole(role) {
-      selectedRole = role;
-      document.getElementById("tabAdmin").classList.toggle("active", role === "admin");
-      document.getElementById("tabUser").classList.toggle("active", role === "user");
-      document.getElementById("username").value = role;
-      document.getElementById("loginError").textContent = "";
+    function syncDemoCredLabels() {
+      document.getElementById('demoAdminPass').textContent = state.credentials.admin;
+      document.getElementById('demoUserPass').textContent = state.credentials.user;
     }
 
-    function demoLogin(user, pass) {
-      document.getElementById("username").value = user;
-      document.getElementById("password").value = pass;
-      handleLogin();
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function handleLogin() {
-      const u = document.getElementById("username").value.trim().toLowerCase();
-      const p = document.getElementById("password").value;
-      const err = document.getElementById("loginError");
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
 
-      if (USERS[u] && USERS[u] === p) {
-        currentRole = u;
-        sessionStorage.setItem(SESSION_KEY, u);
-        err.textContent = "";
-        showApp();
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    // Login logic
+    function attemptLogin(role) {
+      const userInput = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const passInput = document.getElementById('loginPassword').value;
+
+      if (role === 'admin') {
+        if (passInput !== state.credentials.admin) {
+          return showToast('ពាក្យសម្ងាត់ Admin មិនត្រឹមត្រូវ!');
+        }
+        currentRole = 'admin';
       } else {
-        err.textContent = "ឈ្មោះគណនី ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។";
+        if (passInput !== state.credentials.user) {
+          return showToast('ពាក្យសម្ងាត់ User មិនត្រឹមត្រូវ!');
+        }
+        currentRole = 'user';
       }
+
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      applyRolePermissions();
+      renderDashboard();
+      showToast(`ចូលប្រើប្រាស់ក្នុងនាមជា ${currentRole.toUpperCase()} (${userInput || currentRole}) បានជោគជ័យ`);
     }
 
-    function logout() {
+    document.getElementById('btnLoginAdmin').addEventListener('click', () => attemptLogin('admin'));
+    document.getElementById('btnLoginUser').addEventListener('click', () => attemptLogin('user'));
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+      attemptLogin(u.includes('user') ? 'user' : 'admin');
+    });
+
+    document.getElementById('togglePasswordBtn').addEventListener('click', () => {
+      const inp = document.getElementById('loginPassword');
+      const btn = document.getElementById('togglePasswordBtn');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.textContent = isPass ? 'លាក់' : 'បង្ហាញ';
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
       currentRole = null;
-      sessionStorage.removeItem(SESSION_KEY);
-      document.getElementById("appSection").classList.add("hidden");
-      document.getElementById("loginCard").classList.remove("hidden");
-      document.getElementById("password").value = "";
+      filterKeyword = '';
+      filterStatus = '';
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      showToast('បានចាកចេញពីប្រព័ន្ធ');
+    });
+
+    function hasPerm(key) {
+      if (currentRole === 'admin') return true;
+      return Boolean(state.permissions[key]);
     }
 
-    function isAdmin() {
-      return currentRole === "admin";
-    }
+    function applyRolePermissions() {
+      const badge = document.getElementById('roleBadge');
+      const label = document.getElementById('activeUserLabel');
+      const permBtn = document.getElementById('btnPermissions');
 
-    function showApp() {
-      document.getElementById("loginCard").classList.add("hidden");
-      document.getElementById("appSection").classList.remove("hidden");
-
-      const badge = document.getElementById("roleBadge");
-      const sub = document.getElementById("roleSubtitle");
-      const formCard = document.getElementById("formCard");
-      const adminTools = document.getElementById("adminTools");
-
-      if (isAdmin()) {
-        sub.textContent = "តួនាទី៖ Admin (សិទ្ធិពេញលេញ)";
-        badge.textContent = "ADMIN MODE — អាចបន្ថែម កែប្រែ និងលុប";
-        badge.classList.remove("viewer");
-        formCard.classList.remove("hidden");
-        adminTools.classList.remove("hidden");
+      if (currentRole === 'admin') {
+        badge.className = 'rounded-full bg-[#8b1e24] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white';
+        badge.textContent = 'ADMIN';
+        label.textContent = 'សិទ្ធិពេញលេញ (កែ / លុប / ប្តូរ Password / កំណត់សិទ្ធិ)';
+        permBtn.classList.remove('hidden');
       } else {
-        sub.textContent = "តួនាទី៖ User (មើលបានប៉ុណ្ណោះ)";
-        badge.textContent = "USER MODE — មើលបានប៉ុណ្ណោះ";
-        badge.classList.add("viewer");
-        formCard.classList.add("hidden");
-        adminTools.classList.add("hidden");
+        badge.className = 'rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-stone-950';
+        badge.textContent = 'USER';
+        label.textContent = 'សិទ្ធិកំណត់ដោយ Admin';
+        permBtn.classList.add('hidden');
       }
 
-      renderStats();
-      renderList();
+      document.querySelectorAll('[data-perm]').forEach(btn => {
+        const key = btn.dataset.perm;
+        btn.classList.toggle('hidden', !hasPerm(key));
+      });
     }
 
-    function saveCar() {
-      if (!isAdmin()) return;
+    function renderDashboard() {
+      const orders = state.orders;
+      const completed = orders.filter(o => o.status === 'រួចរាល់').length;
+      const revenue = orders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+      const partsQty = state.parts.reduce((sum, p) => sum + Number(p.qty || 0), 0);
 
-      const editId = document.getElementById("editId").value;
-      const plate = document.getElementById("plate").value.trim();
-      const owner = document.getElementById("owner").value.trim();
-      const model = document.getElementById("model").value.trim();
-      const issue = document.getElementById("issue").value.trim();
-      const status = document.getElementById("status").value;
-      const cost = parseFloat(document.getElementById("cost").value) || 0;
+      document.getElementById('kpiOrders').textContent = orders.length;
+      document.getElementById('kpiCompleted').textContent = completed;
+      document.getElementById('kpiRevenue').textContent = `$${revenue.toFixed(2)}`;
+      document.getElementById('kpiParts').textContent = partsQty;
 
-      if (!plate || !owner) {
-        alert("សូមបំពេញស្លាកលេខរថយន្ត និងឈ្មោះម្ចាស់។");
+      const filtered = orders.filter(o => {
+        const kw = filterKeyword.toLowerCase();
+        const matchKw = !kw || [o.plate, o.customer, o.model, o.service, o.mechanic].some(v => String(v).toLowerCase().includes(kw));
+        const matchSt = !filterStatus || o.status === filterStatus;
+        return matchKw && matchSt;
+      });
+
+      const filterBar = document.getElementById('activeFilterBar');
+      if (filterKeyword || filterStatus) {
+        filterBar.classList.remove('hidden');
+        filterBar.classList.add('flex');
+        document.getElementById('activeFilterText').textContent = `តម្រង: ${filterKeyword || '—'} | ${filterStatus || 'គ្រប់ស្ថានភាព'}`;
+      } else {
+        filterBar.classList.add('hidden');
+        filterBar.classList.remove('flex');
+      }
+
+      const canEdit = hasPerm('edit');
+      const canDelete = hasPerm('delete');
+      const showActionsCol = canEdit || canDelete;
+      document.getElementById('actionsHeader').classList.toggle('hidden', !showActionsCol);
+
+      const tbody = document.getElementById('ordersTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="${showActionsCol ? 8 : 7}" class="px-4 py-8 text-center text-stone-400">មិនមានទិន្នន័យរថយន្តទេ</td></tr>`;
         return;
       }
 
-      const cars = loadCars();
-      if (editId) {
-        const idx = cars.findIndex(c => c.id === editId);
-        if (idx !== -1) {
-          cars[idx] = { id: editId, plate, owner, model, issue, status, cost };
-        }
-      } else {
-        cars.unshift({
-          id: "car-" + Date.now(),
-          plate,
-          owner,
-          model,
-          issue,
-          status,
-          cost
-        });
-      }
+      tbody.innerHTML = filtered.map(o => {
+        const statusClass =
+          o.status === 'រួចរាល់' ? 'bg-emerald-100 text-emerald-800' :
+          o.status === 'រង់ចាំគ្រឿង' ? 'bg-amber-100 text-amber-800' :
+          'bg-rose-100 text-rose-800';
 
-      saveCars(cars);
-      resetForm();
-      renderStats();
-      renderList();
-    }
+        const actionButtons = showActionsCol ? `
+          <td class="px-4 py-3 text-center whitespace-nowrap">
+            ${canEdit ? `<button type="button" onclick="editOrder('${o.id}')" class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900 hover:bg-amber-200">កែ</button>` : ''}
+            ${canDelete ? `<button type="button" onclick="deleteOrder('${o.id}')" class="ml-1 rounded-lg bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-800 hover:bg-rose-200">លុប</button>` : ''}
+          </td>
+        ` : '';
 
-    function editCar(id) {
-      if (!isAdmin()) return;
-      const car = loadCars().find(c => c.id === id);
-      if (!car) return;
-
-      document.getElementById("editId").value = car.id;
-      document.getElementById("plate").value = car.plate;
-      document.getElementById("owner").value = car.owner;
-      document.getElementById("model").value = car.model || "";
-      document.getElementById("issue").value = car.issue || "";
-      document.getElementById("status").value = car.status || "pending";
-      document.getElementById("cost").value = car.cost ?? 0;
-      document.getElementById("formTitle").textContent = "កែសម្រួលរថយន្ត";
-      document.getElementById("submitBtn").textContent = "ធ្វើបច្ចុប្បន្នភាព";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function deleteCar(id) {
-      if (!isAdmin()) return;
-      if (!confirm("តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?")) return;
-
-      const cars = loadCars().filter(c => c.id !== id);
-      saveCars(cars);
-      renderStats();
-      renderList();
-    }
-
-    function resetForm() {
-      document.getElementById("editId").value = "";
-      document.getElementById("plate").value = "";
-      document.getElementById("owner").value = "";
-      document.getElementById("model").value = "";
-      document.getElementById("issue").value = "";
-      document.getElementById("status").value = "pending";
-      document.getElementById("cost").value = "0";
-      document.getElementById("formTitle").textContent = "ចុះឈ្មោះរថយន្តថ្មី";
-      document.getElementById("submitBtn").textContent = "រក្សាទុក";
-    }
-
-    function renderStats() {
-      const cars = loadCars();
-      const total = cars.length;
-      const repairing = cars.filter(c => c.status === "repairing").length;
-      const done = cars.filter(c => c.status === "done").length;
-      const cost = cars.reduce((sum, c) => sum + (parseFloat(c.cost) || 0), 0);
-
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statRepairing").textContent = repairing;
-      document.getElementById("statDone").textContent = done;
-      document.getElementById("statCost").textContent = "$" + cost.toFixed(2);
-    }
-
-    function statusLabel(st) {
-      if (st === "done") return { text: "រួចរាល់", cls: "st-done" };
-      if (st === "repairing") return { text: "កំពុងជួសជុល", cls: "st-repairing" };
-      return { text: "រង់ចាំ", cls: "st-pending" };
-    }
-
-    function escapeHTML(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderList() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const cars = loadCars().filter(c =>
-        (c.plate || "").toLowerCase().includes(q) ||
-        (c.owner || "").toLowerCase().includes(q) ||
-        (c.model || "").toLowerCase().includes(q)
-      );
-
-      const container = document.getElementById("carList");
-      if (!cars.length) {
-        container.innerHTML = '<p class="subtitle" style="margin-top:12px;">មិនមានទិន្នន័យរថយន្តទេ។</p>';
-        return;
-      }
-
-      container.innerHTML = cars.map(c => {
-        const st = statusLabel(c.status);
-        const actions = isAdmin()
-          ? `<div class="car-actions">
-               <button type="button" class="btn-ghost" onclick="editCar('${c.id}')">កែសម្រួល</button>
-               <button type="button" class="btn-danger" onclick="deleteCar('${c.id}')">លុប</button>
-             </div>`
-          : "";
         return `
-          <div class="car-item">
-            <div class="car-head">
-              <strong>${escapeHTML(c.plate)}</strong>
-              <span class="status ${st.cls}">${st.text}</span>
-            </div>
-            <div class="car-meta">
-              ម្ចាស់៖ ${escapeHTML(c.owner)}<br />
-              ម៉ូដែល៖ ${escapeHTML(c.model || "-")} | តម្លៃ៖ $${Number(c.cost || 0).toFixed(2)}<br />
-              បញ្ហា៖ ${escapeHTML(c.issue || "-")}
-            </div>
-            ${actions}
-          </div>
+          <tr class="hover:bg-amber-50/50">
+            <td class="px-4 py-3 font-bold text-stone-900 whitespace-nowrap">${escapeHtml(o.plate)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <button type="button" onclick="openCustomerModal('${escapeAttr(o.customer)}')" class="font-bold text-[#8b1e24] underline decoration-amber-400 underline-offset-4 hover:text-amber-700">
+                ${escapeHtml(o.customer)}
+              </button>
+            </td>
+            <td class="px-4 py-3 text-stone-700 whitespace-nowrap">${escapeHtml(o.model)}</td>
+            <td class="px-4 py-3 text-stone-700">${escapeHtml(o.service)}</td>
+            <td class="px-4 py-3 text-stone-700 whitespace-nowrap">${escapeHtml(o.mechanic)}</td>
+            <td class="px-4 py-3 whitespace-nowrap"><span class="rounded-full px-2.5 py-1 text-xs font-bold ${statusClass}">${escapeHtml(o.status)}</span></td>
+            <td class="px-4 py-3 text-right font-bold text-stone-900 whitespace-nowrap">$${Number(o.price).toFixed(2)}</td>
+            ${actionButtons}
+          </tr>
         `;
-      }).join("");
+      }).join('');
     }
 
-    function downloadFile(content, filename, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/'/g, "\\'");
     }
 
-    function exportJSON() {
-      const cars = loadCars();
-      const stamp = new Date().toISOString().slice(0, 10);
-      downloadFile(JSON.stringify(cars, null, 2), `garage-backup-${stamp}.json`, "application/json");
-    }
+    // Register / Edit Order
+    document.getElementById('btnRegister').addEventListener('click', () => {
+      document.getElementById('orderForm').reset();
+      document.getElementById('orderEditId').value = '';
+      document.getElementById('orderModalTitle').textContent = 'ចុះឈ្មោះរថយន្តចូលជួសជុល';
+      openModal('orderModal');
+    });
 
-    function exportCSV() {
-      const cars = loadCars();
-      if (!cars.length) {
-        alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ។");
-        return;
-      }
-      const headers = ["id", "plate", "owner", "model", "issue", "status", "cost"];
-      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const csv = [
-        headers.join(","),
-        ...cars.map(c => headers.map(h => esc(c[h])).join(","))
-      ].join("\n");
-      const stamp = new Date().toISOString().slice(0, 10);
-      downloadFile("\uFEFF" + csv, `garage-report-${stamp}.csv`, "text/csv;charset=utf-8;");
-    }
+    window.editOrder = function (id) {
+      if (!hasPerm('edit')) return showToast('អ្នកមិនមានសិទ្ធិកែទិន្នន័យទេ');
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('orderEditId').value = o.id;
+      document.getElementById('orderPlate').value = o.plate;
+      document.getElementById('orderCustomer').value = o.customer;
+      document.getElementById('orderModel').value = o.model;
+      document.getElementById('orderMechanic').value = o.mechanic;
+      document.getElementById('orderService').value = o.service;
+      document.getElementById('orderPrice').value = o.price;
+      document.getElementById('orderStatus').value = o.status;
+      document.getElementById('orderModalTitle').textContent = 'កែប្រែទិន្នន័យរថយន្ត';
+      openModal('orderModal');
+    };
 
-    function importJSON(event) {
-      if (!isAdmin()) return;
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+    window.deleteOrder = function (id) {
+      if (!hasPerm('delete')) return showToast('អ្នកមិនមានសិទ្ធិលុបទិន្នន័យទេ');
+      state.orders = state.orders.filter(x => x.id !== id);
+      saveState();
+      renderDashboard();
+      showToast('បានលុបទិន្នន័យរួចរាល់');
+    };
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error("Invalid format");
-          saveCars(parsed);
-          renderStats();
-          renderList();
-          alert("បាននាំចូលទិន្នន័យ Backup រួចរាល់។");
-        } catch {
-          alert("ឯកសារ JSON មិនត្រឹមត្រូវទេ។");
-        }
-        event.target.value = "";
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('orderEditId').value;
+      const customer = document.getElementById('orderCustomer').value.trim();
+      const payload = {
+        id: editId || `ORD-${Date.now().toString().slice(-4)}`,
+        plate: document.getElementById('orderPlate').value.trim(),
+        customer,
+        model: document.getElementById('orderModel').value.trim(),
+        mechanic: document.getElementById('orderMechanic').value.trim(),
+        service: document.getElementById('orderService').value.trim(),
+        price: Number(document.getElementById('orderPrice').value || 0),
+        status: document.getElementById('orderStatus').value
       };
-      reader.readAsText(file);
+
+      if (editId) {
+        state.orders = state.orders.map(x => x.id === editId ? payload : x);
+        showToast('បានកែប្រែទិន្នន័យរួចរាល់');
+      } else {
+        state.orders.unshift(payload);
+        if (!state.histories[customer]) state.histories[customer] = [];
+        if (!state.customerOrders[customer]) state.customerOrders[customer] = [];
+        showToast('បានចុះឈ្មោះរថយន្តថ្មី');
+      }
+
+      saveState();
+      renderDashboard();
+      closeModal('orderModal');
+    });
+
+    // Search Modal
+    document.getElementById('btnSearch').addEventListener('click', () => openModal('searchModal'));
+    document.getElementById('searchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterKeyword = document.getElementById('searchKeyword').value.trim();
+      filterStatus = document.getElementById('searchStatus').value;
+      renderDashboard();
+      closeModal('searchModal');
+    });
+    document.getElementById('resetSearchBtn').addEventListener('click', () => {
+      filterKeyword = '';
+      filterStatus = '';
+      document.getElementById('searchKeyword').value = '';
+      document.getElementById('searchStatus').value = '';
+      renderDashboard();
+      closeModal('searchModal');
+    });
+    document.getElementById('btnClearFilter').addEventListener('click', () => {
+      filterKeyword = '';
+      filterStatus = '';
+      renderDashboard();
+    });
+
+    // Products Import & Export
+    document.getElementById('btnImport').addEventListener('click', () => openModal('importModal'));
+    document.getElementById('importForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('csvFileInput').files[0];
+      if (file) {
+        const text = await file.text();
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        lines.forEach(line => {
+          const [name, price, qty] = line.split(',');
+          if (name && !isNaN(Number(price)) && !isNaN(Number(qty))) {
+            state.parts.push({ id: `P-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, name: name.trim(), price: Number(price), qty: Number(qty) });
+          }
+        });
+        showToast('បាន Import គ្រឿងបន្លាស់ពី CSV');
+      } else {
+        state.parts.push({
+          id: `P-${Date.now().toString().slice(-4)}`,
+          name: document.getElementById('partName').value.trim(),
+          price: Number(document.getElementById('partPrice').value || 0),
+          qty: Number(document.getElementById('partQty').value || 1)
+        });
+        showToast('បានបញ្ចូលគ្រឿងបន្លាស់ទៅក្នុងស្តុក');
+      }
+      saveState();
+      renderDashboard();
+      document.getElementById('importForm').reset();
+      closeModal('importModal');
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const rows = [['ID', 'Plate', 'Customer', 'Model', 'Service', 'Mechanic', 'Status', 'Price']];
+      state.orders.forEach(o => rows.push([o.id, o.plate, o.customer, o.model, o.service, o.mechanic, o.status, o.price]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cambo-effect-garage-orders.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('បាន Export ទិន្នន័យជា CSV');
+    });
+
+    // Change Password & Forget Password
+    document.getElementById('btnChangePassword').addEventListener('click', () => openModal('changePassModal'));
+    document.getElementById('changePassForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = document.getElementById('changePassRole').value;
+      const pass = document.getElementById('newPasswordInput').value;
+      state.credentials[role] = pass;
+      saveState();
+      closeModal('changePassModal');
+      document.getElementById('changePassForm').reset();
+      showToast(`បានប្តូរពាក្យសម្ងាត់ ${role.toUpperCase()} រួចរាល់`);
+    });
+
+    document.getElementById('btnForgetPassword').addEventListener('click', () => openModal('forgetPassModal'));
+    document.getElementById('forgetPassForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = document.getElementById('resetRole').value;
+      const pass = document.getElementById('resetNewPass').value;
+      state.credentials[role] = pass;
+      saveState();
+      closeModal('forgetPassModal');
+      document.getElementById('forgetPassForm').reset();
+      showToast(`បាន Reset ពាក្យសម្ងាត់ ${role.toUpperCase()} រួចរាល់`);
+    });
+
+    // Salary Calculator
+    document.getElementById('btnSalary').addEventListener('click', () => {
+      renderSalaryLogs();
+      openModal('salaryModal');
+    });
+
+    document.getElementById('salaryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mechanic = document.getElementById('salMechanic').value.trim();
+      const base = Number(document.getElementById('salBase').value || 0);
+      const rate = Number(document.getElementById('salRate').value || 0);
+      const revenue = Number(document.getElementById('salRevenue').value || 0);
+      const commission = revenue * (rate / 100);
+      const total = base + commission;
+
+      state.salaryLogs.unshift({ mechanic, base, commission, total });
+      saveState();
+      renderSalaryLogs();
+      showToast(`គណនាប្រាក់ខែ ${mechanic}: $${total.toFixed(2)}`);
+    });
+
+    function renderSalaryLogs() {
+      const tbody = document.getElementById('salaryLogsBody');
+      tbody.innerHTML = state.salaryLogs.map(r => `
+        <tr>
+          <td class="px-3 py-2 font-semibold">${escapeHtml(r.mechanic)}</td>
+          <td class="px-3 py-2 text-right">$${Number(r.base).toFixed(2)}</td>
+          <td class="px-3 py-2 text-right">$${Number(r.commission).toFixed(2)}</td>
+          <td class="px-3 py-2 text-right font-bold text-indigo-700">$${Number(r.total).toFixed(2)}</td>
+        </tr>
+      `).join('');
     }
 
-    // Restore session if present
-    const savedRole = sessionStorage.getItem(SESSION_KEY);
-    if (savedRole && USERS[savedRole]) {
-      currentRole = savedRole;
-      showApp();
-    } else {
-      selectRole("admin");
+    // Admin User Permissions Modal
+    const permLabels = [
+      ['register', 'ប៊ូតុង Register'],
+      ['search', 'ប៊ូតុង Search'],
+      ['import', 'ប៊ូតុង Products Import'],
+      ['export', 'ប៊ូតុង Products Export'],
+      ['changePassword', 'ប៊ូតុង Change Password'],
+      ['salary', 'ប៊ូតុង Salary Calculator'],
+      ['customer', 'ប៊ូតុង Customer'],
+      ['edit', 'សិទ្ធិកែទិន្នន័យ (Edit)'],
+      ['delete', 'សិទ្ធិលុបទិន្នន័យ (Delete)']
+    ];
+
+    document.getElementById('btnPermissions').addEventListener('click', () => {
+      const container = document.getElementById('permissionsList');
+      container.innerHTML = permLabels.map(([key, text]) => `
+        <label class="flex cursor-pointer items-center justify-between rounded-xl border border-stone-200 px-3.5 py-2.5 hover:bg-amber-50">
+          <span class="font-bold text-stone-800">${text}</span>
+          <input type="checkbox" data-perm-key="${key}" ${state.permissions[key] ? 'checked' : ''} class="h-4 w-4 accent-[#8b1e24]" />
+        </label>
+      `).join('');
+      openModal('permissionsModal');
+    });
+
+    document.getElementById('savePermissionsBtn').addEventListener('click', () => {
+      document.querySelectorAll('[data-perm-key]').forEach(chk => {
+        state.permissions[chk.dataset.permKey] = chk.checked;
+      });
+      saveState();
+      applyRolePermissions();
+      renderDashboard();
+      closeModal('permissionsModal');
+      showToast('បានរក្សាទុកសិទ្ធិ User រួចរាល់');
+    });
+
+    // Customer Selector Modal
+    document.getElementById('btnCustomer').addEventListener('click', () => openCustomerModal());
+
+    window.openCustomerModal = function (preselectName = '') {
+      const customers = Array.from(new Set([
+        ...state.orders.map(o => o.customer),
+        ...Object.keys(state.histories),
+        ...Object.keys(state.customerOrders)
+      ])).filter(Boolean);
+
+      const select = document.getElementById('customerSelect');
+      select.innerHTML = customers.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (preselectName && customers.includes(preselectName)) {
+        select.value = preselectName;
+      }
+
+      switchCustomerTab('history');
+      renderCustomerModalContent();
+      openModal('customerModal');
+    };
+
+    document.getElementById('customerSelect').addEventListener('change', renderCustomerModalContent);
+
+    document.querySelectorAll('[data-cust-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchCustomerTab(btn.dataset.custTab));
+    });
+
+    function switchCustomerTab(tab) {
+      document.getElementById('custTabHistory').classList.toggle('hidden', tab !== 'history');
+      document.getElementById('custTabOrders').classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('custTabParts').classList.toggle('hidden', tab !== 'parts');
+
+      document.querySelectorAll('.cust-tab').forEach(btn => {
+        const active = btn.dataset.custTab === tab;
+        btn.className = active
+          ? 'cust-tab rounded-xl bg-[#8b1e24] px-4 py-2 text-xs font-bold text-white'
+          : 'cust-tab rounded-xl bg-stone-200 px-4 py-2 text-xs font-bold text-stone-800';
+      });
     }
+
+    function renderCustomerModalContent() {
+      const customer = document.getElementById('customerSelect').value || '';
+      const orders = state.orders.filter(o => o.customer === customer);
+      const history = state.histories[customer] || [];
+      const custOrders = state.customerOrders[customer] || [];
+
+      const historyTotal = history.reduce((s, h) => s + Number(h.cost || 0), 0);
+      const partsTotal = custOrders.reduce((s, p) => s + Number(p.total || 0), 0);
+
+      document.getElementById('customerSummaryCard').innerHTML = `
+        <div><span class="text-xs text-stone-500">អតិថិជន:</span> <strong class="text-stone-900">${escapeHtml(customer)}</strong></div>
+        <div><span class="text-xs text-stone-500">រថយន្តចុះឈ្មោះ:</span> <strong class="text-[#8b1e24]">${orders.length} គ្រឿង</strong></div>
+        <div><span class="text-xs text-stone-500">ចំណាយសរុប:</span> <strong class="text-emerald-700">$${(historyTotal + partsTotal).toFixed(2)}</strong></div>
+      `;
+
+      // History table
+      const hBody = document.getElementById('custHistoryBody');
+      hBody.innerHTML = history.length ? history.map(h => `
+        <tr>
+          <td class="px-4 py-2.5 text-stone-600">${escapeHtml(h.date)}</td>
+          <td class="px-4 py-2.5 font-semibold text-stone-900">${escapeHtml(h.service)}</td>
+          <td class="px-4 py-2.5 text-right font-bold">$${Number(h.cost).toFixed(2)}</td>
+          <td class="px-4 py-2.5 text-center">
+            ${hasPerm('delete') ? `<button type="button" onclick="deleteCustHistory('${escapeAttr(customer)}','${h.id}')" class="rounded bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-800">លុប</button>` : '<span class="text-xs text-stone-400">—</span>'}
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="px-4 py-5 text-center text-stone-400">មិនទាន់មានប្រវត្តិជួសជុល</td></tr>`;
+
+      // Parts dropdown for ordering
+      const partSel = document.getElementById('custOrderPartSelect');
+      partSel.innerHTML = state.parts.map(p => `<option value="${p.id}">${escapeHtml(p.name)} ($${p.price} • ស្តុក ${p.qty})</option>`).join('');
+
+      // Customer product orders table
+      const oBody = document.getElementById('custOrdersBody');
+      oBody.innerHTML = custOrders.length ? custOrders.map(co => `
+        <tr>
+          <td class="px-4 py-2.5 font-semibold">${escapeHtml(co.partName)}</td>
+          <td class="px-4 py-2.5 text-right">${co.qty}</td>
+          <td class="px-4 py-2.5 text-right font-bold text-emerald-700">$${Number(co.total).toFixed(2)}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="3" class="px-4 py-5 text-center text-stone-400">មិនទាន់មានការកម្ម៉ង់គ្រឿងបន្លាស់</td></tr>`;
+
+      // Inventory table
+      const pBody = document.getElementById('partsInventoryBody');
+      pBody.innerHTML = state.parts.map(p => `
+        <tr>
+          <td class="px-4 py-2.5 font-semibold">${escapeHtml(p.name)}</td>
+          <td class="px-4 py-2.5 text-right">$${Number(p.price).toFixed(2)}</td>
+          <td class="px-4 py-2.5 text-right font-bold ${p.qty <= 5 ? 'text-rose-700' : 'text-stone-800'}">${p.qty}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('customerRepairForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const customer = document.getElementById('customerSelect').value;
+      const service = document.getElementById('custRepairService').value.trim();
+      const cost = Number(document.getElementById('custRepairCost').value || 0);
+      if (!customer) return;
+
+      state.histories[customer] = state.histories[customer] || [];
+      state.histories[customer].unshift({
+        id: `H-${Date.now().toString().slice(-4)}`,
+        date: new Date().toISOString().slice(0, 10),
+        service,
+        cost
+      });
+      saveState();
+      document.getElementById('customerRepairForm').reset();
+      renderCustomerModalContent();
+      showToast('បានបន្ថែមប្រវត្តិជួសជុល');
+    });
+
+    window.deleteCustHistory = function (customer, id) {
+      if (!hasPerm('delete')) return showToast('អ្នកមិនមានសិទ្ធិលុបទេ');
+      state.histories[customer] = (state.histories[customer] || []).filter(h => h.id !== id);
+      saveState();
+      renderCustomerModalContent();
+    };
+
+    document.getElementById('customerOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const customer = document.getElementById('customerSelect').value;
+      const partId = document.getElementById('custOrderPartSelect').value;
+      const qty = Number(document.getElementById('custOrderQty').value || 1);
+      const part = state.parts.find(p => p.id === partId);
+      if (!customer || !part) return;
+      if (part.qty < qty) return showToast('ស្តុកគ្រឿងបន្លាស់មិនគ្រប់គ្រាន់!');
+
+      part.qty -= qty;
+      const total = part.price * qty;
+      state.customerOrders[customer] = state.customerOrders[customer] || [];
+      state.customerOrders[customer].unshift({ partName: part.name, qty, total });
+      saveState();
+      renderDashboard();
+      renderCustomerModalContent();
+      showToast(`បានកម្ម៉ង់ ${part.name} ឱ្យ ${customer}`);
+    });
+
+    syncDemoCredLabels();
   </script>
 </body>
 </html>
