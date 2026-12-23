@@ -272,22 +272,6 @@
     .t-perm { background: linear-gradient(180deg, #4a3a14, #34280e); }
     .t-customer { background: linear-gradient(180deg, #143b4a, #0e2a35); }
 
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
-
-    .kpi-card {
-      background: linear-gradient(180deg, #151b26, #10141d);
-      border: 1px solid var(--gold-line);
-      border-radius: 18px;
-      padding: 18px 16px;
-    }
-
-    .kpi-label { font-size: 13px; color: #cbd3df; margin-bottom: 10px; }
-    .kpi-val { font-size: 32px; font-weight: 900; line-height: 1; }
-    .c-white { color: #ffffff; }
-    .c-green { color: var(--emerald); }
-    .c-cyan { color: #54c7ff; }
-    .c-violet { color: #b57bff; }
-
     .history-cta h4 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
     .history-cta p { margin: 0 0 16px; font-size: 13px; color: #c2cbd7; line-height: 1.55; }
 
@@ -486,7 +470,7 @@
       </div>
     </section>
 
-    <!-- STEP 2: DASHBOARD (NO BOTTOM CUSTOMER TABLE) -->
+    <!-- STEP 2: DASHBOARD -->
     <section id="dashView" class="hidden">
       <div class="frame-card">
         <div class="pill-tag" style="margin:0 auto 12px;display:flex;width:max-content">
@@ -541,25 +525,6 @@
           <button type="button" data-perm="salary" id="actSalary" class="action-tile t-salary">🧮 Salary Calculator</button>
           <button type="button" id="actPerm" class="action-tile t-perm">⚙️ កំណត់សិទ្ធិ User</button>
           <button type="button" data-perm="customer" id="actCustomer" class="action-tile t-customer">👥 Customer</button>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">រថយន្តកំពុងជួសជុល</div>
-          <div id="kpiOrders" class="kpi-val c-white">3</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">ចំណូលប៉ាន់ស្មាន</div>
-          <div id="kpiRevenue" class="kpi-val c-green">$590</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">គ្រឿងបន្លាស់ក្នុងស្តុក</div>
-          <div id="kpiParts" class="kpi-val c-cyan">63</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">កំណត់ត្រាប្រាក់ខែ</div>
-          <div id="kpiSalary" class="kpi-val c-violet">1</div>
         </div>
       </div>
 
@@ -728,13 +693,6 @@
       document.querySelectorAll('[data-perm]').forEach(btn => {
         btn.classList.toggle('hidden', !hasPerm(btn.dataset.perm));
       });
-
-      const revenue = db.orders.reduce((s, o) => s + Number(o.price || 0), 0);
-      const partsTotal = db.parts.reduce((s, p) => s + Number(p.qty || 0), 0);
-      document.getElementById('kpiOrders').textContent = db.orders.length;
-      document.getElementById('kpiRevenue').textContent = `$${revenue}`;
-      document.getElementById('kpiParts').textContent = partsTotal;
-      document.getElementById('kpiSalary').textContent = db.salaries.length;
     }
 
     document.getElementById('actRegister').onclick = () => {
@@ -764,7 +722,7 @@
         });
         db.histories[customer] = db.histories[customer] || [];
         db.custOrders[customer] = db.custOrders[customer] || [];
-        saveDb(); renderDash();
+        saveDb();
         document.getElementById('modalBackdrop').classList.add('hidden');
         toast('បានចុះឈ្មោះរថយន្តថ្មី');
       };
@@ -792,7 +750,7 @@
         document.querySelectorAll('[data-open-cust]').forEach(b => b.onclick = () => openCustomerView('history', b.dataset.openCust));
         document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
           db.orders = db.orders.filter(x => x.id !== b.dataset.del);
-          saveDb(); renderDash(); draw(); toast('បានលុប');
+          saveDb(); draw(); toast('បានលុប');
         });
         document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
           const item = db.orders.find(x => x.id === b.dataset.edit);
@@ -800,7 +758,7 @@
           const nextPrice = prompt('តម្លៃថ្មី ($):', item.price);
           if (nextPrice !== null && !Number.isNaN(Number(nextPrice))) {
             item.price = Number(nextPrice);
-            saveDb(); renderDash(); draw(); toast('បានកែតម្លៃ');
+            saveDb(); draw(); toast('បានកែតម្លៃ');
           }
         });
       };
@@ -821,7 +779,7 @@
         e.preventDefault();
         const fd = new FormData(e.target);
         db.parts.push({ name: fd.get('name').trim(), price: Number(fd.get('price')), qty: Number(fd.get('qty')) });
-        saveDb(); renderDash();
+        saveDb();
         document.getElementById('modalBackdrop').classList.add('hidden');
         toast('បានបញ្ចូលគ្រឿងបន្លាស់');
       };
@@ -874,7 +832,7 @@
         const fd = new FormData(e.target);
         const total = Number(fd.get('b') || 0) + Number(fd.get('c') || 0);
         db.salaries.unshift({ mechanic: fd.get('m'), total });
-        saveDb(); renderDash();
+        saveDb();
         document.getElementById('modalBackdrop').classList.add('hidden');
         toast(`ប្រាក់ខែសរុប: $${total}`);
       };
@@ -962,7 +920,7 @@
             if (!part || part.qty < qty) return toast('ស្តុកមិនគ្រប់គ្រាន់');
             part.qty -= qty;
             db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty });
-            saveDb(); renderDash(); renderCust(); toast('បានកម្ម៉ង់គ្រឿងបន្លាស់');
+            saveDb(); renderCust(); toast('បានកម្ម៉ង់គ្រឿងបន្លាស់');
           };
           return;
         }
