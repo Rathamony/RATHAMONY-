@@ -336,6 +336,19 @@
       line-height: 1.7;
     }
 
+    .search-bar-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .search-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
     .inv-toolbar {
       display: flex;
       gap: 8px;
@@ -1110,7 +1123,7 @@
         const q = (document.getElementById('invCustSearch').value || '').toLowerCase();
         const matches = db.orders.filter(o => `${o.customer} ${o.phone || ''} ${o.plate} ${o.vin || ''}`.toLowerCase().includes(q));
         const sel = document.getElementById('invCustPick');
-        sel.innerHTML = matches.map((o, i) => `<option value="${esc(o.id)}">${esc(o.plate)} — ${esc(o.customer)} (${esc(o.phone || '—')})</option>`).join('') || `<option value="">—</option>`;
+        sel.innerHTML = matches.map((o) => `<option value="${esc(o.id)}">${esc(o.plate)} — ${esc(o.customer)} (${esc(o.phone || '—')})</option>`).join('') || `<option value="">—</option>`;
       };
 
       const renderItemsEditor = () => {
@@ -1593,10 +1606,21 @@
     };
 
     function openCustomerView(initialTab = 'history', preselect = '') {
-      const names = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
+      const allNames = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
       let activeTab = initialTab;
+      let searchQuery = '';
+
       openModal(lang === 'en' ? 'Customer • Info & History' : 'Customer • ព័ត៌មានអតិថិជន & ប្រវត្តិជួសជុល', `
-        <div class="field"><label>${lang === 'en' ? 'Select Customer / User' : 'ជ្រើសរើសអតិថិជន / User'}</label><select id="custSel">${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>
+        <div class="field">
+          <label>${lang === 'en' ? 'Search Customer / Phone / Plate / VIN' : 'ស្វែងរកអតិថិជន / ទូរស័ព្ទ / ស្លាកលេខ / VIN'}</label>
+          <div class="search-bar-row">
+            <input id="custSearchInp" placeholder="${lang === 'en' ? 'Type name, phone, plate or VIN...' : 'វាយឈ្មោះ លេខទូរស័ព្ទ ស្លាកលេខ ឬ VIN...'}" />
+            <button type="button" class="btn-gold" id="custSearchBtn" style="width:auto;padding:12px 14px;font-size:13px;white-space:nowrap">🔍 ${lang === 'en' ? 'Search' : 'ស្វែងរក'}</button>
+            <button type="button" class="btn-ghost" id="custSearchClearBtn" style="padding:12px 12px;white-space:nowrap">✕</button>
+          </div>
+          <div id="custSearchMeta" class="search-meta"></div>
+        </div>
+        <div class="field"><label>${lang === 'en' ? 'Select Customer / User' : 'ជ្រើសរើសអតិថិជន / User'}</label><select id="custSel"></select></div>
         <div class="tab-row">
           <button type="button" class="tab-btn ${activeTab==='history'?'active':''}" data-t="history">${lang === 'en' ? 'History' : 'ប្រវត្តិជួសជុល'}</button>
           <button type="button" class="tab-btn ${activeTab==='orders'?'active':''}" data-t="orders">Product Orders</button>
@@ -1605,11 +1629,28 @@
         </div>
         <div id="custContent"></div>
       `);
+
+      const searchInp = document.getElementById('custSearchInp');
+      const searchMeta = document.getElementById('custSearchMeta');
       const sel = document.getElementById('custSel');
-      if (preselect && names.includes(preselect)) sel.value = preselect;
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => { activeTab = btn.dataset.t; document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn)); renderCust(); });
+
+      const getFilteredNames = () => {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return allNames;
+        return allNames.filter(name => {
+          const cars = db.orders.filter(o => o.customer === name);
+          const carText = cars.map(c => `${c.plate || ''} ${c.vin || ''} ${c.phone || ''} ${c.model || ''}`).join(' ');
+          return `${name} ${carText}`.toLowerCase().includes(q);
+        });
+      };
+
       const renderCust = () => {
-        const c = sel.value; db.histories[c] = db.histories[c] || []; db.custOrders[c] = db.custOrders[c] || [];
+        const c = sel.value;
+        if (!c) {
+          document.getElementById('custContent').innerHTML = `<div class="info-strip">${lang === 'en' ? 'No matching customer found.' : 'រកមិនឃើញអតិថិជនដែលត្រូវគ្នា។'}</div>`;
+          return;
+        }
+        db.histories[c] = db.histories[c] || []; db.custOrders[c] = db.custOrders[c] || [];
         const box = document.getElementById('custContent'); const cars = db.orders.filter(o => o.customer === c);
         const latestPhone = (cars.find(r => r.phone) || {}).phone || '—';
         if (activeTab === 'parts') { box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Stock' : 'ស្តុក'}</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table></div>`; return; }
@@ -1636,7 +1677,44 @@
         document.getElementById('addHist').onsubmit = (e) => { e.preventDefault(); db.histories[c].unshift({ date: new Date().toISOString().slice(0, 10), service: document.getElementById('hSrv').value.trim(), cost: Number(document.getElementById('hCost').value || 0) }); saveDb(); renderCust(); toast(lang === 'en' ? 'History added' : 'បានបន្ថែមប្រវត្តិ'); };
         document.querySelectorAll('[data-hi]').forEach(b => b.onclick = () => { db.histories[c].splice(Number(b.dataset.hi), 1); saveDb(); renderCust(); toast(lang === 'en' ? 'History deleted' : 'បានលុបប្រវត្តិ'); });
       };
-      sel.onchange = renderCust; renderCust();
+
+      const applyCustomerFilter = (preferredName = '') => {
+        const filtered = getFilteredNames();
+        const prev = preferredName || sel.value;
+        sel.innerHTML = filtered.map(n => {
+          const car = db.orders.find(o => o.customer === n);
+          const extra = car ? ` (${car.plate}${car.phone ? ' • ' + car.phone : ''})` : '';
+          return `<option value="${esc(n)}">${esc(n)}${esc(extra)}</option>`;
+        }).join('') || `<option value="">${lang === 'en' ? 'No match' : 'មិនមានលទ្ធផល'}</option>`;
+
+        if (prev && filtered.includes(prev)) sel.value = prev;
+        searchMeta.textContent = lang === 'en'
+          ? `Found ${filtered.length} customer(s)`
+          : `រកឃើញ ${filtered.length} អតិថិជន`;
+        renderCust();
+      };
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => { activeTab = btn.dataset.t; document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn)); renderCust(); });
+
+      const runSearch = () => {
+        searchQuery = searchInp.value;
+        applyCustomerFilter('');
+      };
+
+      searchInp.oninput = runSearch;
+      document.getElementById('custSearchBtn').onclick = () => {
+        runSearch();
+        const count = getFilteredNames().length;
+        toast(lang === 'en' ? `Found ${count} customer(s)` : `រកឃើញ ${count} អតិថិជន`);
+      };
+      document.getElementById('custSearchClearBtn').onclick = () => {
+        searchInp.value = '';
+        searchQuery = '';
+        applyCustomerFilter(preselect);
+      };
+      sel.onchange = renderCust;
+
+      applyCustomerFilter(preselect);
     }
 
     document.getElementById('actCustomer').onclick = () => openCustomerView('history');
