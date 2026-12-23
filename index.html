@@ -130,13 +130,13 @@
     }
     .login-sub { margin: 4px 0 22px; text-align: center; font-size: 13px; color: var(--muted); }
 
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #e8edf5; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; color: #e8edf5; }
     .input-wrap { position: relative; }
 
     input, select {
       width: 100%;
-      padding: 14px 15px;
+      padding: 13px 14px;
       border-radius: 13px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--input-dark);
@@ -148,6 +148,8 @@
 
     input::placeholder { color: #8c96a6; }
     input:focus, select:focus { border-color: var(--gold); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .eye-btn {
       position: absolute;
@@ -166,8 +168,8 @@
     .btn-gold {
       border: 0;
       border-radius: 14px;
-      padding: 14px;
-      font-size: 16px;
+      padding: 13px 16px;
+      font-size: 15px;
       font-weight: 800;
       color: #161206;
       background: linear-gradient(180deg, #ffe066 0%, #e5a110 100%);
@@ -176,6 +178,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      width: 100%;
     }
 
     .btn-dark-role {
@@ -280,6 +283,47 @@
     .t-perm { background: linear-gradient(180deg, #4d3c15, #33270d); }
     .t-customer { background: linear-gradient(180deg, #153f4f, #0d2934); }
 
+    .calc-menu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+    .calc-choice {
+      text-align: left;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      background: linear-gradient(180deg, #192336, #111827);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .calc-choice:hover { border-color: var(--gold-bright); }
+    .calc-choice strong { display: block; font-size: 16px; color: var(--gold-bright); margin-bottom: 4px; }
+    .calc-choice span { display: block; font-size: 13px; color: #c7d0de; }
+    .calc-arrow { font-size: 20px; color: var(--gold); font-weight: 800; }
+
+    .summary-box {
+      background: #172133;
+      border: 1px solid rgba(245, 185, 33, 0.32);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .invoice-preview {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 14px;
+      border: 2px solid #d4a017;
+    }
+    .invoice-preview h4 { margin: 0 0 4px; font-family: 'Moul', serif; font-size: 20px; color: #8a5d00; }
+    .invoice-preview table { min-width: 0; margin-top: 12px; }
+    .invoice-preview th, .invoice-preview td { color: #111827; border-bottom: 1px solid #d1d5db; }
+
     .history-cta h4 { margin: 0 0 6px; font-family: 'Battambang', 'Kantumruy Pro', serif; font-size: 20px; font-weight: 900; color: var(--gold-bright); }
     .history-cta p { margin: 0 0 16px; font-size: 13px; color: #c7d0de; line-height: 1.6; }
 
@@ -322,7 +366,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 660px;
+      max-width: 680px;
       max-height: 88vh;
       overflow-y: auto;
       background: #121826;
@@ -335,6 +379,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(245, 185, 33, 0.2);
@@ -347,8 +392,9 @@
       background: #222b3d;
       color: var(--text);
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       cursor: pointer;
+      font-weight: 700;
     }
 
     .table-wrap { overflow-x: auto; }
@@ -421,6 +467,22 @@
       font-weight: 700;
       z-index: 90;
     }
+
+    .print-only-area { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #111827 !important; padding: 0 !important; }
+      .app-wrap, .modal, #toast { display: none !important; }
+      .print-only-area {
+        display: block !important;
+        padding: 24px;
+        font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+        color: #111827;
+      }
+      .print-only-area h2 { font-family: 'Moul', serif; color: #8a5d00; margin: 0 0 4px; }
+      .print-only-area table { min-width: 0; width: 100%; border-collapse: collapse; margin-top: 14px; }
+      .print-only-area th, .print-only-area td { border: 1px solid #d1d5db; padding: 8px; color: #111827; }
+    }
   </style>
 </head>
 <body>
@@ -491,7 +553,7 @@
               <span id="rolePill" class="badge-admin">ADMIN</span>
             </div>
             <p id="roleDesc" class="role-desc">
-              អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Salary, Edit, Delete, កំណត់សិទ្ធិ)
+              អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Calculator, Edit, Delete, កំណត់សិទ្ធិ)
             </p>
             <div class="top-actions">
               <button type="button" id="btnSwitchRole" class="btn-ghost">↻ ប្តូរ Role</button>
@@ -512,7 +574,7 @@
           <button type="button" data-perm="import" id="actImport" class="action-tile t-import">📥 Products Import</button>
           <button type="button" data-perm="export" id="actExport" class="action-tile t-export">📤 Products Export</button>
           <button type="button" data-perm="changePass" id="actChangePass" class="action-tile t-pass">🔑 Change Password</button>
-          <button type="button" data-perm="salary" id="actSalary" class="action-tile t-salary">🧮 Salary Calculator</button>
+          <button type="button" data-perm="salary" id="actCalculator" class="action-tile t-salary">🧮 Calculator</button>
           <button type="button" id="actPerm" class="action-tile t-perm">⚙️ កំណត់សិទ្ធិ User</button>
           <button type="button" data-perm="customer" id="actCustomer" class="action-tile t-customer">👥 Customer</button>
         </div>
@@ -537,6 +599,7 @@
     </div>
   </div>
 
+  <div id="printArea" class="print-only-area"></div>
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -563,7 +626,8 @@
         'លី ស្រីនាង': []
       },
       custOrders: { 'សុខ ចាន់ថា': [], 'ជា ដារ៉ា': [], 'លី ស្រីនាង': [] },
-      salaries: [{ mechanic: 'ជាង វណ្ណា', total: 480 }]
+      salaries: [{ mechanic: 'ជាង វណ្ណា', base: 300, commission: 180, ot: 0, deduction: 0, total: 480 }],
+      orderCalcLogs: []
     };
 
     function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DB)); }
@@ -676,11 +740,230 @@
       document.getElementById('roleHeading').textContent = isAdmin ? 'ផ្ទាំងគ្រប់គ្រង Admin' : 'ផ្ទាំងគ្រប់គ្រង User';
       document.getElementById('rolePill').textContent = isAdmin ? 'ADMIN' : 'USER';
       document.getElementById('roleDesc').textContent = isAdmin
-        ? 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Salary, Edit, Delete, កំណត់សិទ្ធិ)'
+        ? 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Calculator, Edit, Delete, កំណត់សិទ្ធិ)'
         : 'អ្នកប្រើប្រាស់៖ user • សិទ្ធិ៖ កំណត់ដោយ Admin';
       document.getElementById('roleHint').textContent = isAdmin ? 'Admin មានសិទ្ធិគ្រប់មុខងារ' : 'សិទ្ធិតាមការកំណត់';
       document.getElementById('actPerm').classList.toggle('hidden', !isAdmin);
       document.querySelectorAll('[data-perm]').forEach(btn => btn.classList.toggle('hidden', !hasPerm(btn.dataset.perm)));
+    }
+
+    /* CALCULATOR HUB (Salary, Print Invoice, Product Order) */
+    document.getElementById('actCalculator').onclick = () => openCalculatorHub();
+
+    function openCalculatorHub() {
+      openModal('🧮 Calculator • មជ្ឈមណ្ឌលគណនា & វិក្កយបត្រ', `
+        <div class="info-strip">ជ្រើសរើសមុខងារគណនា ឬបោះពុម្ពវិក្កយបត្រសម្រាប់ការ៉ាស់ <strong>ខេមបូ អេហ្វិច</strong></div>
+        <div class="calc-menu-grid">
+          <button type="button" class="calc-choice" id="calcStaffSalaryBtn">
+            <div>
+              <strong>💵 គណនាប្រាក់ខែបុគ្គលិក</strong>
+              <span>គណនាប្រាក់ខែគោល + កម្រៃជើងសារ + OT − កាត់កង និងរក្សាទុក</span>
+            </div>
+            <span class="calc-arrow">→</span>
+          </button>
+          <button type="button" class="calc-choice" id="calcPrintInvoiceBtn">
+            <div>
+              <strong>🖨️ Print Invoice</strong>
+              <span>ជ្រើសរើសវិក្កយបត្ររថយន្ត/អតិថិជន រួចបោះពុម្ព (Print)</span>
+            </div>
+            <span class="calc-arrow">→</span>
+          </button>
+          <button type="button" class="calc-choice" id="calcProductOrderBtn">
+            <div>
+              <strong>📦 គណនា Product Order</strong>
+              <span>គណនាតម្លៃបញ្ជាទិញគ្រឿងបន្លាស់ បញ្ចុះតម្លៃ ពន្ធ និងកាត់ស្តុក</span>
+            </div>
+            <span class="calc-arrow">→</span>
+          </button>
+        </div>
+      `);
+
+      document.getElementById('calcStaffSalaryBtn').onclick = openStaffSalaryCalc;
+      document.getElementById('calcPrintInvoiceBtn').onclick = openPrintInvoiceCalc;
+      document.getElementById('calcProductOrderBtn').onclick = openProductOrderCalc;
+    }
+
+    function openStaffSalaryCalc() {
+      openModal('💵 គណនាប្រាក់ខែបុគ្គលិក', `
+        <button type="button" class="btn-ghost" id="backCalcHub1" style="margin-bottom:12px">← ត្រឡប់ទៅ Calculator</button>
+        <form id="salCalcForm">
+          <div class="field"><label>ឈ្មោះបុគ្គលិក / ជាង</label><input name="m" required value="ជាង វណ្ណា" /></div>
+          <div class="two-col">
+            <div class="field"><label>ប្រាក់ខែគោល ($)</label><input id="salBase" name="b" type="number" min="0" step="0.01" value="300" /></div>
+            <div class="field"><label>កម្រៃជើងសារ ($)</label><input id="salComm" name="c" type="number" min="0" step="0.01" value="180" /></div>
+          </div>
+          <div class="two-col">
+            <div class="field"><label>ប្រាក់បន្ថែម OT ($)</label><input id="salOt" name="ot" type="number" min="0" step="0.01" value="0" /></div>
+            <div class="field"><label>កាត់កង ($)</label><input id="salDed" name="ded" type="number" min="0" step="0.01" value="0" /></div>
+          </div>
+          <div id="salPreview" class="summary-box">ប្រាក់ខែសរុបប៉ាន់ស្មាន៖ <strong>$480.00</strong></div>
+          <button class="btn-gold" type="submit">គណនា &amp; រក្សាទុក</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ជាង</th><th>គោល</th><th>ជើងសារ</th><th>OT</th><th>កាត់</th><th>សរុប</th></tr></thead>
+            <tbody>${db.salaries.map(s => `<tr><td>${esc(s.mechanic)}</td><td>$${Number(s.base||0).toFixed(2)}</td><td>$${Number(s.commission||0).toFixed(2)}</td><td>$${Number(s.ot||0).toFixed(2)}</td><td>$${Number(s.deduction||0).toFixed(2)}</td><td><strong>$${Number(s.total||0).toFixed(2)}</strong></td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+      `);
+
+      const calcLive = () => {
+        const b = Number(document.getElementById('salBase').value || 0);
+        const c = Number(document.getElementById('salComm').value || 0);
+        const ot = Number(document.getElementById('salOt').value || 0);
+        const ded = Number(document.getElementById('salDed').value || 0);
+        const total = Math.max(0, b + c + ot - ded);
+        document.getElementById('salPreview').innerHTML = `ប្រាក់ខែសរុបប៉ាន់ស្មាន៖ <strong>$${total.toFixed(2)}</strong>`;
+        return { b, c, ot, ded, total };
+      };
+      ['salBase', 'salComm', 'salOt', 'salDed'].forEach(id => document.getElementById(id).oninput = calcLive);
+
+      document.getElementById('backCalcHub1').onclick = openCalculatorHub;
+      document.getElementById('salCalcForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const v = calcLive();
+        db.salaries.unshift({ mechanic: fd.get('m').trim(), base: v.b, commission: v.c, ot: v.ot, deduction: v.ded, total: v.total });
+        saveDb();
+        toast(`រក្សាទុកប្រាក់ខែសរុប: $${v.total.toFixed(2)}`);
+        openStaffSalaryCalc();
+      };
+    }
+
+    function openPrintInvoiceCalc() {
+      const orders = db.orders;
+      openModal('🖨️ Print Invoice', `
+        <button type="button" class="btn-ghost" id="backCalcHub2" style="margin-bottom:12px">← ត្រឡប់ទៅ Calculator</button>
+        <div class="field">
+          <label>ជ្រើសរើសកំណត់ត្រារថយន្ត / អតិថិជន</label>
+          <select id="invOrderSel">
+            ${orders.map((o, i) => `<option value="${i}">${esc(o.plate)} — ${esc(o.customer)} ($${esc(o.price)})</option>`).join('')}
+          </select>
+        </div>
+        <div class="two-col">
+          <div class="field"><label>បញ្ចុះតម្លៃ ($)</label><input id="invDisc" type="number" min="0" step="0.01" value="0" /></div>
+          <div class="field"><label>ពន្ធ (%)</label><input id="invTax" type="number" min="0" step="0.1" value="0" /></div>
+        </div>
+        <div id="invPreviewWrap"></div>
+        <button type="button" class="btn-gold" id="btnTriggerPrint" style="margin-top:12px">🖨️ បោះពុម្ពវិក្កយបត្រ (Print)</button>
+      `);
+
+      const buildInvoiceHtml = () => {
+        const o = orders[Number(document.getElementById('invOrderSel').value || 0)] || orders[0];
+        const disc = Number(document.getElementById('invDisc').value || 0);
+        const taxPct = Number(document.getElementById('invTax').value || 0);
+        const base = Number(o?.price || 0);
+        const afterDisc = Math.max(0, base - disc);
+        const taxAmt = afterDisc * (taxPct / 100);
+        const grandTotal = afterDisc + taxAmt;
+        const dateStr = new Date().toISOString().slice(0, 10);
+
+        return `
+          <div class="invoice-preview">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+              <div>
+                <h4>ខេមបូ អេហ្វិច (CAMBO EFFECT)</h4>
+                <div style="font-size:12px;color:#4b5563">វិក្កយបត្រជួសជុលរថយន្ត • កាលបរិច្ឆេទ៖ ${dateStr}</div>
+              </div>
+              <div style="font-size:13px;font-weight:700">លេខ៖ INV-${esc(o?.id || '001')}</div>
+            </div>
+            <table>
+              <thead><tr><th>អតិថិជន</th><th>ទូរស័ព្ទ</th><th>ស្លាកលេខ</th><th>លេខតួ (VIN)</th><th>សេវាកម្ម</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>${esc(o?.customer || '—')}</td>
+                  <td>${esc(o?.phone || '—')}</td>
+                  <td>${esc(o?.plate || '—')}</td>
+                  <td>${esc(o?.vin || '—')}</td>
+                  <td>${esc(o?.service || '—')}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="margin-top:12px;text-align:right;font-size:14px;line-height:1.7">
+              <div>តម្លៃសេវាកម្ម៖ <strong>$${base.toFixed(2)}</strong></div>
+              <div>បញ្ចុះតម្លៃ៖ <strong>-$${disc.toFixed(2)}</strong></div>
+              <div>ពន្ធ (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong></div>
+              <div style="font-size:17px;color:#8a5d00;margin-top:4px">សរុបត្រូវបង់៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderInv = () => { document.getElementById('invPreviewWrap').innerHTML = buildInvoiceHtml(); };
+      ['invOrderSel', 'invDisc', 'invTax'].forEach(id => document.getElementById(id).oninput = renderInv);
+      renderInv();
+
+      document.getElementById('backCalcHub2').onclick = openCalculatorHub;
+      document.getElementById('btnTriggerPrint').onclick = () => {
+        document.getElementById('printArea').innerHTML = buildInvoiceHtml();
+        window.print();
+      };
+    }
+
+    function openProductOrderCalc() {
+      const names = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
+      openModal('📦 គណនា Product Order', `
+        <button type="button" class="btn-ghost" id="backCalcHub3" style="margin-bottom:12px">← ត្រឡប់ទៅ Calculator</button>
+        <form id="poCalcForm">
+          <div class="field">
+            <label>អតិថិជន</label>
+            <select id="poCust">${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label>គ្រឿងបន្លាស់</label>
+              <select id="poPart">${db.parts.map((p, i) => `<option value="${i}">${esc(p.name)} ($${p.price} • ស្តុក ${p.qty})</option>`).join('')}</select>
+            </div>
+            <div class="field"><label>ចំនួន</label><input id="poQty" type="number" min="1" value="1" /></div>
+          </div>
+          <div class="two-col">
+            <div class="field"><label>បញ្ចុះតម្លៃ ($)</label><input id="poDisc" type="number" min="0" step="0.01" value="0" /></div>
+            <div class="field"><label>ពន្ធ (%)</label><input id="poTax" type="number" min="0" step="0.1" value="0" /></div>
+          </div>
+          <div id="poSummary" class="summary-box"></div>
+          <button class="btn-gold" type="submit">គណនា &amp; កត់ចូល Order</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>កាលបរិច្ឆេទ</th><th>អតិថិជន</th><th>គ្រឿងបន្លាស់</th><th>ចំនួន</th><th>សរុប</th></tr></thead>
+            <tbody>${db.orderCalcLogs.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.customer)}</td><td>${esc(x.partName)}</td><td>${esc(x.qty)}</td><td><strong>$${Number(x.total).toFixed(2)}</strong></td></tr>`).join('') || '<tr><td colspan="5">មិនទាន់មានកំណត់ត្រា</td></tr>'}</tbody>
+          </table>
+        </div>
+      `);
+
+      const calcPo = () => {
+        const part = db.parts[Number(document.getElementById('poPart').value || 0)];
+        const qty = Math.max(1, Number(document.getElementById('poQty').value || 1));
+        const disc = Math.max(0, Number(document.getElementById('poDisc').value || 0));
+        const taxPct = Math.max(0, Number(document.getElementById('poTax').value || 0));
+        const sub = (part?.price || 0) * qty;
+        const afterDisc = Math.max(0, sub - disc);
+        const taxAmt = afterDisc * (taxPct / 100);
+        const total = afterDisc + taxAmt;
+        document.getElementById('poSummary').innerHTML = `
+          តម្លៃមុនបញ្ចុះ៖ <strong>$${sub.toFixed(2)}</strong> • ពន្ធ (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong><br/>
+          សរុប Product Order៖ <strong style="color:var(--gold-bright)">$${total.toFixed(2)}</strong>
+        `;
+        return { part, qty, total };
+      };
+
+      ['poPart', 'poQty', 'poDisc', 'poTax'].forEach(id => document.getElementById(id).oninput = calcPo);
+      calcPo();
+
+      document.getElementById('backCalcHub3').onclick = openCalculatorHub;
+      document.getElementById('poCalcForm').onsubmit = (e) => {
+        e.preventDefault();
+        const cust = document.getElementById('poCust').value;
+        const { part, qty, total } = calcPo();
+        if (!part || part.qty < qty) return toast('ស្តុកគ្រឿងបន្លាស់មិនគ្រប់គ្រាន់');
+        part.qty -= qty;
+        db.custOrders[cust] = db.custOrders[cust] || [];
+        db.custOrders[cust].unshift({ name: part.name, qty, total: Number(total.toFixed(2)) });
+        db.orderCalcLogs.unshift({ date: new Date().toISOString().slice(0, 10), customer: cust, partName: part.name, qty, total: Number(total.toFixed(2)) });
+        saveDb();
+        toast(`បានកត់ Product Order សរុប $${total.toFixed(2)}`);
+        openProductOrderCalc();
+      };
     }
 
     document.getElementById('actRegister').onclick = () => {
@@ -874,21 +1157,8 @@
       };
     }
 
-    document.getElementById('actSalary').onclick = () => {
-      openModal('Salary Calculator', `
-        <form id="salForm">
-          <div class="field"><label>ជាង</label><input name="m" required value="ជាង វណ្ណា" /></div>
-          <div class="field"><label>ប្រាក់ខែគោល ($)</label><input name="b" type="number" value="300" /></div>
-          <div class="field"><label>កម្រៃជើងសារ ($)</label><input name="c" type="number" value="180" /></div>
-          <button class="btn-gold" type="submit">គណនា &amp; រក្សាទុក</button>
-        </form>
-        <div class="table-wrap"><table><thead><tr><th>ជាង</th><th>សរុប</th></tr></thead><tbody>${db.salaries.map(s => `<tr><td>${esc(s.mechanic)}</td><td>$${esc(s.total)}</td></tr>`).join('')}</tbody></table></div>
-      `);
-      document.getElementById('salForm').onsubmit = (e) => { e.preventDefault(); const fd = new FormData(e.target); const total = Number(fd.get('b') || 0) + Number(fd.get('c') || 0); db.salaries.unshift({ mechanic: fd.get('m'), total }); saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast(`ប្រាក់ខែសរុប: $${total}`); };
-    };
-
     document.getElementById('actPerm').onclick = () => {
-      const keys = [['register','Register'],['search','Search'],['import','Products Import'],['export','Products Export'],['changePass','Change Password'],['salary','Salary Calculator'],['customer','Customer'],['edit','Edit'],['delete','Delete']];
+      const keys = [['register','Register'],['search','Search'],['import','Products Import'],['export','Products Export'],['changePass','Change Password'],['salary','Calculator'],['customer','Customer'],['edit','Edit'],['delete','Delete']];
       openModal('កំណត់សិទ្ធិ User', `${keys.map(([k, lbl]) => `<div class="perm-item"><span>${lbl}</span><input type="checkbox" data-k="${k}" ${db.perms[k] ? 'checked' : ''} style="width:auto" /></div>`).join('')}<button id="savePermBtn" class="btn-gold" style="margin-top:10px">រក្សាទុកសិទ្ធិ</button>`);
       document.getElementById('savePermBtn').onclick = () => { document.querySelectorAll('[data-k]').forEach(chk => { db.perms[chk.dataset.k] = chk.checked; }); saveDb(); renderDash(); document.getElementById('modalBackdrop').classList.add('hidden'); toast('បានរក្សាទុកសិទ្ធិ User'); };
     };
