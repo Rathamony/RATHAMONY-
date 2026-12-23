@@ -67,26 +67,8 @@
       color: var(--gold-bright);
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-
-    .diamond-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 6px;
-    }
-
-    .diamond {
-      width: 9px;
-      height: 9px;
-      background: var(--gold);
-      transform: rotate(45deg);
-      display: inline-block;
-    }
-
-    .star-mark { color: var(--gold-bright); font-size: 18px; line-height: 1; }
 
     .brand-title {
       margin: 0;
@@ -101,7 +83,7 @@
     }
 
     .brand-sub {
-      margin: 2px 0 12px;
+      margin: 4px 0 14px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       font-weight: 800;
@@ -112,7 +94,7 @@
     .gold-rule {
       width: 210px;
       height: 1.5px;
-      margin: 0 auto 10px;
+      margin: 0 auto 6px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
@@ -446,10 +428,6 @@
         <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
         <p class="brand-sub">CAMBO EFFECT</p>
         <div class="gold-rule"></div>
-        <div class="diamond-row">
-          <span class="diamond"></span>
-          <span class="diamond"></span>
-        </div>
       </div>
 
       <div class="login-panel">
@@ -491,22 +469,13 @@
     <!-- STEP 2: DASHBOARD -->
     <section id="dashView" class="hidden">
       <div class="frame-card">
-        <div class="pill-tag" style="margin:0 auto 12px;display:flex;width:max-content">
+        <div class="pill-tag" style="margin:0 auto 14px;display:flex;width:max-content">
           <span style="color:var(--gold)">●</span> ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត
         </div>
         <div class="brand-header" style="margin-bottom:0">
-          <div class="diamond-row">
-            <span class="diamond"></span>
-            <span class="star-mark">★</span>
-            <span class="diamond"></span>
-          </div>
           <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
           <p class="brand-sub">CAMBO EFFECT</p>
           <div class="gold-rule"></div>
-          <div class="diamond-row">
-            <span class="diamond"></span>
-            <span class="diamond"></span>
-          </div>
         </div>
       </div>
 
@@ -568,7 +537,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const KEY = 'cambo_effect_dark_v4';
+    const KEY = 'cambo_effect_dark_v5';
     const DEFAULT_DB = {
       creds: { admin: 'admin123', user: 'user123' },
       perms: {
