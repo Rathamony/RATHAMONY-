@@ -236,9 +236,10 @@
     /* បិទប្រអប់គណនីគំរូនៅខាងក្រោមគេបង្អស់ */
     .demo-box { display: none !important; }
 
-    /* ដកផ្ទាំងគ្រប់គ្រង Admin / User និង card ប្រវត្តិជួសជុលខាងក្រៅចេញ */
+    /* ដកផ្ទាំងគ្រប់គ្រង Admin / User, card ប្រវត្តិជួសជុលខាងក្រៅ និងប៊ូតុង Search ខាងលើចេញ */
     .role-banner-card { display: none !important; }
     .history-cta { display: none !important; }
+    #actSearch { display: none !important; }
 
     .hidden { display: none !important; }
 
@@ -613,7 +614,7 @@
         </div>
         <div class="grid-2x4">
           <button type="button" data-perm="register" id="actRegister" class="action-tile t-register">➕ Register</button>
-          <button type="button" data-perm="search" id="actSearch" class="action-tile t-search">🔍 Search</button>
+          <button type="button" data-perm="search" id="actSearch" class="action-tile t-search" aria-hidden="true">🔍 Search</button>
           <button type="button" data-perm="import" id="actImport" class="action-tile t-import">📥 Products Import</button>
           <button type="button" data-perm="export" id="actExport" class="action-tile t-export">📤 Products Export</button>
           <button type="button" data-perm="changePass" id="actChangePass" class="action-tile t-pass">🔑 Change Password</button>
@@ -882,7 +883,10 @@
       document.getElementById('roleDesc').textContent = isAdmin ? t('adminDesc') : t('userDesc');
       document.getElementById('roleHint').textContent = isAdmin ? t('adminHint') : t('userHint');
       document.getElementById('actPerm').classList.toggle('hidden', !isAdmin);
-      document.querySelectorAll('[data-perm]').forEach(btn => btn.classList.toggle('hidden', !hasPerm(btn.dataset.perm)));
+      document.querySelectorAll('[data-perm]').forEach(btn => {
+        if (btn.id === 'actSearch') return btn.classList.add('hidden');
+        btn.classList.toggle('hidden', !hasPerm(btn.dataset.perm));
+      });
     }
 
     /* CALCULATOR HUB (Salary, Print Invoice, Product Order) */
