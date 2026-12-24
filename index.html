@@ -10,13 +10,11 @@
   <style>
     :root {
       --bg-dark: #090b10;
-      --panel-dark: #0e131d;
-      --card-dark: #111724;
-      --input-dark: #161b26;
       --gold: #f5b921;
       --gold-bright: #ffd95a;
       --gold-soft: rgba(245, 185, 33, 0.45);
       --gold-line: rgba(245, 185, 33, 0.25);
+      --input-dark: #161b26;
       --text: #f5f7fb;
       --muted: #9ea8b8;
     }
@@ -87,11 +85,7 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
-    .btn-lang:hover { border-color: var(--gold); }
 
     .brand-title {
       margin: 0;
@@ -99,7 +93,6 @@
       font-size: clamp(28px, 7.6vw, 40px);
       font-weight: 400;
       line-height: 1.45;
-      letter-spacing: 0.4px;
       background: linear-gradient(180deg, #ffe37d 0%, #f5b921 58%, #c78807 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -139,7 +132,6 @@
       font-size: 27px;
       background: linear-gradient(145deg, #3c1c2f, #1a2234);
       border: 1px solid rgba(245, 185, 33, 0.32);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
     h2.login-heading {
@@ -149,10 +141,9 @@
       font-size: 25px;
       font-weight: 400;
       line-height: 1.5;
-      color: #f6f8fc;
     }
-    .login-sub { margin: 4px 0 22px; text-align: center; font-size: 13px; color: var(--muted); }
 
+    .login-sub { margin: 4px 0 22px; text-align: center; font-size: 13px; color: var(--muted); }
     .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; color: #e8edf5; }
     .input-wrap { position: relative; }
@@ -168,11 +159,7 @@
       font-family: inherit;
       outline: none;
     }
-
-    input::placeholder { color: #8c96a6; }
     input:focus, select:focus { border-color: var(--gold); }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .eye-btn {
       position: absolute;
@@ -197,10 +184,6 @@
       color: #161206;
       background: linear-gradient(180deg, #ffe066 0%, #e5a110 100%);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
       width: 100%;
     }
 
@@ -213,10 +196,6 @@
       color: var(--text);
       background: #141c2c;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
     .forget-link {
@@ -233,24 +212,16 @@
       cursor: pointer;
     }
 
-    /* បិទប្រអប់គណនីគំរូនៅខាងក្រោមគេបង្អស់ */
-    .demo-box { display: none !important; }
+    .section-card { margin-top: 16px; }
+    .grid-2x4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    /* ដកផ្ទាំងគ្រប់គ្រង Admin / User, card ប្រវត្តិជួសជុលខាងក្រៅ និងប៊ូតុង Search ខាងលើចេញ */
-    .role-banner-card { display: none !important; }
-    .history-cta { display: none !important; }
-    #actSearch, #actImport, #actExport { display: none !important; }
-
-    .hidden { display: none !important; }
-
-    .btn-ghost {
-      border: 1px solid rgba(245, 185, 33, 0.3);
-      background: #172033;
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
+    .empty-slot {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 20px 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(245, 185, 33, 0.28);
+      color: var(--muted);
       font-size: 13px;
     }
 
@@ -265,177 +236,19 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-logout-bottom:hover { border-color: rgba(255, 130, 140, 0.75); }
-
-    .section-card { margin-top: 16px; }
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
-    .section-head h4 { margin: 0; font-family: 'Battambang', 'Kantumruy Pro', serif; font-size: 18px; font-weight: 900; color: var(--gold-bright); }
-    .section-head span { font-size: 12px; color: var(--muted); }
-
-    .grid-2x4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    .action-tile {
-      border-radius: 14px;
-      padding: 15px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid rgba(245, 185, 33, 0.25);
     }
 
-    .t-register { background: linear-gradient(180deg, #174b40, #10352d); }
-    .t-search { background: linear-gradient(180deg, #153b5a, #0e263b); }
-    .t-products { background: linear-gradient(180deg, #292761, #1c1b44); }
-    .t-import { background: linear-gradient(180deg, #292761, #1c1b44); }
-    .t-export { background: linear-gradient(180deg, #134d52, #0c3437); }
-    .t-pass { background: linear-gradient(180deg, #4f3d13, #35280b); }
-    .t-salary { background: linear-gradient(180deg, #3e1e59, #29133c); }
-    .t-perm { background: linear-gradient(180deg, #4d3c15, #33270d); }
-    .t-customer { background: linear-gradient(180deg, #153f4f, #0d2934); }
-    .t-report { background: linear-gradient(180deg, #194861, #102e40); }
-
-    .calc-menu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
-    .calc-choice {
-      text-align: left;
-      border-radius: 16px;
-      padding: 16px;
-      border: 1px solid rgba(245, 185, 33, 0.35);
-      background: linear-gradient(180deg, #192336, #111827);
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .calc-choice:hover { border-color: var(--gold-bright); }
-    .calc-choice strong { display: block; font-size: 16px; color: var(--gold-bright); margin-bottom: 4px; }
-    .calc-choice span { display: block; font-size: 13px; color: #c7d0de; }
-    .calc-arrow { font-size: 20px; color: var(--gold); font-weight: 800; }
-
-    .summary-box {
-      background: #172133;
-      border: 1px solid rgba(245, 185, 33, 0.32);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 12px 0;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .search-bar-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .search-meta {
+    .role-hint-bottom {
+      margin-top: 10px;
+      text-align: center;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 12px;
     }
-
-    .inv-toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .inv-items-box {
-      background: #0e1420;
-      border: 1px solid rgba(245, 185, 33, 0.28);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .inv-item-row {
-      display: grid;
-      grid-template-columns: 1.6fr 0.75fr 0.65fr auto;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .inv-history-card {
-      background: #172133;
-      border: 1px solid rgba(245, 185, 33, 0.24);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-
-    .inv-history-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      font-size: 13px;
-    }
-    .inv-history-row:last-child { border-bottom: 0; }
-
-    .report-cust-card {
-      background: #141c2d;
-      border: 1px solid rgba(245, 185, 33, 0.3);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .report-cust-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .report-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(245, 185, 33, 0.14);
-      border: 1px solid rgba(245, 185, 33, 0.4);
-      color: var(--gold-bright);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .invoice-preview {
-      background: #ffffff;
-      color: #111827;
-      border-radius: 14px;
-      padding: 20px;
-      margin-top: 14px;
-      border: 2px solid #d4a017;
-    }
-    .invoice-preview h4 { margin: 0 0 4px; font-family: 'Moul', serif; font-size: 20px; color: #8a5d00; }
-    .invoice-preview table { min-width: 0; margin-top: 12px; }
-    .invoice-preview th, .invoice-preview td { color: #111827; border-bottom: 1px solid #d1d5db; }
 
     .modal {
       position: fixed;
       inset: 0;
       background: rgba(5, 7, 12, 0.82);
-      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -445,9 +258,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 720px;
-      max-height: 88vh;
-      overflow-y: auto;
+      max-width: 540px;
       background: #121826;
       border: 1.5px solid var(--gold-soft);
       border-radius: 20px;
@@ -458,13 +269,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(245, 185, 33, 0.2);
     }
-
-    .modal-head h3 { margin: 0; font-family: 'Battambang', 'Kantumruy Pro', serif; font-size: 18px; color: var(--gold-bright); }
+    .modal-head h3 { margin: 0; font-size: 18px; color: var(--gold-bright); }
 
     .close-x {
       border: 0;
@@ -475,62 +284,6 @@
       cursor: pointer;
       font-weight: 700;
     }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; min-width: 480px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: left; vertical-align: middle; }
-    th { color: var(--gold-bright); }
-
-    .perm-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #182133;
-      margin-bottom: 8px;
-    }
-
-    .mini-btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-right: 4px;
-      margin-bottom: 4px;
-    }
-
-    .mini-edit { background: #3b2d0d; color: #ffd454; }
-    .mini-del { background: #3d141c; color: #ffb3c1; }
-
-    .tab-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tab-btn {
-      flex: 1;
-      min-width: 110px;
-      border: 1px solid rgba(245, 185, 33, 0.22);
-      background: #182133;
-      color: #cbd3df;
-      border-radius: 10px;
-      padding: 9px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn.active { background: var(--gold); color: #161206; border-color: var(--gold); }
-
-    .info-strip {
-      background: #182133;
-      border: 1px solid rgba(245, 185, 33, 0.28);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      margin-bottom: 10px;
-      color: #e6ebf2;
-    }
-
-    .err-text { color: #ff8a96; font-size: 13px; font-weight: 700; margin: -6px 0 12px; }
-    .quick-link { border: 0; background: transparent; color: #6ec1ff; font-weight: 700; cursor: pointer; }
 
     .toast {
       position: fixed;
@@ -547,26 +300,12 @@
       z-index: 90;
     }
 
-    .print-only-area { display: none; }
-
-    @media print {
-      body { background: #fff !important; color: #111827 !important; padding: 0 !important; }
-      .app-wrap, .modal, #toast { display: none !important; }
-      .print-only-area {
-        display: block !important;
-        padding: 24px;
-        font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
-        color: #111827;
-      }
-      .print-only-area h2 { font-family: 'Moul', serif; color: #8a5d00; margin: 0 0 4px; }
-      .print-only-area table { min-width: 0; width: 100%; border-collapse: collapse; margin-top: 14px; }
-      .print-only-area th, .print-only-area td { border: 1px solid #d1d5db; padding: 8px; color: #111827; }
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="app-wrap">
-    <!-- STEP 1: LOGIN -->
+    <!-- LOGIN -->
     <section id="loginView" class="outer-shell">
       <div class="top-bar-row">
         <span class="pill-tag"><span style="color:var(--gold)">●</span> <span id="loginPillText">ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</span></span>
@@ -603,18 +342,10 @@
 
           <button type="button" id="btnForget" class="forget-link">ភ្លេចពាក្យសម្ងាត់ (Forget Password)</button>
         </form>
-
-        <div class="demo-box" aria-hidden="true">
-          <code id="demoAdminText">admin / admin123</code>
-          <code id="demoUserText">user / user123</code>
-          <button type="button" id="quickAdmin">ចូលភ្លាម</button>
-          <button type="button" id="quickUser">ចូលភ្លាម</button>
-          <button type="button" id="resetDemoBtn">កំណត់ទិន្នន័យដើមឡើងវិញ</button>
-        </div>
       </div>
     </section>
 
-    <!-- STEP 2: DASHBOARD -->
+    <!-- DASHBOARD -->
     <section id="dashView" class="hidden">
       <div class="frame-card">
         <div class="top-bar-row">
@@ -630,43 +361,14 @@
         </div>
       </div>
 
-      <!-- Hidden compatibility nodes (Admin/User banner removed per user request) -->
-      <div class="role-banner-card hidden" aria-hidden="true">
-        <span id="roleIcon">🛡️</span>
-        <h3 id="roleHeading"></h3>
-        <span id="rolePill"></span>
-        <p id="roleDesc"></p>
-        <button type="button" id="btnSwitchRole"></button>
-      </div>
-
       <div class="frame-card section-card">
-        <div class="section-head">
-          <h4 id="funcHeading">ប៊ូតុងមុខងារគ្រប់គ្រងការ៉ាស់</h4>
-          <span id="roleHint">Admin មានសិទ្ធិគ្រប់មុខងារ</span>
+        <div id="buttonGrid" class="grid-2x4">
+          <div class="empty-slot" id="emptySlotText">មិនទាន់មានប៊ូតុង — ប្រាប់ខ្ញុំដើម្បីបង្កើតប៊ូតុងទី១</div>
         </div>
-        <div class="grid-2x4">
-          <button type="button" data-perm="register" id="actRegister" class="action-tile t-register">➕ Register</button>
-          <button type="button" data-perm="search" id="actSearch" class="action-tile t-search" aria-hidden="true">🔍 Search</button>
-          <button type="button" id="actProducts" class="action-tile t-products">📦 Products</button>
-          <button type="button" data-perm="import" id="actImport" class="action-tile t-import" aria-hidden="true">📥 Import</button>
-          <button type="button" data-perm="export" id="actExport" class="action-tile t-export" aria-hidden="true">📤 Export</button>
-          <button type="button" data-perm="customer" id="actCustomer" class="action-tile t-customer">👥 Customer</button>
-          <button type="button" data-perm="salary" id="actCalculator" class="action-tile t-salary">🧮 Calculator</button>
-          <button type="button" id="actPerm" class="action-tile t-perm">⚙️ កំណត់សិទ្ធិ User</button>
-          <button type="button" data-perm="changePass" id="actChangePass" class="action-tile t-pass">🔑 Change Password</button>
-          <button type="button" data-perm="salary" id="actReport" class="action-tile t-report">📊 Report</button>
-        </div>
-      </div>
-
-      <!-- Hidden compatibility nodes (Customer History outer card merged into Customer button) -->
-      <div class="history-cta hidden" aria-hidden="true">
-        <h4 id="histHeading"></h4>
-        <p id="histDesc"></p>
-        <button type="button" id="openHistoryBtn"></button>
-        <button type="button" id="openPartsBtn"></button>
       </div>
 
       <button type="button" id="btnLogout" class="btn-logout-bottom">🚪 ចាកចេញ</button>
+      <div id="roleHintBottom" class="role-hint-bottom">Admin មានសិទ្ធិគ្រប់មុខងារ</div>
     </section>
   </div>
 
@@ -680,160 +382,28 @@
     </div>
   </div>
 
-  <div id="printArea" class="print-only-area"></div>
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const KEY = 'cambo_effect_dark_v7';
+    const KEY = 'cambo_effect_clean_v1';
     const LANG_KEY = 'cambo_effect_lang';
-    const DEFAULT_DB = {
-      creds: { admin: 'admin123', user: 'user123' },
-      perms: {
-        register: true, search: true, import: true, export: true,
-        changePass: true, salary: true, customer: true, edit: false, delete: false
-      },
-      orders: [
-        { id: 'R1', plate: '2BD-8899', vin: 'JTDKB3FU9F3001122', customer: 'សុខ ចាន់ថា', phone: '012 345 678', model: 'Prius 2015', service: 'ប្តូរប្រេង & ហ្វ្រាំង', mechanic: 'ជាង វណ្ណា', status: 'កំពុងជួសជុល', price: 145 },
-        { id: 'R2', plate: '2CF-4410', vin: '2T2ZK1BA8JC198432', customer: 'ជា ដារ៉ា', phone: '017 889 112', model: 'RX350 2018', service: 'ជើងក្រោម', mechanic: 'ជាង ពិសិដ្ឋ', status: 'រួចរាល់', price: 320 },
-        { id: 'R3', plate: '1G-9021', vin: 'JM3KFBDM5L0774120', customer: 'លី ស្រីនាង', phone: '096 554 321', model: 'CX-5 2020', service: 'ម៉ាស៊ីនត្រជាក់', mechanic: 'ជាង វណ្ណា', status: 'រង់ចាំគ្រឿង', price: 125 }
-      ],
-      parts: [
-        { name: 'ប្រេងម៉ាស៊ីន 5W-30', price: 35, qty: 25, date: '2026-12-20' },
-        { name: 'ក្រណាត់ហ្វ្រាំងមុខ', price: 48, qty: 18, date: '2026-12-21' },
-        { name: 'តម្រងខ្យល់', price: 20, qty: 20, date: '2026-12-22' }
-      ],
-      exportLogs: [
-        { date: '2026-12-23', file: 'cambo-effect-garage.csv', rows: 3 }
-      ],
-      histories: {
-        'សុខ ចាន់ថា': [{ id: 'H1', date: '2026-12-10', service: 'ប្តូរប្រេងម៉ាស៊ីន', cost: 65 }],
-        'ជា ដារ៉ា': [{ id: 'H2', date: '2026-12-15', service: 'ជួសជុលជើងក្រោម', cost: 320 }],
-        'លី ស្រីនាង': []
-      },
-      custOrders: { 'សុខ ចាន់ថា': [], 'ជា ដារ៉ា': [], 'លី ស្រីនាង': [] },
-      salaries: [{ mechanic: 'ជាង វណ្ណា', base: 300, commission: 180, ot: 0, deduction: 0, total: 480 }],
-      orderCalcLogs: [],
-      invoices: [
-        {
-          no: 'INV-R1',
-          date: '2026-12-23',
-          customer: 'សុខ ចាន់ថា',
-          phone: '012 345 678',
-          plate: '2BD-8899',
-          vin: 'JTDKB3FU9F3001122',
-          items: [{ name: 'ប្តូរប្រេង & ហ្វ្រាំង', unitPrice: 145, qty: 1 }],
-          discount: 0,
-          taxPct: 0
-        }
-      ]
-    };
-
-    const I18N = {
-      km: {
-        docTitle: 'ខេមបូ អេហ្វិច — ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត',
-        langBtn: '🌐 EN / ខ្មែរ',
-        pill: 'ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត',
-        brandTitle: 'ខេមបូ អេហ្វិច',
-        loginHeading: 'ចូលប្រើប្រាស់ប្រព័ន្ធ',
-        loginSub: 'ជំហានទី១ — ជ្រើសរើស Admin, User ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ',
-        lblUser: 'ឈ្មោះគណនី (Username)',
-        lblPass: 'ពាក្យសម្ងាត់ (Password)',
-        passPlaceholder: 'បញ្ចូលពាក្យសម្ងាត់',
-        forget: 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)',
-        adminHeading: 'ផ្ទាំងគ្រប់គ្រង Admin',
-        userHeading: 'ផ្ទាំងគ្រប់គ្រង User',
-        adminDesc: 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Products, Calculator, Report, Edit, Delete, កំណត់សិទ្ធិ)',
-        userDesc: 'អ្នកប្រើប្រាស់៖ user • សិទ្ធិ៖ កំណត់ដោយ Admin',
-        logout: '🚪 ចាកចេញ',
-        funcHeading: 'ប៊ូតុងមុខងារគ្រប់គ្រងការ៉ាស់',
-        adminHint: 'Admin មានសិទ្ធិគ្រប់មុខងារ',
-        userHint: 'សិទ្ធិតាមការកំណត់',
-        actRegister: '➕ Register',
-        actSearch: '🔍 Search',
-        actProducts: '📦 Products',
-        actImport: '📥 Import',
-        actExport: '📤 Export',
-        actChangePass: '🔑 Change Password',
-        actCalculator: '🧮 Calculator',
-        actReport: '📊 Report',
-        actPerm: '⚙️ កំណត់សិទ្ធិ User',
-        actCustomer: '👥 Customer',
-        histHeading: 'ប្រវត្តិជួសជុលតាមអតិថិជន & គ្រឿងបន្លាស់',
-        histDesc: 'ចុចប៊ូតុង Customer ដើម្បីជ្រើសរើសអតិថិជន/User ម្នាក់ៗ មើលប្រវត្តិជួសជុល បញ្ជាទិញគ្រឿងបន្លាស់ កែសម្រួល ឬលុបទិន្នន័យ។',
-        openHistoryBtn: 'បើក Customer History',
-        openPartsBtn: 'មើលស្តុកគ្រឿងបន្លាស់',
-        toastLang: 'បានប្តូរទៅភាសាខ្មែរ'
-      },
-      en: {
-        docTitle: 'CAMBO EFFECT — Auto Repair Garage Management',
-        langBtn: '🌐 ខ្មែរ / EN',
-        pill: 'Auto Repair Garage Management',
-        brandTitle: 'CAMBO EFFECT',
-        loginHeading: 'System Login',
-        loginSub: 'Step 1 — Sign in as Admin, User, or reset password',
-        lblUser: 'Username',
-        lblPass: 'Password',
-        passPlaceholder: 'Enter password',
-        forget: 'Forget Password',
-        adminHeading: 'Admin Dashboard',
-        userHeading: 'User Dashboard',
-        adminDesc: 'User: admin • Access: Full (Register, Search, Products, Calculator, Report, Edit, Delete, Permissions)',
-        userDesc: 'User: user • Access: Configured by Admin',
-        logout: '🚪 Logout',
-        funcHeading: 'Garage Management Controls',
-        adminHint: 'Admin has full access',
-        userHint: 'Role-based permissions',
-        actRegister: '➕ Register',
-        actSearch: '🔍 Search',
-        actProducts: '📦 Products',
-        actImport: '📥 Import',
-        actExport: '📤 Export',
-        actChangePass: '🔑 Change Password',
-        actCalculator: '🧮 Calculator',
-        actReport: '📊 Report',
-        actPerm: '⚙️ User Permissions',
-        actCustomer: '👥 Customer',
-        histHeading: 'Customer Service History & Spare Parts',
-        histDesc: 'Click Customer to select a customer/User, view repair history, order parts, edit, or delete records.',
-        openHistoryBtn: 'Open Customer History',
-        openPartsBtn: 'View Spare Parts Stock',
-        toastLang: 'Switched to English'
-      }
-    };
+    const DEFAULT_DB = { creds: { admin: 'admin123', user: 'user123' } };
 
     let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
-    function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.km[k] || k; }
-
-    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DB)); }
-    let db = loadDb();
     let role = null;
+    let db = loadDb();
 
     function loadDb() {
       try {
-        const raw = localStorage.getItem(KEY);
-        if (!raw) return cloneDefault();
-        const parsed = JSON.parse(raw);
-        const base = cloneDefault();
-        const parts = Array.isArray(parsed.parts)
-          ? parsed.parts.map(p => ({ ...p, date: p.date || new Date().toISOString().slice(0, 10) }))
-          : base.parts;
-        return {
-          ...base,
-          ...parsed,
-          parts,
-          creds: { ...base.creds, ...(parsed.creds || {}) },
-          perms: { ...base.perms, ...(parsed.perms || {}) },
-          exportLogs: Array.isArray(parsed.exportLogs) ? parsed.exportLogs : base.exportLogs,
-          invoices: Array.isArray(parsed.invoices) ? parsed.invoices : base.invoices
-        };
-      } catch { return cloneDefault(); }
+        const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+        return { creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) } };
+      } catch {
+        return { creds: { ...DEFAULT_DB.creds } };
+      }
     }
 
-    function saveDb() { localStorage.setItem(KEY, JSON.stringify(db)); syncDemoTexts(); }
-    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-    function syncDemoTexts() {
-      document.getElementById('demoAdminText').textContent = `admin / ${db.creds.admin}`;
-      document.getElementById('demoUserText').textContent = `user / ${db.creds.user}`;
+    function saveDb() {
+      localStorage.setItem(KEY, JSON.stringify(db));
     }
 
     function toast(msg) {
@@ -841,50 +411,8 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
     }
-
-    function applyLanguage() {
-      document.documentElement.lang = lang;
-      document.title = t('docTitle');
-      document.querySelectorAll('[data-lang-toggle]').forEach(b => { b.textContent = t('langBtn'); });
-      document.getElementById('loginPillText').textContent = t('pill');
-      document.getElementById('dashPillText').textContent = t('pill');
-      document.getElementById('brandTitleLogin').textContent = t('brandTitle');
-      document.getElementById('brandTitleDash').textContent = t('brandTitle');
-      document.getElementById('loginHeading').textContent = t('loginHeading');
-      document.getElementById('loginSub').textContent = t('loginSub');
-      document.getElementById('lblLoginUser').textContent = t('lblUser');
-      document.getElementById('lblLoginPass').textContent = t('lblPass');
-      document.getElementById('loginPass').placeholder = t('passPlaceholder');
-      document.getElementById('btnForget').textContent = t('forget');
-      document.getElementById('btnLogout').textContent = t('logout');
-      document.getElementById('funcHeading').textContent = t('funcHeading');
-      document.getElementById('actRegister').textContent = t('actRegister');
-      document.getElementById('actSearch').textContent = t('actSearch');
-      document.getElementById('actProducts').textContent = t('actProducts');
-      document.getElementById('actImport').textContent = t('actImport');
-      document.getElementById('actExport').textContent = t('actExport');
-      document.getElementById('actChangePass').textContent = t('actChangePass');
-      document.getElementById('actCalculator').textContent = t('actCalculator');
-      document.getElementById('actReport').textContent = t('actReport');
-      document.getElementById('actPerm').textContent = t('actPerm');
-      document.getElementById('actCustomer').textContent = t('actCustomer');
-      document.getElementById('histHeading').textContent = t('histHeading');
-      document.getElementById('histDesc').textContent = t('histDesc');
-      document.getElementById('openHistoryBtn').textContent = t('openHistoryBtn');
-      document.getElementById('openPartsBtn').textContent = t('openPartsBtn');
-      if (role) renderDash();
-    }
-
-    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
-      btn.onclick = () => {
-        lang = lang === 'km' ? 'en' : 'km';
-        localStorage.setItem(LANG_KEY, lang);
-        applyLanguage();
-        toast(t('toastLang'));
-      };
-    });
 
     function openModal(title, html) {
       document.getElementById('modalTitle').textContent = title;
@@ -892,1248 +420,94 @@
       document.getElementById('modalBackdrop').classList.remove('hidden');
     }
 
-    document.getElementById('closeModalBtn').onclick = () => document.getElementById('modalBackdrop').classList.add('hidden');
+    document.getElementById('closeModalBtn').onclick = () => {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    };
+
+    function applyLanguage() {
+      const en = lang === 'en';
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-lang-toggle]').forEach(b => {
+        b.textContent = en ? '🌐 ខ្មែរ / EN' : '🌐 EN / ខ្មែរ';
+      });
+      document.getElementById('loginPillText').textContent = en ? 'Auto Repair Garage Management' : 'ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត';
+      document.getElementById('dashPillText').textContent = en ? 'Auto Repair Garage Management' : 'ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត';
+      document.getElementById('loginHeading').textContent = en ? 'System Login' : 'ចូលប្រើប្រាស់ប្រព័ន្ធ';
+      document.getElementById('loginSub').textContent = en ? 'Step 1 — Sign in as Admin, User, or reset password' : 'ជំហានទី១ — ជ្រើសរើស Admin, User ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ';
+      document.getElementById('lblLoginUser').textContent = en ? 'Username' : 'ឈ្មោះគណនី (Username)';
+      document.getElementById('lblLoginPass').textContent = en ? 'Password' : 'ពាក្យសម្ងាត់ (Password)';
+      document.getElementById('loginPass').placeholder = en ? 'Enter password' : 'បញ្ចូលពាក្យសម្ងាត់';
+      document.getElementById('btnForget').textContent = en ? 'Forget Password' : 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)';
+      document.getElementById('btnLogout').textContent = en ? '🚪 Logout' : '🚪 ចាកចេញ';
+      document.getElementById('emptySlotText').textContent = en
+        ? 'No buttons yet — tell me which button to build first'
+        : 'មិនទាន់មានប៊ូតុង — ប្រាប់ខ្ញុំដើម្បីបង្កើតប៊ូតុងទី១';
+      renderRoleHint();
+    }
+
+    function renderRoleHint() {
+      const en = lang === 'en';
+      document.getElementById('roleHintBottom').textContent = role === 'user'
+        ? (en ? 'Role-based permissions' : 'សិទ្ធិតាមការកំណត់')
+        : (en ? 'Admin has full access' : 'Admin មានសិទ្ធិគ្រប់មុខងារ');
+    }
+
+    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+      btn.onclick = () => {
+        lang = lang === 'km' ? 'en' : 'km';
+        localStorage.setItem(LANG_KEY, lang);
+        applyLanguage();
+      };
+    });
+
     document.getElementById('toggleEye').onclick = () => {
       const inp = document.getElementById('loginPass');
       inp.type = inp.type === 'password' ? 'text' : 'password';
     };
 
-    function loginAs(targetRole, skipCheck = false) {
+    function loginAs(targetRole) {
       const pass = document.getElementById('loginPass').value.trim();
-      if (!skipCheck && pass !== db.creds[targetRole]) return toast(lang === 'en' ? `Invalid ${targetRole.toUpperCase()} password` : `ពាក្យសម្ងាត់ ${targetRole.toUpperCase()} មិនត្រឹមត្រូវ`);
+      if (pass !== db.creds[targetRole]) {
+        return toast(lang === 'en' ? 'Invalid password' : 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវ');
+      }
       role = targetRole;
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('dashView').classList.remove('hidden');
-      renderDash();
-      toast(lang === 'en' ? `Signed in as ${role.toUpperCase()}` : `ចូលក្នុងនាម ${role.toUpperCase()}`);
+      renderRoleHint();
     }
 
     document.getElementById('loginForm').onsubmit = (e) => {
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim().toLowerCase();
-      loginAs(u.includes('user') ? 'user' : 'admin', false);
+      loginAs(u.includes('user') ? 'user' : 'admin');
     };
-
-    document.getElementById('btnLoginAdmin').onclick = () => loginAs('admin', false);
-    document.getElementById('btnLoginUser').onclick = () => loginAs('user', false);
-    document.getElementById('quickAdmin').onclick = () => loginAs('admin', true);
-    document.getElementById('quickUser').onclick = () => loginAs('user', true);
+    document.getElementById('btnLoginAdmin').onclick = () => loginAs('admin');
+    document.getElementById('btnLoginUser').onclick = () => loginAs('user');
 
     document.getElementById('btnLogout').onclick = () => {
       role = null;
       document.getElementById('dashView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     };
-    document.getElementById('resetDemoBtn').onclick = () => { db = cloneDefault(); saveDb(); toast('បានកំណត់ទិន្នន័យដើមឡើងវិញ'); };
 
-    function hasPerm(k) { return role === 'admin' ? true : Boolean(db.perms[k]); }
-    function canEditRecord() { return role === 'admin' || Boolean(db.perms.edit) || Boolean(db.perms.register); }
-
-    function renderDash() {
-      const isAdmin = role === 'admin';
-      document.getElementById('roleIcon').textContent = isAdmin ? '🛡️' : '👤';
-      document.getElementById('roleHeading').textContent = isAdmin ? t('adminHeading') : t('userHeading');
-      document.getElementById('rolePill').textContent = isAdmin ? 'ADMIN' : 'USER';
-      document.getElementById('roleDesc').textContent = isAdmin ? t('adminDesc') : t('userDesc');
-      document.getElementById('roleHint').textContent = isAdmin ? t('adminHint') : t('userHint');
-      document.getElementById('actPerm').classList.toggle('hidden', !isAdmin);
-      const showProducts = hasPerm('import') || hasPerm('export');
-      document.getElementById('actProducts').classList.toggle('hidden', !showProducts);
-      document.querySelectorAll('[data-perm]').forEach(btn => {
-        if (btn.id === 'actSearch' || btn.id === 'actImport' || btn.id === 'actExport') return btn.classList.add('hidden');
-        btn.classList.toggle('hidden', !hasPerm(btn.dataset.perm));
-      });
-    }
-
-    /* PRODUCTS HUB -> Import (with List) & Export (with List) */
-    document.getElementById('actProducts').onclick = () => openProductsHub();
-
-    function openProductsHub() {
-      const canImp = hasPerm('import');
-      const canExp = hasPerm('export');
-      openModal(lang === 'en' ? '📦 Products' : '📦 Products • គ្រប់គ្រងគ្រឿងបន្លាស់', `
-        <div class="info-strip">${lang === 'en' ? 'Choose Import or Export (each includes its own List).' : 'ជ្រើសរើស Import ឬ Export (ប៊ូតុងនីមួយៗមាន List រៀងៗខ្លួន)'}</div>
-        <div class="calc-menu-grid">
-          ${canImp ? `
-            <button type="button" class="calc-choice" id="openImportBtn">
-              <div>
-                <strong>📥 Import</strong>
-                <span>${lang === 'en' ? 'Add stock with date & view Import List' : 'បញ្ចូលគ្រឿងបន្លាស់ + កាលបរិច្ឆេទ និងមើល List'}</span>
-              </div>
-              <span class="calc-arrow">→</span>
-            </button>
-          ` : ''}
-          ${canExp ? `
-            <button type="button" class="calc-choice" id="openExportBtn">
-              <div>
-                <strong>📤 Export</strong>
-                <span>${lang === 'en' ? 'Export CSV & view Export List' : 'ទាញយក CSV និងមើល List'}</span>
-              </div>
-              <span class="calc-arrow">→</span>
-            </button>
-          ` : ''}
-        </div>
-      `);
-
-      const impBtn = document.getElementById('openImportBtn');
-      const expBtn = document.getElementById('openExportBtn');
-      if (impBtn) impBtn.onclick = () => openImportView('form');
-      if (expBtn) expBtn.onclick = () => openExportView('form');
-    }
-
-    function openImportView(mode = 'form') {
-      const today = new Date().toISOString().slice(0, 10);
-      openModal(lang === 'en' ? '📥 Import' : '📥 Import', `
-        <div class="inv-toolbar">
-          <button type="button" class="btn-ghost" id="backProdFromImp">← ${lang === 'en' ? 'Products' : 'Products'}</button>
-          <button type="button" class="tab-btn ${mode==='form'?'active':''}" id="impTabForm">📥 Import</button>
-          <button type="button" class="tab-btn ${mode==='list'?'active':''}" id="impTabList">📋 List (${db.parts.length})</button>
-        </div>
-        <div id="impViewBody"></div>
-      `);
-
-      document.getElementById('backProdFromImp').onclick = openProductsHub;
-      document.getElementById('impTabForm').onclick = () => openImportView('form');
-      document.getElementById('impTabList').onclick = () => openImportView('list');
-
-      const body = document.getElementById('impViewBody');
-      if (mode === 'list') {
-        body.innerHTML = `
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th></tr></thead>
-              <tbody>${
-                db.parts.map((p, i) => `
-                  <tr>
-                    <td>${esc(p.date || today)}</td>
-                    <td>${esc(p.name)}</td>
-                    <td>$${Number(p.price || 0).toFixed(2)}</td>
-                    <td>${Number(p.qty || 0)}</td>
-                    <td>
-                      ${canEditRecord() ? `<button type="button" class="mini-btn mini-edit" data-imp-edit="${i}">${lang === 'en' ? 'Edit' : 'កែ'}</button>` : ''}
-                      ${hasPerm('delete') ? `<button type="button" class="mini-btn mini-del" data-imp-del="${i}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : '—'}
-                    </td>
-                  </tr>
-                `).join('') || `<tr><td colspan="5">${lang === 'en' ? 'No items' : 'មិនទាន់មានទិន្នន័យ'}</td></tr>`
-              }</tbody>
-            </table>
-          </div>
-        `;
-        body.querySelectorAll('[data-imp-del]').forEach(btn => {
-          btn.onclick = () => {
-            db.parts.splice(Number(btn.dataset.impDel), 1);
-            saveDb();
-            toast(lang === 'en' ? 'Removed from Import List' : 'បានលុបចេញពី Import List');
-            openImportView('list');
-          };
-        });
-        body.querySelectorAll('[data-imp-edit]').forEach(btn => {
-          btn.onclick = () => {
-            const idx = Number(btn.dataset.impEdit);
-            const p = db.parts[idx];
-            if (!p) return;
-            openModal(lang === 'en' ? 'Edit Part' : 'កែប្រែគ្រឿងបន្លាស់', `
-              <form id="editPartForm">
-                <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input name="date" type="date" required value="${esc(p.date || today)}" /></div>
-                <div class="field"><label>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</label><input name="name" required value="${esc(p.name)}" /></div>
-                <div class="two-col">
-                  <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" step="0.01" required value="${Number(p.price || 0)}" /></div>
-                  <div class="field"><label>${lang === 'en' ? 'Qty' : 'ចំនួន'}</label><input name="qty" type="number" required value="${Number(p.qty || 0)}" /></div>
-                </div>
-                <button class="btn-gold" type="submit">${lang === 'en' ? 'Save' : 'រក្សាទុក'}</button>
-              </form>
-            `);
-            document.getElementById('editPartForm').onsubmit = (e) => {
-              e.preventDefault();
-              const fd = new FormData(e.target);
-              p.date = fd.get('date') || today;
-              p.name = fd.get('name').trim();
-              p.price = Number(fd.get('price') || 0);
-              p.qty = Number(fd.get('qty') || 0);
-              saveDb();
-              toast(lang === 'en' ? 'Updated part' : 'បានកែប្រែគ្រឿងបន្លាស់');
-              openImportView('list');
-            };
-          };
-        });
-        return;
-      }
-
-      body.innerHTML = `
-        <form id="impForm">
-          <div class="two-col">
-            <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input name="date" type="date" required value="${today}" /></div>
-            <div class="field"><label>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</label><input name="name" required placeholder="ប្រេងម៉ាស៊ីន 0W-20" /></div>
-          </div>
-          <div class="two-col">
-            <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" step="0.01" required value="30" /></div>
-            <div class="field"><label>${lang === 'en' ? 'Qty' : 'ចំនួន'}</label><input name="qty" type="number" required value="10" /></div>
-          </div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Add to Import List' : 'បញ្ចូលទៅ Import List'}</button>
+    document.getElementById('btnForget').onclick = () => {
+      openModal('Forget Password', `
+        <form id="fpForm">
+          <div class="field"><label>Account</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div>
+          <div class="field"><label>New Password</label><input name="p" type="password" required minlength="3" /></div>
+          <button class="btn-gold" type="submit">Reset</button>
         </form>
-      `;
-      document.getElementById('impForm').onsubmit = (e) => {
+      `);
+      document.getElementById('fpForm').onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        db.parts.push({
-          date: fd.get('date') || today,
-          name: fd.get('name').trim(),
-          price: Number(fd.get('price')),
-          qty: Number(fd.get('qty'))
-        });
-        saveDb();
-        toast(lang === 'en' ? 'Part added' : 'បានបញ្ចូលគ្រឿងបន្លាស់');
-        openImportView('list');
-      };
-    }
-
-    function openExportView(mode = 'form') {
-      db.exportLogs = db.exportLogs || [];
-      const today = new Date().toISOString().slice(0, 10);
-      openModal(lang === 'en' ? '📤 Export' : '📤 Export', `
-        <div class="inv-toolbar">
-          <button type="button" class="btn-ghost" id="backProdFromExp">← ${lang === 'en' ? 'Products' : 'Products'}</button>
-          <button type="button" class="tab-btn ${mode==='form'?'active':''}" id="expTabForm">📤 Export</button>
-          <button type="button" class="tab-btn ${mode==='list'?'active':''}" id="expTabList">📋 List (${db.exportLogs.length})</button>
-        </div>
-        <div id="expViewBody"></div>
-      `);
-
-      document.getElementById('backProdFromExp').onclick = openProductsHub;
-      document.getElementById('expTabForm').onclick = () => openExportView('form');
-      document.getElementById('expTabList').onclick = () => openExportView('list');
-
-      const body = document.getElementById('expViewBody');
-      if (mode === 'list') {
-        body.innerHTML = `
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'File' : 'ឯកសារ'}</th><th>${lang === 'en' ? 'Rows' : 'ចំនួនជួរ'}</th><th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th></tr></thead>
-              <tbody>${
-                db.exportLogs.map((x, i) => `
-                  <tr>
-                    <td>${esc(x.date)}</td>
-                    <td>${esc(x.file)}</td>
-                    <td>${Number(x.rows || 0)}</td>
-                    <td>
-                      <button type="button" class="mini-btn mini-edit" data-exp-dl="${i}">CSV</button>
-                      ${hasPerm('delete') ? `<button type="button" class="mini-btn mini-del" data-exp-del="${i}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : ''}
-                    </td>
-                  </tr>
-                `).join('') || `<tr><td colspan="4">${lang === 'en' ? 'No export history' : 'មិនទាន់មានប្រវត្តិ Export'}</td></tr>`
-              }</tbody>
-            </table>
-          </div>
-        `;
-        body.querySelectorAll('[data-exp-dl]').forEach(btn => {
-          btn.onclick = () => runExportCsv(db.exportLogs[Number(btn.dataset.expDl)]?.file || 'cambo-effect-garage.csv', false);
-        });
-        body.querySelectorAll('[data-exp-del]').forEach(btn => {
-          btn.onclick = () => {
-            db.exportLogs.splice(Number(btn.dataset.expDel), 1);
-            saveDb();
-            toast(lang === 'en' ? 'Removed from Export List' : 'បានលុបចេញពី Export List');
-            openExportView('list');
-          };
-        });
-        return;
-      }
-
-      body.innerHTML = `
-        <div class="info-strip">${lang === 'en' ? 'Export garage records & parts stock to CSV.' : 'ទាញយកទិន្នន័យការ៉ាស់ និងគ្រឿងបន្លាស់ជា CSV'}</div>
-        <form id="expForm">
-          <div class="two-col">
-            <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input name="date" type="date" required value="${today}" /></div>
-            <div class="field"><label>${lang === 'en' ? 'File Name' : 'ឈ្មោះឯកសារ'}</label><input name="file" required value="cambo-effect-garage.csv" /></div>
-          </div>
-          <button class="btn-gold" type="submit">📤 ${lang === 'en' ? 'Export CSV & Save to List' : 'Export CSV &amp; កត់ចូល List'}</button>
-        </form>
-      `;
-      document.getElementById('expForm').onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const fname = (fd.get('file') || 'cambo-effect-garage.csv').trim();
-        const expDate = fd.get('date') || today;
-        runExportCsv(fname, true, expDate);
-        openExportView('list');
-      };
-    }
-
-    function runExportCsv(filename = 'cambo-effect-garage.csv', recordLog = true, logDate = '') {
-      const safeName = filename.toLowerCase().endsWith('.csv') ? filename : `${filename}.csv`;
-      const csv = ['Plate,VIN,Customer,Phone,Model,Service,Price', ...db.orders.map(o => `${o.plate},"${o.vin || ''}","${o.customer}","${o.phone || ''}","${o.model}","${o.service}",${o.price}`)].join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = safeName;
-      a.click();
-      if (recordLog) {
-        db.exportLogs = db.exportLogs || [];
-        db.exportLogs.unshift({ date: logDate || new Date().toISOString().slice(0, 10), file: safeName, rows: db.orders.length });
-        saveDb();
-      }
-      toast(`Exported ${safeName}`);
-    }
-
-    /* CALCULATOR HUB (Staff Salary & Product Order only; Print Invoice moved to Report) */
-    document.getElementById('actCalculator').onclick = () => openCalculatorHub();
-
-    function openCalculatorHub() {
-      openModal(lang === 'en' ? '🧮 Calculator Hub' : '🧮 Calculator • មជ្ឈមណ្ឌលគណនា', `
-        <div class="info-strip">${lang === 'en' ? 'Select a calculator tool for <strong>CAMBO EFFECT</strong>' : 'ជ្រើសរើសមុខងារគណនាសម្រាប់ការ៉ាស់ <strong>ខេមបូ អេហ្វិច</strong>'}</div>
-        <div class="calc-menu-grid">
-          <button type="button" class="calc-choice" id="calcStaffSalaryBtn">
-            <div>
-              <strong>💵 ${lang === 'en' ? 'Staff Salary Calculator' : 'គណនាប្រាក់ខែបុគ្គលិក'}</strong>
-              <span>${lang === 'en' ? 'Base + Commission + OT − Deduction & save' : 'គណនាប្រាក់ខែគោល + កម្រៃជើងសារ + OT − កាត់កង និងរក្សាទុក'}</span>
-            </div>
-            <span class="calc-arrow">→</span>
-          </button>
-          <button type="button" class="calc-choice" id="calcProductOrderBtn">
-            <div>
-              <strong>📦 ${lang === 'en' ? 'Product Order Calculator' : 'គណនា Product Order'}</strong>
-              <span>${lang === 'en' ? 'Calculate parts orders, discount, tax & stock' : 'គណនាតម្លៃបញ្ជាទិញគ្រឿងបន្លាស់ បញ្ចុះតម្លៃ ពន្ធ និងកាត់ស្តុក'}</span>
-            </div>
-            <span class="calc-arrow">→</span>
-          </button>
-        </div>
-      `);
-
-      document.getElementById('calcStaffSalaryBtn').onclick = openStaffSalaryCalc;
-      document.getElementById('calcProductOrderBtn').onclick = openProductOrderCalc;
-    }
-
-    function openStaffSalaryCalc() {
-      openModal(lang === 'en' ? '💵 Staff Salary Calculator' : '💵 គណនាប្រាក់ខែបុគ្គលិក', `
-        <button type="button" class="btn-ghost" id="backCalcHub1" style="margin-bottom:12px">← ${lang === 'en' ? 'Back to Calculator' : 'ត្រឡប់ទៅ Calculator'}</button>
-        <form id="salCalcForm">
-          <div class="field"><label>${lang === 'en' ? 'Staff / Mechanic' : 'ឈ្មោះបុគ្គលិក / ជាង'}</label><input name="m" required value="ជាង វណ្ណា" /></div>
-          <div class="two-col">
-            <div class="field"><label>${lang === 'en' ? 'Base Salary ($)' : 'ប្រាក់ខែគោល ($)'}</label><input id="salBase" name="b" type="number" min="0" step="0.01" value="300" /></div>
-            <div class="field"><label>${lang === 'en' ? 'Commission ($)' : 'កម្រៃជើងសារ ($)'}</label><input id="salComm" name="c" type="number" min="0" step="0.01" value="180" /></div>
-          </div>
-          <div class="two-col">
-            <div class="field"><label>${lang === 'en' ? 'Overtime / OT ($)' : 'ប្រាក់បន្ថែម OT ($)'}</label><input id="salOt" name="ot" type="number" min="0" step="0.01" value="0" /></div>
-            <div class="field"><label>${lang === 'en' ? 'Deduction ($)' : 'កាត់កង ($)'}</label><input id="salDed" name="ded" type="number" min="0" step="0.01" value="0" /></div>
-          </div>
-          <div id="salPreview" class="summary-box"></div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Calculate & Save' : 'គណនា &amp; រក្សាទុក'}</button>
-        </form>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>${lang === 'en' ? 'Staff' : 'ជាង'}</th><th>${lang === 'en' ? 'Base' : 'គោល'}</th><th>${lang === 'en' ? 'Comm.' : 'ជើងសារ'}</th><th>OT</th><th>${lang === 'en' ? 'Ded.' : 'កាត់'}</th><th>${lang === 'en' ? 'Total' : 'សរុប'}</th></tr></thead>
-            <tbody>${db.salaries.map(s => `<tr><td>${esc(s.mechanic)}</td><td>$${Number(s.base||0).toFixed(2)}</td><td>$${Number(s.commission||0).toFixed(2)}</td><td>$${Number(s.ot||0).toFixed(2)}</td><td>$${Number(s.deduction||0).toFixed(2)}</td><td><strong>$${Number(s.total||0).toFixed(2)}</strong></td></tr>`).join('')}</tbody>
-          </table>
-        </div>
-      `);
-
-      const calcLive = () => {
-        const b = Number(document.getElementById('salBase').value || 0);
-        const c = Number(document.getElementById('salComm').value || 0);
-        const ot = Number(document.getElementById('salOt').value || 0);
-        const ded = Number(document.getElementById('salDed').value || 0);
-        const total = Math.max(0, b + c + ot - ded);
-        document.getElementById('salPreview').innerHTML = `${lang === 'en' ? 'Estimated Total Salary' : 'ប្រាក់ខែសរុបប៉ាន់ស្មាន'}៖ <strong>$${total.toFixed(2)}</strong>`;
-        return { b, c, ot, ded, total };
-      };
-      ['salBase', 'salComm', 'salOt', 'salDed'].forEach(id => document.getElementById(id).oninput = calcLive);
-      calcLive();
-
-      document.getElementById('backCalcHub1').onclick = openCalculatorHub;
-      document.getElementById('salCalcForm').onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const v = calcLive();
-        db.salaries.unshift({ mechanic: fd.get('m').trim(), base: v.b, commission: v.c, ot: v.ot, deduction: v.ded, total: v.total });
-        saveDb();
-        toast(lang === 'en' ? `Saved salary: $${v.total.toFixed(2)}` : `រក្សាទុកប្រាក់ខែសរុប: $${v.total.toFixed(2)}`);
-        openStaffSalaryCalc();
-      };
-    }
-
-    /* REPORT HUB (Print Invoice + List with Customer Search, Dropdown & Visit Count) */
-    document.getElementById('actReport').onclick = () => openReportHub('invoice');
-
-    function getInvoiceTotal(inv) {
-      const sub = (inv.items || []).reduce((s, x) => s + Number(x.unitPrice || 0) * Number(x.qty || 1), 0);
-      const disc = Number(inv.discount || 0);
-      const taxPct = Number(inv.taxPct || 0);
-      return Math.max(0, sub - disc) * (1 + taxPct / 100);
-    }
-
-    function getAllCustomerInvoices() {
-      db.invoices = db.invoices || [];
-      const map = new Map();
-
-      const ensureCustomer = (name, meta = {}) => {
-        const key = (name || '').trim();
-        if (!key) return null;
-        if (!map.has(key)) {
-          map.set(key, {
-            customer: key,
-            phone: meta.phone || '',
-            plate: meta.plate || '',
-            vin: meta.vin || '',
-            invoices: []
-          });
-        } else {
-          const entry = map.get(key);
-          if (!entry.phone && meta.phone) entry.phone = meta.phone;
-          if (!entry.plate && meta.plate) entry.plate = meta.plate;
-          if (!entry.vin && meta.vin) entry.vin = meta.vin;
-        }
-        return map.get(key);
-      };
-
-      db.orders.forEach(o => ensureCustomer(o.customer, o));
-      Object.keys(db.histories || {}).forEach(name => ensureCustomer(name));
-
-      db.invoices.forEach(inv => {
-        const entry = ensureCustomer(inv.customer, inv);
-        if (entry) entry.invoices.push(JSON.parse(JSON.stringify(inv)));
-      });
-
-      Object.entries(db.histories || {}).forEach(([name, list]) => {
-        const entry = ensureCustomer(name);
-        if (!entry) return;
-        (list || []).forEach((h, i) => {
-          const refNo = `HIST-${h.id || (i + 1)}`;
-          if (entry.invoices.some(x => x.no === refNo)) return;
-          entry.invoices.push({
-            no: refNo,
-            date: h.date || '',
-            customer: name,
-            phone: entry.phone,
-            plate: entry.plate,
-            vin: entry.vin,
-            items: [{ name: h.service || 'សេវាកម្មជួសជុល', unitPrice: Number(h.cost || 0), qty: 1 }],
-            discount: 0,
-            taxPct: 0
-          });
-        });
-      });
-
-      return [...map.values()];
-    }
-
-    function openReportHub(mode = 'invoice', initialState = null) {
-      db.invoices = db.invoices || [];
-      let state = initialState ? JSON.parse(JSON.stringify(initialState)) : {
-        no: 'INV-' + Date.now().toString().slice(-5),
-        date: new Date().toISOString().slice(0, 10),
-        customer: db.orders[0]?.customer || 'សុខ ចាន់ថា',
-        phone: db.orders[0]?.phone || '012 345 678',
-        plate: db.orders[0]?.plate || '2BD-8899',
-        vin: db.orders[0]?.vin || 'JTDKB3FU9F3001122',
-        items: [{ name: db.orders[0]?.service || 'ប្តូរប្រេង & ហ្វ្រាំង', unitPrice: Number(db.orders[0]?.price || 145), qty: 1 }],
-        discount: 0,
-        taxPct: 0
-      };
-
-      const allGroups = getAllCustomerInvoices();
-      const totalInvoicesCount = allGroups.reduce((sum, g) => sum + g.invoices.length, 0);
-
-      openModal(lang === 'en' ? '📊 Report' : '📊 Report • វិក្កយបត្រ &amp; List', `
-        <div class="inv-toolbar">
-          <button type="button" class="tab-btn ${mode==='invoice'?'active':''}" id="repTabInvoice">🖨️ Print Invoice</button>
-          <button type="button" class="tab-btn ${mode==='list'?'active':''}" id="repTabList">📋 List (${totalInvoicesCount})</button>
-        </div>
-        <div id="repBody"></div>
-      `);
-
-      document.getElementById('repTabInvoice').onclick = () => openReportHub('invoice', state);
-      document.getElementById('repTabList').onclick = () => openReportHub('list', state);
-
-      const buildInvoiceHtml = (inv = state) => {
-        const rowsHtml = (inv.items || []).map(it => {
-          const up = Number(it.unitPrice || 0);
-          const q = Number(it.qty || 1);
-          const lineTotal = up * q;
-          return `<tr><td>${esc(it.name || '—')}</td><td style="text-align:right">$${up.toFixed(2)}</td><td style="text-align:center">${q}</td><td style="text-align:right">$${lineTotal.toFixed(2)}</td></tr>`;
-        }).join('');
-        const sub = (inv.items || []).reduce((s, it) => s + Number(it.unitPrice || 0) * Number(it.qty || 1), 0);
-        const disc = Number(inv.discount || 0);
-        const taxPct = Number(inv.taxPct || 0);
-        const afterDisc = Math.max(0, sub - disc);
-        const taxAmt = afterDisc * (taxPct / 100);
-        const grandTotal = afterDisc + taxAmt;
-
-        return `
-          <div class="invoice-preview">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-              <div>
-                <h4>ខេមបូ អេហ្វិច (CAMBO EFFECT)</h4>
-                <div style="font-size:12px;color:#4b5563">${lang === 'en' ? 'Repair Invoice' : 'វិក្កយបត្រជួសជុលរថយន្ត'} • ${esc(inv.date)}</div>
-              </div>
-              <div style="font-size:13px;font-weight:700">NO: ${esc(inv.no)}</div>
-            </div>
-            <div style="margin-top:10px;font-size:13px;line-height:1.6">
-              <strong>${lang === 'en' ? 'Customer' : 'អតិថិជន'}:</strong> ${esc(inv.customer)} •
-              <strong>${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}:</strong> ${esc(inv.phone || '—')} •
-              <strong>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}:</strong> ${esc(inv.plate || '—')} •
-              <strong>VIN:</strong> ${esc(inv.vin || '—')}
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>${lang === 'en' ? 'Item / Service' : 'បរិយាយជួសជុល'}</th>
-                  <th style="text-align:right">${lang === 'en' ? 'Unit' : 'តម្លៃរាយ'}</th>
-                  <th style="text-align:center">${lang === 'en' ? 'Qty' : 'ចំនួន'}</th>
-                  <th style="text-align:right">${lang === 'en' ? 'Total' : 'សរុប'}</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-            <div style="margin-top:12px;text-align:right;font-size:14px;line-height:1.7">
-              <div>${lang === 'en' ? 'Subtotal' : 'តម្លៃសរុបមុនបញ្ចុះ'}៖ <strong>$${sub.toFixed(2)}</strong></div>
-              <div>${lang === 'en' ? 'Discount' : 'បញ្ចុះតម្លៃ'}៖ <strong>-$${disc.toFixed(2)}</strong></div>
-              <div>${lang === 'en' ? 'Tax' : 'ពន្ធ'} (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong></div>
-              <div style="font-size:17px;color:#8a5d00;margin-top:4px">${lang === 'en' ? 'Grand Total' : 'តម្លៃសរុបចុងក្រោយ'}៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
-            </div>
-          </div>
-        `;
-      };
-
-      const body = document.getElementById('repBody');
-
-      if (mode === 'list') {
-        body.innerHTML = `
-          <div class="field">
-            <label>🔍 ${lang === 'en' ? 'Search Customer / Phone / Plate / Invoice No.' : 'ស្វែងរកឈ្មោះអតិថិជន / ទូរស័ព្ទ / ស្លាកលេខ / លេខ Invoice'}</label>
-            <div class="search-bar-row">
-              <input id="repSearchInp" placeholder="${lang === 'en' ? 'Type customer name to filter...' : 'វាយឈ្មោះអតិថិជន ដើម្បីទម្លាក់ List...'}" />
-              <button type="button" class="btn-ghost" id="repSearchClear">✕</button>
-            </div>
-            <div id="repSearchMeta" class="search-meta"></div>
-          </div>
-
-          <div class="field">
-            <label>${lang === 'en' ? 'Customer Dropdown List (Visits & Invoices)' : 'បញ្ជីធ្លាក់ចេញ (ចំនួនដងជួសជុល &amp; Invoice)'}</label>
-            <select id="repCustDropdown"></select>
-          </div>
-
-          <div id="repSelectedCustomerBox"></div>
-
-          <div class="inv-history-card">
-            <div style="font-weight:800;color:var(--gold-bright);margin-bottom:6px">📑 ${lang === 'en' ? 'All Matching Customers Summary' : 'បញ្ជីសង្ខេបអតិថិជនទាំងអស់ដែលត្រូវគ្នា'}</div>
-            <div id="repAllGroupsList"></div>
-          </div>
-        `;
-
-        const searchInp = document.getElementById('repSearchInp');
-        const dropdown = document.getElementById('repCustDropdown');
-        const meta = document.getElementById('repSearchMeta');
-        const selBox = document.getElementById('repSelectedCustomerBox');
-        const allList = document.getElementById('repAllGroupsList');
-
-        const getFiltered = () => {
-          const q = (searchInp.value || '').trim().toLowerCase();
-          if (!q) return allGroups;
-          return allGroups.filter(g => {
-            const invText = g.invoices.map(x => `${x.no} ${x.date} ${(x.items || []).map(i => i.name).join(' ')}`).join(' ');
-            return `${g.customer} ${g.phone} ${g.plate} ${g.vin} ${invText}`.toLowerCase().includes(q);
-          });
-        };
-
-        const renderSelectedGroup = (group) => {
-          if (!group) {
-            selBox.innerHTML = `<div class="info-strip">${lang === 'en' ? 'No customer records match your search.' : 'មិនមានទិន្នន័យអតិថិជនត្រូវនឹងការស្វែងរក។'}</div>`;
-            return;
-          }
-          const visits = group.invoices.length;
-          const totalSpent = group.invoices.reduce((sum, inv) => sum + getInvoiceTotal(inv), 0);
-
-          selBox.innerHTML = `
-            <div class="report-cust-card">
-              <div class="report-cust-top">
-                <div>
-                  <strong style="font-size:16px;color:var(--gold-bright)">${esc(group.customer)}</strong>
-                  <div style="font-size:12px;color:var(--muted)">${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}: ${esc(group.phone || '—')} • ${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}: ${esc(group.plate || '—')}</div>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap">
-                  <span class="report-badge">🔧 ${visits} ${lang === 'en' ? 'Repair Visits' : 'ដងជួសជុល'}</span>
-                  <span class="report-badge">💵 $${totalSpent.toFixed(2)}</span>
-                </div>
-              </div>
-
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>${lang === 'en' ? 'Invoice No.' : 'លេខ Invoice'}</th>
-                      <th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th>
-                      <th>${lang === 'en' ? 'Services / Items' : 'សេវាកម្ម / ទំនិញ'}</th>
-                      <th>${lang === 'en' ? 'Total' : 'សរុប'}</th>
-                      <th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th>
-                    </tr>
-                  </thead>
-                  <tbody>${
-                    group.invoices.map((inv, idx) => {
-                      const itemsText = (inv.items || []).map(it => `${it.name} (x${it.qty || 1})`).join(', ') || '—';
-                      return `
-                        <tr>
-                          <td><strong>${esc(inv.no)}</strong></td>
-                          <td>${esc(inv.date || '—')}</td>
-                          <td>${esc(itemsText)}</td>
-                          <td><strong>$${getInvoiceTotal(inv).toFixed(2)}</strong></td>
-                          <td>
-                            <button type="button" class="mini-btn mini-edit" data-rep-view="${idx}">${lang === 'en' ? 'Open' : 'បើក'}</button>
-                            <button type="button" class="mini-btn mini-edit" data-rep-print="${idx}">🖨️</button>
-                          </td>
-                        </tr>
-                      `;
-                    }).join('') || `<tr><td colspan="5">${lang === 'en' ? 'No invoices yet' : 'មិនទាន់មាន Invoice'}</td></tr>`
-                  }</tbody>
-                </table>
-              </div>
-            </div>
-          `;
-
-          selBox.querySelectorAll('[data-rep-view]').forEach(btn => {
-            btn.onclick = () => {
-              const picked = group.invoices[Number(btn.dataset.repView)];
-              if (!picked) return;
-              openReportHub('invoice', picked);
-              toast(lang === 'en' ? `Loaded ${picked.no}` : `បានផ្ទុក ${picked.no}`);
-            };
-          });
-
-          selBox.querySelectorAll('[data-rep-print]').forEach(btn => {
-            btn.onclick = () => {
-              const picked = group.invoices[Number(btn.dataset.repPrint)];
-              if (!picked) return;
-              document.getElementById('printArea').innerHTML = buildInvoiceHtml(picked);
-              window.print();
-            };
-          });
-        };
-
-        const syncList = (preferredName = '') => {
-          const filtered = getFiltered();
-          const prev = preferredName || dropdown.value;
-          dropdown.innerHTML = filtered.map(g => {
-            const sum = g.invoices.reduce((s, inv) => s + getInvoiceTotal(inv), 0);
-            return `<option value="${esc(g.customer)}">${esc(g.customer)} — ${g.invoices.length} ${lang === 'en' ? 'visits' : 'ដង'} ($${sum.toFixed(2)})</option>`;
-          }).join('') || `<option value="">${lang === 'en' ? 'No match' : 'មិនមានលទ្ធផល'}</option>`;
-
-          if (prev && filtered.some(g => g.customer === prev)) dropdown.value = prev;
-          const activeGroup = filtered.find(g => g.customer === dropdown.value) || filtered[0] || null;
-          if (activeGroup) dropdown.value = activeGroup.customer;
-
-          meta.textContent = lang === 'en'
-            ? `Found ${filtered.length} customer(s)`
-            : `រកឃើញ ${filtered.length} អតិថិជន`;
-
-          renderSelectedGroup(activeGroup);
-
-          allList.innerHTML = filtered.map(g => {
-            const sum = g.invoices.reduce((s, inv) => s + getInvoiceTotal(inv), 0);
-            return `
-              <div class="inv-history-row">
-                <div>
-                  <strong>${esc(g.customer)}</strong>
-                  <span style="color:var(--muted)"> • ${g.invoices.length} ${lang === 'en' ? 'visits' : 'ដង'} • $${sum.toFixed(2)}</span>
-                </div>
-                <button type="button" class="mini-btn mini-edit" data-pick-cust="${esc(g.customer)}">${lang === 'en' ? 'Select' : 'ជ្រើសរើស'}</button>
-              </div>
-            `;
-          }).join('') || `<div style="font-size:13px;color:var(--muted)">${lang === 'en' ? 'No results' : 'មិនមានលទ្ធផល'}</div>`;
-
-          allList.querySelectorAll('[data-pick-cust]').forEach(btn => {
-            btn.onclick = () => {
-              dropdown.value = btn.dataset.pickCust;
-              renderSelectedGroup(filtered.find(g => g.customer === btn.dataset.pickCust));
-            };
-          });
-        };
-
-        searchInp.oninput = () => syncList('');
-        document.getElementById('repSearchClear').onclick = () => { searchInp.value = ''; syncList(''); };
-        dropdown.onchange = () => {
-          const filtered = getFiltered();
-          renderSelectedGroup(filtered.find(g => g.customer === dropdown.value) || null);
-        };
-
-        syncList(state.customer);
-        return;
-      }
-
-      /* Print Invoice Tab inside Report */
-      body.innerHTML = `
-        <div class="inv-toolbar">
-          <button type="button" class="btn-gold" id="btnNewInvoice" style="width:auto;padding:10px 14px;font-size:13px">+ ${lang === 'en' ? 'New Invoice' : 'Invoice ថ្មី'}</button>
-          <button type="button" class="btn-ghost" id="btnSaveInvoice">💾 ${lang === 'en' ? 'Save Invoice' : 'រក្សាទុក Invoice'}</button>
-        </div>
-
-        <div class="field">
-          <label>🔍 ${lang === 'en' ? 'Search Customer / Plate / Phone / VIN' : 'ស្វែងរកអតិថិជន / ស្លាកលេខ / ទូរស័ព្ទ / VIN'}</label>
-          <input id="invCustSearch" placeholder="${lang === 'en' ? 'Type to search customer...' : 'វាយឈ្មោះ លេខទូរស័ព្ទ ឬស្លាកលេខ...'}" />
-        </div>
-
-        <div class="field">
-          <label>${lang === 'en' ? 'Select Customer Record' : 'ជ្រើសរើសអតិថិជន / កំណត់ត្រារថយន្ត'}</label>
-          <select id="invCustPick"></select>
-        </div>
-
-        <div class="two-col">
-          <div class="field"><label>${lang === 'en' ? 'Invoice No.' : 'លេខ Invoice'}</label><input id="invNo" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input id="invDate" type="date" /></div>
-        </div>
-
-        <div class="two-col">
-          <div class="field"><label>${lang === 'en' ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label><input id="invCustName" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}</label><input id="invPhone" /></div>
-        </div>
-
-        <div class="two-col">
-          <div class="field"><label>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</label><input id="invPlate" /></div>
-          <div class="field"><label>VIN</label><input id="invVin" /></div>
-        </div>
-
-        <div class="inv-items-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <strong style="color:var(--gold-bright)">${lang === 'en' ? 'Repair Items (Unit Price & Qty)' : 'បញ្ជីជួសជុល (តម្លៃរាយ / ឯកតា &amp; ចំនួន)'}</strong>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <select id="invPartPreset" style="width:auto;padding:6px 10px;font-size:12px">
-                <option value="">${lang === 'en' ? '+ From Stock' : '+ ពីស្តុកគ្រឿងបន្លាស់'}</option>
-                ${db.parts.map((p, i) => `<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}
-              </select>
-              <button type="button" class="mini-btn mini-edit" id="btnAddInvRow">+ ${lang === 'en' ? 'Add Row' : 'បន្ថែមជួរ'}</button>
-            </div>
-          </div>
-          <div id="invItemsList"></div>
-        </div>
-
-        <div class="two-col">
-          <div class="field"><label>${lang === 'en' ? 'Discount ($)' : 'បញ្ចុះតម្លៃ ($)'}</label><input id="invDisc" type="number" min="0" step="0.01" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Tax (%)' : 'ពន្ធ (%)'}</label><input id="invTax" type="number" min="0" step="0.1" /></div>
-        </div>
-
-        <div id="invPreviewWrap"></div>
-        <button type="button" class="btn-gold" id="btnTriggerPrint" style="margin-top:12px">🖨️ ${lang === 'en' ? 'Print Invoice' : 'បោះពុម្ពវិក្កយបត្រ (Print)'}</button>
-
-        <div class="inv-history-card">
-          <div style="font-weight:800;color:var(--gold-bright);margin-bottom:6px">📜 ${lang === 'en' ? 'Customer Old Invoices & Repair History' : 'ប្រវត្តិ Invoice ចាស់ៗរបស់អតិថិជន'}</div>
-          <div id="invOldList"></div>
-        </div>
-      `;
-
-      const refreshCustDropdown = () => {
-        const q = (document.getElementById('invCustSearch').value || '').toLowerCase();
-        const matches = db.orders.filter(o => `${o.customer} ${o.phone || ''} ${o.plate} ${o.vin || ''}`.toLowerCase().includes(q));
-        const sel = document.getElementById('invCustPick');
-        sel.innerHTML = matches.map((o) => `<option value="${esc(o.id)}">${esc(o.plate)} — ${esc(o.customer)} (${esc(o.phone || '—')})</option>`).join('') || `<option value="">—</option>`;
-      };
-
-      const renderItemsEditor = () => {
-        const wrap = document.getElementById('invItemsList');
-        wrap.innerHTML = state.items.map((it, idx) => `
-          <div class="inv-item-row">
-            <input data-iname="${idx}" placeholder="${lang === 'en' ? 'Service / Part name' : 'សេវាកម្ម / គ្រឿងបន្លាស់'}" value="${esc(it.name)}" />
-            <input data-iprice="${idx}" type="number" min="0" step="0.01" placeholder="${lang === 'en' ? 'Unit $' : 'តម្លៃរាយ $'}" value="${Number(it.unitPrice || 0)}" />
-            <input data-iqty="${idx}" type="number" min="1" step="1" placeholder="${lang === 'en' ? 'Qty' : 'ចំនួន'}" value="${Number(it.qty || 1)}" />
-            <button type="button" class="mini-btn mini-del" data-idel="${idx}">✕</button>
-          </div>
-        `).join('');
-
-        wrap.querySelectorAll('[data-iname]').forEach(el => el.oninput = () => { state.items[Number(el.dataset.iname)].name = el.value; renderPreview(); });
-        wrap.querySelectorAll('[data-iprice]').forEach(el => el.oninput = () => { state.items[Number(el.dataset.iprice)].unitPrice = Number(el.value || 0); renderPreview(); });
-        wrap.querySelectorAll('[data-iqty]').forEach(el => el.oninput = () => { state.items[Number(el.dataset.iqty)].qty = Math.max(1, Number(el.value || 1)); renderPreview(); });
-        wrap.querySelectorAll('[data-idel]').forEach(el => el.onclick = () => {
-          if (state.items.length <= 1) return toast(lang === 'en' ? 'At least 1 item required' : 'ត្រូវមានយ៉ាងហោចណាស់ ១ ជួរ');
-          state.items.splice(Number(el.dataset.idel), 1);
-          renderItemsEditor();
-          renderPreview();
-        });
-      };
-
-      const renderOldInvoices = () => {
-        const custKey = (state.customer || '').trim();
-        const group = getAllCustomerInvoices().find(g => g.customer === custKey);
-        const allOld = group ? group.invoices : [];
-        const box = document.getElementById('invOldList');
-        if (!allOld.length) {
-          box.innerHTML = `<div style="font-size:13px;color:var(--muted)">${lang === 'en' ? 'No past invoices for this customer' : 'មិនទាន់មាន Invoice ចាស់សម្រាប់អតិថិជននេះ'}</div>`;
-          return;
-        }
-        box.innerHTML = `
-          <div style="font-size:12px;color:var(--gold-bright);margin-bottom:6px">${lang === 'en' ? 'Total visits' : 'ចំនួនដងជួសជុល'}: <strong>${allOld.length}</strong></div>
-          ${allOld.map((inv, idx) => `
-            <div class="inv-history-row">
-              <div><strong>${esc(inv.no)}</strong> • ${esc(inv.date || '—')} • <strong>$${getInvoiceTotal(inv).toFixed(2)}</strong></div>
-              <div>
-                <button type="button" class="mini-btn mini-edit" data-load-inv="${idx}">${lang === 'en' ? 'View' : 'មើល'}</button>
-                <button type="button" class="mini-btn mini-edit" data-print-inv="${idx}">🖨️</button>
-              </div>
-            </div>
-          `).join('')}
-        `;
-
-        box.querySelectorAll('[data-load-inv]').forEach(btn => btn.onclick = () => {
-          state = JSON.parse(JSON.stringify(allOld[Number(btn.dataset.loadInv)]));
-          syncInputsFromState();
-          renderItemsEditor();
-          renderPreview();
-          toast(lang === 'en' ? `Loaded ${state.no}` : `បានផ្ទុក ${state.no}`);
-        });
-
-        box.querySelectorAll('[data-print-inv]').forEach(btn => btn.onclick = () => {
-          document.getElementById('printArea').innerHTML = buildInvoiceHtml(allOld[Number(btn.dataset.printInv)]);
-          window.print();
-        });
-      };
-
-      const renderPreview = () => {
-        document.getElementById('invPreviewWrap').innerHTML = buildInvoiceHtml(state);
-        renderOldInvoices();
-      };
-
-      const syncInputsFromState = () => {
-        document.getElementById('invNo').value = state.no;
-        document.getElementById('invDate').value = state.date;
-        document.getElementById('invCustName').value = state.customer;
-        document.getElementById('invPhone').value = state.phone;
-        document.getElementById('invPlate').value = state.plate;
-        document.getElementById('invVin').value = state.vin;
-        document.getElementById('invDisc').value = state.discount;
-        document.getElementById('invTax').value = state.taxPct;
-      };
-
-      refreshCustDropdown();
-      syncInputsFromState();
-      renderItemsEditor();
-      renderPreview();
-
-      document.getElementById('invCustSearch').oninput = refreshCustDropdown;
-      document.getElementById('invCustPick').onchange = (e) => {
-        const o = db.orders.find(x => x.id === e.target.value);
-        if (!o) return;
-        state.customer = o.customer;
-        state.phone = o.phone || '';
-        state.plate = o.plate || '';
-        state.vin = o.vin || '';
-        syncInputsFromState();
-        renderPreview();
-      };
-
-      ['invNo', 'invDate', 'invCustName', 'invPhone', 'invPlate', 'invVin'].forEach(id => {
-        document.getElementById(id).oninput = () => {
-          state.no = document.getElementById('invNo').value.trim();
-          state.date = document.getElementById('invDate').value;
-          state.customer = document.getElementById('invCustName').value.trim();
-          state.phone = document.getElementById('invPhone').value.trim();
-          state.plate = document.getElementById('invPlate').value.trim();
-          state.vin = document.getElementById('invVin').value.trim();
-          renderPreview();
-        };
-      });
-
-      document.getElementById('invDisc').oninput = (e) => { state.discount = Number(e.target.value || 0); renderPreview(); };
-      document.getElementById('invTax').oninput = (e) => { state.taxPct = Number(e.target.value || 0); renderPreview(); };
-
-      document.getElementById('btnAddInvRow').onclick = () => {
-        state.items.push({ name: '', unitPrice: 0, qty: 1 });
-        renderItemsEditor();
-        renderPreview();
-      };
-
-      document.getElementById('invPartPreset').onchange = (e) => {
-        const idx = Number(e.target.value);
-        if (Number.isNaN(idx) || !db.parts[idx]) return;
-        state.items.push({ name: db.parts[idx].name, unitPrice: Number(db.parts[idx].price || 0), qty: 1 });
-        e.target.value = '';
-        renderItemsEditor();
-        renderPreview();
-      };
-
-      document.getElementById('btnNewInvoice').onclick = () => {
-        state = {
-          no: 'INV-' + Date.now().toString().slice(-5),
-          date: new Date().toISOString().slice(0, 10),
-          customer: state.customer,
-          phone: state.phone,
-          plate: state.plate,
-          vin: state.vin,
-          items: [{ name: '', unitPrice: 0, qty: 1 }],
-          discount: 0,
-          taxPct: 0
-        };
-        syncInputsFromState();
-        renderItemsEditor();
-        renderPreview();
-        toast(lang === 'en' ? 'Created new invoice draft' : 'បានបង្កើត Invoice ថ្មី');
-      };
-
-      document.getElementById('btnSaveInvoice').onclick = () => {
-        if (!state.customer) return toast(lang === 'en' ? 'Enter customer name' : 'សូមបញ្ចូលឈ្មោះអតិថិជន');
-        const copy = JSON.parse(JSON.stringify(state));
-        const existingIdx = db.invoices.findIndex(x => x.no === copy.no);
-        if (existingIdx >= 0) db.invoices[existingIdx] = copy;
-        else db.invoices.unshift(copy);
-        saveDb();
-        renderOldInvoices();
-        toast(lang === 'en' ? `Saved ${copy.no}` : `បានរក្សាទុក ${copy.no}`);
-      };
-
-      document.getElementById('btnTriggerPrint').onclick = () => {
-        document.getElementById('printArea').innerHTML = buildInvoiceHtml(state);
-        window.print();
-      };
-    }
-
-    function openProductOrderCalc() {
-      const names = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
-      openModal(lang === 'en' ? '📦 Product Order Calculator' : '📦 គណនា Product Order', `
-        <button type="button" class="btn-ghost" id="backCalcHub3" style="margin-bottom:12px">← ${lang === 'en' ? 'Back to Calculator' : 'ត្រឡប់ទៅ Calculator'}</button>
-        <form id="poCalcForm">
-          <div class="field">
-            <label>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</label>
-            <select id="poCust">${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
-          </div>
-          <div class="two-col">
-            <div class="field">
-              <label>${lang === 'en' ? 'Spare Part' : 'គ្រឿងបន្លាស់'}</label>
-              <select id="poPart">${db.parts.map((p, i) => `<option value="${i}">${esc(p.name)} ($${p.price} • ${p.qty})</option>`).join('')}</select>
-            </div>
-            <div class="field"><label>${lang === 'en' ? 'Qty' : 'ចំនួន'}</label><input id="poQty" type="number" min="1" value="1" /></div>
-          </div>
-          <div class="two-col">
-            <div class="field"><label>${lang === 'en' ? 'Discount ($)' : 'បញ្ចុះតម្លៃ ($)'}</label><input id="poDisc" type="number" min="0" step="0.01" value="0" /></div>
-            <div class="field"><label>${lang === 'en' ? 'Tax (%)' : 'ពន្ធ (%)'}</label><input id="poTax" type="number" min="0" step="0.1" value="0" /></div>
-          </div>
-          <div id="poSummary" class="summary-box"></div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Calculate & Record Order' : 'គណនា &amp; កត់ចូល Order'}</button>
-        </form>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</th><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Total' : 'សរុប'}</th></tr></thead>
-            <tbody>${db.orderCalcLogs.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.customer)}</td><td>${esc(x.partName)}</td><td>${esc(x.qty)}</td><td><strong>$${Number(x.total).toFixed(2)}</strong></td></tr>`).join('') || `<tr><td colspan="5">${lang === 'en' ? 'No records yet' : 'មិនទាន់មានកំណត់ត្រា'}</td></tr>`}</tbody>
-          </table>
-        </div>
-      `);
-
-      const calcPo = () => {
-        const part = db.parts[Number(document.getElementById('poPart').value || 0)];
-        const qty = Math.max(1, Number(document.getElementById('poQty').value || 1));
-        const disc = Math.max(0, Number(document.getElementById('poDisc').value || 0));
-        const taxPct = Math.max(0, Number(document.getElementById('poTax').value || 0));
-        const sub = (part?.price || 0) * qty;
-        const afterDisc = Math.max(0, sub - disc);
-        const taxAmt = afterDisc * (taxPct / 100);
-        const total = afterDisc + taxAmt;
-        document.getElementById('poSummary').innerHTML = `
-          ${lang === 'en' ? 'Subtotal' : 'តម្លៃមុនបញ្ចុះ'}៖ <strong>$${sub.toFixed(2)}</strong> • ${lang === 'en' ? 'Tax' : 'ពន្ធ'} (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong><br/>
-          ${lang === 'en' ? 'Order Total' : 'សរុប Product Order'}៖ <strong style="color:var(--gold-bright)">$${total.toFixed(2)}</strong>
-        `;
-        return { part, qty, total };
-      };
-
-      ['poPart', 'poQty', 'poDisc', 'poTax'].forEach(id => document.getElementById(id).oninput = calcPo);
-      calcPo();
-
-      document.getElementById('backCalcHub3').onclick = openCalculatorHub;
-      document.getElementById('poCalcForm').onsubmit = (e) => {
-        e.preventDefault();
-        const cust = document.getElementById('poCust').value;
-        const { part, qty, total } = calcPo();
-        if (!part || part.qty < qty) return toast(lang === 'en' ? 'Insufficient stock' : 'ស្តុកគ្រឿងបន្លាស់មិនគ្រប់គ្រាន់');
-        part.qty -= qty;
-        db.custOrders[cust] = db.custOrders[cust] || [];
-        db.custOrders[cust].unshift({ name: part.name, qty, total: Number(total.toFixed(2)) });
-        db.orderCalcLogs.unshift({ date: new Date().toISOString().slice(0, 10), customer: cust, partName: part.name, qty, total: Number(total.toFixed(2)) });
-        saveDb();
-        toast(lang === 'en' ? `Recorded order: $${total.toFixed(2)}` : `បានកត់ Product Order សរុប $${total.toFixed(2)}`);
-        openProductOrderCalc();
-      };
-    }
-
-    document.getElementById('actRegister').onclick = () => {
-      openModal(lang === 'en' ? 'Register Vehicle' : 'ចុះឈ្មោះរថយន្ត (Register)', `
-        <form id="regForm">
-          <div class="field"><label>${lang === 'en' ? 'Plate Number' : 'ស្លាកលេខ'}</label><input name="plate" required placeholder="2BD-9900" /></div>
-          <div class="field"><label>${lang === 'en' ? 'VIN / Chassis No.' : 'លេខតួ (VIN / Chassis No.)'}</label><input name="vin" required placeholder="JTDKB3FU9F3001122" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label><input name="customer" required placeholder="សុខ សម្បត្តិ" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ (Phone)'}</label><input name="phone" type="tel" required placeholder="012 345 678" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Model' : 'ម៉ូដែល'}</label><input name="model" required placeholder="Camry 2018" /></div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Save' : 'រក្សាទុក'}</button>
-        </form>
-      `);
-      document.getElementById('regForm').onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const customer = fd.get('customer').trim();
-        const phone = fd.get('phone').trim();
-        const vin = fd.get('vin').trim();
-        db.orders.unshift({
-          id: 'R' + Date.now().toString().slice(-4),
-          plate: fd.get('plate').trim(),
-          vin,
-          customer,
-          phone,
-          model: fd.get('model').trim(),
-          service: '',
-          mechanic: 'ជាង វណ្ណា',
-          status: 'កំពុងជួសជុល',
-          price: 0
-        });
-        db.orders.forEach(o => { if (o.customer === customer) o.phone = phone; });
-        db.histories[customer] = db.histories[customer] || [];
-        db.custOrders[customer] = db.custOrders[customer] || [];
-        saveDb(); document.getElementById('modalBackdrop').classList.add('hidden'); toast(lang === 'en' ? 'Vehicle registered' : 'បានចុះឈ្មោះរថយន្តថ្មី');
-      };
-    };
-
-    function openEditOrderModal(orderId, onSaved) {
-      const item = db.orders.find(x => x.id === orderId);
-      if (!item) return;
-      openModal(lang === 'en' ? 'Edit Vehicle & Phone' : 'កែប្រែ / ផ្លាស់ប្តូរព័ត៌មានរថយន្ត', `
-        <form id="editOrderForm">
-          <div class="field"><label>${lang === 'en' ? 'Plate Number' : 'ស្លាកលេខ'}</label><input name="plate" required value="${esc(item.plate)}" /></div>
-          <div class="field"><label>${lang === 'en' ? 'VIN / Chassis No.' : 'លេខតួ (VIN / Chassis No.)'}</label><input name="vin" required value="${esc(item.vin || '')}" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label><input name="customer" required value="${esc(item.customer)}" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ (Phone)'}</label><input name="phone" type="tel" required value="${esc(item.phone || '')}" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" required value="${esc(item.price)}" /></div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Save Changes' : 'រក្សាទុកការកែប្រែ'}</button>
-        </form>
-      `);
-      document.getElementById('editOrderForm').onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const oldName = item.customer;
-        const newName = fd.get('customer').trim();
-        const newPhone = fd.get('phone').trim();
-        item.plate = fd.get('plate').trim();
-        item.vin = fd.get('vin').trim();
-        item.customer = newName;
-        item.phone = newPhone;
-        item.price = Number(fd.get('price') || 0);
-        db.orders.forEach(o => { if (o.customer === newName || o.customer === oldName) o.phone = newPhone; });
-        if (oldName !== newName) {
-          db.histories[newName] = [...(db.histories[newName] || []), ...(db.histories[oldName] || [])];
-          db.custOrders[newName] = [...(db.custOrders[newName] || []), ...(db.custOrders[oldName] || [])];
-        }
-        saveDb();
-        toast(lang === 'en' ? 'Updated phone & VIN' : 'បានកែប្រែលេខទូរស័ព្ទ និងលេខតួ');
-        if (typeof onSaved === 'function') onSaved();
-      };
-    }
-
-    document.getElementById('actSearch').onclick = () => {
-      openModal(lang === 'en' ? 'Search' : 'ស្វែងរក (Search)', `<input id="qInp" placeholder="${lang === 'en' ? 'Search name, VIN, phone, plate...' : 'វាយឈ្មោះ លេខតួ លេខទូរស័ព្ទ ឬស្លាកលេខ...'}" style="margin-bottom:10px" /><div id="qRes"></div>`);
-      const draw = () => {
-        const q = document.getElementById('qInp').value.toLowerCase();
-        const rows = db.orders.filter(o => `${o.plate} ${o.vin || ''} ${o.customer} ${o.phone || ''} ${o.model}`.toLowerCase().includes(q));
-        document.getElementById('qRes').innerHTML = `<div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</th><th>VIN</th><th>${lang === 'en' ? 'Customer' : 'អតិថិជន'}</th><th>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th></tr></thead><tbody>${
-          rows.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.vin || '—')}</td><td><button class="quick-link" data-open-cust="${esc(r.customer)}">${esc(r.customer)}</button></td><td>${esc(r.phone || '—')}</td><td>$${esc(r.price)}</td><td>${canEditRecord() ? `<button class="mini-btn mini-edit" data-edit="${esc(r.id)}">${lang === 'en' ? 'Edit' : 'កែ'}</button>` : ''}${hasPerm('delete') ? `<button class="mini-btn mini-del" data-del="${esc(r.id)}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : ''}</td></tr>`).join('')
-        }</tbody></table></div>`;
-        document.querySelectorAll('[data-open-cust]').forEach(b => b.onclick = () => openCustomerView('history', b.dataset.openCust));
-        document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { db.orders = db.orders.filter(x => x.id !== b.dataset.del); saveDb(); draw(); toast(lang === 'en' ? 'Deleted' : 'បានលុប'); });
-        document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditOrderModal(b.dataset.edit, () => document.getElementById('actSearch').click()));
-      };
-      document.getElementById('qInp').oninput = draw; draw();
-    };
-
-    document.getElementById('actImport').onclick = () => openImportView('form');
-    document.getElementById('actExport').onclick = () => openExportView('form');
-
-    document.getElementById('actChangePass').onclick = () => openChangePassModal();
-    document.getElementById('btnForget').onclick = () => openForgetPassModal();
-
-    function openChangePassModal() {
-      const defaultAcc = role === 'user' ? 'user' : 'admin';
-      openModal(lang === 'en' ? 'Change Password' : 'ផ្លាស់ប្តូរពាក្យសម្ងាត់ (Change Password)', `
-        <form id="changePassForm">
-          <div class="field">
-            <label>${lang === 'en' ? 'Account' : 'គណនី'}</label>
-            <select name="r">
-              <option value="admin" ${defaultAcc === 'admin' ? 'selected' : ''}>Admin</option>
-              <option value="user" ${defaultAcc === 'user' ? 'selected' : ''}>User</option>
-            </select>
-          </div>
-          <div class="field"><label>${lang === 'en' ? 'Old Password' : 'ពាក្យសម្ងាត់ចាស់'}</label><input name="oldP" type="password" required /></div>
-          <div class="field"><label>${lang === 'en' ? 'New Password' : 'ពាក្យសម្ងាត់ថ្មី'}</label><input name="newP" type="password" required minlength="3" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Confirm New Password' : 'បញ្ជាក់ពាក្យសម្ងាត់ថ្មី'}</label><input name="confP" type="password" required minlength="3" /></div>
-          <div id="passErr" class="err-text hidden"></div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Save Password' : 'រក្សាទុកពាក្យសម្ងាត់ថ្មី'}</button>
-        </form>
-      `);
-
-      document.getElementById('changePassForm').onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const acc = fd.get('r');
-        const oldP = fd.get('oldP').trim();
-        const newP = fd.get('newP').trim();
-        const confP = fd.get('confP').trim();
-        const err = document.getElementById('passErr');
-
-        if (oldP !== db.creds[acc]) {
-          err.textContent = lang === 'en' ? 'Old password is incorrect!' : 'ពាក្យសម្ងាត់ចាស់មិនត្រឹមត្រូវ!';
-          err.classList.remove('hidden');
-          return;
-        }
-        if (newP !== confP) {
-          err.textContent = lang === 'en' ? 'New passwords do not match!' : 'ពាក្យសម្ងាត់ថ្មី និងការបញ្ជាក់មិនដូចគ្នា!';
-          err.classList.remove('hidden');
-          return;
-        }
-
-        db.creds[acc] = newP;
+        db.creds[fd.get('r')] = fd.get('p').trim();
         saveDb();
         document.getElementById('modalBackdrop').classList.add('hidden');
-        toast(lang === 'en' ? `Updated ${acc.toUpperCase()} password` : `បានប្តូរពាក្យសម្ងាត់ ${acc.toUpperCase()} រួចរាល់`);
+        toast('Password updated');
       };
-    }
-
-    function openForgetPassModal() {
-      openModal(lang === 'en' ? 'Forget Password' : 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)', `
-        <form id="forgetPassForm">
-          <div class="field"><label>${lang === 'en' ? 'Account' : 'គណនី'}</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div>
-          <div class="field"><label>${lang === 'en' ? 'New Password' : 'ពាក្យសម្ងាត់ថ្មី'}</label><input name="p" type="password" required minlength="3" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Confirm Password' : 'បញ្ជាក់ពាក្យសម្ងាត់ថ្មី'}</label><input name="c" type="password" required minlength="3" /></div>
-          <div id="forgetErr" class="err-text hidden"></div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Reset Password' : 'កំណត់ពាក្យសម្ងាត់ឡើងវិញ'}</button>
-        </form>
-      `);
-      document.getElementById('forgetPassForm').onsubmit = (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const p = fd.get('p').trim();
-        const c = fd.get('c').trim();
-        if (p !== c) {
-          const err = document.getElementById('forgetErr');
-          err.textContent = lang === 'en' ? 'Passwords do not match!' : 'ពាក្យសម្ងាត់ថ្មីមិនដូចគ្នា!';
-          err.classList.remove('hidden');
-          return;
-        }
-        db.creds[fd.get('r')] = p;
-        saveDb();
-        document.getElementById('modalBackdrop').classList.add('hidden');
-        toast(lang === 'en' ? 'Password reset' : 'បានកំណត់ពាក្យសម្ងាត់ឡើងវិញ');
-      };
-    }
-
-    document.getElementById('actPerm').onclick = () => {
-      const keys = [['register','Register'],['search','Search'],['import','Import'],['export','Export'],['changePass','Change Password'],['salary','Calculator & Report'],['customer','Customer'],['edit','Edit'],['delete','Delete']];
-      openModal(lang === 'en' ? 'User Permissions' : 'កំណត់សិទ្ធិ User', `${keys.map(([k, lbl]) => `<div class="perm-item"><span>${lbl}</span><input type="checkbox" data-k="${k}" ${db.perms[k] ? 'checked' : ''} style="width:auto" /></div>`).join('')}<button id="savePermBtn" class="btn-gold" style="margin-top:10px">${lang === 'en' ? 'Save Permissions' : 'រក្សាទុកសិទ្ធិ'}</button>`);
-      document.getElementById('savePermBtn').onclick = () => { document.querySelectorAll('[data-k]').forEach(chk => { db.perms[chk.dataset.k] = chk.checked; }); saveDb(); renderDash(); document.getElementById('modalBackdrop').classList.add('hidden'); toast(lang === 'en' ? 'Permissions saved' : 'បានរក្សាទុកសិទ្ធិ User'); };
     };
 
-    function openCustomerView(initialTab = 'history', preselect = '') {
-      const allNames = [...new Set([...db.orders.map(o => o.customer), ...Object.keys(db.histories)])];
-      let activeTab = initialTab;
-      let searchQuery = '';
-
-      openModal(lang === 'en' ? 'Customer • History & Parts' : 'Customer • ប្រវត្តិជួសជុល & គ្រឿងបន្លាស់', `
-        <div class="field">
-          <label>${lang === 'en' ? 'Search Customer / Phone / Plate / VIN' : 'ស្វែងរកអតិថិជន / ទូរស័ព្ទ / ស្លាកលេខ / VIN'}</label>
-          <div class="search-bar-row">
-            <input id="custSearchInp" placeholder="${lang === 'en' ? 'Type name, phone, plate or VIN...' : 'វាយឈ្មោះ លេខទូរស័ព្ទ ស្លាកលេខ ឬ VIN...'}" />
-            <button type="button" class="btn-gold" id="custSearchBtn" style="width:auto;padding:12px 14px;font-size:13px;white-space:nowrap">🔍 ${lang === 'en' ? 'Search' : 'ស្វែងរក'}</button>
-            <button type="button" class="btn-ghost" id="custSearchClearBtn" style="padding:12px 12px;white-space:nowrap">✕</button>
-          </div>
-          <div id="custSearchMeta" class="search-meta"></div>
-        </div>
-        <div class="field"><label>${lang === 'en' ? 'Select Customer / User' : 'ជ្រើសរើសអតិថិជន / User'}</label><select id="custSel"></select></div>
-        <div class="tab-row">
-          <button type="button" class="tab-btn ${activeTab==='history'?'active':''}" data-t="history">${lang === 'en' ? 'History' : 'ប្រវត្តិជួសជុល'}</button>
-          <button type="button" class="tab-btn ${activeTab==='orders'?'active':''}" data-t="orders">Product Orders</button>
-          <button type="button" class="tab-btn ${activeTab==='info'?'active':''}" data-t="info">${lang === 'en' ? 'Vehicles' : 'រថយន្តអតិថិជន'}</button>
-          <button type="button" class="tab-btn ${activeTab==='parts'?'active':''}" data-t="parts">${lang === 'en' ? 'Parts Stock' : 'ស្តុកគ្រឿងបន្លាស់'}</button>
-        </div>
-        <div id="custContent"></div>
-      `);
-
-      const searchInp = document.getElementById('custSearchInp');
-      const searchMeta = document.getElementById('custSearchMeta');
-      const sel = document.getElementById('custSel');
-
-      const getFilteredNames = () => {
-        const q = searchQuery.trim().toLowerCase();
-        if (!q) return allNames;
-        return allNames.filter(name => {
-          const cars = db.orders.filter(o => o.customer === name);
-          const carText = cars.map(c => `${c.plate || ''} ${c.vin || ''} ${c.phone || ''} ${c.model || ''}`).join(' ');
-          return `${name} ${carText}`.toLowerCase().includes(q);
-        });
-      };
-
-      const renderCust = () => {
-        const c = sel.value;
-        if (!c) {
-          document.getElementById('custContent').innerHTML = `<div class="info-strip">${lang === 'en' ? 'No matching customer found.' : 'រកមិនឃើញអតិថិជនដែលត្រូវគ្នា។'}</div>`;
-          return;
-        }
-        db.histories[c] = db.histories[c] || []; db.custOrders[c] = db.custOrders[c] || [];
-        const box = document.getElementById('custContent'); const cars = db.orders.filter(o => o.customer === c);
-        const latestPhone = (cars.find(r => r.phone) || {}).phone || '—';
-        if (activeTab === 'parts') { box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Stock' : 'ស្តុក'}</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${esc(p.date || '—')}</td><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table></div>`; return; }
-        if (activeTab === 'info') {
-          box.innerHTML = `
-            <div class="info-strip" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <div>${lang === 'en' ? 'Customer' : 'អតិថិជន'}៖ <strong>${esc(c)}</strong> • ${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}៖ <strong>${esc(latestPhone)}</strong> • ${lang === 'en' ? 'Vehicles' : 'រថយន្ត'}៖ <strong>${cars.length}</strong></div>
-              ${canEditRecord() && cars[0] ? `<button type="button" class="mini-btn mini-edit" id="btnEditCustPhone">${lang === 'en' ? 'Edit Phone' : 'កែលេខទូរស័ព្ទ'}</button>` : ''}
-            </div>
-            <div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}</th><th>VIN</th><th>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ'}</th><th>${lang === 'en' ? 'Model' : 'ម៉ូដែល'}</th><th>${lang === 'en' ? 'Status' : 'ស្ថានភាព'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th></tr></thead><tbody>${cars.map(r => `<tr><td>${esc(r.plate)}</td><td>${esc(r.vin || '—')}</td><td>${esc(r.phone || latestPhone)}</td><td>${esc(r.model)}</td><td>${esc(r.status)}</td><td>$${esc(r.price)}</td></tr>`).join('') || `<tr><td colspan="6">${lang === 'en' ? 'No vehicles' : 'មិនមានរថយន្ត'}</td></tr>`}</tbody></table></div>
-          `;
-          const btnEditPhone = document.getElementById('btnEditCustPhone');
-          if (btnEditPhone && cars[0]) {
-            btnEditPhone.onclick = () => openEditOrderModal(cars[0].id, () => openCustomerView('info', c));
-          }
-          return;
-        }
-        if (activeTab === 'orders') {
-          box.innerHTML = `<form id="addCustOrder" style="display:flex;gap:8px;margin-bottom:10px"><select id="partPick">${db.parts.map((p,i)=>`<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}</select><input id="qtyPick" type="number" min="1" value="1" style="width:90px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">${lang === 'en' ? 'Order' : 'កម្ម៉ង់'}</button></form><div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Total' : 'សរុប'}</th></tr></thead><tbody>${db.custOrders[c].map(o => `<tr><td>${esc(o.name)}</td><td>${esc(o.qty)}</td><td>$${esc(o.total)}</td></tr>`).join('') || `<tr><td colspan="3">${lang === 'en' ? 'No orders yet' : 'មិនទាន់មានការកម្ម៉ង់'}</td></tr>`}</tbody></table></div>`;
-          document.getElementById('addCustOrder').onsubmit = (e) => { e.preventDefault(); const idx = Number(document.getElementById('partPick').value); const qty = Number(document.getElementById('qtyPick').value || 1); const part = db.parts[idx]; if (!part || part.qty < qty) return toast(lang === 'en' ? 'Insufficient stock' : 'ស្តុកគ្រឿងបន្លាស់មិនគ្រប់គ្រាន់'); part.qty -= qty; db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty }); saveDb(); renderCust(); toast(lang === 'en' ? 'Part ordered' : 'បានកម្ម៉ង់គ្រឿងបន្លាស់'); };
-          return;
-        }
-        box.innerHTML = `<form id="addHist" style="display:flex;gap:8px;margin-bottom:10px"><input id="hSrv" placeholder="${lang === 'en' ? 'Service...' : 'សេវាកម្មជួសជុល...'}" required /><input id="hCost" type="number" placeholder="$" required style="width:100px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">+ ${lang === 'en' ? 'Add' : 'បន្ថែម'}</button></form><div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Service' : 'សេវាកម្ម'}</th><th>${lang === 'en' ? 'Cost' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Delete' : 'លុប'}</th></tr></thead><tbody>${db.histories[c].map((x,i) => `<tr><td>${esc(x.date)}</td><td>${esc(x.service)}</td><td>$${esc(x.cost)}</td><td>${hasPerm('delete') ? `<button class="mini-btn mini-del" data-hi="${i}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : '—'}</td></tr>`).join('') || `<tr><td colspan="4">${lang === 'en' ? 'No history yet' : 'មិនទាន់មានប្រវត្តិ'}</td></tr>`}</tbody></table></div>`;
-        document.getElementById('addHist').onsubmit = (e) => { e.preventDefault(); db.histories[c].unshift({ date: new Date().toISOString().slice(0, 10), service: document.getElementById('hSrv').value.trim(), cost: Number(document.getElementById('hCost').value || 0) }); saveDb(); renderCust(); toast(lang === 'en' ? 'History added' : 'បានបន្ថែមប្រវត្តិ'); };
-        document.querySelectorAll('[data-hi]').forEach(b => b.onclick = () => { db.histories[c].splice(Number(b.dataset.hi), 1); saveDb(); renderCust(); toast(lang === 'en' ? 'History deleted' : 'បានលុបប្រវត្តិ'); });
-      };
-
-      const applyCustomerFilter = (preferredName = '') => {
-        const filtered = getFilteredNames();
-        const prev = preferredName || sel.value;
-        sel.innerHTML = filtered.map(n => {
-          const car = db.orders.find(o => o.customer === n);
-          const extra = car ? ` (${car.plate}${car.phone ? ' • ' + car.phone : ''})` : '';
-          return `<option value="${esc(n)}">${esc(n)}${esc(extra)}</option>`;
-        }).join('') || `<option value="">${lang === 'en' ? 'No match' : 'មិនមានលទ្ធផល'}</option>`;
-
-        if (prev && filtered.includes(prev)) sel.value = prev;
-        searchMeta.textContent = lang === 'en'
-          ? `Found ${filtered.length} customer(s)`
-          : `រកឃើញ ${filtered.length} អតិថិជន`;
-        renderCust();
-      };
-
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => { activeTab = btn.dataset.t; document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn)); renderCust(); });
-
-      const runSearch = () => {
-        searchQuery = searchInp.value;
-        applyCustomerFilter('');
-      };
-
-      searchInp.oninput = runSearch;
-      document.getElementById('custSearchBtn').onclick = () => {
-        runSearch();
-        const count = getFilteredNames().length;
-        toast(lang === 'en' ? `Found ${count} customer(s)` : `រកឃើញ ${count} អតិថិជន`);
-      };
-      document.getElementById('custSearchClearBtn').onclick = () => {
-        searchInp.value = '';
-        searchQuery = '';
-        applyCustomerFilter(preselect);
-      };
-      sel.onchange = renderCust;
-
-      applyCustomerFilter(preselect);
-    }
-
-    document.getElementById('actCustomer').onclick = () => openCustomerView('history');
-    document.getElementById('openHistoryBtn').onclick = () => openCustomerView('history');
-    document.getElementById('openPartsBtn').onclick = () => openCustomerView('parts');
-    syncDemoTexts();
     applyLanguage();
   </script>
 </body>
