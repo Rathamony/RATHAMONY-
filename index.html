@@ -324,7 +324,7 @@
 
     .period-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
@@ -333,10 +333,11 @@
       background: #151d2e;
       color: var(--muted);
       border-radius: 10px;
-      padding: 9px 6px;
-      font-size: 12px;
+      padding: 9px 4px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
     .period-tab.active {
       background: linear-gradient(180deg, #ffe066 0%, #e5a110 100%);
@@ -590,6 +591,7 @@
           <button type="button" id="btnRegister" class="dash-btn">📝 Register</button>
           <button type="button" id="btnInvoice" class="dash-btn">🧾 Invoice</button>
           <button type="button" id="btnReport" class="dash-btn">📊 Report</button>
+          <button type="button" id="btnRenameButtons" class="dash-btn">✏️ Rename</button>
         </div>
       </div>
 
@@ -614,34 +616,73 @@
   <script>
     const KEY = 'cambo_effect_clean_v1';
     const LANG_KEY = 'cambo_effect_lang';
+    const DEFAULT_BUTTON_LABELS = {
+      km: {
+        register: '📝 Register',
+        invoice: '🧾 Invoice',
+        report: '📊 Report',
+        rename: '✏️ Rename',
+        logout: '🚪 ចាកចេញ'
+      },
+      en: {
+        register: '📝 Register',
+        invoice: '🧾 Invoice',
+        report: '📊 Report',
+        rename: '✏️ Rename',
+        logout: '🚪 Logout'
+      }
+    };
     const DEFAULT_DB = {
       creds: { admin: 'admin123', user: 'user123' },
       customers: [],
       invoices: [],
-      expenses: []
+      expenses: [],
+      buttonLabels: {
+        km: { ...DEFAULT_BUTTON_LABELS.km },
+        en: { ...DEFAULT_BUTTON_LABELS.en }
+      }
     };
 
     let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
     let role = null;
     let db = loadDb();
-    let currentReportPeriod = 'month';
+    let currentReportPeriod = 'day';
 
     function loadDb() {
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+        const rawLabels = raw.buttonLabels || {};
         return {
           creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) },
           customers: Array.isArray(raw.customers) ? raw.customers : [],
           invoices: Array.isArray(raw.invoices) ? raw.invoices : [],
-          expenses: Array.isArray(raw.expenses) ? raw.expenses : []
+          expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
+          buttonLabels: {
+            km: { ...DEFAULT_BUTTON_LABELS.km, ...(rawLabels.km || {}) },
+            en: { ...DEFAULT_BUTTON_LABELS.en, ...(rawLabels.en || {}) }
+          }
         };
       } catch {
-        return { creds: { ...DEFAULT_DB.creds }, customers: [], invoices: [], expenses: [] };
+        return {
+          creds: { ...DEFAULT_DB.creds },
+          customers: [],
+          invoices: [],
+          expenses: [],
+          buttonLabels: {
+            km: { ...DEFAULT_BUTTON_LABELS.km },
+            en: { ...DEFAULT_BUTTON_LABELS.en }
+          }
+        };
       }
     }
 
     function saveDb() {
       localStorage.setItem(KEY, JSON.stringify(db));
+    }
+
+    function getButtonLabel(key) {
+      const langLabels = db.buttonLabels?.[lang] || DEFAULT_BUTTON_LABELS[lang];
+      return langLabels[key] || DEFAULT_BUTTON_LABELS[lang][key] || key;
     }
 
     function toast(msg) {
@@ -699,10 +740,11 @@
       document.getElementById('lblLoginPass').textContent = en ? 'Password' : 'ពាក្យសម្ងាត់ (Password)';
       document.getElementById('loginPass').placeholder = en ? 'Enter password' : 'បញ្ចូលពាក្យសម្ងាត់';
       document.getElementById('btnForget').textContent = en ? 'Forget Password' : 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)';
-      document.getElementById('btnRegister').textContent = en ? '📝 Register' : '📝 Register';
-      document.getElementById('btnInvoice').textContent = en ? '🧾 Invoice' : '🧾 Invoice';
-      document.getElementById('btnReport').textContent = en ? '📊 Report' : '📊 Report';
-      document.getElementById('btnLogout').textContent = en ? '🚪 Logout' : '🚪 ចាកចេញ';
+      document.getElementById('btnRegister').textContent = getButtonLabel('register');
+      document.getElementById('btnInvoice').textContent = getButtonLabel('invoice');
+      document.getElementById('btnReport').textContent = getButtonLabel('report');
+      document.getElementById('btnRenameButtons').textContent = getButtonLabel('rename');
+      document.getElementById('btnLogout').textContent = getButtonLabel('logout');
       renderRoleHint();
     }
 
@@ -777,6 +819,65 @@
       document.getElementById('dashView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     };
+
+    // RENAME BUTTONS MODAL
+    function openRenameButtonsModal() {
+      const en = lang === 'en';
+      const labels = db.buttonLabels[lang] || DEFAULT_BUTTON_LABELS[lang];
+
+      openModal(en ? 'Rename Buttons' : 'ប្តូរឈ្មោះប៊ូតុង (Rename)', `
+        <form id="renameButtonsForm" autocomplete="off">
+          <div class="field">
+            <label>${en ? 'Register Button' : 'ប៊ូតុង Register'}</label>
+            <input name="register" type="text" required value="${escapeHtml(labels.register)}" />
+          </div>
+          <div class="field">
+            <label>${en ? 'Invoice Button' : 'ប៊ូតុង Invoice'}</label>
+            <input name="invoice" type="text" required value="${escapeHtml(labels.invoice)}" />
+          </div>
+          <div class="field">
+            <label>${en ? 'Report Button' : 'ប៊ូតុង Report'}</label>
+            <input name="report" type="text" required value="${escapeHtml(labels.report)}" />
+          </div>
+          <div class="field">
+            <label>${en ? 'Rename Button' : 'ប៊ូតុង Rename'}</label>
+            <input name="rename" type="text" required value="${escapeHtml(labels.rename)}" />
+          </div>
+          <div class="field">
+            <label>${en ? 'Logout Button' : 'ប៊ូតុង Logout'}</label>
+            <input name="logout" type="text" required value="${escapeHtml(labels.logout)}" />
+          </div>
+          <div class="action-row">
+            <button type="submit" class="btn-gold">💾 ${en ? 'Save Names' : 'រក្សាឈ្មោះថ្មី'}</button>
+            <button type="button" id="btnResetButtonNames" class="btn-secondary">↺ ${en ? 'Reset Default' : 'ឈ្មោះដើម'}</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('renameButtonsForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        db.buttonLabels[lang] = {
+          register: String(fd.get('register') || '').trim() || DEFAULT_BUTTON_LABELS[lang].register,
+          invoice: String(fd.get('invoice') || '').trim() || DEFAULT_BUTTON_LABELS[lang].invoice,
+          report: String(fd.get('report') || '').trim() || DEFAULT_BUTTON_LABELS[lang].report,
+          rename: String(fd.get('rename') || '').trim() || DEFAULT_BUTTON_LABELS[lang].rename,
+          logout: String(fd.get('logout') || '').trim() || DEFAULT_BUTTON_LABELS[lang].logout
+        };
+        saveDb();
+        applyLanguage();
+        closeModal();
+        toast(en ? 'Button names updated' : 'បានប្តូរឈ្មោះប៊ូតុងរួចរាល់');
+      };
+
+      document.getElementById('btnResetButtonNames').onclick = () => {
+        db.buttonLabels[lang] = { ...DEFAULT_BUTTON_LABELS[lang] };
+        saveDb();
+        applyLanguage();
+        openRenameButtonsModal();
+        toast(en ? 'Reset to default names' : 'បានត្រឡប់ទៅឈ្មោះដើម');
+      };
+    }
 
     // REGISTER MODAL
     function openRegisterModal() {
@@ -1381,7 +1482,7 @@
       };
     }
 
-    // REPORT MODAL (Weekly / Monthly / Yearly / All + Income/Expense/Profit)
+    // REPORT MODAL (Daily / Weekly / Monthly / Yearly / All + Income/Expense/Profit)
     function getRecordMs(rec) {
       if (typeof rec.createdAtMs === 'number' && !Number.isNaN(rec.createdAtMs)) return rec.createdAtMs;
       const parsed = Date.parse(rec.date || '');
@@ -1394,7 +1495,9 @@
       const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       let cutoff = 0;
 
-      if (period === 'week') {
+      if (period === 'day') {
+        cutoff = startOfToday;
+      } else if (period === 'week') {
         const day = now.getDay();
         const diffToMonday = (day + 6) % 7;
         cutoff = startOfToday - diffToMonday * 86400000;
@@ -1411,9 +1514,10 @@
       const en = lang === 'en';
       openModal(en ? 'Report Summary' : 'របាយការណ៍សរុប (Report)', `
         <div class="period-tabs">
-          <button type="button" class="period-tab ${currentReportPeriod === 'week' ? 'active' : ''}" data-period="week">${en ? 'Weekly' : 'ប្រចាំសប្តាហ៍'}</button>
-          <button type="button" class="period-tab ${currentReportPeriod === 'month' ? 'active' : ''}" data-period="month">${en ? 'Monthly' : 'ប្រចាំខែ'}</button>
-          <button type="button" class="period-tab ${currentReportPeriod === 'year' ? 'active' : ''}" data-period="year">${en ? 'Yearly' : 'ប្រចាំឆ្នាំ'}</button>
+          <button type="button" class="period-tab ${currentReportPeriod === 'day' ? 'active' : ''}" data-period="day">${en ? 'Daily' : 'ប្រចាំថ្ងៃ'}</button>
+          <button type="button" class="period-tab ${currentReportPeriod === 'week' ? 'active' : ''}" data-period="week">${en ? 'Weekly' : 'សប្តាហ៍'}</button>
+          <button type="button" class="period-tab ${currentReportPeriod === 'month' ? 'active' : ''}" data-period="month">${en ? 'Monthly' : 'ខែ'}</button>
+          <button type="button" class="period-tab ${currentReportPeriod === 'year' ? 'active' : ''}" data-period="year">${en ? 'Yearly' : 'ឆ្នាំ'}</button>
           <button type="button" class="period-tab ${currentReportPeriod === 'all' ? 'active' : ''}" data-period="all">${en ? 'All' : 'ទាំងអស់'}</button>
         </div>
 
@@ -1543,6 +1647,7 @@
     function printReportSummary() {
       const en = lang === 'en';
       const labels = {
+        day: en ? 'Daily' : 'ប្រចាំថ្ងៃ',
         week: en ? 'Weekly' : 'ប្រចាំសប្តាហ៍',
         month: en ? 'Monthly' : 'ប្រចាំខែ',
         year: en ? 'Yearly' : 'ប្រចាំឆ្នាំ',
@@ -1557,7 +1662,7 @@
       const printArea = document.getElementById('printArea');
       printArea.innerHTML = `
         <h2>ខេមបូ អេហ្វិច — CAMBO EFFECT</h2>
-        <p class="print-sub">${en ? 'Report' : 'របាយការណ៍សរុប'} (${labels[currentReportPeriod] || currentReportPeriod})</p>
+        <p class="print-sub">${en ? 'Report' : 'របាយការណ៍សរុប'} (${labels[currentReportPeriod] || currentReportPeriod}) • ${escapeHtml(new Date().toLocaleDateString())}</p>
         <div class="print-meta">
           <div><strong>${en ? 'Invoices' : 'ចំនួន Invoice'}:</strong> ${invs.length}</div>
           <div><strong>${en ? 'Income' : 'ចំណូល'}:</strong> ${formatMoney(income)}</div>
@@ -1599,6 +1704,7 @@
     document.getElementById('btnRegister').onclick = openRegisterModal;
     document.getElementById('btnInvoice').onclick = () => openInvoiceModal();
     document.getElementById('btnReport').onclick = openReportModal;
+    document.getElementById('btnRenameButtons').onclick = openRenameButtonsModal;
 
     document.getElementById('btnForget').onclick = () => {
       openModal('Forget Password', `
