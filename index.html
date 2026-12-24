@@ -302,6 +302,7 @@
     .t-salary { background: linear-gradient(180deg, #3e1e59, #29133c); }
     .t-perm { background: linear-gradient(180deg, #4d3c15, #33270d); }
     .t-customer { background: linear-gradient(180deg, #153f4f, #0d2934); }
+    .t-report { background: linear-gradient(180deg, #194861, #102e40); }
 
     .calc-menu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
     .calc-choice {
@@ -387,6 +388,36 @@
       font-size: 13px;
     }
     .inv-history-row:last-child { border-bottom: 0; }
+
+    .report-cust-card {
+      background: #141c2d;
+      border: 1px solid rgba(245, 185, 33, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .report-cust-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .report-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 185, 33, 0.14);
+      border: 1px solid rgba(245, 185, 33, 0.4);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 800;
+    }
 
     .invoice-preview {
       background: #ffffff;
@@ -623,6 +654,7 @@
           <button type="button" data-perm="salary" id="actCalculator" class="action-tile t-salary">🧮 Calculator</button>
           <button type="button" id="actPerm" class="action-tile t-perm">⚙️ កំណត់សិទ្ធិ User</button>
           <button type="button" data-perm="changePass" id="actChangePass" class="action-tile t-pass">🔑 Change Password</button>
+          <button type="button" data-perm="salary" id="actReport" class="action-tile t-report">📊 Report</button>
         </div>
       </div>
 
@@ -710,7 +742,7 @@
         forget: 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)',
         adminHeading: 'ផ្ទាំងគ្រប់គ្រង Admin',
         userHeading: 'ផ្ទាំងគ្រប់គ្រង User',
-        adminDesc: 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Products, Calculator, Edit, Delete, កំណត់សិទ្ធិ)',
+        adminDesc: 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Products, Calculator, Report, Edit, Delete, កំណត់សិទ្ធិ)',
         userDesc: 'អ្នកប្រើប្រាស់៖ user • សិទ្ធិ៖ កំណត់ដោយ Admin',
         logout: '🚪 ចាកចេញ',
         funcHeading: 'ប៊ូតុងមុខងារគ្រប់គ្រងការ៉ាស់',
@@ -723,6 +755,7 @@
         actExport: '📤 Export',
         actChangePass: '🔑 Change Password',
         actCalculator: '🧮 Calculator',
+        actReport: '📊 Report',
         actPerm: '⚙️ កំណត់សិទ្ធិ User',
         actCustomer: '👥 Customer',
         histHeading: 'ប្រវត្តិជួសជុលតាមអតិថិជន & គ្រឿងបន្លាស់',
@@ -744,7 +777,7 @@
         forget: 'Forget Password',
         adminHeading: 'Admin Dashboard',
         userHeading: 'User Dashboard',
-        adminDesc: 'User: admin • Access: Full (Register, Search, Products, Calculator, Edit, Delete, Permissions)',
+        adminDesc: 'User: admin • Access: Full (Register, Search, Products, Calculator, Report, Edit, Delete, Permissions)',
         userDesc: 'User: user • Access: Configured by Admin',
         logout: '🚪 Logout',
         funcHeading: 'Garage Management Controls',
@@ -757,6 +790,7 @@
         actExport: '📤 Export',
         actChangePass: '🔑 Change Password',
         actCalculator: '🧮 Calculator',
+        actReport: '📊 Report',
         actPerm: '⚙️ User Permissions',
         actCustomer: '👥 Customer',
         histHeading: 'Customer Service History & Spare Parts',
@@ -789,7 +823,8 @@
           parts,
           creds: { ...base.creds, ...(parsed.creds || {}) },
           perms: { ...base.perms, ...(parsed.perms || {}) },
-          exportLogs: Array.isArray(parsed.exportLogs) ? parsed.exportLogs : base.exportLogs
+          exportLogs: Array.isArray(parsed.exportLogs) ? parsed.exportLogs : base.exportLogs,
+          invoices: Array.isArray(parsed.invoices) ? parsed.invoices : base.invoices
         };
       } catch { return cloneDefault(); }
     }
@@ -832,6 +867,7 @@
       document.getElementById('actExport').textContent = t('actExport');
       document.getElementById('actChangePass').textContent = t('actChangePass');
       document.getElementById('actCalculator').textContent = t('actCalculator');
+      document.getElementById('actReport').textContent = t('actReport');
       document.getElementById('actPerm').textContent = t('actPerm');
       document.getElementById('actCustomer').textContent = t('actCustomer');
       document.getElementById('histHeading').textContent = t('histHeading');
@@ -1138,24 +1174,17 @@
       toast(`Exported ${safeName}`);
     }
 
-    /* CALCULATOR HUB (Salary, Print Invoice, Product Order) */
+    /* CALCULATOR HUB (Staff Salary & Product Order only; Print Invoice moved to Report) */
     document.getElementById('actCalculator').onclick = () => openCalculatorHub();
 
     function openCalculatorHub() {
-      openModal(lang === 'en' ? '🧮 Calculator Hub' : '🧮 Calculator • មជ្ឈមណ្ឌលគណនា & វិក្កយបត្រ', `
-        <div class="info-strip">${lang === 'en' ? 'Select a calculator or invoice tool for <strong>CAMBO EFFECT</strong>' : 'ជ្រើសរើសមុខងារគណនា ឬបោះពុម្ពវិក្កយបត្រសម្រាប់ការ៉ាស់ <strong>ខេមបូ អេហ្វិច</strong>'}</div>
+      openModal(lang === 'en' ? '🧮 Calculator Hub' : '🧮 Calculator • មជ្ឈមណ្ឌលគណនា', `
+        <div class="info-strip">${lang === 'en' ? 'Select a calculator tool for <strong>CAMBO EFFECT</strong>' : 'ជ្រើសរើសមុខងារគណនាសម្រាប់ការ៉ាស់ <strong>ខេមបូ អេហ្វិច</strong>'}</div>
         <div class="calc-menu-grid">
           <button type="button" class="calc-choice" id="calcStaffSalaryBtn">
             <div>
               <strong>💵 ${lang === 'en' ? 'Staff Salary Calculator' : 'គណនាប្រាក់ខែបុគ្គលិក'}</strong>
               <span>${lang === 'en' ? 'Base + Commission + OT − Deduction & save' : 'គណនាប្រាក់ខែគោល + កម្រៃជើងសារ + OT − កាត់កង និងរក្សាទុក'}</span>
-            </div>
-            <span class="calc-arrow">→</span>
-          </button>
-          <button type="button" class="calc-choice" id="calcPrintInvoiceBtn">
-            <div>
-              <strong>🖨️ Print Invoice</strong>
-              <span>${lang === 'en' ? 'Search customer, view old invoices, create multi-item new invoice & print' : 'Search អតិថិជន មើល Invoice ចាស់ បង្កើត Invoice ថ្មីច្រើនជួរ &amp; Print'}</span>
             </div>
             <span class="calc-arrow">→</span>
           </button>
@@ -1170,7 +1199,6 @@
       `);
 
       document.getElementById('calcStaffSalaryBtn').onclick = openStaffSalaryCalc;
-      document.getElementById('calcPrintInvoiceBtn').onclick = openPrintInvoiceCalc;
       document.getElementById('calcProductOrderBtn').onclick = openProductOrderCalc;
     }
 
@@ -1222,9 +1250,74 @@
       };
     }
 
-    function openPrintInvoiceCalc() {
+    /* REPORT HUB (Print Invoice + List with Customer Search, Dropdown & Visit Count) */
+    document.getElementById('actReport').onclick = () => openReportHub('invoice');
+
+    function getInvoiceTotal(inv) {
+      const sub = (inv.items || []).reduce((s, x) => s + Number(x.unitPrice || 0) * Number(x.qty || 1), 0);
+      const disc = Number(inv.discount || 0);
+      const taxPct = Number(inv.taxPct || 0);
+      return Math.max(0, sub - disc) * (1 + taxPct / 100);
+    }
+
+    function getAllCustomerInvoices() {
       db.invoices = db.invoices || [];
-      let state = {
+      const map = new Map();
+
+      const ensureCustomer = (name, meta = {}) => {
+        const key = (name || '').trim();
+        if (!key) return null;
+        if (!map.has(key)) {
+          map.set(key, {
+            customer: key,
+            phone: meta.phone || '',
+            plate: meta.plate || '',
+            vin: meta.vin || '',
+            invoices: []
+          });
+        } else {
+          const entry = map.get(key);
+          if (!entry.phone && meta.phone) entry.phone = meta.phone;
+          if (!entry.plate && meta.plate) entry.plate = meta.plate;
+          if (!entry.vin && meta.vin) entry.vin = meta.vin;
+        }
+        return map.get(key);
+      };
+
+      db.orders.forEach(o => ensureCustomer(o.customer, o));
+      Object.keys(db.histories || {}).forEach(name => ensureCustomer(name));
+
+      db.invoices.forEach(inv => {
+        const entry = ensureCustomer(inv.customer, inv);
+        if (entry) entry.invoices.push(JSON.parse(JSON.stringify(inv)));
+      });
+
+      Object.entries(db.histories || {}).forEach(([name, list]) => {
+        const entry = ensureCustomer(name);
+        if (!entry) return;
+        (list || []).forEach((h, i) => {
+          const refNo = `HIST-${h.id || (i + 1)}`;
+          if (entry.invoices.some(x => x.no === refNo)) return;
+          entry.invoices.push({
+            no: refNo,
+            date: h.date || '',
+            customer: name,
+            phone: entry.phone,
+            plate: entry.plate,
+            vin: entry.vin,
+            items: [{ name: h.service || 'សេវាកម្មជួសជុល', unitPrice: Number(h.cost || 0), qty: 1 }],
+            discount: 0,
+            taxPct: 0
+          });
+        });
+      });
+
+      return [...map.values()];
+    }
+
+    function openReportHub(mode = 'invoice', initialState = null) {
+      db.invoices = db.invoices || [];
+      let state = initialState ? JSON.parse(JSON.stringify(initialState)) : {
         no: 'INV-' + Date.now().toString().slice(-5),
         date: new Date().toISOString().slice(0, 10),
         customer: db.orders[0]?.customer || 'សុខ ចាន់ថា',
@@ -1236,9 +1329,237 @@
         taxPct: 0
       };
 
-      openModal('🖨️ Print Invoice', `
+      const allGroups = getAllCustomerInvoices();
+      const totalInvoicesCount = allGroups.reduce((sum, g) => sum + g.invoices.length, 0);
+
+      openModal(lang === 'en' ? '📊 Report' : '📊 Report • វិក្កយបត្រ &amp; List', `
         <div class="inv-toolbar">
-          <button type="button" class="btn-ghost" id="backCalcHub2">← ${lang === 'en' ? 'Back' : 'ត្រឡប់'}</button>
+          <button type="button" class="tab-btn ${mode==='invoice'?'active':''}" id="repTabInvoice">🖨️ Print Invoice</button>
+          <button type="button" class="tab-btn ${mode==='list'?'active':''}" id="repTabList">📋 List (${totalInvoicesCount})</button>
+        </div>
+        <div id="repBody"></div>
+      `);
+
+      document.getElementById('repTabInvoice').onclick = () => openReportHub('invoice', state);
+      document.getElementById('repTabList').onclick = () => openReportHub('list', state);
+
+      const buildInvoiceHtml = (inv = state) => {
+        const rowsHtml = (inv.items || []).map(it => {
+          const up = Number(it.unitPrice || 0);
+          const q = Number(it.qty || 1);
+          const lineTotal = up * q;
+          return `<tr><td>${esc(it.name || '—')}</td><td style="text-align:right">$${up.toFixed(2)}</td><td style="text-align:center">${q}</td><td style="text-align:right">$${lineTotal.toFixed(2)}</td></tr>`;
+        }).join('');
+        const sub = (inv.items || []).reduce((s, it) => s + Number(it.unitPrice || 0) * Number(it.qty || 1), 0);
+        const disc = Number(inv.discount || 0);
+        const taxPct = Number(inv.taxPct || 0);
+        const afterDisc = Math.max(0, sub - disc);
+        const taxAmt = afterDisc * (taxPct / 100);
+        const grandTotal = afterDisc + taxAmt;
+
+        return `
+          <div class="invoice-preview">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+              <div>
+                <h4>ខេមបូ អេហ្វិច (CAMBO EFFECT)</h4>
+                <div style="font-size:12px;color:#4b5563">${lang === 'en' ? 'Repair Invoice' : 'វិក្កយបត្រជួសជុលរថយន្ត'} • ${esc(inv.date)}</div>
+              </div>
+              <div style="font-size:13px;font-weight:700">NO: ${esc(inv.no)}</div>
+            </div>
+            <div style="margin-top:10px;font-size:13px;line-height:1.6">
+              <strong>${lang === 'en' ? 'Customer' : 'អតិថិជន'}:</strong> ${esc(inv.customer)} •
+              <strong>${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}:</strong> ${esc(inv.phone || '—')} •
+              <strong>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}:</strong> ${esc(inv.plate || '—')} •
+              <strong>VIN:</strong> ${esc(inv.vin || '—')}
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>${lang === 'en' ? 'Item / Service' : 'បរិយាយជួសជុល'}</th>
+                  <th style="text-align:right">${lang === 'en' ? 'Unit' : 'តម្លៃរាយ'}</th>
+                  <th style="text-align:center">${lang === 'en' ? 'Qty' : 'ចំនួន'}</th>
+                  <th style="text-align:right">${lang === 'en' ? 'Total' : 'សរុប'}</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div style="margin-top:12px;text-align:right;font-size:14px;line-height:1.7">
+              <div>${lang === 'en' ? 'Subtotal' : 'តម្លៃសរុបមុនបញ្ចុះ'}៖ <strong>$${sub.toFixed(2)}</strong></div>
+              <div>${lang === 'en' ? 'Discount' : 'បញ្ចុះតម្លៃ'}៖ <strong>-$${disc.toFixed(2)}</strong></div>
+              <div>${lang === 'en' ? 'Tax' : 'ពន្ធ'} (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong></div>
+              <div style="font-size:17px;color:#8a5d00;margin-top:4px">${lang === 'en' ? 'Grand Total' : 'តម្លៃសរុបចុងក្រោយ'}៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
+            </div>
+          </div>
+        `;
+      };
+
+      const body = document.getElementById('repBody');
+
+      if (mode === 'list') {
+        body.innerHTML = `
+          <div class="field">
+            <label>🔍 ${lang === 'en' ? 'Search Customer / Phone / Plate / Invoice No.' : 'ស្វែងរកឈ្មោះអតិថិជន / ទូរស័ព្ទ / ស្លាកលេខ / លេខ Invoice'}</label>
+            <div class="search-bar-row">
+              <input id="repSearchInp" placeholder="${lang === 'en' ? 'Type customer name to filter...' : 'វាយឈ្មោះអតិថិជន ដើម្បីទម្លាក់ List...'}" />
+              <button type="button" class="btn-ghost" id="repSearchClear">✕</button>
+            </div>
+            <div id="repSearchMeta" class="search-meta"></div>
+          </div>
+
+          <div class="field">
+            <label>${lang === 'en' ? 'Customer Dropdown List (Visits & Invoices)' : 'បញ្ជីធ្លាក់ចេញ (ចំនួនដងជួសជុល &amp; Invoice)'}</label>
+            <select id="repCustDropdown"></select>
+          </div>
+
+          <div id="repSelectedCustomerBox"></div>
+
+          <div class="inv-history-card">
+            <div style="font-weight:800;color:var(--gold-bright);margin-bottom:6px">📑 ${lang === 'en' ? 'All Matching Customers Summary' : 'បញ្ជីសង្ខេបអតិថិជនទាំងអស់ដែលត្រូវគ្នា'}</div>
+            <div id="repAllGroupsList"></div>
+          </div>
+        `;
+
+        const searchInp = document.getElementById('repSearchInp');
+        const dropdown = document.getElementById('repCustDropdown');
+        const meta = document.getElementById('repSearchMeta');
+        const selBox = document.getElementById('repSelectedCustomerBox');
+        const allList = document.getElementById('repAllGroupsList');
+
+        const getFiltered = () => {
+          const q = (searchInp.value || '').trim().toLowerCase();
+          if (!q) return allGroups;
+          return allGroups.filter(g => {
+            const invText = g.invoices.map(x => `${x.no} ${x.date} ${(x.items || []).map(i => i.name).join(' ')}`).join(' ');
+            return `${g.customer} ${g.phone} ${g.plate} ${g.vin} ${invText}`.toLowerCase().includes(q);
+          });
+        };
+
+        const renderSelectedGroup = (group) => {
+          if (!group) {
+            selBox.innerHTML = `<div class="info-strip">${lang === 'en' ? 'No customer records match your search.' : 'មិនមានទិន្នន័យអតិថិជនត្រូវនឹងការស្វែងរក។'}</div>`;
+            return;
+          }
+          const visits = group.invoices.length;
+          const totalSpent = group.invoices.reduce((sum, inv) => sum + getInvoiceTotal(inv), 0);
+
+          selBox.innerHTML = `
+            <div class="report-cust-card">
+              <div class="report-cust-top">
+                <div>
+                  <strong style="font-size:16px;color:var(--gold-bright)">${esc(group.customer)}</strong>
+                  <div style="font-size:12px;color:var(--muted)">${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}: ${esc(group.phone || '—')} • ${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}: ${esc(group.plate || '—')}</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <span class="report-badge">🔧 ${visits} ${lang === 'en' ? 'Repair Visits' : 'ដងជួសជុល'}</span>
+                  <span class="report-badge">💵 $${totalSpent.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>${lang === 'en' ? 'Invoice No.' : 'លេខ Invoice'}</th>
+                      <th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th>
+                      <th>${lang === 'en' ? 'Services / Items' : 'សេវាកម្ម / ទំនិញ'}</th>
+                      <th>${lang === 'en' ? 'Total' : 'សរុប'}</th>
+                      <th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>${
+                    group.invoices.map((inv, idx) => {
+                      const itemsText = (inv.items || []).map(it => `${it.name} (x${it.qty || 1})`).join(', ') || '—';
+                      return `
+                        <tr>
+                          <td><strong>${esc(inv.no)}</strong></td>
+                          <td>${esc(inv.date || '—')}</td>
+                          <td>${esc(itemsText)}</td>
+                          <td><strong>$${getInvoiceTotal(inv).toFixed(2)}</strong></td>
+                          <td>
+                            <button type="button" class="mini-btn mini-edit" data-rep-view="${idx}">${lang === 'en' ? 'Open' : 'បើក'}</button>
+                            <button type="button" class="mini-btn mini-edit" data-rep-print="${idx}">🖨️</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('') || `<tr><td colspan="5">${lang === 'en' ? 'No invoices yet' : 'មិនទាន់មាន Invoice'}</td></tr>`
+                  }</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+
+          selBox.querySelectorAll('[data-rep-view]').forEach(btn => {
+            btn.onclick = () => {
+              const picked = group.invoices[Number(btn.dataset.repView)];
+              if (!picked) return;
+              openReportHub('invoice', picked);
+              toast(lang === 'en' ? `Loaded ${picked.no}` : `បានផ្ទុក ${picked.no}`);
+            };
+          });
+
+          selBox.querySelectorAll('[data-rep-print]').forEach(btn => {
+            btn.onclick = () => {
+              const picked = group.invoices[Number(btn.dataset.repPrint)];
+              if (!picked) return;
+              document.getElementById('printArea').innerHTML = buildInvoiceHtml(picked);
+              window.print();
+            };
+          });
+        };
+
+        const syncList = (preferredName = '') => {
+          const filtered = getFiltered();
+          const prev = preferredName || dropdown.value;
+          dropdown.innerHTML = filtered.map(g => {
+            const sum = g.invoices.reduce((s, inv) => s + getInvoiceTotal(inv), 0);
+            return `<option value="${esc(g.customer)}">${esc(g.customer)} — ${g.invoices.length} ${lang === 'en' ? 'visits' : 'ដង'} ($${sum.toFixed(2)})</option>`;
+          }).join('') || `<option value="">${lang === 'en' ? 'No match' : 'មិនមានលទ្ធផល'}</option>`;
+
+          if (prev && filtered.some(g => g.customer === prev)) dropdown.value = prev;
+          const activeGroup = filtered.find(g => g.customer === dropdown.value) || filtered[0] || null;
+          if (activeGroup) dropdown.value = activeGroup.customer;
+
+          meta.textContent = lang === 'en'
+            ? `Found ${filtered.length} customer(s)`
+            : `រកឃើញ ${filtered.length} អតិថិជន`;
+
+          renderSelectedGroup(activeGroup);
+
+          allList.innerHTML = filtered.map(g => {
+            const sum = g.invoices.reduce((s, inv) => s + getInvoiceTotal(inv), 0);
+            return `
+              <div class="inv-history-row">
+                <div>
+                  <strong>${esc(g.customer)}</strong>
+                  <span style="color:var(--muted)"> • ${g.invoices.length} ${lang === 'en' ? 'visits' : 'ដង'} • $${sum.toFixed(2)}</span>
+                </div>
+                <button type="button" class="mini-btn mini-edit" data-pick-cust="${esc(g.customer)}">${lang === 'en' ? 'Select' : 'ជ្រើសរើស'}</button>
+              </div>
+            `;
+          }).join('') || `<div style="font-size:13px;color:var(--muted)">${lang === 'en' ? 'No results' : 'មិនមានលទ្ធផល'}</div>`;
+
+          allList.querySelectorAll('[data-pick-cust]').forEach(btn => {
+            btn.onclick = () => {
+              dropdown.value = btn.dataset.pickCust;
+              renderSelectedGroup(filtered.find(g => g.customer === btn.dataset.pickCust));
+            };
+          });
+        };
+
+        searchInp.oninput = () => syncList('');
+        document.getElementById('repSearchClear').onclick = () => { searchInp.value = ''; syncList(''); };
+        dropdown.onchange = () => {
+          const filtered = getFiltered();
+          renderSelectedGroup(filtered.find(g => g.customer === dropdown.value) || null);
+        };
+
+        syncList(state.customer);
+        return;
+      }
+
+      /* Print Invoice Tab inside Report */
+      body.innerHTML = `
+        <div class="inv-toolbar">
           <button type="button" class="btn-gold" id="btnNewInvoice" style="width:auto;padding:10px 14px;font-size:13px">+ ${lang === 'en' ? 'New Invoice' : 'Invoice ថ្មី'}</button>
           <button type="button" class="btn-ghost" id="btnSaveInvoice">💾 ${lang === 'en' ? 'Save Invoice' : 'រក្សាទុក Invoice'}</button>
         </div>
@@ -1294,7 +1615,7 @@
           <div style="font-weight:800;color:var(--gold-bright);margin-bottom:6px">📜 ${lang === 'en' ? 'Customer Old Invoices & Repair History' : 'ប្រវត្តិ Invoice ចាស់ៗរបស់អតិថិជន'}</div>
           <div id="invOldList"></div>
         </div>
-      `);
+      `;
 
       const refreshCustDropdown = () => {
         const q = (document.getElementById('invCustSearch').value || '').toLowerCase();
@@ -1327,41 +1648,28 @@
 
       const renderOldInvoices = () => {
         const custKey = (state.customer || '').trim();
-        const savedInvs = db.invoices.filter(x => x.customer === custKey);
-        const histRows = (db.histories[custKey] || []).map((h, i) => ({
-          no: `HIST-${h.id || (i + 1)}`,
-          date: h.date,
-          customer: custKey,
-          phone: state.phone,
-          plate: state.plate,
-          vin: state.vin,
-          items: [{ name: h.service, unitPrice: Number(h.cost || 0), qty: 1 }],
-          discount: 0,
-          taxPct: 0
-        }));
-        const allOld = [...savedInvs, ...histRows];
+        const group = getAllCustomerInvoices().find(g => g.customer === custKey);
+        const allOld = group ? group.invoices : [];
         const box = document.getElementById('invOldList');
         if (!allOld.length) {
           box.innerHTML = `<div style="font-size:13px;color:var(--muted)">${lang === 'en' ? 'No past invoices for this customer' : 'មិនទាន់មាន Invoice ចាស់សម្រាប់អតិថិជននេះ'}</div>`;
           return;
         }
-        box.innerHTML = allOld.map((inv, idx) => {
-          const sub = (inv.items || []).reduce((s, x) => s + Number(x.unitPrice || 0) * Number(x.qty || 1), 0);
-          const total = Math.max(0, sub - Number(inv.discount || 0)) * (1 + Number(inv.taxPct || 0) / 100);
-          return `
+        box.innerHTML = `
+          <div style="font-size:12px;color:var(--gold-bright);margin-bottom:6px">${lang === 'en' ? 'Total visits' : 'ចំនួនដងជួសជុល'}: <strong>${allOld.length}</strong></div>
+          ${allOld.map((inv, idx) => `
             <div class="inv-history-row">
-              <div><strong>${esc(inv.no)}</strong> • ${esc(inv.date)} • <strong>$${total.toFixed(2)}</strong></div>
+              <div><strong>${esc(inv.no)}</strong> • ${esc(inv.date || '—')} • <strong>$${getInvoiceTotal(inv).toFixed(2)}</strong></div>
               <div>
                 <button type="button" class="mini-btn mini-edit" data-load-inv="${idx}">${lang === 'en' ? 'View' : 'មើល'}</button>
                 <button type="button" class="mini-btn mini-edit" data-print-inv="${idx}">🖨️</button>
               </div>
             </div>
-          `;
-        }).join('');
+          `).join('')}
+        `;
 
         box.querySelectorAll('[data-load-inv]').forEach(btn => btn.onclick = () => {
-          const picked = allOld[Number(btn.dataset.loadInv)];
-          state = JSON.parse(JSON.stringify(picked));
+          state = JSON.parse(JSON.stringify(allOld[Number(btn.dataset.loadInv)]));
           syncInputsFromState();
           renderItemsEditor();
           renderPreview();
@@ -1369,60 +1677,9 @@
         });
 
         box.querySelectorAll('[data-print-inv]').forEach(btn => btn.onclick = () => {
-          const picked = allOld[Number(btn.dataset.printInv)];
-          document.getElementById('printArea').innerHTML = buildInvoiceHtml(picked);
+          document.getElementById('printArea').innerHTML = buildInvoiceHtml(allOld[Number(btn.dataset.printInv)]);
           window.print();
         });
-      };
-
-      const buildInvoiceHtml = (inv = state) => {
-        const rowsHtml = (inv.items || []).map(it => {
-          const up = Number(it.unitPrice || 0);
-          const q = Number(it.qty || 1);
-          const lineTotal = up * q;
-          return `<tr><td>${esc(it.name || '—')}</td><td style="text-align:right">$${up.toFixed(2)}</td><td style="text-align:center">${q}</td><td style="text-align:right">$${lineTotal.toFixed(2)}</td></tr>`;
-        }).join('');
-        const sub = (inv.items || []).reduce((s, it) => s + Number(it.unitPrice || 0) * Number(it.qty || 1), 0);
-        const disc = Number(inv.discount || 0);
-        const taxPct = Number(inv.taxPct || 0);
-        const afterDisc = Math.max(0, sub - disc);
-        const taxAmt = afterDisc * (taxPct / 100);
-        const grandTotal = afterDisc + taxAmt;
-
-        return `
-          <div class="invoice-preview">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-              <div>
-                <h4>ខេមបូ អេហ្វិច (CAMBO EFFECT)</h4>
-                <div style="font-size:12px;color:#4b5563">${lang === 'en' ? 'Repair Invoice' : 'វិក្កយបត្រជួសជុលរថយន្ត'} • ${esc(inv.date)}</div>
-              </div>
-              <div style="font-size:13px;font-weight:700">NO: ${esc(inv.no)}</div>
-            </div>
-            <div style="margin-top:10px;font-size:13px;line-height:1.6">
-              <strong>${lang === 'en' ? 'Customer' : 'អតិថិជន'}:</strong> ${esc(inv.customer)} •
-              <strong>${lang === 'en' ? 'Phone' : 'ទូរស័ព្ទ'}:</strong> ${esc(inv.phone || '—')} •
-              <strong>${lang === 'en' ? 'Plate' : 'ស្លាកលេខ'}:</strong> ${esc(inv.plate || '—')} •
-              <strong>VIN:</strong> ${esc(inv.vin || '—')}
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>${lang === 'en' ? 'Item / Service' : 'បរិយាយជួសជុល'}</th>
-                  <th style="text-align:right">${lang === 'en' ? 'Unit' : 'តម្លៃរាយ'}</th>
-                  <th style="text-align:center">${lang === 'en' ? 'Qty' : 'ចំនួន'}</th>
-                  <th style="text-align:right">${lang === 'en' ? 'Total' : 'សរុប'}</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-            <div style="margin-top:12px;text-align:right;font-size:14px;line-height:1.7">
-              <div>${lang === 'en' ? 'Subtotal' : 'តម្លៃសរុបមុនបញ្ចុះ'}៖ <strong>$${sub.toFixed(2)}</strong></div>
-              <div>${lang === 'en' ? 'Discount' : 'បញ្ចុះតម្លៃ'}៖ <strong>-$${disc.toFixed(2)}</strong></div>
-              <div>${lang === 'en' ? 'Tax' : 'ពន្ធ'} (${taxPct}%)៖ <strong>$${taxAmt.toFixed(2)}</strong></div>
-              <div style="font-size:17px;color:#8a5d00;margin-top:4px">${lang === 'en' ? 'Grand Total' : 'តម្លៃសរុបចុងក្រោយ'}៖ <strong>$${grandTotal.toFixed(2)}</strong></div>
-            </div>
-          </div>
-        `;
       };
 
       const renderPreview = () => {
@@ -1446,7 +1703,6 @@
       renderItemsEditor();
       renderPreview();
 
-      document.getElementById('backCalcHub2').onclick = openCalculatorHub;
       document.getElementById('invCustSearch').oninput = refreshCustDropdown;
       document.getElementById('invCustPick').onchange = (e) => {
         const o = db.orders.find(x => x.id === e.target.value);
@@ -1757,7 +2013,7 @@
     }
 
     document.getElementById('actPerm').onclick = () => {
-      const keys = [['register','Register'],['search','Search'],['import','Import'],['export','Export'],['changePass','Change Password'],['salary','Calculator'],['customer','Customer'],['edit','Edit'],['delete','Delete']];
+      const keys = [['register','Register'],['search','Search'],['import','Import'],['export','Export'],['changePass','Change Password'],['salary','Calculator & Report'],['customer','Customer'],['edit','Edit'],['delete','Delete']];
       openModal(lang === 'en' ? 'User Permissions' : 'កំណត់សិទ្ធិ User', `${keys.map(([k, lbl]) => `<div class="perm-item"><span>${lbl}</span><input type="checkbox" data-k="${k}" ${db.perms[k] ? 'checked' : ''} style="width:auto" /></div>`).join('')}<button id="savePermBtn" class="btn-gold" style="margin-top:10px">${lang === 'en' ? 'Save Permissions' : 'រក្សាទុកសិទ្ធិ'}</button>`);
       document.getElementById('savePermBtn').onclick = () => { document.querySelectorAll('[data-k]').forEach(chk => { db.perms[chk.dataset.k] = chk.checked; }); saveDb(); renderDash(); document.getElementById('modalBackdrop').classList.add('hidden'); toast(lang === 'en' ? 'Permissions saved' : 'បានរក្សាទុកសិទ្ធិ User'); };
     };
