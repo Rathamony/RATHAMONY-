@@ -6,7 +6,7 @@
   <title>ខេមបូ អេហ្វិច</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-overlay: rgba(7, 9, 14, 0.72);
@@ -14,8 +14,8 @@
       --gold: #f5b921;
       --gold-bright: #ffd95a;
       --gold-soft: rgba(245, 185, 33, 0.45);
-      --card-bg: #121826;
-      --card-bg-2: #0d121d;
+      --card-bg: rgba(18, 24, 38, 0.88);
+      --card-bg-2: rgba(13, 18, 29, 0.92);
       --text: #f5f7fb;
       --muted: #9ea8b8;
       --font-family: 'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif;
@@ -23,7 +23,7 @@
       --app-max-w: 580px;
       --radius-card: 22px;
       --border-style: solid;
-      --glass-blur: 10px;
+      --glass-blur: 12px;
       --shadow-strength: 0.48;
     }
 
@@ -35,7 +35,7 @@
       font-family: var(--font-family);
       font-size: var(--font-size);
       color: var(--text);
-      padding: 18px 14px 52px;
+      padding: 18px 14px 72px;
       position: relative;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.14), transparent 52%),
@@ -46,7 +46,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       background-image: var(--bg-image);
       background-size: cover;
       background-position: center;
@@ -71,11 +71,12 @@
       border: 1.5px var(--border-style) var(--gold-soft);
       border-radius: var(--radius-card);
       backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
       box-shadow: 0 18px 40px rgba(0, 0, 0, var(--shadow-strength));
     }
 
     .outer-shell { padding: 24px 18px 28px; }
-    .frame-card { padding: 24px 20px; margin-top: 16px; }
+    .frame-card { padding: 20px; margin-top: 16px; }
     .form-panel { padding: 26px 20px; margin-top: 16px; }
 
     .brand-header { text-align: center; }
@@ -112,10 +113,219 @@
       color: var(--gold-bright);
     }
     .panel-desc {
-      margin: 0;
+      margin: 0 0 18px;
       text-align: center;
       color: var(--muted);
       line-height: 1.7;
+    }
+
+    /* Dynamic Form Styling */
+    .dyn-form { display: grid; gap: 14px; }
+    .field-group { display: grid; gap: 6px; }
+    .field-label { font-weight: 700; color: var(--text); font-size: 0.95em; }
+    .req-star { color: var(--gold-bright); margin-left: 3px; }
+    .field-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 9, 15, 0.65);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1em;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 185, 33, 0.16);
+    }
+    textarea.field-control { min-height: 92px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #141005;
+      border-color: transparent;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 0.85em; border-radius: 9px; }
+
+    .form-status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.9em;
+      display: none;
+    }
+
+    /* Floating Edit Button */
+    .edit-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #130f04;
+      font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    /* Edit Drawer */
+    .edit-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .edit-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .edit-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 94vw);
+      z-index: 80;
+      background: #0d121d;
+      border-left: 1.5px solid var(--gold-soft);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .edit-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-title {
+      margin: 0;
+      font-size: 17px;
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tab-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85em;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #141005;
+      background: var(--gold);
+    }
+
+    .drawer-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: grid;
+      gap: 14px;
+    }
+
+    .tool-section {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      gap: 10px;
+    }
+    .tool-section h4 {
+      margin: 0;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .preset-chip {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .field-card-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      gap: 8px;
+    }
+    .field-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-foot {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   </style>
 </head>
@@ -123,19 +333,545 @@
   <div class="app-wrap">
     <section class="outer-shell">
       <div class="brand-header">
-        <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
-        <p class="brand-sub">CAMBO EFFECT</p>
+        <h1 class="brand-title" id="brandTitleView">ខេមបូ អេហ្វិច</h1>
+        <p class="brand-sub" id="brandSubView">CAMBO EFFECT</p>
         <div class="gold-rule"></div>
       </div>
 
       <div class="form-panel">
-        
+        <h2 class="panel-title" id="formTitleView">ទម្រង់ចុះឈ្មោះ / បញ្ជាទិញ</h2>
+        <p class="panel-desc" id="formDescView">បំពេញព័ត៌មានខាងក្រោម ឬចុចប៊ូតុង EDIT ដើម្បីកែទម្រង់ និងរចនាផ្ទាំងទាំងមូល។</p>
+        <form class="dyn-form" id="dynamicForm"></form>
+        <div class="form-status" id="formStatus"></div>
       </div>
 
       <div class="frame-card">
-        
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--gold-bright);">Live Config JSON</strong>
+            <div style="color:var(--muted); font-size:0.85em;">អាច Copy ឬ Export ដើម្បីយកទៅប្រើនៅកន្លែងផ្សេង</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="copyJsonBtn" type="button">ចម្លង JSON</button>
+        </div>
+        <pre id="jsonPreview" style="margin:12px 0 0; padding:12px; border-radius:12px; background:rgba(0,0,0,0.45); color:#cbd5e1; font-size:12px; overflow:auto; max-height:190px;"></pre>
       </div>
     </section>
   </div>
+
+  <!-- Edit Tool Trigger -->
+  <button class="edit-fab" id="openEditBtn" type="button">✎ EDIT</button>
+  <div class="edit-backdrop" id="editBackdrop"></div>
+
+  <!-- Edit Tool Drawer -->
+  <aside class="edit-drawer" id="editDrawer" aria-label="Edit Tool">
+    <div class="drawer-head">
+      <h3 class="drawer-title">CAMBO EDIT STUDIO</h3>
+      <button class="btn btn-ghost btn-sm" id="closeEditBtn" type="button">✕ បិទ</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button class="tab-btn active" data-tab="formTab" type="button">Form</button>
+      <button class="tab-btn" data-tab="designTab" type="button">Design & Font</button>
+      <button class="tab-btn" data-tab="bgTab" type="button">Background</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TAB 1: FORM -->
+      <div id="formTab" class="tab-panel" style="display:grid; gap:12px;">
+        <div class="tool-section">
+          <h4>ព័ត៌មាន Brand & Form</h4>
+          <label class="field-group">
+            <span class="field-label">ឈ្មោះ Brand</span>
+            <input class="field-control" id="inpBrandTitle" type="text" />
+          </label>
+          <label class="field-group">
+            <span class="field-label">ចំណងជើង Form</span>
+            <input class="field-control" id="inpFormTitle" type="text" />
+          </label>
+          <label class="field-group">
+            <span class="field-label">សេចក្តីពិពណ៌នា</span>
+            <textarea class="field-control" id="inpFormDesc" style="min-height:66px;"></textarea>
+          </label>
+          <label class="field-group">
+            <span class="field-label">អត្ថបទប៊ូតុង Submit</span>
+            <input class="field-control" id="inpSubmitText" type="text" />
+          </label>
+        </div>
+
+        <div class="tool-section">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4 style="margin:0;">Fields ក្នុង Form</h4>
+            <button class="btn btn-gold btn-sm" id="addFieldBtn" type="button">+ បន្ថែម Field</button>
+          </div>
+          <div id="fieldsEditorList" style="display:grid; gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DESIGN & FONT -->
+      <div id="designTab" class="tab-panel" style="display:none; gap:12px;">
+        <div class="tool-section">
+          <h4>Typography</h4>
+          <label class="field-group">
+            <span class="field-label">Font Family</span>
+            <select class="field-control" id="inpFontFamily">
+              <option value="'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif">Kantumruy Pro (ទំនើប/ស្អាត)</option>
+              <option value="'Battambang', 'Kantumruy Pro', sans-serif">Battambang (អានស្រួល)</option>
+              <option value="'Noto Serif Khmer', 'Moul', serif">Noto Serif Khmer (ផ្លូវការ)</option>
+              <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (English)</option>
+            </select>
+          </label>
+          <div class="row-2">
+            <label class="field-group">
+              <span class="field-label">Font Size (<span id="fontSizeVal">14px</span>)</span>
+              <input type="range" min="12" max="20" value="14" id="inpFontSize" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">Max Width (<span id="maxWVal">580px</span>)</span>
+              <input type="range" min="420" max="900" step="10" value="580" id="inpMaxW" />
+            </label>
+          </div>
+        </div>
+
+        <div class="tool-section">
+          <h4>Colors & Glass Effect</h4>
+          <div class="row-2">
+            <label class="field-group">
+              <span class="field-label">Gold Accent</span>
+              <input class="field-control" type="color" id="inpGold" value="#f5b921" style="padding:4px; height:42px;" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">Text Color</span>
+              <input class="field-control" type="color" id="inpText" value="#f5f7fb" style="padding:4px; height:42px;" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label class="field-group">
+              <span class="field-label">Card Radius (<span id="radiusVal">22px</span>)</span>
+              <input type="range" min="0" max="36" value="22" id="inpRadius" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">Glass Blur (<span id="blurVal">12px</span>)</span>
+              <input type="range" min="0" max="28" value="12" id="inpBlur" />
+            </label>
+          </div>
+          <label class="field-group">
+            <span class="field-label">Border Style</span>
+            <select class="field-control" id="inpBorderStyle">
+              <option value="solid">Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+              <option value="double">Double</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: BACKGROUND -->
+      <div id="bgTab" class="tab-panel" style="display:none; gap:12px;">
+        <div class="tool-section">
+          <h4>Preset Backgrounds</h4>
+          <div class="preset-grid">
+            <button class="preset-chip" type="button" data-preset="gold-dark" style="background:linear-gradient(135deg,#2a1f05,#0b0e15);">Gold Dark</button>
+            <button class="preset-chip" type="button" data-preset="royal-blue" style="background:linear-gradient(135deg,#0f294a,#070b14);">Royal Blue</button>
+            <button class="preset-chip" type="button" data-preset="crimson" style="background:linear-gradient(135deg,#3b0d1b,#09070d);">Crimson</button>
+          </div>
+        </div>
+
+        <div class="tool-section">
+          <h4>Custom Image Background</h4>
+          <label class="field-group">
+            <span class="field-label">Image URL</span>
+            <input class="field-control" id="inpBgUrl" type="url" placeholder="https://..." />
+          </label>
+          <label class="field-group">
+            <span class="field-label">Upload រូបភាពពីម៉ាស៊ីន</span>
+            <input class="field-control" id="inpBgFile" type="file" accept="image/*" />
+          </label>
+          <label class="field-group">
+            <span class="field-label">Dark Overlay (<span id="overlayVal">72%</span>)</span>
+            <input type="range" min="10" max="95" value="72" id="inpOverlay" />
+          </label>
+          <button class="btn btn-danger btn-sm" id="clearBgBtn" type="button">លុបរូបភាពផ្ទៃខាងក្រោយ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">Export JSON</button>
+      <button class="btn btn-danger btn-sm" id="resetBtn" type="button">Reset</button>
+    </div>
+  </aside>
+
+  <script>
+    const STORAGE_KEY = 'cambo_effect_studio_v1';
+
+    const DEFAULT_STATE = {
+      brandTitle: 'ខេមបូ អេហ្វិច',
+      formTitle: 'ទម្រង់ចុះឈ្មោះ / បញ្ជាទិញ',
+      formDesc: 'បំពេញព័ត៌មានខាងក្រោម ឬចុចប៊ូតុង EDIT ដើម្បីកែទម្រង់ និងរចនាផ្ទាំងទាំងមូល។',
+      submitText: 'បញ្ជូនទម្រង់',
+      fields: [
+        { id: 'f1', label: 'ឈ្មោះពេញ', type: 'text', placeholder: 'បញ្ចូលឈ្មោះរបស់អ្នក', required: true, options: '' },
+        { id: 'f2', label: 'លេខទូរស័ព្ទ / Telegram', type: 'text', placeholder: '012 345 678', required: true, options: '' },
+        { id: 'f3', label: 'ជ្រើសរើសកញ្ចប់', type: 'select', placeholder: '', required: false, options: 'Basic, Pro, VIP Effect' },
+        { id: 'f4', label: 'កំណត់ចំណាំ', type: 'textarea', placeholder: 'សរសេរតម្រូវការបន្ថែម...', required: false, options: '' }
+      ],
+      design: {
+        fontFamily: "'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif",
+        fontSize: 14,
+        maxWidth: 580,
+        gold: '#f5b921',
+        text: '#f5f7fb',
+        radius: 22,
+        blur: 12,
+        borderStyle: 'solid'
+      },
+      background: {
+        image: '',
+        overlay: 0.72,
+        preset: 'gold-dark'
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          design: { ...DEFAULT_STATE.design, ...(parsed.design || {}) },
+          background: { ...DEFAULT_STATE.background, ...(parsed.background || {}) },
+          fields: Array.isArray(parsed.fields) ? parsed.fields : structuredClone(DEFAULT_STATE.fields)
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyDesign() {
+      const root = document.documentElement;
+      const d = state.design;
+      const bg = state.background;
+
+      root.style.setProperty('--font-family', d.fontFamily);
+      root.style.setProperty('--font-size', `${d.fontSize}px`);
+      root.style.setProperty('--app-max-w', `${d.maxWidth}px`);
+      root.style.setProperty('--gold', d.gold);
+      root.style.setProperty('--gold-bright', d.gold);
+      root.style.setProperty('--gold-soft', hexToRgba(d.gold, 0.45));
+      root.style.setProperty('--text', d.text);
+      root.style.setProperty('--radius-card', `${d.radius}px`);
+      root.style.setProperty('--glass-blur', `${d.blur}px`);
+      root.style.setProperty('--border-style', d.borderStyle);
+      root.style.setProperty('--bg-overlay', `rgba(7, 9, 14, ${bg.overlay})`);
+
+      if (bg.image) {
+        root.style.setProperty('--bg-image', `url("${bg.image}")`);
+      } else {
+        const presets = {
+          'gold-dark': 'radial-gradient(circle at 50% 0%, rgba(245,185,33,0.28), transparent 55%), linear-gradient(180deg, #17130a, #07090e)',
+          'royal-blue': 'radial-gradient(circle at 50% 0%, rgba(56,189,248,0.26), transparent 55%), linear-gradient(180deg, #0b1c33, #060911)',
+          'crimson': 'radial-gradient(circle at 50% 0%, rgba(244,63,94,0.26), transparent 55%), linear-gradient(180deg, #240b14, #07060b)'
+        };
+        root.style.setProperty('--bg-image', presets[bg.preset] || 'none');
+      }
+
+      document.getElementById('fontSizeVal').textContent = `${d.fontSize}px`;
+      document.getElementById('maxWVal').textContent = `${d.maxWidth}px`;
+      document.getElementById('radiusVal').textContent = `${d.radius}px`;
+      document.getElementById('blurVal').textContent = `${d.blur}px`;
+      document.getElementById('overlayVal').textContent = `${Math.round(bg.overlay * 100)}%`;
+    }
+
+    function renderForm() {
+      document.getElementById('brandTitleView').textContent = state.brandTitle;
+      document.getElementById('formTitleView').textContent = state.formTitle;
+      document.getElementById('formDescView').textContent = state.formDesc;
+
+      const form = document.getElementById('dynamicForm');
+      form.innerHTML = '';
+
+      state.fields.forEach((field) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'field-group';
+
+        const label = document.createElement('label');
+        label.className = 'field-label';
+        label.textContent = field.label || 'Field';
+        if (field.required) {
+          const star = document.createElement('span');
+          star.className = 'req-star';
+          star.textContent = '*';
+          label.appendChild(star);
+        }
+        wrap.appendChild(label);
+
+        let input;
+        if (field.type === 'textarea') {
+          input = document.createElement('textarea');
+          input.className = 'field-control';
+          input.placeholder = field.placeholder || '';
+        } else if (field.type === 'select') {
+          input = document.createElement('select');
+          input.className = 'field-control';
+          (field.options || 'Option 1, Option 2').split(',').forEach((opt) => {
+            const option = document.createElement('option');
+            option.value = opt.trim();
+            option.textContent = opt.trim();
+            input.appendChild(option);
+          });
+        } else {
+          input = document.createElement('input');
+          input.type = field.type || 'text';
+          input.className = 'field-control';
+          input.placeholder = field.placeholder || '';
+        }
+
+        input.required = Boolean(field.required);
+        wrap.appendChild(input);
+        form.appendChild(wrap);
+      });
+
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'btn btn-gold';
+      submitBtn.textContent = state.submitText || 'បញ្ជូនទម្រង់';
+      form.appendChild(submitBtn);
+
+      document.getElementById('jsonPreview').textContent = JSON.stringify(state, null, 2);
+    }
+
+    function renderFieldsEditor() {
+      const list = document.getElementById('fieldsEditorList');
+      list.innerHTML = '';
+
+      state.fields.forEach((f, idx) => {
+        const card = document.createElement('div');
+        card.className = 'field-card-item';
+        card.innerHTML = `
+          <div class="field-card-top">
+            <strong style="font-size:12px; color:var(--gold-bright);">Field #${idx + 1}</strong>
+            <button class="btn btn-danger btn-sm" data-del="${idx}" type="button">លុប</button>
+          </div>
+          <div class="row-2">
+            <input class="field-control" data-k="label" data-i="${idx}" value="${escapeAttr(f.label)}" placeholder="Label" />
+            <select class="field-control" data-k="type" data-i="${idx}">
+              <option value="text" ${f.type === 'text' ? 'selected' : ''}>Text</option>
+              <option value="email" ${f.type === 'email' ? 'selected' : ''}>Email</option>
+              <option value="number" ${f.type === 'number' ? 'selected' : ''}>Number</option>
+              <option value="select" ${f.type === 'select' ? 'selected' : ''}>Select</option>
+              <option value="textarea" ${f.type === 'textarea' ? 'selected' : ''}>Textarea</option>
+            </select>
+          </div>
+          <input class="field-control" data-k="placeholder" data-i="${idx}" value="${escapeAttr(f.placeholder)}" placeholder="Placeholder" />
+          ${f.type === 'select' ? `<input class="field-control" data-k="options" data-i="${idx}" value="${escapeAttr(f.options)}" placeholder="ជម្រើស (បំបែកដោយសញ្ញាក្បៀស ,)" />` : ''}
+          <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted);">
+            <input type="checkbox" data-k="required" data-i="${idx}" ${f.required ? 'checked' : ''} /> Required
+          </label>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeAttr(str = '') {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('inpBrandTitle').value = state.brandTitle;
+      document.getElementById('inpFormTitle').value = state.formTitle;
+      document.getElementById('inpFormDesc').value = state.formDesc;
+      document.getElementById('inpSubmitText').value = state.submitText;
+
+      document.getElementById('inpFontFamily').value = state.design.fontFamily;
+      document.getElementById('inpFontSize').value = state.design.fontSize;
+      document.getElementById('inpMaxW').value = state.design.maxWidth;
+      document.getElementById('inpGold').value = state.design.gold;
+      document.getElementById('inpText').value = state.design.text;
+      document.getElementById('inpRadius').value = state.design.radius;
+      document.getElementById('inpBlur').value = state.design.blur;
+      document.getElementById('inpBorderStyle').value = state.design.borderStyle;
+
+      document.getElementById('inpBgUrl').value = state.background.image.startsWith('data:') ? '' : state.background.image;
+      document.getElementById('inpOverlay').value = Math.round(state.background.overlay * 100);
+    }
+
+    function rerenderAll() {
+      applyDesign();
+      renderForm();
+      renderFieldsEditor();
+      saveState();
+    }
+
+    // Drawer open/close
+    const drawer = document.getElementById('editDrawer');
+    const backdrop = document.getElementById('editBackdrop');
+    const openDrawer = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+    const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+
+    document.getElementById('openEditBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeEditBtn').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+        document.getElementById(btn.dataset.tab).style.display = 'grid';
+      });
+    });
+
+    // Meta inputs
+    ['inpBrandTitle', 'inpFormTitle', 'inpFormDesc', 'inpSubmitText'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        const map = {
+          inpBrandTitle: 'brandTitle',
+          inpFormTitle: 'formTitle',
+          inpFormDesc: 'formDesc',
+          inpSubmitText: 'submitText'
+        };
+        state[map[id]] = e.target.value;
+        rerenderAll();
+      });
+    });
+
+    // Fields editor events
+    document.getElementById('addFieldBtn').addEventListener('click', () => {
+      state.fields.push({
+        id: 'f_' + Date.now(),
+        label: 'Field ថ្មី',
+        type: 'text',
+        placeholder: '',
+        required: false,
+        options: ''
+      });
+      rerenderAll();
+    });
+
+    document.getElementById('fieldsEditorList').addEventListener('input', (e) => {
+      const idx = Number(e.target.dataset.i);
+      const key = e.target.dataset.k;
+      if (Number.isNaN(idx) || !key) return;
+      state.fields[idx][key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      saveState();
+      renderForm();
+      if (key === 'type') renderFieldsEditor();
+    });
+
+    document.getElementById('fieldsEditorList').addEventListener('click', (e) => {
+      const del = e.target.dataset.del;
+      if (del === undefined) return;
+      state.fields.splice(Number(del), 1);
+      rerenderAll();
+    });
+
+    // Design events
+    const bindDesign = (id, key, transform = v => v) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state.design[key] = transform(e.target.value);
+        rerenderAll();
+      });
+    };
+    bindDesign('inpFontFamily', 'fontFamily');
+    bindDesign('inpFontSize', 'fontSize', Number);
+    bindDesign('inpMaxW', 'maxWidth', Number);
+    bindDesign('inpGold', 'gold');
+    bindDesign('inpText', 'text');
+    bindDesign('inpRadius', 'radius', Number);
+    bindDesign('inpBlur', 'blur', Number);
+    bindDesign('inpBorderStyle', 'borderStyle');
+
+    // Background events
+    document.querySelectorAll('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.background.image = '';
+        state.background.preset = chip.dataset.preset;
+        document.getElementById('inpBgUrl').value = '';
+        rerenderAll();
+      });
+    });
+
+    document.getElementById('inpBgUrl').addEventListener('input', (e) => {
+      state.background.image = e.target.value.trim();
+      rerenderAll();
+    });
+
+    document.getElementById('inpBgFile').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.background.image = String(reader.result || '');
+        rerenderAll();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('inpOverlay').addEventListener('input', (e) => {
+      state.background.overlay = Number(e.target.value) / 100;
+      rerenderAll();
+    });
+
+    document.getElementById('clearBgBtn').addEventListener('click', () => {
+      state.background.image = '';
+      document.getElementById('inpBgUrl').value = '';
+      document.getElementById('inpBgFile').value = '';
+      rerenderAll();
+    });
+
+    // Submit demo
+    document.getElementById('dynamicForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.style.display = 'block';
+      status.textContent = 'បានទទួលទិន្នន័យទម្រង់ (Preview Mode) — អ្នកអាចភ្ជាប់ API ឬ Google Sheet នៅទីនេះ។';
+    });
+
+    // Export / Copy / Reset
+    document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+      await navigator.clipboard?.writeText(JSON.stringify(state, null, 2));
+      alert('បានចម្លង JSON រួចរាល់!');
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cambo-effect-config.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!confirm('តើអ្នកចង់ Reset ការកំណត់ទាំងអស់ត្រឡប់ទៅដើមវិញមែនទេ?')) return;
+      state = structuredClone(DEFAULT_STATE);
+      syncInputsFromState();
+      rerenderAll();
+    });
+
+    // Init
+    syncInputsFromState();
+    rerenderAll();
+  </script>
 </body>
 </html>
