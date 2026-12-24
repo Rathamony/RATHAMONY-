@@ -6,26 +6,63 @@
   <title>ខេមបូ អេហ្វិច — CAMBO EFFECT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --bg-overlay: rgba(7, 9, 14, 0.72);
+      --bg-image: none;
       --gold: #f5b921;
       --gold-bright: #ffe37d;
-      --gold-soft: rgba(245, 185, 33, 0.35);
+      --gold-soft: rgba(245, 185, 33, 0.42);
+      --card-bg: rgba(18, 24, 38, 0.88);
+      --card-bg-2: rgba(12, 17, 28, 0.94);
+      --text: #f5f7fb;
       --muted: #9ea8b8;
+      --font-family: 'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif;
+      --font-size: 14px;
+      --app-max-w: 760px;
+      --radius-card: 22px;
+      --border-style: solid;
+      --glass-blur: 12px;
+      --shadow-strength: 0.48;
+      --block-gap: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 64px 16px 48px;
+      font-family: var(--font-family);
+      font-size: var(--font-size);
+      color: var(--text);
+      padding: 64px 16px 96px;
+      position: relative;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.18), transparent 55%),
         linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(calc(var(--glass-blur) * 0.35));
+      transform: scale(1.04);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg-overlay);
+      pointer-events: none;
     }
 
     .lang-toggle {
@@ -39,27 +76,21 @@
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--gold-soft);
-      background: rgba(15, 20, 32, 0.88);
+      background: rgba(15, 20, 32, 0.9);
       color: var(--gold-bright);
       font-family: 'Battambang', 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .lang-toggle:hover {
-      transform: translateY(-1px);
-      border-color: var(--gold);
-      background: rgba(245, 185, 33, 0.14);
-    }
+    .app-wrap { max-width: var(--app-max-w); margin: 0 auto; }
 
     .brand-header {
       max-width: 720px;
-      margin: 0 auto;
+      margin: 0 auto 20px;
       text-align: center;
     }
 
@@ -98,6 +129,239 @@
       margin: 0 auto;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
+
+    .workspace {
+      display: grid;
+      gap: var(--block-gap);
+      margin-top: 18px;
+    }
+
+    .plat-card {
+      background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%);
+      border: 1.5px var(--border-style) var(--gold-soft);
+      border-radius: var(--radius-card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 18px 40px rgba(0, 0, 0, var(--shadow-strength));
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .plat-card.size-compact { max-width: 440px; width: 100%; justify-self: center; padding: 14px; }
+    .plat-card.size-normal { width: 100%; }
+    .plat-card.size-wide { width: 100%; padding: 24px; }
+
+    .plat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    .plat-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+    .plat-sub { margin: 0; font-size: 0.88em; color: var(--muted); }
+    .plat-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .kpi-label { font-size: 0.8em; color: var(--muted); }
+    .kpi-val { font-size: 1.35em; font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
+
+    .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .role-pill {
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .role-pill.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #141005;
+      border-color: transparent;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-align: left; }
+    .tbl th { color: var(--gold-bright); }
+    .total-row { display: flex; justify-content: space-between; font-weight: 800; color: var(--gold-bright); font-size: 1.05em; }
+
+    .status-msg { padding: 9px 12px; border-radius: 10px; font-size: 0.88em; display: none; }
+    .status-msg.ok { display: block; background: rgba(34, 197, 94, 0.16); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .status-msg.err { display: block; background: rgba(239, 68, 68, 0.16); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .field-group { display: grid; gap: 6px; }
+    .field-label { font-weight: 700; font-size: 0.88em; color: var(--text); }
+    .field-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 9, 15, 0.68);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94em;
+      outline: none;
+    }
+    .field-control:focus { border-color: var(--gold); }
+    textarea.field-control { min-height: 130px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--gold-soft);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86em;
+      cursor: pointer;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .btn-gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+    .btn-sm { padding: 6px 9px; font-size: 0.78em; }
+
+    .edit-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #130f04;
+      font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .edit-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .edit-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .edit-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(450px, 96vw);
+      z-index: 80;
+      background: #0d121d;
+      border-left: 1.5px solid var(--gold-soft);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .edit-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title { margin: 0; font-size: 16px; color: var(--gold-bright); font-weight: 800; }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tab-btn {
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.72em;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: #141005; background: var(--gold); }
+
+    .drawer-body { padding: 15px 18px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
+
+    .tool-section {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      gap: 10px;
+    }
+    .tool-section h4 { margin: 0; font-size: 13px; color: var(--gold); }
+
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .preset-chip {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      gap: 8px;
+    }
+    .form-item-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .save-hint { font-size: 12px; color: var(--muted); }
+    .save-hint.dirty { color: var(--gold-bright); }
+
+    .drawer-foot {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      body::before, body::after, .lang-toggle, .edit-fab, .edit-backdrop, .edit-drawer, .plat-actions { display: none !important; }
+      .plat-card { display: none !important; box-shadow: none; border: 1px solid #ccc; background: #fff; color: #111; }
+      .plat-card.print-target { display: grid !important; }
+    }
   </style>
 </head>
 <body>
@@ -105,57 +369,631 @@
     <span id="langLabel">EN</span>
   </button>
 
-  <header class="brand-header">
-    <h1 class="brand-title" id="brandTitle">ខេមបូ អេហ្វិច</h1>
-    <p class="brand-sub" id="brandSub">CAMBO EFFECT</p>
-    <div class="gold-rule"></div>
-  </header>
+  <div class="app-wrap">
+    <header class="brand-header">
+      <h1 class="brand-title" id="brandTitle">ខេមបូ អេហ្វិច</h1>
+      <p class="brand-sub" id="brandSub">CAMBO EFFECT</p>
+      <div class="gold-rule"></div>
+    </header>
+
+    <main class="workspace" id="workspaceView"></main>
+  </div>
+
+  <button class="edit-fab" id="openEditBtn" type="button">✎ EDIT</button>
+  <div class="edit-backdrop" id="editBackdrop"></div>
+
+  <aside class="edit-drawer" id="editDrawer" aria-label="Edit Studio">
+    <div class="drawer-head">
+      <h3 class="drawer-title">EDIT STUDIO</h3>
+      <button class="btn btn-sm" id="closeEditBtn" type="button">✕ បិទ</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button class="tab-btn active" data-tab="tplTab" type="button">Tpl</button>
+      <button class="tab-btn" data-tab="formTab" type="button">Form</button>
+      <button class="tab-btn" data-tab="dataTab" type="button">Data</button>
+      <button class="tab-btn" data-tab="designTab" type="button">Design</button>
+      <button class="tab-btn" data-tab="bgTab" type="button">BG</button>
+      <button class="tab-btn" data-tab="layoutTab" type="button">Gap</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1. Platform Templates -->
+      <div id="tplTab" class="tab-panel" style="display:grid; gap:12px;">
+        <div class="tool-section">
+          <h4>Platform គំរូ (ចុចដើម្បីបន្ថែមចូល System)</h4>
+          <div class="grid-2">
+            <button class="btn btn-gold btn-sm" type="button" data-tpl="login">+ Login Form</button>
+            <button class="btn btn-gold btn-sm" type="button" data-tpl="register">+ Register Form</button>
+            <button class="btn btn-sm" type="button" data-tpl="report">+ Report + Print</button>
+            <button class="btn btn-sm" type="button" data-tpl="invoice">+ Invoice + Print</button>
+            <button class="btn btn-sm" type="button" data-tpl="list">+ Data List</button>
+            <button class="btn btn-sm" type="button" data-tpl="kpi">+ Dashboard KPI</button>
+          </div>
+          <button class="btn btn-sm" type="button" data-tpl="logs">+ Activity / Audit Log</button>
+        </div>
+        <div class="tool-section">
+          <h4>គណនីគំរូ Login</h4>
+          <div style="font-size:12px; color:var(--muted); line-height:1.6;">
+            Admin: <strong>admin</strong> / <strong>Cambo@Admin2026</strong><br/>
+            User: <strong>user</strong> / <strong>Cambo@User2026</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Form Size, Edit, Print, Delete -->
+      <div id="formTab" class="tab-panel" style="display:none; gap:12px;">
+        <div class="tool-section">
+          <h4>កែទំហំ / ទីតាំង / លុប Form នីមួយៗ</h4>
+          <div id="formManagerList" style="display:grid; gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- 3. JSON Data -->
+      <div id="dataTab" class="tab-panel" style="display:none; gap:12px;">
+        <div class="tool-section">
+          <h4>កែទិន្នន័យ System (JSON)</h4>
+          <textarea class="field-control" id="inpJsonData"></textarea>
+          <div class="grid-2">
+            <button class="btn btn-gold btn-sm" id="applyJsonBtn" type="button">អនុវត្ត JSON</button>
+            <button class="btn btn-danger btn-sm" id="clearAllFormsBtn" type="button">លុបទាំងអស់</button>
+          </div>
+          <div class="status-msg" id="jsonMsg"></div>
+        </div>
+      </div>
+
+      <!-- 4. Design -->
+      <div id="designTab" class="tab-panel" style="display:none; gap:12px;">
+        <div class="tool-section">
+          <h4>Font & Max Width</h4>
+          <label class="field-group">
+            <span class="field-label">Font Family</span>
+            <select class="field-control" id="inpFontFamily">
+              <option value="'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif">Kantumruy Pro</option>
+              <option value="'Battambang', 'Kantumruy Pro', sans-serif">Battambang</option>
+              <option value="'Noto Serif Khmer', 'Moul', serif">Noto Serif Khmer</option>
+              <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+            </select>
+          </label>
+          <div class="grid-2">
+            <label class="field-group">
+              <span class="field-label">Font Size (<span id="fontSizeVal">14px</span>)</span>
+              <input type="range" min="12" max="20" value="14" id="inpFontSize" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">Max Width (<span id="maxWVal">760px</span>)</span>
+              <input type="range" min="460" max="1060" step="10" value="760" id="inpMaxW" />
+            </label>
+          </div>
+        </div>
+
+        <div class="tool-section">
+          <h4>Colors & Glass</h4>
+          <div class="grid-2">
+            <label class="field-group">
+              <span class="field-label">Gold Color</span>
+              <input class="field-control" type="color" id="inpGold" value="#f5b921" style="padding:4px; height:40px;" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">Text Color</span>
+              <input class="field-control" type="color" id="inpText" value="#f5f7fb" style="padding:4px; height:40px;" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field-group">
+              <span class="field-label">Radius (<span id="radiusVal">22px</span>)</span>
+              <input type="range" min="0" max="36" value="22" id="inpRadius" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">Blur (<span id="blurVal">12px</span>)</span>
+              <input type="range" min="0" max="28" value="12" id="inpBlur" />
+            </label>
+          </div>
+          <label class="field-group">
+            <span class="field-label">Border Style</span>
+            <select class="field-control" id="inpBorderStyle">
+              <option value="solid">Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+              <option value="double">Double</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- 5. Background -->
+      <div id="bgTab" class="tab-panel" style="display:none; gap:12px;">
+        <div class="tool-section">
+          <h4>Preset Backgrounds</h4>
+          <div class="preset-grid">
+            <button class="preset-chip" type="button" data-preset="gold-dark" style="background:linear-gradient(135deg,#2a1f05,#0b0e15);">Gold Dark</button>
+            <button class="preset-chip" type="button" data-preset="royal-blue" style="background:linear-gradient(135deg,#0f294a,#070b14);">Royal Blue</button>
+            <button class="preset-chip" type="button" data-preset="crimson" style="background:linear-gradient(135deg,#3b0d1b,#09070d);">Crimson</button>
+          </div>
+        </div>
+        <div class="tool-section">
+          <h4>Custom Background</h4>
+          <label class="field-group">
+            <span class="field-label">Image URL</span>
+            <input class="field-control" id="inpBgUrl" type="url" placeholder="https://..." />
+          </label>
+          <label class="field-group">
+            <span class="field-label">Upload រូបភាព</span>
+            <input class="field-control" id="inpBgFile" type="file" accept="image/*" />
+          </label>
+          <label class="field-group">
+            <span class="field-label">Overlay (<span id="overlayVal">72%</span>)</span>
+            <input type="range" min="10" max="95" value="72" id="inpOverlay" />
+          </label>
+          <button class="btn btn-danger btn-sm" id="clearBgBtn" type="button">លុបរូបភាព</button>
+        </div>
+      </div>
+
+      <!-- 6. Layout Gap -->
+      <div id="layoutTab" class="tab-panel" style="display:none; gap:12px;">
+        <div class="tool-section">
+          <h4>គម្លាតរវាង Form / Platform</h4>
+          <label class="field-group">
+            <span class="field-label">Gap (<span id="blockGapVal">14px</span>)</span>
+            <input type="range" min="4" max="36" value="14" id="inpBlockGap" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <span class="save-hint" id="saveStatus">បានរក្សាទុក</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-sm" id="discardBtn" type="button">បោះបង់</button>
+        <button class="btn btn-danger btn-sm" id="resetBtn" type="button">Reset</button>
+        <button class="btn btn-gold btn-sm" id="confirmSaveBtn" type="button">រក្សាទុក</button>
+      </div>
+    </div>
+  </aside>
 
   <script>
+    const STORAGE_KEY = 'cambo_effect_platform_v4';
     const LANG_KEY = 'cambo_effect_lang';
-    const titleEl = document.getElementById('brandTitle');
-    const subEl = document.getElementById('brandSub');
-    const labelEl = document.getElementById('langLabel');
-    const toggleBtn = document.getElementById('langToggleBtn');
+    const LOCK_KEY = 'cambo_effect_lock_v4';
 
-    const copy = {
-      km: {
-        htmlLang: 'km',
-        pageTitle: 'ខេមបូ អេហ្វិច — CAMBO EFFECT',
-        title: 'ខេមបូ អេហ្វិច',
-        sub: 'CAMBO EFFECT',
-        btn: 'EN',
-        isEn: false
-      },
-      en: {
-        htmlLang: 'en',
-        pageTitle: 'CAMBO EFFECT',
-        title: 'CAMBO EFFECT',
-        sub: 'ខេមបូ អេហ្វិច',
-        btn: 'ខ្មែរ',
-        isEn: true
-      }
+    const DEFAULT_STATE = {
+      fontFamily: "'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif",
+      fontSize: 14,
+      maxWidth: 760,
+      gold: '#f5b921',
+      text: '#f5f7fb',
+      radius: 22,
+      blur: 12,
+      borderStyle: 'solid',
+      bgImage: '',
+      bgPreset: 'gold-dark',
+      overlay: 0.72,
+      blockGap: 14,
+      forms: [
+        { type: 'kpi', size: 'normal', title: 'ផ្ទាំងសង្ខេប (Dashboard)', stats: [
+          { label: 'សមាជិក', value: '128' },
+          { label: 'វិក្កយបត្រ', value: '42' },
+          { label: 'ចំណូល', value: '$4,250' }
+        ]},
+        { type: 'login', size: 'compact', title: 'ចូលគណនី (Login)', role: 'admin', note: 'SHA-256 + Lockout' }
+      ]
     };
 
-    function applyLang(lang) {
-      const active = copy[lang] ? lang : 'km';
-      const data = copy[active];
-      document.documentElement.lang = data.htmlLang;
-      document.title = data.pageTitle;
-      titleEl.textContent = data.title;
-      titleEl.classList.toggle('en-mode', data.isEn);
-      subEl.textContent = data.sub;
-      labelEl.textContent = data.btn;
-      localStorage.setItem(LANG_KEY, active);
+    const presets = {
+      'gold-dark': 'radial-gradient(circle at 50% 0%, rgba(245,185,33,0.28), transparent 55%), linear-gradient(180deg, #17130a, #07090e)',
+      'royal-blue': 'radial-gradient(circle at 50% 0%, rgba(56,189,248,0.26), transparent 55%), linear-gradient(180deg, #0b1c33, #060911)',
+      'crimson': 'radial-gradient(circle at 50% 0%, rgba(244,63,94,0.26), transparent 55%), linear-gradient(180deg, #240b14, #07060b)'
+    };
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...raw, forms: Array.isArray(raw.forms) ? raw.forms : [] };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
     }
 
-    const savedLang = localStorage.getItem(LANG_KEY) || 'km';
-    applyLang(savedLang);
+    let savedState = loadState();
+    let draftState = structuredClone(savedState);
+    let isDirty = false;
+    const members = [{ fullname: 'Admin Cambo', role: 'admin', email: 'admin@cambo.local' }];
+    const logs = ['System initialized'];
 
-    toggleBtn.addEventListener('click', () => {
-      const current = localStorage.getItem(LANG_KEY) || 'km';
-      applyLang(current === 'km' ? 'en' : 'km');
+    const escapeHtml = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const hexToRgba = (hex, a) => {
+      const c = hex.replace('#', '');
+      const n = parseInt(c.length === 3 ? c.split('').map(x => x + x).join('') : c, 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+    };
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function constantTimeEqual(a, b) {
+      if (a.length !== b.length) return false;
+      let d = 0;
+      for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return d === 0;
+    }
+
+    function createForm(type) {
+      if (type === 'login') return { type: 'login', size: 'compact', title: 'ចូលគណនី (Login)', role: 'admin', note: 'SHA-256 + Lockout' };
+      if (type === 'register') return { type: 'register', size: 'normal', title: 'ចុះឈ្មោះគណនី (Register)', note: 'បន្ថែមចូលបញ្ជីផ្ទាល់' };
+      if (type === 'report') return {
+        type: 'report', size: 'wide', title: 'របាយការណ៍ប្រចាំខែ (Report)', note: 'អាចបោះពុម្ពបាន',
+        rows: [
+          { label: 'ចំណូលសរុប', value: '$4,250' },
+          { label: 'ចំណាយសរុប', value: '$1,180' },
+          { label: 'ប្រាក់ចំណេញ', value: '$3,070' }
+        ]
+      };
+      if (type === 'invoice') return {
+        type: 'invoice', size: 'normal', title: 'វិក្កយបត្រ (INVOICE #INV-001)', client: 'អតិថិជន៖ ភ្នំពេញ Studio',
+        items: [
+          { name: 'កញ្ចប់រចនា UI', qty: 1, price: 250 },
+          { name: 'សេវាថែទាំ', qty: 2, price: 75 }
+        ]
+      };
+      if (type === 'kpi') return {
+        type: 'kpi', size: 'normal', title: 'ផ្ទាំងសង្ខេប (Dashboard)',
+        stats: [{ label: 'សមាជិក', value: String(members.length) }, { label: 'វិក្កយបត្រ', value: '42' }, { label: 'ចំណូល', value: '$4,250' }]
+      };
+      if (type === 'logs') return { type: 'logs', size: 'normal', title: 'កំណត់ហេតុសកម្មភាព (Audit Log)' };
+      return {
+        type: 'list', size: 'normal', title: 'បញ្ជីសមាជិក & ទិន្នន័យ (List)',
+        rows: members.map((m, i) => ({ col1: String(i + 1).padStart(2, '0'), col2: m.fullname, col3: m.role.toUpperCase() }))
+      };
+    }
+
+    function printSingleForm(idx) {
+      const cards = document.querySelectorAll('#workspaceView .plat-card');
+      cards.forEach((c, i) => c.classList.toggle('print-target', i === idx));
+      window.print();
+      setTimeout(() => cards.forEach(c => c.classList.remove('print-target')), 300);
+    }
+
+    function renderWorkspace() {
+      const wrap = document.getElementById('workspaceView');
+      wrap.innerHTML = '';
+
+      draftState.forms.forEach((f, idx) => {
+        const card = document.createElement('section');
+        card.className = `plat-card size-${f.size || 'normal'}`;
+
+        let bodyHtml = '';
+        if (f.type === 'kpi') {
+          const stats = Array.isArray(f.stats) ? f.stats : [];
+          bodyHtml = `<div class="kpi-grid">${stats.map(s => `<div class="kpi-box"><div class="kpi-label">${escapeHtml(s.label)}</div><div class="kpi-val">${escapeHtml(s.value)}</div></div>`).join('')}</div>`;
+        } else if (f.type === 'login') {
+          const role = f.role === 'user' ? 'user' : 'admin';
+          bodyHtml = `
+            <p class="plat-sub">${escapeHtml(f.note || '')}</p>
+            <div class="role-pills">
+              <button type="button" class="role-pill ${role === 'admin' ? 'active' : ''}" data-role="${idx}:admin">Admin</button>
+              <button type="button" class="role-pill ${role === 'user' ? 'active' : ''}" data-role="${idx}:user">User</button>
+            </div>
+            <form data-login="${idx}" style="display:grid; gap:8px;">
+              <input class="field-control" name="username" placeholder="Username (${role})" required />
+              <input class="field-control" type="password" name="password" placeholder="Password" required />
+              <button class="btn btn-gold" type="submit">Login (${role.toUpperCase()})</button>
+              <div class="status-msg" data-msg="login-${idx}"></div>
+            </form>
+          `;
+        } else if (f.type === 'register') {
+          bodyHtml = `
+            <p class="plat-sub">${escapeHtml(f.note || '')}</p>
+            <form data-reg="${idx}" style="display:grid; gap:8px;">
+              <div class="grid-2">
+                <input class="field-control" name="fullname" placeholder="Full Name" required />
+                <select class="field-control" name="role"><option value="user">User</option><option value="admin">Admin</option></select>
+              </div>
+              <input class="field-control" type="email" name="email" placeholder="Email" required />
+              <button class="btn btn-gold" type="submit">Register</button>
+              <div class="status-msg" data-msg="reg-${idx}"></div>
+            </form>
+          `;
+        } else if (f.type === 'report') {
+          bodyHtml = `
+            <p class="plat-sub">${escapeHtml(f.note || '')}</p>
+            <table class="tbl"><tbody>${(f.rows || []).map(r => `<tr><td>${escapeHtml(r.label)}</td><td style="text-align:right;font-weight:700;">${escapeHtml(r.value)}</td></tr>`).join('')}</tbody></table>
+          `;
+        } else if (f.type === 'invoice') {
+          const items = Array.isArray(f.items) ? f.items : [];
+          let total = 0;
+          const rows = items.map(it => {
+            const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
+            total += sub;
+            return `<tr><td>${escapeHtml(it.name)}</td><td>${Number(it.qty) || 0}</td><td>$${Number(it.price) || 0}</td><td style="text-align:right;">$${sub}</td></tr>`;
+          }).join('');
+          bodyHtml = `
+            <p class="plat-sub">${escapeHtml(f.client || '')}</p>
+            <table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th style="text-align:right;">Total</th></tr></thead><tbody>${rows}</tbody></table>
+            <div class="total-row"><span>Grand Total</span><span>$${total}</span></div>
+          `;
+        } else if (f.type === 'logs') {
+          bodyHtml = `<ul style="margin:0;padding-left:18px;display:grid;gap:6px;">${logs.slice(-8).reverse().map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+        } else {
+          const rows = members.map((m, i) => ({ col1: String(i + 1).padStart(2, '0'), col2: m.fullname, col3: m.role.toUpperCase() }));
+          const listRows = (f.rows && f.rows.length) ? f.rows : rows;
+          bodyHtml = `<table class="tbl"><thead><tr><th>#</th><th>Name</th><th>Role</th></tr></thead><tbody>${listRows.map(r => `<tr><td>${escapeHtml(r.col1)}</td><td>${escapeHtml(r.col2)}</td><td>${escapeHtml(r.col3)}</td></tr>`).join('')}</tbody></table>`;
+        }
+
+        card.innerHTML = `
+          <div class="plat-head">
+            <h2 class="plat-title">${escapeHtml(f.title || f.type)}</h2>
+            <div class="plat-actions">
+              <button class="btn btn-sm" type="button" data-print="${idx}">Print</button>
+              <button class="btn btn-danger btn-sm" type="button" data-del-form="${idx}">Delete</button>
+            </div>
+          </div>
+          ${bodyHtml}
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderFormManager() {
+      const list = document.getElementById('formManagerList');
+      list.innerHTML = '';
+      if (!draftState.forms.length) {
+        list.innerHTML = '<div style="color:var(--muted);font-size:12px;">គ្មាន Form ទេ។ សូមបន្ថែមពី tab Tpl។</div>';
+        return;
+      }
+      draftState.forms.forEach((f, i) => {
+        const el = document.createElement('div');
+        el.className = 'form-item';
+        el.innerHTML = `
+          <div class="form-item-top">
+            <strong style="font-size:12px;color:var(--gold-bright);">#${i + 1} ${f.type.toUpperCase()}</strong>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm" type="button" data-move="${i}:-1" ${i === 0 ? 'disabled' : ''}>↑</button>
+              <button class="btn btn-sm" type="button" data-move="${i}:1" ${i === draftState.forms.length - 1 ? 'disabled' : ''}>↓</button>
+              <button class="btn btn-danger btn-sm" type="button" data-del-form="${i}">លុប</button>
+            </div>
+          </div>
+          <input class="field-control" data-edit-title="${i}" value="${escapeHtml(f.title || '')}" placeholder="ចំណងជើង" />
+          <select class="field-control" data-edit-size="${i}">
+            <option value="compact" ${(f.size || 'normal') === 'compact' ? 'selected' : ''}>ទំហំតូច (Compact)</option>
+            <option value="normal" ${(f.size || 'normal') === 'normal' ? 'selected' : ''}>ធម្មតា (Normal)</option>
+            <option value="wide" ${(f.size || 'normal') === 'wide' ? 'selected' : ''}>ធំទូលាយ (Wide)</option>
+          </select>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    function syncJson() {
+      inpJsonData.value = JSON.stringify({ forms: draftState.forms }, null, 2);
+    }
+
+    function updateSaveHint() {
+      const el = document.getElementById('saveStatus');
+      el.textContent = isDirty ? 'Draft (មិនទាន់រក្សាទុក)' : 'បានរក្សាទុក';
+      el.classList.toggle('dirty', isDirty);
+    }
+
+    function applyDraft(markDirty = false) {
+      if (markDirty) isDirty = true;
+      const root = document.documentElement;
+      root.style.setProperty('--font-family', draftState.fontFamily);
+      root.style.setProperty('--font-size', `${draftState.fontSize}px`);
+      root.style.setProperty('--app-max-w', `${draftState.maxWidth}px`);
+      root.style.setProperty('--gold', draftState.gold);
+      root.style.setProperty('--gold-bright', draftState.gold);
+      root.style.setProperty('--gold-soft', hexToRgba(draftState.gold, 0.42));
+      root.style.setProperty('--text', draftState.text);
+      root.style.setProperty('--radius-card', `${draftState.radius}px`);
+      root.style.setProperty('--glass-blur', `${draftState.blur}px`);
+      root.style.setProperty('--border-style', draftState.borderStyle);
+      root.style.setProperty('--bg-overlay', `rgba(7, 9, 14, ${draftState.overlay})`);
+      root.style.setProperty('--bg-image', draftState.bgImage ? `url("${draftState.bgImage}")` : (presets[draftState.bgPreset] || 'none'));
+      root.style.setProperty('--block-gap', `${draftState.blockGap}px`);
+
+      fontSizeVal.textContent = `${draftState.fontSize}px`;
+      maxWVal.textContent = `${draftState.maxWidth}px`;
+      radiusVal.textContent = `${draftState.radius}px`;
+      blurVal.textContent = `${draftState.blur}px`;
+      overlayVal.textContent = `${Math.round(draftState.overlay * 100)}%`;
+      blockGapVal.textContent = `${draftState.blockGap}px`;
+
+      renderWorkspace();
+      renderFormManager();
+      syncJson();
+      updateSaveHint();
+    }
+
+    // Language toggle
+    const langCopy = {
+      km: { lang: 'km', page: 'ខេមបូ អេហ្វិច — CAMBO EFFECT', title: 'ខេមបូ អេហ្វិច', sub: 'CAMBO EFFECT', btn: 'EN', en: false },
+      en: { lang: 'en', page: 'CAMBO EFFECT', title: 'CAMBO EFFECT', sub: 'ខេមបូ អេហ្វិច', btn: 'ខ្មែរ', en: true }
+    };
+    function applyLang(l) {
+      const c = langCopy[l] || langCopy.km;
+      document.documentElement.lang = c.lang;
+      document.title = c.page;
+      brandTitle.textContent = c.title;
+      brandTitle.classList.toggle('en-mode', c.en);
+      brandSub.textContent = c.sub;
+      langLabel.textContent = c.btn;
+      localStorage.setItem(LANG_KEY, c.lang);
+    }
+    applyLang(localStorage.getItem(LANG_KEY) || 'km');
+    langToggleBtn.addEventListener('click', () => applyLang((localStorage.getItem(LANG_KEY) || 'km') === 'km' ? 'en' : 'km'));
+
+    // Workspace interactions
+    const workspaceView = document.getElementById('workspaceView');
+    workspaceView.addEventListener('click', e => {
+      const roleSpec = e.target.dataset.role;
+      if (roleSpec) {
+        const [i, r] = roleSpec.split(':');
+        if (draftState.forms[Number(i)]) { draftState.forms[Number(i)].role = r; applyDraft(true); }
+        return;
+      }
+      if (e.target.dataset.print !== undefined) { printSingleForm(Number(e.target.dataset.print)); return; }
+      if (e.target.dataset.delForm !== undefined) {
+        draftState.forms.splice(Number(e.target.dataset.delForm), 1);
+        logs.push('Deleted a form');
+        applyDraft(true);
+      }
     });
+
+    workspaceView.addEventListener('submit', async e => {
+      const form = e.target;
+      if (form.dataset.login !== undefined) {
+        e.preventDefault();
+        const idx = Number(form.dataset.login);
+        const role = draftState.forms[idx]?.role === 'user' ? 'user' : 'admin';
+        const msg = form.querySelector(`[data-msg="login-${idx}"]`);
+        const lock = JSON.parse(sessionStorage.getItem(LOCK_KEY) || '{"fails":0,"until":0}');
+        if (lock.until > Date.now()) {
+          msg.className = 'status-msg err';
+          msg.textContent = `Locked ${Math.ceil((lock.until - Date.now()) / 1000)}s`;
+          return;
+        }
+        const u = form.username.value.trim();
+        const p = form.password.value;
+        const expU = role === 'admin' ? 'admin' : 'user';
+        const expP = role === 'admin' ? 'Cambo@Admin2026' : 'Cambo@User2026';
+        const salt = role === 'admin' ? 'cambo_admin_salt_2026' : 'cambo_user_salt_2026';
+        if (u !== expU || !constantTimeEqual(await sha256Hex(`${salt}:${p}`), await sha256Hex(`${salt}:${expP}`))) {
+          const fails = (lock.fails || 0) + 1;
+          const pen = fails >= 3 ? Math.min(120, (fails - 2) * 15) : 0;
+          sessionStorage.setItem(LOCK_KEY, JSON.stringify({ fails, until: pen ? Date.now() + pen * 1000 : 0 }));
+          form.password.value = '';
+          msg.className = 'status-msg err';
+          msg.textContent = `Invalid ${role.toUpperCase()} credentials`;
+          return;
+        }
+        sessionStorage.setItem(LOCK_KEY, JSON.stringify({ fails: 0, until: 0 }));
+        logs.push(`Login success: ${role} (${u})`);
+        msg.className = 'status-msg ok';
+        msg.textContent = `Logged in as ${role.toUpperCase()}`;
+        renderWorkspace();
+      }
+      if (form.dataset.reg !== undefined) {
+        e.preventDefault();
+        const idx = Number(form.dataset.reg);
+        const msg = form.querySelector(`[data-msg="reg-${idx}"]`);
+        const rec = { fullname: form.fullname.value.trim(), role: form.role.value, email: form.email.value.trim() };
+        members.push(rec);
+        logs.push(`Registered: ${rec.fullname}`);
+        msg.className = 'status-msg ok';
+        msg.textContent = `Registered ${rec.fullname}`;
+        form.reset();
+        renderWorkspace();
+      }
+    });
+
+    // Drawer controls
+    openEditBtn.addEventListener('click', () => { editDrawer.classList.add('open'); editBackdrop.classList.add('open'); });
+    const closeDrawer = () => { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); };
+    closeEditBtn.addEventListener('click', closeDrawer);
+    editBackdrop.addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+        document.getElementById(btn.dataset.tab).style.display = 'grid';
+      });
+    });
+
+    document.querySelectorAll('[data-tpl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        draftState.forms.push(createForm(btn.dataset.tpl));
+        logs.push(`Added template: ${btn.dataset.tpl}`);
+        applyDraft(true);
+      });
+    });
+
+    const formManagerList = document.getElementById('formManagerList');
+    formManagerList.addEventListener('input', e => {
+      const i = Number(e.target.dataset.editTitle);
+      if (!Number.isNaN(i) && draftState.forms[i]) { draftState.forms[i].title = e.target.value; renderWorkspace(); isDirty = true; updateSaveHint(); }
+    });
+    formManagerList.addEventListener('change', e => {
+      const i = Number(e.target.dataset.editSize);
+      if (!Number.isNaN(i) && draftState.forms[i]) { draftState.forms[i].size = e.target.value; applyDraft(true); }
+    });
+    formManagerList.addEventListener('click', e => {
+      if (e.target.dataset.delForm !== undefined) {
+        draftState.forms.splice(Number(e.target.dataset.delForm), 1);
+        applyDraft(true);
+        return;
+      }
+      if (e.target.dataset.move) {
+        const [idx, d] = e.target.dataset.move.split(':').map(Number);
+        const target = idx + d;
+        if (target < 0 || target >= draftState.forms.length) return;
+        const [picked] = draftState.forms.splice(idx, 1);
+        draftState.forms.splice(target, 0, picked);
+        applyDraft(true);
+      }
+    });
+
+    applyJsonBtn.addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(inpJsonData.value);
+        if (Array.isArray(parsed.forms)) {
+          draftState.forms = parsed.forms;
+          applyDraft(true);
+          jsonMsg.className = 'status-msg ok';
+          jsonMsg.textContent = 'Applied JSON';
+        }
+      } catch {
+        jsonMsg.className = 'status-msg err';
+        jsonMsg.textContent = 'Invalid JSON';
+      }
+    });
+    clearAllFormsBtn.addEventListener('click', () => { draftState.forms = []; applyDraft(true); });
+
+    const bind = (el, k, fn = v => v) => el.addEventListener('input', e => { draftState[k] = fn(e.target.value); applyDraft(true); });
+    bind(inpFontFamily, 'fontFamily');
+    bind(inpFontSize, 'fontSize', Number);
+    bind(inpMaxW, 'maxWidth', Number);
+    bind(inpGold, 'gold');
+    bind(inpText, 'text');
+    bind(inpRadius, 'radius', Number);
+    bind(inpBlur, 'blur', Number);
+    bind(inpBorderStyle, 'borderStyle');
+    bind(inpOverlay, 'overlay', v => Number(v) / 100);
+    bind(inpBlockGap, 'blockGap', Number);
+
+    inpBgUrl.addEventListener('input', e => { draftState.bgImage = e.target.value.trim(); applyDraft(true); });
+    inpBgFile.addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { draftState.bgImage = String(r.result || ''); applyDraft(true); };
+      r.readAsDataURL(f);
+    });
+    document.querySelectorAll('.preset-chip').forEach(ch => ch.addEventListener('click', () => { draftState.bgImage = ''; draftState.bgPreset = ch.dataset.preset; inpBgUrl.value = ''; applyDraft(true); }));
+    clearBgBtn.addEventListener('click', () => { draftState.bgImage = ''; inpBgUrl.value = ''; inpBgFile.value = ''; applyDraft(true); });
+
+    confirmSaveBtn.addEventListener('click', () => { savedState = structuredClone(draftState); localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState)); isDirty = false; updateSaveHint(); });
+    discardBtn.addEventListener('click', () => { draftState = structuredClone(savedState); isDirty = false; syncInputs(); applyDraft(false); });
+    resetBtn.addEventListener('click', () => { draftState = structuredClone(DEFAULT_STATE); syncInputs(); applyDraft(true); });
+
+    function syncInputs() {
+      inpFontFamily.value = draftState.fontFamily;
+      inpFontSize.value = draftState.fontSize;
+      inpMaxW.value = draftState.maxWidth;
+      inpGold.value = draftState.gold;
+      inpText.value = draftState.text;
+      inpRadius.value = draftState.radius;
+      inpBlur.value = draftState.blur;
+      inpBorderStyle.value = draftState.borderStyle;
+      inpBgUrl.value = draftState.bgImage.startsWith('data:') ? '' : draftState.bgImage;
+      inpOverlay.value = Math.round(draftState.overlay * 100);
+      inpBlockGap.value = draftState.blockGap;
+    }
+
+    syncInputs();
+    applyDraft(false);
   </script>
 </body>
 </html>
