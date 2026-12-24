@@ -236,25 +236,10 @@
     /* បិទប្រអប់គណនីគំរូនៅខាងក្រោមគេបង្អស់ */
     .demo-box { display: none !important; }
 
+    /* ដកផ្ទាំងគ្រប់គ្រង Admin / User ចេញតាមសំណើ */
+    .role-banner-card { display: none !important; }
+
     .hidden { display: none !important; }
-
-    .role-banner { display: flex; gap: 12px; align-items: flex-start; }
-    .shield-icon { font-size: 30px; line-height: 1; margin-top: 2px; }
-    .role-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .role-title-row h3 { margin: 0; font-family: 'Moul', 'Battambang', serif; font-size: 20px; font-weight: 400; line-height: 1.5; }
-
-    .badge-admin {
-      background: linear-gradient(180deg, #ffe066, #e5a110);
-      color: #161206;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.06em;
-    }
-
-    .role-desc { margin: 6px 0 14px; font-size: 13px; color: #ced6e4; line-height: 1.55; }
-    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn-ghost {
       border: 1px solid rgba(245, 185, 33, 0.3);
@@ -267,15 +252,23 @@
       font-size: 13px;
     }
 
-    .btn-logout {
-      border: 1px solid rgba(255, 110, 120, 0.4);
-      background: #35161e;
-      color: #ffd9de;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-weight: 700;
+    .btn-logout-bottom {
+      width: 100%;
+      margin-top: 16px;
+      border: 1px solid rgba(255, 110, 120, 0.45);
+      background: linear-gradient(180deg, #3c1721, #260e15);
+      color: #ffe0e5;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+    .btn-logout-bottom:hover { border-color: rgba(255, 130, 140, 0.75); }
 
     .section-card { margin-top: 16px; }
     .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
@@ -631,23 +624,13 @@
         </div>
       </div>
 
-      <div class="frame-card section-card">
-        <div class="role-banner">
-          <div class="shield-icon" id="roleIcon">🛡️</div>
-          <div style="flex:1">
-            <div class="role-title-row">
-              <h3 id="roleHeading">ផ្ទាំងគ្រប់គ្រង Admin</h3>
-              <span id="rolePill" class="badge-admin">ADMIN</span>
-            </div>
-            <p id="roleDesc" class="role-desc">
-              អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Calculator, Edit, Delete, កំណត់សិទ្ធិ)
-            </p>
-            <div class="top-actions">
-              <button type="button" id="btnSwitchRole" class="btn-ghost">↻ ប្តូរ Role</button>
-              <button type="button" id="btnLogout" class="btn-logout">🚪 ចាកចេញ</button>
-            </div>
-          </div>
-        </div>
+      <!-- Hidden compatibility nodes (Admin/User banner removed per user request) -->
+      <div class="role-banner-card hidden" aria-hidden="true">
+        <span id="roleIcon">🛡️</span>
+        <h3 id="roleHeading"></h3>
+        <span id="rolePill"></span>
+        <p id="roleDesc"></p>
+        <button type="button" id="btnSwitchRole"></button>
       </div>
 
       <div class="frame-card section-card">
@@ -672,6 +655,7 @@
         <p id="histDesc">ចុចប៊ូតុង Customer ដើម្បីជ្រើសរើសអតិថិជន/User ម្នាក់ៗ មើលប្រវត្តិជួសជុល បញ្ជាទិញគ្រឿងបន្លាស់ កែសម្រួល ឬលុបទិន្នន័យ។</p>
         <button type="button" id="openHistoryBtn" class="btn-open-history">បើក Customer History</button>
         <button type="button" id="openPartsBtn" class="btn-open-parts">មើលស្តុកគ្រឿងបន្លាស់</button>
+        <button type="button" id="btnLogout" class="btn-logout-bottom">🚪 ចាកចេញ</button>
       </div>
     </section>
   </div>
@@ -747,7 +731,6 @@
         userHeading: 'ផ្ទាំងគ្រប់គ្រង User',
         adminDesc: 'អ្នកប្រើប្រាស់៖ admin • សិទ្ធិ៖ ពេញលេញ (Register, Search, Import, Export, Calculator, Edit, Delete, កំណត់សិទ្ធិ)',
         userDesc: 'អ្នកប្រើប្រាស់៖ user • សិទ្ធិ៖ កំណត់ដោយ Admin',
-        switchRole: '↻ ប្តូរ Role',
         logout: '🚪 ចាកចេញ',
         funcHeading: 'ប៊ូតុងមុខងារគ្រប់គ្រងការ៉ាស់',
         adminHint: 'Admin មានសិទ្ធិគ្រប់មុខងារ',
@@ -781,7 +764,6 @@
         userHeading: 'User Dashboard',
         adminDesc: 'User: admin • Access: Full (Register, Search, Import, Export, Calculator, Edit, Delete, Permissions)',
         userDesc: 'User: user • Access: Configured by Admin',
-        switchRole: '↻ Switch Role',
         logout: '🚪 Logout',
         funcHeading: 'Garage Management Controls',
         adminHint: 'Admin has full access',
@@ -848,7 +830,6 @@
       document.getElementById('lblLoginPass').textContent = t('lblPass');
       document.getElementById('loginPass').placeholder = t('passPlaceholder');
       document.getElementById('btnForget').textContent = t('forget');
-      document.getElementById('btnSwitchRole').textContent = t('switchRole');
       document.getElementById('btnLogout').textContent = t('logout');
       document.getElementById('funcHeading').textContent = t('funcHeading');
       document.getElementById('actRegister').textContent = t('actRegister');
@@ -908,43 +889,11 @@
     document.getElementById('quickAdmin').onclick = () => loginAs('admin', true);
     document.getElementById('quickUser').onclick = () => loginAs('user', true);
 
-    document.getElementById('btnSwitchRole').onclick = () => {
-      if (role === 'admin') {
-        role = 'user';
-        renderDash();
-        toast(lang === 'en' ? 'Switched to USER' : 'បានប្តូរទៅ USER');
-        return;
-      }
-
-      openModal(lang === 'en' ? 'Verify Admin Password' : 'ផ្ទៀងផ្ទាត់ពាក្យសម្ងាត់ Admin', `
-        <form id="switchAdminForm">
-          <div class="info-strip">${lang === 'en' ? 'Enter the <strong>Admin</strong> password to switch from <strong>User</strong>.' : 'ដើម្បីប្តូរពី <strong>User</strong> ទៅជា <strong>Admin</strong> សូមបញ្ចូលពាក្យសម្ងាត់ Admin។'}</div>
-          <div class="field">
-            <label for="adminSwitchPass">${lang === 'en' ? 'Admin Password' : 'ពាក្យសម្ងាត់ Admin'}</label>
-            <input id="adminSwitchPass" name="pass" type="password" required placeholder="${lang === 'en' ? 'Enter Admin password' : 'បញ្ចូលពាក្យសម្ងាត់ Admin'}" />
-          </div>
-          <div id="switchErr" class="err-text hidden"></div>
-          <button class="btn-gold" type="submit">${lang === 'en' ? 'Confirm & Switch to Admin' : 'បញ្ជាក់ និងប្តូរទៅ Admin'}</button>
-        </form>
-      `);
-
-      document.getElementById('switchAdminForm').onsubmit = (e) => {
-        e.preventDefault();
-        const entered = document.getElementById('adminSwitchPass').value.trim();
-        if (entered !== db.creds.admin) {
-          const err = document.getElementById('switchErr');
-          err.textContent = lang === 'en' ? 'Incorrect Admin password!' : 'ពាក្យសម្ងាត់ Admin មិនត្រឹមត្រូវ!';
-          err.classList.remove('hidden');
-          return;
-        }
-        role = 'admin';
-        document.getElementById('modalBackdrop').classList.add('hidden');
-        renderDash();
-        toast(lang === 'en' ? 'Switched to ADMIN' : 'បានប្តូរទៅ ADMIN');
-      };
+    document.getElementById('btnLogout').onclick = () => {
+      role = null;
+      document.getElementById('dashView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
     };
-
-    document.getElementById('btnLogout').onclick = () => { role = null; document.getElementById('dashView').classList.add('hidden'); document.getElementById('loginView').classList.remove('hidden'); };
     document.getElementById('resetDemoBtn').onclick = () => { db = cloneDefault(); saveDb(); toast('បានកំណត់ទិន្នន័យដើមឡើងវិញ'); };
 
     function hasPerm(k) { return role === 'admin' ? true : Boolean(db.perms[k]); }
