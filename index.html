@@ -222,13 +222,13 @@
     .btn-danger-sm {
       border: 1px solid rgba(255, 110, 128, 0.45);
       border-radius: 11px;
-      padding: 11px 14px;
-      font-size: 13px;
+      padding: 9px 12px;
+      font-size: 12px;
       font-weight: 800;
       color: #ffd7de;
       background: #3a1620;
       cursor: pointer;
-      width: 100%;
+      white-space: nowrap;
     }
 
     .btn-dark-role {
@@ -257,24 +257,50 @@
     }
 
     .section-card { margin-top: 16px; }
-    .grid-2x4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-2x4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-2x4.cols-1 { grid-template-columns: 1fr; }
+    .grid-2x4.cols-3 { grid-template-columns: repeat(3, 1fr); }
 
     .dash-btn {
       position: relative;
       border: 1px solid rgba(245, 185, 33, 0.38);
       border-radius: 16px;
-      padding: 16px 14px;
+      padding: 16px 12px;
       background: linear-gradient(180deg, #1b2438 0%, #111724 100%);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
+      text-align: center;
     }
     .dash-btn:hover { border-color: var(--gold-bright); }
+
+    .platform-slot {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .platform-panel {
+      background: #141c2c;
+      border: 1px solid rgba(245, 185, 33, 0.32);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .platform-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 14px;
+    }
 
     .btn-logout-bottom {
       position: relative;
@@ -340,6 +366,7 @@
       padding: 14px;
       z-index: 60;
     }
+    #authModalBackdrop { z-index: 80; }
 
     .modal-box {
       width: 100%;
@@ -416,6 +443,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+    .inline-edit-grid.cols-1 { grid-template-columns: 1fr; }
     .inline-edit-field label {
       display: block;
       font-size: 11px;
@@ -426,6 +454,90 @@
     .inline-edit-field input {
       padding: 9px 10px;
       font-size: 13px;
+    }
+
+    .layout-order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .layout-order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #141c2c;
+      border: 1px solid rgba(245, 185, 33, 0.24);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .move-btns { display: flex; gap: 4px; }
+    .move-btn {
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      background: #1c273d;
+      color: var(--gold-bright);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .perm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #161e2f;
+      border: 1px solid rgba(245, 185, 33, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .perm-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .perm-chip {
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      background: #1c273d;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .perm-chip.on {
+      background: rgba(126, 242, 166, 0.16);
+      border-color: rgba(126, 242, 166, 0.65);
+      color: #7ef2a6;
+    }
+    .perm-chip.off {
+      background: rgba(255, 92, 112, 0.16);
+      border-color: rgba(255, 110, 128, 0.65);
+      color: #ff9aa8;
+    }
+
+    .tab-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid rgba(245, 185, 33, 0.32);
+      background: #151d2e;
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(180deg, #ffe066 0%, #e5a110 100%);
+      color: #161206;
+      border-color: var(--gold-bright);
     }
 
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
@@ -624,7 +736,7 @@
         color: #111 !important;
         padding: 0 !important;
       }
-      .app-wrap, #modalBackdrop, #toast { display: none !important; }
+      .app-wrap, #modalBackdrop, #authModalBackdrop, #toast { display: none !important; }
       #printArea {
         display: block !important;
         padding: 20px;
@@ -679,10 +791,12 @@
 
           <button type="button" id="btnForget" class="forget-link">ភ្លេចពាក្យសម្ងាត់ (Forget Password)</button>
         </form>
+
+        <div id="loginPlatformSlot" class="platform-slot"></div>
       </div>
 
       <div class="bottom-edit-row">
-        <button type="button" id="btnEditLogin" class="btn-bottom-edit" data-tooltip="កែឈ្មោះផ្ទាំង Login">✏️ Edit</button>
+        <button type="button" id="btnEditLogin" class="btn-bottom-edit" data-tooltip="ទាមទារ Admin Username & Password">🔒 ✏️ Edit</button>
       </div>
     </section>
 
@@ -700,21 +814,19 @@
       </div>
 
       <div class="frame-card section-card">
-        <div id="buttonGrid" class="grid-2x4">
-          <button type="button" id="btnRegister" class="dash-btn" data-tooltip="ចុះឈ្មោះ និងគ្រប់គ្រងអតិថិជន">📝 Register</button>
-          <button type="button" id="btnInvoice" class="dash-btn" data-tooltip="បង្កើត ស្វែងរក និងបោះពុម្ពវិក្កយបត្រ">🧾 Invoice</button>
-          <button type="button" id="btnReport" class="dash-btn" data-tooltip="មើលចំណូល ចំណាយ និងប្រាក់ចំណេញ">📊 Report</button>
-        </div>
+        <div id="buttonGrid" class="grid-2x4"></div>
+        <div id="dashPlatformSlot" class="platform-slot"></div>
       </div>
 
       <button type="button" id="btnLogout" class="btn-logout-bottom" data-tooltip="ចាកចេញពីប្រព័ន្ធ">🚪 ចាកចេញ</button>
       <div class="bottom-edit-row">
-        <button type="button" id="btnEditDashMenu" class="btn-bottom-edit" data-tooltip="កែឈ្មោះ Menu និង Brand">✏️ Edit</button>
+        <button type="button" id="btnEditDashMenu" class="btn-bottom-edit" data-tooltip="ទាមទារ Admin Username & Password">🔒 ✏️ Edit</button>
       </div>
       <div id="roleHintBottom" class="role-hint-bottom">Admin មានសិទ្ធិគ្រប់មុខងារ</div>
     </section>
   </div>
 
+  <!-- MAIN MODAL -->
   <div id="modalBackdrop" class="modal hidden">
     <div class="modal-box">
       <div class="modal-head">
@@ -726,8 +838,36 @@
       <div id="modalInlineEditor" class="inline-edit-panel hidden"></div>
       <div id="modalBody"></div>
       <div id="modalFooterEdit" class="modal-footer-edit hidden">
-        <button type="button" id="modalEditBtn" class="edit-toggle-btn" data-tooltip="កែឈ្មោះ Button, Form និង Table">✏️ Edit</button>
+        <button type="button" id="modalEditBtn" class="edit-toggle-btn" data-tooltip="ទាមទារ Admin Username & Password">🔒 ✏️ Edit</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ADMIN AUTH MODAL -->
+  <div id="authModalBackdrop" class="modal hidden">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head">
+        <h3 id="authModalTitle">🛡️ Admin Verification</h3>
+        <button type="button" id="closeAuthModalBtn" class="close-x">✕</button>
+      </div>
+      <form id="adminAuthForm" autocomplete="off">
+        <p id="authModalDesc" style="margin:0 0 12px;font-size:13px;color:var(--muted);">
+          ត្រូវការ Admin username និង password របស់ Admin តែប៉ុណ្ណោះ។
+        </p>
+        <div class="field">
+          <label for="authAdminUser" id="lblAuthAdminUser">Admin Username</label>
+          <input id="authAdminUser" type="text" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label for="authAdminPass" id="lblAuthAdminPass">Admin Password</label>
+          <input id="authAdminPass" type="password" placeholder="••••••••" required />
+          <div id="authErrorMsg" class="error-msg hidden" role="alert"></div>
+        </div>
+        <div class="action-row">
+          <button type="submit" class="btn-gold" id="btnAuthConfirm">🔓 Verify</button>
+          <button type="button" id="btnAuthCancel" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -754,19 +894,33 @@
           register: '📝 Register',
           invoice: '🧾 Invoice',
           report: '📊 Report',
+          toolCreate: '🛠️ Tool Create',
+          permissions: '🔐 ការកំណត់សិទ្ធិប្រើប្រាស់',
           logout: '🚪 ចាកចេញ',
           forget: 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)'
         },
         tooltips: {
-          editLogin: 'កែឈ្មោះផ្ទាំង Login',
-          editDash: 'កែឈ្មោះ Menu និង Brand',
+          editLogin: 'ទាមទារ Admin Username & Password',
+          editDash: 'ទាមទារ Admin Username & Password',
           lang: 'ប្តូរភាសា ខ្មែរ / English',
           register: 'ចុះឈ្មោះ និងគ្រប់គ្រងអតិថិជន',
           invoice: 'បង្កើត ស្វែងរក និងបោះពុម្ពវិក្កយបត្រ',
           report: 'មើលចំណូល ចំណាយ និងប្រាក់ចំណេញ',
+          toolCreate: 'បង្កើត Tool, ប៊ូតុង និង Platform ថ្មី',
+          permissions: 'Admin កំណត់សិទ្ធិប្រើប្រាស់សម្រាប់ User',
           logout: 'ចាកចេញពីប្រព័ន្ធ',
-          modalEdit: 'កែឈ្មោះ Button, Form និង Table',
+          modalEdit: 'ទាមទារ Admin Username & Password',
           modalClose: 'បិទផ្ទាំង'
+        },
+        auth: {
+          title: '🛡️ ផ្ទៀងផ្ទាត់ Admin',
+          desc: 'ត្រូវការ username និង password របស់ Admin តែមួយគត់។',
+          userLabel: 'Admin Username',
+          passLabel: 'Admin Password',
+          confirm: '🔓 បញ្ជាក់',
+          cancel: 'បោះបង់',
+          onlyAdmin: 'អនុញ្ញាតតែ Admin តែប៉ុណ្ណោះ!',
+          wrongPass: 'ពាក្យសម្ងាត់ Admin មិនត្រឹមត្រូវ។'
         },
         register: {
           title: 'ចុះឈ្មោះអតិថិជន (Register)',
@@ -822,19 +976,33 @@
           register: '📝 Register',
           invoice: '🧾 Invoice',
           report: '📊 Report',
+          toolCreate: '🛠️ Tool Create',
+          permissions: '🔐 Permissions',
           logout: '🚪 Logout',
           forget: 'Forget Password'
         },
         tooltips: {
-          editLogin: 'Edit Login labels',
-          editDash: 'Edit Menu & Brand labels',
+          editLogin: 'Requires Admin Username & Password',
+          editDash: 'Requires Admin Username & Password',
           lang: 'Switch Khmer / English',
           register: 'Register & manage customers',
           invoice: 'Create, search & print invoices',
           report: 'View income, expense & profit',
+          toolCreate: 'Create new Tools, Buttons & Platforms',
+          permissions: 'Admin control of User permissions',
           logout: 'Sign out of system',
-          modalEdit: 'Edit Button, Form & Table labels',
+          modalEdit: 'Requires Admin Username & Password',
           modalClose: 'Close modal'
+        },
+        auth: {
+          title: '🛡️ Admin Verification',
+          desc: 'Admin username and password only.',
+          userLabel: 'Admin Username',
+          passLabel: 'Admin Password',
+          confirm: '🔓 Verify',
+          cancel: 'Cancel',
+          onlyAdmin: 'Admin only!',
+          wrongPass: 'Invalid Admin password.'
         },
         register: {
           title: 'Register Customer',
@@ -877,18 +1045,44 @@
       }
     };
 
+    const DEFAULT_MENU_ORDER = ['register', 'invoice', 'report', 'toolCreate', 'permissions'];
+
+    const DEFAULT_USER_PERMS = {
+      register: { access: true, modify: true },
+      invoice: { access: true, modify: true },
+      report: { access: true, modify: false },
+      toolCreate: { access: false, modify: false },
+      permissions: { access: false, modify: false },
+      editTool: { access: false, modify: false },
+      langTool: { access: true, modify: true },
+      forget: { access: true, modify: true }
+    };
+
     const DEFAULT_DB = {
       creds: { admin: 'admin123', user: 'user123' },
       customers: [],
       invoices: [],
       expenses: [],
+      customTools: [],
+      layout: {
+        menuOrder: [...DEFAULT_MENU_ORDER],
+        menuColumns: 2,
+        formColumns: 1
+      },
+      userPermissions: {
+        tools: JSON.parse(JSON.stringify(DEFAULT_USER_PERMS)),
+        customTools: {}
+      },
       uiText: { km: {}, en: {} }
     };
 
     let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
     let role = null;
+    let adminEditUnlocked = false;
+    let pendingAuthCallback = null;
     let db = loadDb();
     let currentReportPeriod = 'day';
+    let currentToolCreateTab = 'create';
     let activeModalCtx = null;
     let modalEditOpen = false;
 
@@ -900,24 +1094,31 @@
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
         const rawUi = raw.uiText || {};
+        const order = Array.isArray(raw.layout?.menuOrder) ? [...raw.layout.menuOrder] : [...DEFAULT_MENU_ORDER];
+        DEFAULT_MENU_ORDER.forEach(k => { if (!order.includes(k)) order.push(k); });
+
         return {
           creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) },
           customers: Array.isArray(raw.customers) ? raw.customers : [],
           invoices: Array.isArray(raw.invoices) ? raw.invoices : [],
           expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
+          customTools: Array.isArray(raw.customTools) ? raw.customTools : [],
+          layout: {
+            menuOrder: order,
+            menuColumns: [1, 2, 3].includes(Number(raw.layout?.menuColumns)) ? Number(raw.layout.menuColumns) : 2,
+            formColumns: [1, 2].includes(Number(raw.layout?.formColumns)) ? Number(raw.layout.formColumns) : 1
+          },
+          userPermissions: {
+            tools: { ...DEFAULT_USER_PERMS, ...(raw.userPermissions?.tools || {}) },
+            customTools: { ...(raw.userPermissions?.customTools || {}) }
+          },
           uiText: {
             km: mergeUiSection(cloneDefaultUi('km'), rawUi.km || {}),
             en: mergeUiSection(cloneDefaultUi('en'), rawUi.en || {})
           }
         };
       } catch {
-        return {
-          creds: { ...DEFAULT_DB.creds },
-          customers: [],
-          invoices: [],
-          expenses: [],
-          uiText: { km: cloneDefaultUi('km'), en: cloneDefaultUi('en') }
-        };
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
       }
     }
 
@@ -960,6 +1161,68 @@
       el.classList.remove('hidden');
     }
 
+    function canUser(toolKey, mode = 'access') {
+      if (role === 'admin') return true;
+      const perm = db.userPermissions.tools[toolKey] || { access: true, modify: false };
+      return mode === 'modify' ? !!perm.modify : !!perm.access;
+    }
+
+    function canUserCustomTool(toolId, mode = 'access') {
+      if (role === 'admin') return true;
+      const perm = db.userPermissions.customTools[toolId] || { access: true, modify: false };
+      return mode === 'modify' ? !!perm.modify : !!perm.access;
+    }
+
+    function requireAdminForEdit(onSuccess) {
+      if (role === 'admin' && adminEditUnlocked) {
+        onSuccess();
+        return;
+      }
+      pendingAuthCallback = onSuccess;
+      const errEl = document.getElementById('authErrorMsg');
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+      document.getElementById('authAdminUser').value = role === 'admin' ? 'admin' : '';
+      document.getElementById('authAdminPass').value = '';
+      document.getElementById('authModalBackdrop').classList.remove('hidden');
+      document.getElementById('authAdminUser').focus();
+    }
+
+    function closeAuthModal() {
+      pendingAuthCallback = null;
+      document.getElementById('authModalBackdrop').classList.add('hidden');
+    }
+
+    document.getElementById('closeAuthModalBtn').onclick = closeAuthModal;
+    document.getElementById('btnAuthCancel').onclick = closeAuthModal;
+
+    document.getElementById('adminAuthForm').onsubmit = (e) => {
+      e.preventDefault();
+      const u = document.getElementById('authAdminUser').value.trim().toLowerCase();
+      const p = document.getElementById('authAdminPass').value.trim();
+      const errEl = document.getElementById('authErrorMsg');
+
+      if (u !== 'admin') {
+        const msg = ui('auth', 'onlyAdmin');
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+        return toast(msg);
+      }
+
+      if (!p || p !== db.creds.admin) {
+        const msg = ui('auth', 'wrongPass');
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+        return toast(msg);
+      }
+
+      adminEditUnlocked = true;
+      const cb = pendingAuthCallback;
+      closeAuthModal();
+      toast(lang === 'en' ? 'Admin verified' : 'បានផ្ទៀងផ្ទាត់ Admin រួចរាល់');
+      if (typeof cb === 'function') cb();
+    };
+
     function openModal(title, html, ctx = null, startEditOpen = false) {
       activeModalCtx = ctx;
       modalEditOpen = false;
@@ -973,8 +1236,10 @@
       if (ctx && Array.isArray(ctx.fields) && ctx.fields.length) {
         footerEdit.classList.remove('hidden');
         editBtn.classList.remove('active');
-        editBtn.textContent = '✏️ Edit';
-        if (startEditOpen) toggleModalEdit(true);
+        editBtn.textContent = '🔒 ✏️ Edit';
+        if (startEditOpen) {
+          requireAdminForEdit(() => toggleModalEdit(true));
+        }
       } else {
         footerEdit.classList.add('hidden');
       }
@@ -997,7 +1262,7 @@
       const editor = document.getElementById('modalInlineEditor');
       if (!modalEditOpen) {
         editBtn.classList.remove('active');
-        editBtn.textContent = '✏️ Edit';
+        editBtn.textContent = '🔒 ✏️ Edit';
         editor.classList.add('hidden');
         return;
       }
@@ -1007,17 +1272,99 @@
       editor.classList.remove('hidden');
     }
 
-    document.getElementById('modalEditBtn').onclick = () => toggleModalEdit();
+    document.getElementById('modalEditBtn').onclick = () => {
+      if (modalEditOpen) return toggleModalEdit(false);
+      requireAdminForEdit(() => toggleModalEdit(true));
+    };
+
+    function renderLayoutEditorHtml() {
+      const en = lang === 'en';
+      const orderLabels = {
+        register: ui('buttons', 'register'),
+        invoice: ui('buttons', 'invoice'),
+        report: ui('buttons', 'report'),
+        toolCreate: ui('buttons', 'toolCreate'),
+        permissions: ui('buttons', 'permissions')
+      };
+
+      return `
+        <div class="sub-heading">${en ? 'Button & Column Position' : 'ផ្លាស់ប្តូរទីតាំង Button និង Column'}</div>
+        <div class="inline-edit-grid" style="margin-bottom:10px;">
+          <div class="inline-edit-field">
+            <label>${en ? 'Menu Columns' : 'ចំនួន Column Menu'}</label>
+            <select id="layoutMenuColsSelect">
+              <option value="1" ${db.layout.menuColumns === 1 ? 'selected' : ''}>1 Column</option>
+              <option value="2" ${db.layout.menuColumns === 2 ? 'selected' : ''}>2 Columns</option>
+              <option value="3" ${db.layout.menuColumns === 3 ? 'selected' : ''}>3 Columns</option>
+            </select>
+          </div>
+          <div class="inline-edit-field">
+            <label>${en ? 'Form / Edit Columns' : 'ចំនួន Column Form/Edit'}</label>
+            <select id="layoutFormColsSelect">
+              <option value="1" ${db.layout.formColumns === 1 ? 'selected' : ''}>1 Column</option>
+              <option value="2" ${db.layout.formColumns === 2 ? 'selected' : ''}>2 Columns</option>
+            </select>
+          </div>
+        </div>
+        <div class="layout-order-list">
+          ${db.layout.menuOrder.map((key, idx) => `
+            <div class="layout-order-item">
+              <span>${idx + 1}. ${escapeHtml(orderLabels[key] || key)}</span>
+              <div class="move-btns">
+                <button type="button" class="move-btn" data-move-key="${key}" data-dir="-1">↑</button>
+                <button type="button" class="move-btn" data-move-key="${key}" data-dir="1">↓</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bindLayoutEditorEvents(afterChange) {
+      const menuColsSel = document.getElementById('layoutMenuColsSelect');
+      const formColsSel = document.getElementById('layoutFormColsSelect');
+      if (menuColsSel) {
+        menuColsSel.onchange = () => {
+          db.layout.menuColumns = Number(menuColsSel.value);
+          saveDb();
+          renderDashboardMenu();
+          toast(lang === 'en' ? 'Menu columns updated' : 'បានប្តូរ Column Menu');
+        };
+      }
+      if (formColsSel) {
+        formColsSel.onchange = () => {
+          db.layout.formColumns = Number(formColsSel.value);
+          saveDb();
+          if (typeof afterChange === 'function') afterChange();
+          toast(lang === 'en' ? 'Form columns updated' : 'បានប្តូរ Column Form');
+        };
+      }
+      document.querySelectorAll('[data-move-key]').forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.getAttribute('data-move-key');
+          const dir = Number(btn.getAttribute('data-dir'));
+          const arr = db.layout.menuOrder;
+          const i = arr.indexOf(key);
+          const j = i + dir;
+          if (i < 0 || j < 0 || j >= arr.length) return;
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          saveDb();
+          renderDashboardMenu();
+          if (typeof afterChange === 'function') afterChange();
+        };
+      });
+    }
 
     function renderInlineEditor() {
       const en = lang === 'en';
       const editor = document.getElementById('modalInlineEditor');
       const fields = activeModalCtx.fields || [];
+      const colsClass = db.layout.formColumns === 2 ? '' : 'cols-1';
 
       editor.innerHTML = `
-        <div class="inline-edit-title">${en ? 'Edit Button, Form & Table Labels' : 'កែឈ្មោះ Button, Form និង Table ក្នុងផ្ទាំងនេះ'}</div>
+        <div class="inline-edit-title">${en ? 'Edit Labels, Buttons & Columns' : 'កែឈ្មោះ, ទីតាំង Button និង Column'}</div>
         <form id="inlineUiEditForm" autocomplete="off">
-          <div class="inline-edit-grid">
+          <div class="inline-edit-grid ${colsClass}">
             ${fields.map(f => `
               <div class="inline-edit-field">
                 <label>${escapeHtml(f.label)}</label>
@@ -1026,10 +1373,11 @@
             `).join('')}
           </div>
           <div class="action-row">
-            <button type="submit" class="btn-gold" data-tooltip="${en ? 'Save changes to localStorage' : 'រក្សាទុកឈ្មោះថ្មី'}">💾 ${en ? 'Apply & Save' : 'រក្សាការកែ'}</button>
-            <button type="button" id="btnResetSectionUi" class="btn-secondary" data-tooltip="${en ? 'Restore default labels' : 'ត្រឡប់ទៅឈ្មោះដើម'}">↺ ${en ? 'Reset' : 'ដើមវិញ'}</button>
+            <button type="submit" class="btn-gold">💾 ${en ? 'Apply & Save' : 'រក្សាការកែ'}</button>
+            <button type="button" id="btnResetSectionUi" class="btn-secondary">↺ ${en ? 'Reset' : 'ដើមវិញ'}</button>
           </div>
         </form>
+        ${renderLayoutEditorHtml()}
       `;
 
       document.getElementById('inlineUiEditForm').onsubmit = (e) => {
@@ -1050,11 +1398,14 @@
         fields.forEach(f => {
           db.uiText[lang][f.sec][f.key] = DEFAULT_UI_TEXT[lang][f.sec][f.key];
         });
+        db.layout = { menuOrder: [...DEFAULT_MENU_ORDER], menuColumns: 2, formColumns: 1 };
         saveDb();
         applyLanguage();
         toast(en ? 'Reset to default' : 'បានត្រឡប់ទៅដើមវិញ');
         if (typeof activeModalCtx.onSaved === 'function') activeModalCtx.onSaved();
       };
+
+      bindLayoutEditorEvents(() => renderInlineEditor());
     }
 
     function escapeHtml(str) {
@@ -1067,6 +1418,55 @@
 
     function formatMoney(num) {
       return '$' + Number(num || 0).toFixed(2);
+    }
+
+    function renderDashboardMenu() {
+      const grid = document.getElementById('buttonGrid');
+      grid.className = 'grid-2x4' + (db.layout.menuColumns === 1 ? ' cols-1' : db.layout.menuColumns === 3 ? ' cols-3' : '');
+
+      const defs = {
+        register: { text: ui('buttons', 'register'), tip: ui('tooltips', 'register'), perm: 'register', onClick: openRegisterModal },
+        invoice: { text: ui('buttons', 'invoice'), tip: ui('tooltips', 'invoice'), perm: 'invoice', onClick: () => openInvoiceModal() },
+        report: { text: ui('buttons', 'report'), tip: ui('tooltips', 'report'), perm: 'report', onClick: openReportModal },
+        toolCreate: { text: ui('buttons', 'toolCreate'), tip: ui('tooltips', 'toolCreate'), perm: 'toolCreate', onClick: openToolCreateModal },
+        permissions: { text: ui('buttons', 'permissions'), tip: ui('tooltips', 'permissions'), perm: 'permissions', onClick: openPermissionsModal }
+      };
+
+      const frag = document.createDocumentFragment();
+      db.layout.menuOrder.forEach(key => {
+        const d = defs[key];
+        if (!d) return;
+        if (role === 'user' && !canUser(d.perm, 'access')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dash-btn';
+        btn.setAttribute('data-tooltip', d.tip);
+        btn.textContent = d.text;
+        btn.onclick = () => {
+          if (key === 'permissions') {
+            return requireAdminForEdit(() => openPermissionsModal());
+          }
+          d.onClick();
+        };
+        frag.appendChild(btn);
+      });
+
+      db.customTools.forEach(tool => {
+        if (!tool.enabled) return;
+        if (role === 'user' && !canUserCustomTool(tool.id, 'access')) return;
+        if (tool.kind === 'menu-button' || tool.platform === 'dashboard-menu') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dash-btn custom-dash-btn';
+          btn.setAttribute('data-tooltip', tool.description || tool.name);
+          btn.textContent = `${tool.icon || '🧩'} ${tool.name}`;
+          btn.onclick = () => openCustomToolModal(tool.id);
+          frag.appendChild(btn);
+        }
+      });
+
+      grid.innerHTML = '';
+      grid.appendChild(frag);
     }
 
     function applyLanguage() {
@@ -1090,37 +1490,432 @@
       document.getElementById('btnLoginAdmin').textContent = ui('login', 'adminBtn');
       document.getElementById('btnLoginUser').textContent = ui('login', 'userBtn');
       document.getElementById('btnForget').textContent = ui('buttons', 'forget');
-
-      const btnReg = document.getElementById('btnRegister');
-      const btnInv = document.getElementById('btnInvoice');
-      const btnRep = document.getElementById('btnReport');
-      const btnOut = document.getElementById('btnLogout');
-      btnReg.textContent = ui('buttons', 'register');
-      btnInv.textContent = ui('buttons', 'invoice');
-      btnRep.textContent = ui('buttons', 'report');
-      btnOut.textContent = ui('buttons', 'logout');
-      btnReg.setAttribute('data-tooltip', ui('tooltips', 'register'));
-      btnInv.setAttribute('data-tooltip', ui('tooltips', 'invoice'));
-      btnRep.setAttribute('data-tooltip', ui('tooltips', 'report'));
-      btnOut.setAttribute('data-tooltip', ui('tooltips', 'logout'));
+      document.getElementById('btnLogout').textContent = ui('buttons', 'logout');
+      document.getElementById('btnLogout').setAttribute('data-tooltip', ui('tooltips', 'logout'));
 
       document.getElementById('modalEditBtn').setAttribute('data-tooltip', ui('tooltips', 'modalEdit'));
       document.getElementById('closeModalBtn').setAttribute('data-tooltip', ui('tooltips', 'modalClose'));
+
+      document.getElementById('authModalTitle').textContent = ui('auth', 'title');
+      document.getElementById('authModalDesc').textContent = ui('auth', 'desc');
+      document.getElementById('lblAuthAdminUser').textContent = ui('auth', 'userLabel');
+      document.getElementById('lblAuthAdminPass').textContent = ui('auth', 'passLabel');
+      document.getElementById('btnAuthConfirm').textContent = ui('auth', 'confirm');
+      document.getElementById('btnAuthCancel').textContent = ui('auth', 'cancel');
+
+      renderDashboardMenu();
+      renderCustomToolsOnPlatforms();
       renderRoleHint();
     }
 
     function renderRoleHint() {
       const en = lang === 'en';
       document.getElementById('roleHintBottom').textContent = role === 'user'
-        ? (en ? 'Role-based permissions' : 'សិទ្ធិតាមការកំណត់')
+        ? (en ? 'Permissions controlled by Admin' : 'សិទ្ធិប្រើប្រាស់កំណត់ដោយ Admin')
         : (en ? 'Admin has full access' : 'Admin មានសិទ្ធិគ្រប់មុខងារ');
+    }
+
+    // PERMISSIONS MODAL (ADMIN CONTROL FOR ALL TOOLS / MENUS / BUTTONS)
+    function openPermissionsModal() {
+      const en = lang === 'en';
+      const coreRows = [
+        { key: 'register', label: ui('buttons', 'register') },
+        { key: 'invoice', label: ui('buttons', 'invoice') },
+        { key: 'report', label: ui('buttons', 'report') },
+        { key: 'toolCreate', label: ui('buttons', 'toolCreate') },
+        { key: 'permissions', label: ui('buttons', 'permissions') },
+        { key: 'editTool', label: '🔒 ✏️ Edit Tool' },
+        { key: 'langTool', label: '🌐 Language Tool' },
+        { key: 'forget', label: ui('buttons', 'forget') }
+      ];
+
+      openModal(ui('buttons', 'permissions'), `
+        <div class="customer-meta" style="margin-bottom:12px;">
+          ${en ? 'Control what standard User can access or modify across the entire system.' : 'កំណត់សិទ្ធិឱ្យ User ប្រើបានឬមិនបាន លើគ្រប់ Tool, Menu និង Button ទាំងអស់។'}
+        </div>
+        <div class="sub-heading">${en ? 'System Tools & Buttons' : 'Tool, Menu និងប៊ូតុងក្នុង System'}</div>
+        <div class="customer-list">
+          ${coreRows.map(r => {
+            const p = db.userPermissions.tools[r.key] || { access: true, modify: false };
+            return `
+              <div class="perm-row">
+                <div class="customer-name">${escapeHtml(r.label)}</div>
+                <div class="perm-actions">
+                  <button type="button" class="perm-chip ${p.access ? 'on' : 'off'}" data-perm-key="${r.key}" data-mode="access">
+                    ${p.access ? '✅ Use' : '❌ Block'}
+                  </button>
+                  <button type="button" class="perm-chip ${p.modify ? 'on' : 'off'}" data-perm-key="${r.key}" data-mode="modify">
+                    ${p.modify ? '✏️ Edit/Del' : '🚫 No Edit'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="sub-heading">${en ? 'Custom Tools Permissions' : 'សិទ្ធិលើ Custom Tools'}</div>
+        <div class="customer-list">
+          ${db.customTools.length ? db.customTools.map(t => {
+            const p = db.userPermissions.customTools[t.id] || { access: true, modify: false };
+            return `
+              <div class="perm-row">
+                <div class="customer-name">${escapeHtml(t.icon || '🧩')} ${escapeHtml(t.name)}</div>
+                <div class="perm-actions">
+                  <button type="button" class="perm-chip ${p.access ? 'on' : 'off'}" data-custom-perm="${t.id}" data-mode="access">
+                    ${p.access ? '✅ Use' : '❌ Block'}
+                  </button>
+                  <button type="button" class="perm-chip ${p.modify ? 'on' : 'off'}" data-custom-perm="${t.id}" data-mode="modify">
+                    ${p.modify ? '✏️ Edit/Del' : '🚫 No Edit'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="empty-msg">${en ? 'No custom tools yet' : 'មិនទាន់មាន Custom Tools'}</div>`}
+        </div>
+      `, {
+        fields: [{ sec: 'buttons', key: 'permissions', label: 'Permissions Button' }],
+        onSaved: openPermissionsModal
+      });
+
+      document.querySelectorAll('[data-perm-key]').forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.getAttribute('data-perm-key');
+          const m = btn.getAttribute('data-mode');
+          const cur = db.userPermissions.tools[k] || { access: true, modify: false };
+          cur[m] = !cur[m];
+          if (!cur.access) cur.modify = false;
+          db.userPermissions.tools[k] = cur;
+          saveDb();
+          renderDashboardMenu();
+          openPermissionsModal();
+        };
+      });
+
+      document.querySelectorAll('[data-custom-perm]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute('data-custom-perm');
+          const m = btn.getAttribute('data-mode');
+          const cur = db.userPermissions.customTools[id] || { access: true, modify: false };
+          cur[m] = !cur[m];
+          if (!cur.access) cur.modify = false;
+          db.userPermissions.customTools[id] = cur;
+          saveDb();
+          renderDashboardMenu();
+          renderCustomToolsOnPlatforms();
+          openPermissionsModal();
+        };
+      });
+    }
+
+    // CUSTOM TOOLS & PLATFORMS RENDERING
+    function renderCustomToolsOnPlatforms() {
+      const dashSlot = document.getElementById('dashPlatformSlot');
+      const loginSlot = document.getElementById('loginPlatformSlot');
+      dashSlot.innerHTML = '';
+      loginSlot.innerHTML = '';
+
+      db.customTools.forEach(tool => {
+        if (!tool.enabled) return;
+        if (role === 'user' && !canUserCustomTool(tool.id, 'access')) return;
+        const label = `${escapeHtml(tool.icon || '🧩')} ${escapeHtml(tool.name)}`;
+
+        if (tool.platform === 'dashboard-panel') {
+          const panel = document.createElement('div');
+          panel.className = 'platform-panel';
+          panel.innerHTML = `
+            <div class="platform-panel-head">
+              <span>${label}</span>
+              <button type="button" class="btn-search" data-open-tool="${escapeHtml(tool.id)}">Open</button>
+            </div>
+            <div class="customer-meta">${escapeHtml(tool.description || 'Platform Tool')}</div>
+          `;
+          panel.querySelector('[data-open-tool]').onclick = () => openCustomToolModal(tool.id);
+          dashSlot.appendChild(panel);
+        } else if (tool.platform === 'login-panel') {
+          const panel = document.createElement('div');
+          panel.className = 'platform-panel';
+          panel.innerHTML = `
+            <div class="platform-panel-head">
+              <span>${label}</span>
+              <button type="button" class="btn-search" data-open-tool="${escapeHtml(tool.id)}">Open</button>
+            </div>
+            <div class="customer-meta">${escapeHtml(tool.description || 'Login Platform Tool')}</div>
+          `;
+          panel.querySelector('[data-open-tool]').onclick = () => openCustomToolModal(tool.id);
+          loginSlot.appendChild(panel);
+        }
+      });
+    }
+
+    function openCustomToolModal(toolId) {
+      const en = lang === 'en';
+      const tool = db.customTools.find(t => t.id === toolId);
+      if (!tool) return;
+      if (role === 'user' && !canUserCustomTool(tool.id, 'access')) {
+        return toast(en ? 'Access denied by Admin' : 'គ្មានសិទ្ធិប្រើប្រាស់ (Admin បិទ)');
+      }
+
+      const allowMod = canUserCustomTool(tool.id, 'modify');
+      const entries = Array.isArray(tool.entries) ? tool.entries : [];
+
+      if (tool.toolType === 'calculator') {
+        openModal(`${tool.icon || '🧮'} ${tool.name}`, `
+          <div class="customer-meta" style="margin-bottom:10px;">${escapeHtml(tool.description || '')}</div>
+          <div class="field"><label>${en ? 'Amount / Price' : 'តម្លៃ / ចំនួន'}</label><input id="calcValA" type="number" step="0.01" placeholder="0.00" /></div>
+          <div class="field"><label>${en ? 'Quantity / Rate (%)' : 'ចំនួន / ភាគរយ (%)'}</label><input id="calcValB" type="number" step="0.01" value="1" /></div>
+          <button type="button" id="btnRunCalc" class="btn-gold">⚡ ${en ? 'Calculate' : 'គណនា'}</button>
+          <div class="total-box"><span>${en ? 'Result' : 'លទ្ធផល'}</span><span id="calcResult">$0.00</span></div>
+        `);
+        document.getElementById('btnRunCalc').onclick = () => {
+          const a = Number(document.getElementById('calcValA').value || 0);
+          const b = Number(document.getElementById('calcValB').value || 0);
+          document.getElementById('calcResult').textContent = formatMoney(a * b);
+        };
+        return;
+      }
+
+      if (tool.toolType === 'checklist') {
+        openModal(`${tool.icon || '✅'} ${tool.name}`, `
+          <div class="customer-meta" style="margin-bottom:10px;">${escapeHtml(tool.description || '')}</div>
+          ${allowMod ? `
+            <form id="customCheckForm" class="expense-form-row" autocomplete="off">
+              <input name="title" type="text" placeholder="${en ? 'Add task item...' : 'បន្ថែមចំណុច...'}" required />
+              <input name="meta" type="text" placeholder="${en ? 'Note...' : 'កំណត់ចំណាំ...'}" />
+              <button type="submit" class="btn-gold" style="width:auto;padding:0 14px;">+ ${en ? 'Add' : 'ថែម'}</button>
+            </form>
+          ` : ''}
+          <div id="customEntriesList" class="customer-list"></div>
+        `);
+        renderCustomEntries(tool, allowMod);
+        const f = document.getElementById('customCheckForm');
+        if (f) {
+          f.onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            tool.entries = tool.entries || [];
+            tool.entries.unshift({ id: 'ENT-' + Date.now(), title: String(fd.get('title') || '').trim(), meta: String(fd.get('meta') || '').trim(), done: false });
+            saveDb();
+            e.target.reset();
+            renderCustomEntries(tool, allowMod);
+          };
+        }
+        return;
+      }
+
+      openModal(`${tool.icon || '🧩'} ${tool.name}`, `
+        <div class="customer-meta" style="margin-bottom:10px;">${escapeHtml(tool.description || '')}</div>
+        ${allowMod ? `
+          <form id="customEntryForm" autocomplete="off">
+            <div class="field"><label>${escapeHtml(tool.fieldLabel || (en ? 'Title / Name' : 'ចំណងជើង / ឈ្មោះ'))}</label><input name="title" type="text" required /></div>
+            <div class="field"><label>${en ? 'Details / Note' : 'ព័ត៌មានលម្អិត'}</label><textarea name="meta" rows="2"></textarea></div>
+            <button type="submit" class="btn-gold">💾 ${en ? 'Save Record' : 'រក្សាទុក'}</button>
+          </form>
+        ` : ''}
+        <div class="sub-heading">${en ? 'Saved Records' : 'ទិន្នន័យដែលបានរក្សា'} (${entries.length})</div>
+        <div id="customEntriesList" class="customer-list"></div>
+      `);
+      renderCustomEntries(tool, allowMod);
+      const ef = document.getElementById('customEntryForm');
+      if (ef) {
+        ef.onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          tool.entries = tool.entries || [];
+          tool.entries.unshift({ id: 'ENT-' + Date.now(), title: String(fd.get('title') || '').trim(), meta: String(fd.get('meta') || '').trim(), date: new Date().toLocaleString() });
+          saveDb();
+          e.target.reset();
+          renderCustomEntries(tool, allowMod);
+          toast(en ? 'Saved' : 'បានរក្សាទុក');
+        };
+      }
+    }
+
+    function renderCustomEntries(tool, allowMod) {
+      const el = document.getElementById('customEntriesList');
+      if (!el) return;
+      const list = tool.entries || [];
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No records yet' : 'មិនទាន់មានទិន្នន័យ'}</div>`;
+        return;
+      }
+      el.innerHTML = list.map(item => `
+        <div class="customer-item" style="cursor:default;">
+          <div>
+            <div class="customer-name">${tool.toolType === 'checklist' ? (item.done ? '☑️ ' : '⬜ ') : ''}${escapeHtml(item.title)}</div>
+            <div class="customer-meta">${escapeHtml(item.meta || item.date || '-')}</div>
+          </div>
+          ${allowMod ? `
+            <div style="display:flex;gap:6px;">
+              ${tool.toolType === 'checklist' ? `<button type="button" class="btn-search" data-toggle-entry="${escapeHtml(item.id)}">✓</button>` : ''}
+              <button type="button" class="btn-remove-row" data-del-entry="${escapeHtml(item.id)}">✕</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      el.querySelectorAll('[data-toggle-entry]').forEach(btn => {
+        btn.onclick = () => {
+          const entry = (tool.entries || []).find(x => x.id === btn.getAttribute('data-toggle-entry'));
+          if (entry) { entry.done = !entry.done; saveDb(); renderCustomEntries(tool, allowMod); }
+        };
+      });
+      el.querySelectorAll('[data-del-entry]').forEach(btn => {
+        btn.onclick = () => {
+          tool.entries = (tool.entries || []).filter(x => x.id !== btn.getAttribute('data-del-entry'));
+          saveDb();
+          renderCustomEntries(tool, allowMod);
+        };
+      });
+    }
+
+    // TOOL CREATE MODAL
+    function openToolCreateModal() {
+      const en = lang === 'en';
+      openModal(ui('buttons', 'toolCreate'), `
+        <div class="tab-row-3">
+          <button type="button" class="tab-btn ${currentToolCreateTab === 'create' ? 'active' : ''}" data-tc-tab="create">➕ ${en ? 'Create New' : 'បង្កើតថ្មី'}</button>
+          <button type="button" class="tab-btn ${currentToolCreateTab === 'all-tools' ? 'active' : ''}" data-tc-tab="all-tools">🧰 ${en ? 'All Tools' : 'Tool ទាំងអស់'}</button>
+          <button type="button" class="tab-btn ${currentToolCreateTab === 'platforms' ? 'active' : ''}" data-tc-tab="platforms">🌐 ${en ? 'Platforms' : 'Platform'}</button>
+        </div>
+        <div id="toolCreateTabBody"></div>
+      `, {
+        fields: [{ sec: 'buttons', key: 'toolCreate', label: 'Dashboard Button' }],
+        onSaved: openToolCreateModal
+      });
+
+      document.querySelectorAll('[data-tc-tab]').forEach(btn => {
+        btn.onclick = () => {
+          currentToolCreateTab = btn.getAttribute('data-tc-tab');
+          document.querySelectorAll('[data-tc-tab]').forEach(b => b.classList.toggle('active', b === btn));
+          renderToolCreateTab();
+        };
+      });
+      renderToolCreateTab();
+    }
+
+    function renderToolCreateTab() {
+      const en = lang === 'en';
+      const box = document.getElementById('toolCreateTabBody');
+      if (!box) return;
+
+      if (currentToolCreateTab === 'create') {
+        box.innerHTML = `
+          <form id="createCustomToolForm" autocomplete="off">
+            <div class="field"><label>${en ? 'Creation Type' : 'ប្រភេទដែលចង់បង្កើត'}</label>
+              <select name="kind">
+                <option value="menu-button">${en ? 'New Menu Button (Dashboard)' : 'ប៊ូតុង Menu ថ្មី (Dashboard)'}</option>
+                <option value="tool">${en ? 'New System Tool (Modal)' : 'Tool ថ្មីក្នុង System (Modal)'}</option>
+                <option value="platform">${en ? 'New Platform Panel' : 'Platform / បន្ទះថ្មី'}</option>
+              </select>
+            </div>
+            <div class="inline-edit-grid" style="margin-bottom:14px;">
+              <div class="field" style="margin:0;"><label>${en ? 'Icon' : 'Icon'}</label><input name="icon" type="text" value="🧩" maxlength="4" required /></div>
+              <div class="field" style="margin:0;"><label>${en ? 'Name' : 'ឈ្មោះ'}</label><input name="name" type="text" placeholder="${en ? 'e.g. Spare Parts' : 'ឧ. គ្រឿងបន្លាស់'}" required /></div>
+            </div>
+            <div class="field"><label>${en ? 'Target Platform' : 'Platform'}</label>
+              <select name="platform">
+                <option value="dashboard-menu">Dashboard Menu Grid</option>
+                <option value="dashboard-panel">Dashboard Platform Panel</option>
+                <option value="login-panel">Login Screen Platform</option>
+                <option value="modal-only">System Tool Hub Only</option>
+              </select>
+            </div>
+            <div class="field"><label>${en ? 'Tool Function Type' : 'មុខងារខាងក្នុង Tool'}</label>
+              <select name="toolType">
+                <option value="form-records">${en ? 'Form & Records List' : 'ទម្រង់បញ្ចូល និងបញ្ជីទិន្នន័យ'}</option>
+                <option value="checklist">${en ? 'Checklist / Tasks' : 'បញ្ជីត្រួតពិនិត្យ'}</option>
+                <option value="calculator">${en ? 'Calculator' : 'ម៉ាស៊ីនគណនាលេខ'}</option>
+              </select>
+            </div>
+            <div class="field"><label>${en ? 'Description' : 'ការពិពណ៌នា'}</label><input name="description" type="text" /></div>
+            <button type="submit" class="btn-gold">🔒 ➕ ${en ? 'Create (Admin Only)' : 'បង្កើតថ្មី (ទាមទារ Admin)'}</button>
+          </form>
+        `;
+        document.getElementById('createCustomToolForm').onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const payload = {
+            id: 'TOOL-' + Date.now().toString().slice(-6),
+            kind: String(fd.get('kind') || 'tool'),
+            icon: String(fd.get('icon') || '🧩').trim(),
+            name: String(fd.get('name') || '').trim(),
+            platform: String(fd.get('platform') || 'dashboard-menu'),
+            toolType: String(fd.get('toolType') || 'form-records'),
+            description: String(fd.get('description') || '').trim(),
+            enabled: true,
+            entries: []
+          };
+          requireAdminForEdit(() => {
+            db.customTools.unshift(payload);
+            db.userPermissions.customTools[payload.id] = { access: true, modify: false };
+            saveDb();
+            applyLanguage();
+            toast(en ? 'Created & saved' : 'បានបង្កើត និងរក្សាទុករួចរាល់');
+            currentToolCreateTab = 'all-tools';
+            openToolCreateModal();
+          });
+        };
+        return;
+      }
+
+      if (currentToolCreateTab === 'all-tools') {
+        const builtIn = [
+          { name: ui('buttons', 'register'), platform: 'Dashboard Menu' },
+          { name: ui('buttons', 'invoice'), platform: 'Dashboard Menu' },
+          { name: ui('buttons', 'report'), platform: 'Dashboard Menu' },
+          { name: ui('buttons', 'permissions'), platform: 'Dashboard Menu' },
+          { name: '🔒 ✏️ Edit', platform: 'Login / Dashboard / Modals' },
+          { name: '🌐 EN / ខ្មែរ', platform: 'Global Header' }
+        ];
+        box.innerHTML = `
+          <div class="sub-heading">${en ? 'Core System Tools' : 'Tool ដើមក្នុង System'}</div>
+          <div class="customer-list">
+            ${builtIn.map(b => `<div class="customer-item" style="cursor:default;"><div><div class="customer-name">${escapeHtml(b.name)}</div><div class="customer-meta">${escapeHtml(b.platform)}</div></div><span class="badge-count">Core</span></div>`).join('')}
+          </div>
+          <div class="sub-heading">${en ? 'Custom Created Tools' : 'Tool ដែលបានបង្កើតថ្មី'} (${db.customTools.length})</div>
+          <div class="customer-list">
+            ${db.customTools.length ? db.customTools.map(t => `
+              <div class="customer-item" style="cursor:default;">
+                <div><div class="customer-name">${escapeHtml(t.icon || '🧩')} ${escapeHtml(t.name)}</div><div class="customer-meta">${escapeHtml(t.platform)} • ${t.enabled ? 'Active' : 'Disabled'}</div></div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn-search" data-run-custom="${escapeHtml(t.id)}">Open</button>
+                  <button type="button" class="btn-search" data-toggle-custom="${escapeHtml(t.id)}">${t.enabled ? 'Off' : 'On'}</button>
+                  <button type="button" class="btn-danger-sm" data-del-custom="${escapeHtml(t.id)}">✕</button>
+                </div>
+              </div>
+            `).join('') : `<div class="empty-msg">${en ? 'No custom tools yet' : 'មិនទាន់មាន Tool បង្កើតថ្មី'}</div>`}
+          </div>
+        `;
+        box.querySelectorAll('[data-run-custom]').forEach(btn => { btn.onclick = () => openCustomToolModal(btn.getAttribute('data-run-custom')); });
+        box.querySelectorAll('[data-toggle-custom]').forEach(btn => {
+          btn.onclick = () => requireAdminForEdit(() => {
+            const t = db.customTools.find(x => x.id === btn.getAttribute('data-toggle-custom'));
+            if (t) { t.enabled = !t.enabled; saveDb(); applyLanguage(); renderToolCreateTab(); }
+          });
+        });
+        box.querySelectorAll('[data-del-custom]').forEach(btn => {
+          btn.onclick = () => requireAdminForEdit(() => {
+            const id = btn.getAttribute('data-del-custom');
+            db.customTools = db.customTools.filter(x => x.id !== id);
+            delete db.userPermissions.customTools[id];
+            saveDb(); applyLanguage(); renderToolCreateTab(); toast(en ? 'Deleted' : 'បានលុប Tool');
+          });
+        });
+        return;
+      }
+
+      const platforms = [
+        { key: 'dashboard-menu', title: 'Dashboard Menu Grid', desc: en ? 'Buttons inside main dashboard menu' : 'ប៊ូតុងក្នុង Menu ធំរបស់ Dashboard' },
+        { key: 'dashboard-panel', title: 'Dashboard Platform Panel', desc: en ? 'Panels below dashboard menu' : 'បន្ទះ Platform នៅក្រោម Menu Dashboard' },
+        { key: 'login-panel', title: 'Login Screen Platform', desc: en ? 'Panels inside login screen' : 'បន្ទះ Platform នៅលើផ្ទាំង Login' },
+        { key: 'modal-only', title: 'System Tool Hub Only', desc: en ? 'Opened from Tool Create > All Tools' : 'បើកបានពី Tool Create > Tool ទាំងអស់' }
+      ];
+      box.innerHTML = `<div class="customer-list">${platforms.map(p => `<div class="customer-item" style="cursor:default;"><div><div class="customer-name">${escapeHtml(p.title)}</div><div class="customer-meta">${escapeHtml(p.desc)}</div></div><span class="badge-count">${db.customTools.filter(t => t.platform === p.key).length} Tools</span></div>`).join('')}</div>`;
     }
 
     document.addEventListener('touchstart', (e) => {
       const target = e.target.closest('[data-tooltip]');
-      document.querySelectorAll('.tooltip-show').forEach(el => {
-        if (el !== target) el.classList.remove('tooltip-show');
-      });
+      document.querySelectorAll('.tooltip-show').forEach(el => { if (el !== target) el.classList.remove('tooltip-show'); });
       if (target) {
         target.classList.add('tooltip-show');
         clearTimeout(target._tt);
@@ -1133,7 +1928,7 @@
       openModal(en ? 'Edit Menu & Buttons' : 'កែឈ្មោះ Menu និងប៊ូតុង', `
         <div class="detail-box">
           <div class="detail-row"><span class="detail-label">Brand</span><span class="detail-val">${escapeHtml(ui('login', 'brandTitle'))}</span></div>
-          <div class="detail-row"><span class="detail-label">Menu</span><span class="detail-val">${escapeHtml(ui('buttons', 'register'))} • ${escapeHtml(ui('buttons', 'invoice'))} • ${escapeHtml(ui('buttons', 'report'))}</span></div>
+          <div class="detail-row"><span class="detail-label">Columns</span><span class="detail-val">${db.layout.menuColumns} Menu / ${db.layout.formColumns} Form</span></div>
           <div class="detail-row"><span class="detail-label">Logout</span><span class="detail-val">${escapeHtml(ui('buttons', 'logout'))}</span></div>
         </div>
       `, {
@@ -1143,13 +1938,18 @@
           { sec: 'buttons', key: 'register', label: 'Register Button' },
           { sec: 'buttons', key: 'invoice', label: 'Invoice Button' },
           { sec: 'buttons', key: 'report', label: 'Report Button' },
+          { sec: 'buttons', key: 'toolCreate', label: 'Tool Create Button' },
+          { sec: 'buttons', key: 'permissions', label: 'Permissions Button' },
           { sec: 'buttons', key: 'logout', label: 'Logout Button' }
         ],
         onSaved: () => openDashMenuEditModal(true)
       }, keepOpen);
     }
 
-    document.getElementById('btnEditDashMenu').onclick = () => openDashMenuEditModal(true);
+    document.getElementById('btnEditDashMenu').onclick = () => {
+      if (role === 'user' && !canUser('editTool', 'access')) return toast(lang === 'en' ? 'Edit disabled for User' : 'User ត្រូវបានបិទសិទ្ធិ Edit');
+      requireAdminForEdit(() => openDashMenuEditModal(true));
+    };
 
     function openLoginEditModal(keepOpen = true) {
       const en = lang === 'en';
@@ -1157,7 +1957,6 @@
         <div class="detail-box">
           <div class="detail-row"><span class="detail-label">Brand</span><span class="detail-val">${escapeHtml(ui('login', 'brandTitle'))}</span></div>
           <div class="detail-row"><span class="detail-label">Heading</span><span class="detail-val">${escapeHtml(ui('login', 'heading'))}</span></div>
-          <div class="detail-row"><span class="detail-label">Buttons</span><span class="detail-val">${escapeHtml(ui('login', 'adminBtn'))} / ${escapeHtml(ui('login', 'userBtn'))}</span></div>
         </div>
       `, {
         fields: [
@@ -1176,10 +1975,11 @@
       }, keepOpen);
     }
 
-    document.getElementById('btnEditLogin').onclick = () => openLoginEditModal(true);
+    document.getElementById('btnEditLogin').onclick = () => requireAdminForEdit(() => openLoginEditModal(true));
 
     document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
       btn.onclick = () => {
+        if (role === 'user' && !canUser('langTool', 'access')) return toast(lang === 'en' ? 'Language switch disabled' : 'ត្រូវបានបិទសិទ្ធិប្តូរភាសា');
         lang = lang === 'km' ? 'en' : 'km';
         localStorage.setItem(LANG_KEY, lang);
         applyLanguage();
@@ -1203,7 +2003,6 @@
         setLoginError(msg);
         return toast(msg);
       }
-
       if (!pass || pass !== db.creds[targetRole]) {
         const msg = lang === 'en' ? 'Wrong password' : 'ពាក្យសម្ងាត់ខុស (Wrong password)';
         setLoginError(msg);
@@ -1212,8 +2011,11 @@
 
       setLoginError('');
       role = targetRole;
+      adminEditUnlocked = false;
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('dashView').classList.remove('hidden');
+      renderDashboardMenu();
+      renderCustomToolsOnPlatforms();
       renderRoleHint();
     }
 
@@ -1231,39 +2033,27 @@
 
     document.getElementById('btnLogout').onclick = () => {
       role = null;
+      adminEditUnlocked = false;
       document.getElementById('loginPass').value = '';
       setLoginError('');
       document.getElementById('dashView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
+      renderCustomToolsOnPlatforms();
     };
 
     // REGISTER MODAL
     function openRegisterModal() {
       const en = lang === 'en';
+      const allowMod = canUser('register', 'modify');
       openModal(ui('register', 'title'), `
         <form id="registerForm">
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'name'))}</label>
-            <input name="name" type="text" required placeholder="${en ? 'Enter name' : 'បញ្ចូលឈ្មោះ'}" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'phone'))}</label>
-            <input name="phone" type="text" required placeholder="012 345 678" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'plate'))}</label>
-            <input name="plate" type="text" required placeholder="2AB-1234" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'model'))}</label>
-            <input name="model" type="text" placeholder="Toyota Camry" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'note'))}</label>
-            <textarea name="note" rows="2" placeholder="${en ? 'Repair note...' : 'ព័ត៌មានបន្ថែម...'}"></textarea>
-          </div>
+          <div class="field"><label>${escapeHtml(ui('register', 'name'))}</label><input name="name" type="text" required ${allowMod ? '' : 'disabled'} /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'phone'))}</label><input name="phone" type="text" required ${allowMod ? '' : 'disabled'} /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'plate'))}</label><input name="plate" type="text" required ${allowMod ? '' : 'disabled'} /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'model'))}</label><input name="model" type="text" ${allowMod ? '' : 'disabled'} /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'note'))}</label><textarea name="note" rows="2" ${allowMod ? '' : 'disabled'}></textarea></div>
           <div class="action-row">
-            <button type="submit" class="btn-gold">${escapeHtml(ui('register', 'save'))}</button>
+            <button type="submit" class="btn-gold" ${allowMod ? '' : 'disabled'}>${escapeHtml(ui('register', 'save'))}</button>
             <button type="button" id="btnOpenCustomerList" class="btn-secondary">📋 ${escapeHtml(ui('register', 'list'))} (${db.customers.length})</button>
           </div>
         </form>
@@ -1283,8 +2073,9 @@
 
       document.getElementById('registerForm').onsubmit = (e) => {
         e.preventDefault();
+        if (!canUser('register', 'modify')) return toast(en ? 'No edit permission' : 'គ្មានសិទ្ធិកែប្រែ');
         const fd = new FormData(e.target);
-        const customer = {
+        db.customers.unshift({
           id: 'CUS-' + Date.now(),
           name: String(fd.get('name') || '').trim(),
           phone: String(fd.get('phone') || '').trim(),
@@ -1292,72 +2083,49 @@
           model: String(fd.get('model') || '').trim(),
           note: String(fd.get('note') || '').trim(),
           createdAt: new Date().toLocaleString()
-        };
-        db.customers.unshift(customer);
+        });
         saveDb();
         toast(en ? 'Customer registered' : 'បានចុះឈ្មោះអតិថិជនរួចរាល់');
         openCustomerListModal();
       };
-
       document.getElementById('btnOpenCustomerList').onclick = openCustomerListModal;
     }
 
     function openCustomerListModal() {
       const en = lang === 'en';
       openModal(en ? 'Customer List' : 'បញ្ជីអតិថិជន (List)', `
-        <div class="field">
-          <label>${en ? 'Search Customer' : 'ស្វែងរកអតិថិជន'}</label>
-          <input id="customerSearchInput" type="search" placeholder="${en ? 'Search by name, phone, or plate...' : 'ស្វែងរកតាមឈ្មោះ, លេខទូរស័ព្ទ, ឬផ្លាកលេខ...'}" />
-        </div>
+        <div class="field"><label>${en ? 'Search Customer' : 'ស្វែងរកអតិថិជន'}</label><input id="customerSearchInput" type="search" /></div>
         <div id="customerListContainer" class="customer-list"></div>
         <div class="action-row">
           <button type="button" id="btnBackToRegister" class="btn-secondary">← ${escapeHtml(ui('buttons', 'register'))}</button>
           <button type="button" id="btnCloseListModal" class="btn-gold">${en ? 'Done' : 'រួចរាល់'}</button>
         </div>
       `);
-
       const input = document.getElementById('customerSearchInput');
       input.addEventListener('input', () => renderCustomerList(input.value));
       document.getElementById('btnBackToRegister').onclick = openRegisterModal;
       document.getElementById('btnCloseListModal').onclick = closeModal;
-
       renderCustomerList('');
-      input.focus();
     }
 
     function renderCustomerList(query) {
       const en = lang === 'en';
       const q = String(query || '').trim().toLowerCase();
-      const filtered = db.customers.filter(c =>
-        [c.name, c.phone, c.plate, c.model].some(v => String(v || '').toLowerCase().includes(q))
-      );
-
+      const filtered = db.customers.filter(c => [c.name, c.phone, c.plate, c.model].some(v => String(v || '').toLowerCase().includes(q)));
       const container = document.getElementById('customerListContainer');
       if (!filtered.length) {
         container.innerHTML = `<div class="empty-msg">${en ? 'No customer found' : 'រកមិនឃើញអតិថិជន'}</div>`;
         return;
       }
-
-      container.innerHTML = filtered.map(c => `
-        <button type="button" class="customer-item" data-customer-id="${escapeHtml(c.id)}">
-          <div>
-            <div class="customer-name">${escapeHtml(c.name)}</div>
-            <div class="customer-meta">${escapeHtml(c.phone)} • ${escapeHtml(c.plate || '-')}</div>
-          </div>
-          <span style="color:var(--gold-bright);font-weight:800;">›</span>
-        </button>
-      `).join('');
-
-      container.querySelectorAll('[data-customer-id]').forEach(btn => {
-        btn.onclick = () => openCustomerDetailModal(btn.getAttribute('data-customer-id'));
-      });
+      container.innerHTML = filtered.map(c => `<button type="button" class="customer-item" data-customer-id="${escapeHtml(c.id)}"><div><div class="customer-name">${escapeHtml(c.name)}</div><div class="customer-meta">${escapeHtml(c.phone)} • ${escapeHtml(c.plate || '-')}</div></div><span style="color:var(--gold-bright);font-weight:800;">›</span></button>`).join('');
+      container.querySelectorAll('[data-customer-id]').forEach(btn => { btn.onclick = () => openCustomerDetailModal(btn.getAttribute('data-customer-id')); });
     }
 
     function openCustomerDetailModal(customerId) {
       const en = lang === 'en';
       const c = db.customers.find(item => item.id === customerId);
       if (!c) return;
-
+      const allowMod = canUser('register', 'modify');
       openModal(en ? 'Customer Details' : 'ព័ត៌មានលម្អិតអតិថិជន', `
         <div class="detail-box">
           <div class="detail-row"><span class="detail-label">ID</span><span class="detail-val">${escapeHtml(c.id)}</span></div>
@@ -1366,94 +2134,56 @@
           <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'plate'))}</span><span class="detail-val">${escapeHtml(c.plate || '-')}</span></div>
           <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'model'))}</span><span class="detail-val">${escapeHtml(c.model || '-')}</span></div>
           <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'note'))}</span><span class="detail-val">${escapeHtml(c.note || '-')}</span></div>
-          <div class="detail-row"><span class="detail-label">${en ? 'Created' : 'កាលបរិច្ឆេទ'}</span><span class="detail-val">${escapeHtml(c.createdAt || '-')}</span></div>
-          ${c.updatedAt ? `<div class="detail-row"><span class="detail-label">${en ? 'Updated' : 'កែប្រែចុងក្រោយ'}</span><span class="detail-val">${escapeHtml(c.updatedAt)}</span></div>` : ''}
         </div>
         <div class="action-row-3">
           <button type="button" id="btnBackToList" class="btn-secondary">← ${escapeHtml(ui('register', 'list'))}</button>
-          <button type="button" id="btnEditCustomer" class="btn-gold">✏️ ${en ? 'Edit' : 'អេឌីត'}</button>
-          <button type="button" id="btnDeleteCustomer" class="btn-danger-sm">🗑 ${en ? 'Delete' : 'លុប'}</button>
+          <button type="button" id="btnEditCustomer" class="btn-gold" ${allowMod ? '' : 'disabled'}>✏️ ${en ? 'Edit' : 'អេឌីត'}</button>
+          <button type="button" id="btnDeleteCustomer" class="btn-danger-sm" ${allowMod ? '' : 'disabled'}>🗑 ${en ? 'Delete' : 'លុប'}</button>
         </div>
       `);
-
       document.getElementById('btnBackToList').onclick = openCustomerListModal;
-      document.getElementById('btnEditCustomer').onclick = () => openCustomerEditModal(c.id);
-      document.getElementById('btnDeleteCustomer').onclick = () => {
+      document.getElementById('btnEditCustomer').onclick = () => requireAdminForEdit(() => openCustomerEditModal(c.id));
+      document.getElementById('btnDeleteCustomer').onclick = () => requireAdminForEdit(() => {
         db.customers = db.customers.filter(item => item.id !== c.id);
-        saveDb();
-        toast(en ? 'Customer deleted' : 'បានលុបអតិថិជន');
-        openCustomerListModal();
-      };
+        saveDb(); toast(en ? 'Customer deleted' : 'បានលុបអតិថិជន'); openCustomerListModal();
+      });
     }
 
     function openCustomerEditModal(customerId) {
       const en = lang === 'en';
       const c = db.customers.find(item => item.id === customerId);
       if (!c) return;
-
-      openModal(en ? 'Edit Customer' : 'កែប្រែព័ត៌មានអតិថិជន (Edit)', `
+      openModal(en ? 'Edit Customer' : 'កែប្រែព័ត៌មានអតិថិជន', `
         <form id="editCustomerForm">
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'name'))}</label>
-            <input name="name" type="text" required value="${escapeHtml(c.name)}" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'phone'))}</label>
-            <input name="phone" type="text" required value="${escapeHtml(c.phone)}" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'plate'))}</label>
-            <input name="plate" type="text" required value="${escapeHtml(c.plate)}" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'model'))}</label>
-            <input name="model" type="text" value="${escapeHtml(c.model)}" />
-          </div>
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'note'))}</label>
-            <textarea name="note" rows="2">${escapeHtml(c.note)}</textarea>
-          </div>
-          <div class="action-row">
-            <button type="submit" class="btn-gold">💾 ${en ? 'Save Changes' : 'រក្សាការកែប្រែ'}</button>
-            <button type="button" id="btnCancelEdit" class="btn-secondary">${en ? 'Cancel' : 'បោះបង់'}</button>
-          </div>
+          <div class="field"><label>${escapeHtml(ui('register', 'name'))}</label><input name="name" type="text" required value="${escapeHtml(c.name)}" /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'phone'))}</label><input name="phone" type="text" required value="${escapeHtml(c.phone)}" /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'plate'))}</label><input name="plate" type="text" required value="${escapeHtml(c.plate)}" /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'model'))}</label><input name="model" type="text" value="${escapeHtml(c.model)}" /></div>
+          <div class="field"><label>${escapeHtml(ui('register', 'note'))}</label><textarea name="note" rows="2">${escapeHtml(c.note)}</textarea></div>
+          <div class="action-row"><button type="submit" class="btn-gold">💾 ${en ? 'Save' : 'រក្សា'}</button><button type="button" id="btnCancelEdit" class="btn-secondary">${en ? 'Cancel' : 'បោះបង់'}</button></div>
         </form>
       `);
-
       document.getElementById('editCustomerForm').onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        c.name = String(fd.get('name') || '').trim();
-        c.phone = String(fd.get('phone') || '').trim();
-        c.plate = String(fd.get('plate') || '').trim();
-        c.model = String(fd.get('model') || '').trim();
-        c.note = String(fd.get('note') || '').trim();
-        c.updatedAt = new Date().toLocaleString();
-        saveDb();
-        toast(en ? 'Customer updated' : 'បានកែប្រែព័ត៌មានអតិថិជនរួចរាល់');
-        openCustomerDetailModal(c.id);
+        Object.assign(c, { name: String(fd.get('name')).trim(), phone: String(fd.get('phone')).trim(), plate: String(fd.get('plate')).trim(), model: String(fd.get('model')).trim(), note: String(fd.get('note')).trim(), updatedAt: new Date().toLocaleString() });
+        saveDb(); toast(en ? 'Updated' : 'បានកែប្រែ'); openCustomerDetailModal(c.id);
       };
-
       document.getElementById('btnCancelEdit').onclick = () => openCustomerDetailModal(c.id);
     }
 
     // INVOICE MODAL
     function openInvoiceModal(initialQuery = '') {
       const en = lang === 'en';
+      const allowMod = canUser('invoice', 'modify');
       openModal(ui('invoice', 'title'), `
         <div class="action-row" style="margin-top:0;margin-bottom:12px;">
-          <button type="button" id="btnNewInvoice" class="btn-gold">➕ ${escapeHtml(ui('invoice', 'newInvoice'))}</button>
+          <button type="button" id="btnNewInvoice" class="btn-gold" ${allowMod ? '' : 'disabled'}>➕ ${escapeHtml(ui('invoice', 'newInvoice'))}</button>
           <button type="button" id="btnFocusSearch" class="btn-secondary">🔍 ${escapeHtml(ui('invoice', 'search'))}</button>
         </div>
-
-        <div class="search-bar-row">
-          <input id="invoiceSearchInput" type="search" value="${escapeHtml(initialQuery)}" placeholder="${en ? 'Search customer name, phone, plate, or INV-...' : 'ស្វែងរកឈ្មោះអតិថិជន, លេខទូរស័ព្ទ, ផ្លាកលេខ, ឬ INV-...'}" />
-          <button type="button" id="btnRunInvoiceSearch" class="btn-search">Search</button>
-        </div>
-
+        <div class="search-bar-row"><input id="invoiceSearchInput" type="search" value="${escapeHtml(initialQuery)}" /><button type="button" id="btnRunInvoiceSearch" class="btn-search">Search</button></div>
         <div class="sub-heading">${escapeHtml(ui('invoice', 'matchedHeading'))}</div>
         <div id="invoiceCustomerMatches" class="customer-list"></div>
-
         <div class="sub-heading">${escapeHtml(ui('invoice', 'listHeading'))}</div>
         <div id="invoiceListContainer" class="customer-list"></div>
       `, {
@@ -1462,238 +2192,90 @@
           { sec: 'invoice', key: 'title', label: 'Modal Title' },
           { sec: 'invoice', key: 'newInvoice', label: 'New Invoice Button' },
           { sec: 'invoice', key: 'search', label: 'Search Button' },
-          { sec: 'invoice', key: 'matchedHeading', label: 'Matched Table Title' },
-          { sec: 'invoice', key: 'listHeading', label: 'Invoice Table Title' },
-          { sec: 'invoice', key: 'colItem', label: 'Table Col: Item' },
-          { sec: 'invoice', key: 'colQty', label: 'Table Col: Qty' },
-          { sec: 'invoice', key: 'colPrice', label: 'Table Col: Price' },
-          { sec: 'invoice', key: 'colTotal', label: 'Table Col: Total' },
-          { sec: 'invoice', key: 'grandTotal', label: 'Grand Total Label' }
+          { sec: 'invoice', key: 'colItem', label: 'Col: Item' },
+          { sec: 'invoice', key: 'colQty', label: 'Col: Qty' },
+          { sec: 'invoice', key: 'colPrice', label: 'Col: Price' },
+          { sec: 'invoice', key: 'colTotal', label: 'Col: Total' },
+          { sec: 'invoice', key: 'grandTotal', label: 'Grand Total' }
         ],
         onSaved: () => openInvoiceModal(document.getElementById('invoiceSearchInput')?.value || '')
       });
-
       const input = document.getElementById('invoiceSearchInput');
       const runSearch = () => renderInvoiceHub(input.value);
-
       document.getElementById('btnNewInvoice').onclick = () => openNewInvoiceModal();
-      document.getElementById('btnFocusSearch').onclick = () => {
-        input.focus();
-        runSearch();
-      };
+      document.getElementById('btnFocusSearch').onclick = () => { input.focus(); runSearch(); };
       document.getElementById('btnRunInvoiceSearch').onclick = runSearch;
       input.addEventListener('input', runSearch);
-
       renderInvoiceHub(initialQuery);
     }
 
     function renderInvoiceHub(query) {
       const en = lang === 'en';
       const q = String(query || '').trim().toLowerCase();
-
-      const matchedCustomers = db.customers.filter(c =>
-        [c.name, c.phone, c.plate, c.model].some(v => String(v || '').toLowerCase().includes(q))
-      );
-
+      const matchedCustomers = db.customers.filter(c => [c.name, c.phone, c.plate, c.model].some(v => String(v || '').toLowerCase().includes(q)));
       const matchesEl = document.getElementById('invoiceCustomerMatches');
-      if (!matchedCustomers.length) {
-        matchesEl.innerHTML = `<div class="empty-msg">${en ? 'No registered customer found' : 'មិនទាន់មានអតិថិជនដែលត្រូវគ្នា (ចុះឈ្មោះក្នុង Register ជាមុន)'}</div>`;
-      } else {
-        matchesEl.innerHTML = matchedCustomers.slice(0, 6).map(c => {
-          const count = db.invoices.filter(inv => inv.customerId === c.id).length;
-          return `
-            <button type="button" class="customer-item" data-inv-customer-id="${escapeHtml(c.id)}">
-              <div>
-                <div class="customer-name">${escapeHtml(c.name)}</div>
-                <div class="customer-meta">${escapeHtml(c.phone)} • ${escapeHtml(c.plate || '-')}</div>
-              </div>
-              <span class="badge-count">${count} ${en ? 'Invoices' : 'វិក្កយបត្រ'}</span>
-            </button>
-          `;
-        }).join('');
+      matchesEl.innerHTML = matchedCustomers.length ? matchedCustomers.slice(0, 6).map(c => `<button type="button" class="customer-item" data-inv-customer-id="${escapeHtml(c.id)}"><div><div class="customer-name">${escapeHtml(c.name)}</div><div class="customer-meta">${escapeHtml(c.phone)} • ${escapeHtml(c.plate || '-')}</div></div><span class="badge-count">${db.invoices.filter(inv => inv.customerId === c.id).length}</span></button>`).join('') : `<div class="empty-msg">${en ? 'No customer found' : 'មិនមានអតិថិជន'}</div>`;
+      matchesEl.querySelectorAll('[data-inv-customer-id]').forEach(btn => { btn.onclick = () => openCustomerInvoicesModal(btn.getAttribute('data-inv-customer-id')); });
 
-        matchesEl.querySelectorAll('[data-inv-customer-id]').forEach(btn => {
-          btn.onclick = () => openCustomerInvoicesModal(btn.getAttribute('data-inv-customer-id'));
-        });
-      }
-
-      const filteredInvoices = db.invoices.filter(inv => {
-        const cust = db.customers.find(c => c.id === inv.customerId);
-        const hay = [inv.id, inv.customerName, cust?.phone, cust?.plate, inv.date].join(' ').toLowerCase();
-        return hay.includes(q);
-      });
-
+      const filteredInvoices = db.invoices.filter(inv => [inv.id, inv.customerName, inv.phone, inv.plate, inv.date].join(' ').toLowerCase().includes(q));
       const listEl = document.getElementById('invoiceListContainer');
-      if (!filteredInvoices.length) {
-        listEl.innerHTML = `<div class="empty-msg">${en ? 'No invoices yet' : 'មិនទាន់មាន Invoice'}</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filteredInvoices.map(inv => `
-        <button type="button" class="customer-item" data-invoice-id="${escapeHtml(inv.id)}">
-          <div>
-            <div class="customer-name">${escapeHtml(inv.id)} — ${escapeHtml(inv.customerName)}</div>
-            <div class="customer-meta">${escapeHtml(inv.plate || '-')} • ${escapeHtml(inv.date || '-')}</div>
-          </div>
-          <span class="badge-count">${formatMoney(inv.total)}</span>
-        </button>
-      `).join('');
-
-      listEl.querySelectorAll('[data-invoice-id]').forEach(btn => {
-        btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-invoice-id'));
-      });
+      listEl.innerHTML = filteredInvoices.length ? filteredInvoices.map(inv => `<button type="button" class="customer-item" data-invoice-id="${escapeHtml(inv.id)}"><div><div class="customer-name">${escapeHtml(inv.id)} — ${escapeHtml(inv.customerName)}</div><div class="customer-meta">${escapeHtml(inv.plate || '-')} • ${escapeHtml(inv.date || '-')}</div></div><span class="badge-count">${formatMoney(inv.total)}</span></button>`).join('') : `<div class="empty-msg">${en ? 'No invoices yet' : 'មិនទាន់មាន Invoice'}</div>`;
+      listEl.querySelectorAll('[data-invoice-id]').forEach(btn => { btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-invoice-id')); });
     }
 
     function openCustomerInvoicesModal(customerId) {
       const en = lang === 'en';
       const c = db.customers.find(item => item.id === customerId);
       if (!c) return;
-
       const custInvoices = db.invoices.filter(inv => inv.customerId === c.id);
-
-      openModal(`${c.name} — ${en ? 'Invoices' : 'ប្រវត្តិ Invoice'}`, `
-        <div class="detail-box" style="margin-bottom:12px;">
-          <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'phone'))}</span><span class="detail-val">${escapeHtml(c.phone)}</span></div>
-          <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'plate'))}</span><span class="detail-val">${escapeHtml(c.plate || '-')}</span></div>
-          <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'model'))}</span><span class="detail-val">${escapeHtml(c.model || '-')}</span></div>
-        </div>
-
+      openModal(`${c.name} — Invoices`, `
         <div class="action-row" style="margin-top:0;margin-bottom:12px;">
           <button type="button" id="btnNewInvoiceForCustomer" class="btn-gold">➕ ${escapeHtml(ui('invoice', 'newInvoice'))}</button>
           <button type="button" id="btnBackToInvoiceHub" class="btn-secondary">← ${escapeHtml(ui('invoice', 'title'))}</button>
         </div>
-
-        <div class="customer-list">
-          ${custInvoices.length ? custInvoices.map(inv => `
-            <button type="button" class="customer-item" data-invoice-id="${escapeHtml(inv.id)}">
-              <div>
-                <div class="customer-name">${escapeHtml(inv.id)}</div>
-                <div class="customer-meta">${escapeHtml(inv.date || '-')} • ${(inv.items || []).length} ${en ? 'items' : 'មុខ'}</div>
-              </div>
-              <span class="badge-count">${formatMoney(inv.total)}</span>
-            </button>
-          `).join('') : `<div class="empty-msg">${en ? 'No repair invoices for this customer yet' : 'អតិថិជននេះមិនទាន់មាន Invoice ជួសជុលនៅឡើយទេ'}</div>`}
-        </div>
+        <div class="customer-list">${custInvoices.length ? custInvoices.map(inv => `<button type="button" class="customer-item" data-invoice-id="${escapeHtml(inv.id)}"><div><div class="customer-name">${escapeHtml(inv.id)}</div><div class="customer-meta">${escapeHtml(inv.date || '-')}</div></div><span class="badge-count">${formatMoney(inv.total)}</span></button>`).join('') : `<div class="empty-msg">No invoices</div>`}</div>
       `);
-
       document.getElementById('btnNewInvoiceForCustomer').onclick = () => openNewInvoiceModal(c.id);
       document.getElementById('btnBackToInvoiceHub').onclick = () => openInvoiceModal();
-      document.querySelectorAll('[data-invoice-id]').forEach(btn => {
-        btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-invoice-id'));
-      });
+      document.querySelectorAll('[data-invoice-id]').forEach(btn => { btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-invoice-id')); });
     }
 
     function openNewInvoiceModal(preselectedCustomerId = '') {
       const en = lang === 'en';
-      if (!db.customers.length) {
-        toast(en ? 'Please register a customer first' : 'សូមចុះឈ្មោះអតិថិជនក្នុង Register ជាមុនសិន');
-        return openRegisterModal();
-      }
-
-      const optionsHtml = db.customers.map(c => `
-        <option value="${escapeHtml(c.id)}" ${c.id === preselectedCustomerId ? 'selected' : ''}>
-          ${escapeHtml(c.name)} (${escapeHtml(c.plate || c.phone)})
-        </option>
-      `).join('');
-
+      if (!db.customers.length) { toast(en ? 'Register customer first' : 'ចុះឈ្មោះអតិថិជនជាមុន'); return openRegisterModal(); }
+      const optionsHtml = db.customers.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === preselectedCustomerId ? 'selected' : ''}>${escapeHtml(c.name)} (${escapeHtml(c.plate || c.phone)})</option>`).join('');
       openModal(ui('invoice', 'newInvoice'), `
         <form id="newInvoiceForm" autocomplete="off">
-          <div class="field">
-            <label>${escapeHtml(ui('register', 'name'))}</label>
-            <select name="customerId" required>${optionsHtml}</select>
-          </div>
-
-          <div class="sub-heading">${escapeHtml(ui('invoice', 'colItem'))}</div>
+          <div class="field"><label>${escapeHtml(ui('register', 'name'))}</label><select name="customerId" required>${optionsHtml}</select></div>
           <div id="invoiceItemRows" class="item-rows"></div>
           <button type="button" id="btnAddInvoiceRow" class="btn-secondary" style="margin-bottom:8px;">+ ${escapeHtml(ui('invoice', 'colItem'))}</button>
-
-          <div class="total-box">
-            <span>${escapeHtml(ui('invoice', 'grandTotal'))}</span>
-            <span id="invoiceTotalPreview">$0.00</span>
-          </div>
-
-          <div class="action-row">
-            <button type="submit" class="btn-gold">💾 ${escapeHtml(ui('register', 'save'))}</button>
-            <button type="button" id="btnCancelNewInvoice" class="btn-secondary">${en ? 'Cancel' : 'បោះបង់'}</button>
-          </div>
+          <div class="total-box"><span>${escapeHtml(ui('invoice', 'grandTotal'))}</span><span id="invoiceTotalPreview">$0.00</span></div>
+          <div class="action-row"><button type="submit" class="btn-gold">💾 ${escapeHtml(ui('register', 'save'))}</button><button type="button" id="btnCancelNewInvoice" class="btn-secondary">${en ? 'Cancel' : 'បោះបង់'}</button></div>
         </form>
       `);
-
       const rowsContainer = document.getElementById('invoiceItemRows');
-      let rowCounter = 0;
-
       function addBlankRow() {
-        rowCounter += 1;
         const row = document.createElement('div');
         row.className = 'item-row-grid';
-        row.dataset.rowId = String(rowCounter);
-
-        const nameInp = document.createElement('input');
-        nameInp.type = 'text';
-        nameInp.className = 'item-name';
-        nameInp.placeholder = ui('invoice', 'colItem');
-        nameInp.autocomplete = 'off';
-        nameInp.required = true;
-
-        const qtyInp = document.createElement('input');
-        qtyInp.type = 'number';
-        qtyInp.className = 'item-qty';
-        qtyInp.min = '1';
-        qtyInp.step = '1';
-        qtyInp.value = '1';
-        qtyInp.autocomplete = 'off';
-        qtyInp.required = true;
-
-        const priceInp = document.createElement('input');
-        priceInp.type = 'number';
-        priceInp.className = 'item-price';
-        priceInp.min = '0';
-        priceInp.step = '0.01';
-        priceInp.placeholder = '0.00';
-        priceInp.value = '';
-        priceInp.autocomplete = 'off';
-        priceInp.required = true;
-
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.className = 'btn-remove-row';
-        removeBtn.title = 'Remove';
-        removeBtn.textContent = '✕';
-
-        [nameInp, qtyInp, priceInp].forEach(inp => inp.addEventListener('input', recalcTotal));
-        removeBtn.onclick = () => {
-          if (rowsContainer.children.length > 1) {
-            row.remove();
-            recalcTotal();
-          }
-        };
-
-        row.append(nameInp, qtyInp, priceInp, removeBtn);
+        row.innerHTML = `<input class="item-name" required placeholder="${escapeHtml(ui('invoice', 'colItem'))}" /><input class="item-qty" type="number" min="1" value="1" required /><input class="item-price" type="number" min="0" step="0.01" placeholder="0.00" required /><button type="button" class="btn-remove-row">✕</button>`;
+        row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcTotal));
+        row.querySelector('.btn-remove-row').onclick = () => { if (rowsContainer.children.length > 1) { row.remove(); recalcTotal(); } };
         rowsContainer.appendChild(row);
         recalcTotal();
       }
-
       function recalcTotal() {
         let sum = 0;
-        rowsContainer.querySelectorAll('.item-row-grid').forEach(row => {
-          const qty = Number(row.querySelector('.item-qty').value || 0);
-          const price = Number(row.querySelector('.item-price').value || 0);
-          sum += qty * price;
-        });
+        rowsContainer.querySelectorAll('.item-row-grid').forEach(r => { sum += Number(r.querySelector('.item-qty').value || 0) * Number(r.querySelector('.item-price').value || 0); });
         document.getElementById('invoiceTotalPreview').textContent = formatMoney(sum);
       }
-
       addBlankRow();
-      document.getElementById('btnAddInvoiceRow').onclick = () => addBlankRow();
-      document.getElementById('btnCancelNewInvoice').onclick = () =>
-        preselectedCustomerId ? openCustomerInvoicesModal(preselectedCustomerId) : openInvoiceModal();
-
+      document.getElementById('btnAddInvoiceRow').onclick = addBlankRow;
+      document.getElementById('btnCancelNewInvoice').onclick = () => openInvoiceModal();
       document.getElementById('newInvoiceForm').onsubmit = (e) => {
         e.preventDefault();
         const customerId = new FormData(e.target).get('customerId');
         const customer = db.customers.find(c => c.id === customerId);
         if (!customer) return;
-
         const items = [];
         let total = 0;
         rowsContainer.querySelectorAll('.item-row-grid').forEach(row => {
@@ -1704,159 +2286,35 @@
           total += lineTotal;
           items.push({ name, qty, price, lineTotal });
         });
-
-        const inv = {
-          id: 'INV-' + Date.now().toString().slice(-6),
-          customerId: customer.id,
-          customerName: customer.name,
-          phone: customer.phone,
-          plate: customer.plate,
-          items,
-          total,
-          date: new Date().toLocaleString(),
-          createdAtMs: Date.now()
-        };
-
-        db.invoices.unshift(inv);
-        saveDb();
-        toast(en ? 'Invoice saved' : 'បានរក្សាទុក Invoice រួចរាល់');
-        openInvoiceDetailModal(inv.id);
+        const inv = { id: 'INV-' + Date.now().toString().slice(-6), customerId: customer.id, customerName: customer.name, phone: customer.phone, plate: customer.plate, items, total, date: new Date().toLocaleString(), createdAtMs: Date.now() };
+        db.invoices.unshift(inv); saveDb(); toast(en ? 'Saved' : 'បានរក្សាទុក'); openInvoiceDetailModal(inv.id);
       };
-    }
-
-    function buildInvoiceShareText(inv) {
-      const lines = [
-        'ខេមបូ អេហ្វិច — CAMBO EFFECT',
-        `Invoice: ${inv.id}`,
-        `Customer: ${inv.customerName}`,
-        `Phone: ${inv.phone || '-'}`,
-        `Plate: ${inv.plate || '-'}`,
-        `Date: ${inv.date || '-'}`,
-        '--- Items ---',
-        ...(inv.items || []).map(it => `- ${it.name} x${it.qty} (${formatMoney(it.price)}) = ${formatMoney(it.lineTotal)}`),
-        `${ui('invoice', 'grandTotal')}: ${formatMoney(inv.total)}`
-      ];
-      return lines.join('\n');
-    }
-
-    function printInvoice(inv) {
-      const en = lang === 'en';
-      const rowsHtml = (inv.items || []).map(it => `
-        <tr>
-          <td>${escapeHtml(it.name)}</td>
-          <td>${Number(it.qty)}</td>
-          <td>${formatMoney(it.price)}</td>
-          <td>${formatMoney(it.lineTotal)}</td>
-        </tr>
-      `).join('');
-
-      const printArea = document.getElementById('printArea');
-      printArea.innerHTML = `
-        <h2>ខេមបូ អេហ្វិច — CAMBO EFFECT</h2>
-        <p class="print-sub">${escapeHtml(ui('invoice', 'title'))} • ${escapeHtml(inv.id)}</p>
-        <div class="print-meta">
-          <div><strong>${escapeHtml(ui('register', 'name'))}:</strong> ${escapeHtml(inv.customerName)}</div>
-          <div><strong>${escapeHtml(ui('register', 'phone'))}:</strong> ${escapeHtml(inv.phone || '-')}</div>
-          <div><strong>${escapeHtml(ui('register', 'plate'))}:</strong> ${escapeHtml(inv.plate || '-')}</div>
-          <div><strong>${en ? 'Date' : 'កាលបរិច្ឆេទ'}:</strong> ${escapeHtml(inv.date || '-')}</div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>${escapeHtml(ui('invoice', 'colItem'))}</th>
-              <th>${escapeHtml(ui('invoice', 'colQty'))}</th>
-              <th>${escapeHtml(ui('invoice', 'colPrice'))}</th>
-              <th>${escapeHtml(ui('invoice', 'colTotal'))}</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-        <div class="print-total">${escapeHtml(ui('invoice', 'grandTotal'))}: ${formatMoney(inv.total)}</div>
-      `;
-      window.print();
-    }
-
-    async function shareInvoice(inv) {
-      const en = lang === 'en';
-      const text = buildInvoiceShareText(inv);
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: inv.id, text });
-          toast(en ? 'Invoice shared' : 'បានចែករំលែក Invoice');
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-      try {
-        await navigator.clipboard.writeText(text);
-        toast(en ? 'Invoice copied to clipboard' : 'បានចម្លង Invoice ទុកសម្រាប់ Share');
-      } catch {
-        toast(en ? 'Unable to share automatically' : 'មិនអាច Share ដោយស្វ័យប្រវត្តិបាន');
-      }
     }
 
     function openInvoiceDetailModal(invoiceId) {
       const en = lang === 'en';
       const inv = db.invoices.find(item => item.id === invoiceId);
       if (!inv) return;
-
-      const rowsHtml = (inv.items || []).map(it => `
-        <tr>
-          <td>${escapeHtml(it.name)}</td>
-          <td>${Number(it.qty)}</td>
-          <td>${formatMoney(it.price)}</td>
-          <td>${formatMoney(it.lineTotal)}</td>
-        </tr>
-      `).join('');
-
-      openModal(`${inv.id}`, `
+      const allowMod = canUser('invoice', 'modify');
+      openModal(inv.id, `
         <div class="detail-box">
           <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'name'))}</span><span class="detail-val">${escapeHtml(inv.customerName)}</span></div>
-          <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'phone'))}</span><span class="detail-val">${escapeHtml(inv.phone || '-')}</span></div>
           <div class="detail-row"><span class="detail-label">${escapeHtml(ui('register', 'plate'))}</span><span class="detail-val">${escapeHtml(inv.plate || '-')}</span></div>
-          <div class="detail-row"><span class="detail-label">${en ? 'Date' : 'កាលបរិច្ឆេទ'}</span><span class="detail-val">${escapeHtml(inv.date || '-')}</span></div>
         </div>
-
-        <table class="invoice-items-table">
-          <thead>
-            <tr>
-              <th>${escapeHtml(ui('invoice', 'colItem'))}</th>
-              <th>${escapeHtml(ui('invoice', 'colQty'))}</th>
-              <th>${escapeHtml(ui('invoice', 'colPrice'))}</th>
-              <th>${escapeHtml(ui('invoice', 'colTotal'))}</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-
-        <div class="total-box">
-          <span>${escapeHtml(ui('invoice', 'grandTotal'))}</span>
-          <span>${formatMoney(inv.total)}</span>
-        </div>
-
+        <table class="invoice-items-table"><thead><tr><th>${escapeHtml(ui('invoice', 'colItem'))}</th><th>${escapeHtml(ui('invoice', 'colQty'))}</th><th>${escapeHtml(ui('invoice', 'colPrice'))}</th><th>${escapeHtml(ui('invoice', 'colTotal'))}</th></tr></thead><tbody>${(inv.items || []).map(it => `<tr><td>${escapeHtml(it.name)}</td><td>${it.qty}</td><td>${formatMoney(it.price)}</td><td>${formatMoney(it.lineTotal)}</td></tr>`).join('')}</tbody></table>
+        <div class="total-box"><span>${escapeHtml(ui('invoice', 'grandTotal'))}</span><span>${formatMoney(inv.total)}</span></div>
         <div class="action-row">
-          <button type="button" id="btnPrintInvoice" class="btn-gold">🖨️ ${en ? 'Print' : 'បោះពុម្ព (Print)'}</button>
-          <button type="button" id="btnShareInvoice" class="btn-secondary">📤 ${en ? 'Share' : 'ចែករំលែក (Share)'}</button>
-        </div>
-
-        <div class="action-row-3">
-          <button type="button" id="btnCustHistory" class="btn-secondary">${en ? 'History' : 'ប្រវត្តិ'}</button>
-          <button type="button" id="btnBackToInvoices" class="btn-gold">${escapeHtml(ui('register', 'list'))}</button>
-          <button type="button" id="btnDeleteInvoice" class="btn-danger-sm">🗑 ${en ? 'Delete' : 'លុប'}</button>
+          <button type="button" id="btnPrintInvoice" class="btn-gold">🖨️ Print</button>
+          <button type="button" id="btnDeleteInvoice" class="btn-danger-sm" ${allowMod ? '' : 'disabled'}>🗑 Delete</button>
         </div>
       `);
-
-      document.getElementById('btnPrintInvoice').onclick = () => printInvoice(inv);
-      document.getElementById('btnShareInvoice').onclick = () => shareInvoice(inv);
-      document.getElementById('btnCustHistory').onclick = () => openCustomerInvoicesModal(inv.customerId);
-      document.getElementById('btnBackToInvoices').onclick = () => openInvoiceModal();
-      document.getElementById('btnDeleteInvoice').onclick = () => {
-        db.invoices = db.invoices.filter(item => item.id !== inv.id);
-        saveDb();
-        toast(en ? 'Invoice deleted' : 'បានលុប Invoice');
-        openInvoiceModal();
+      document.getElementById('btnPrintInvoice').onclick = () => {
+        document.getElementById('printArea').innerHTML = `<h2>${escapeHtml(inv.id)} — ${escapeHtml(inv.customerName)}</h2><p>${escapeHtml(ui('invoice', 'grandTotal'))}: ${formatMoney(inv.total)}</p>`;
+        window.print();
       };
+      document.getElementById('btnDeleteInvoice').onclick = () => requireAdminForEdit(() => {
+        db.invoices = db.invoices.filter(item => item.id !== inv.id); saveDb(); openInvoiceModal();
+      });
     }
 
     // REPORT MODAL
@@ -1871,253 +2329,89 @@
       const now = new Date();
       const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       let cutoff = 0;
-
-      if (period === 'day') {
-        cutoff = startOfToday;
-      } else if (period === 'week') {
-        const day = now.getDay();
-        const diffToMonday = (day + 6) % 7;
-        cutoff = startOfToday - diffToMonday * 86400000;
-      } else if (period === 'month') {
-        cutoff = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-      } else if (period === 'year') {
-        cutoff = new Date(now.getFullYear(), 0, 1).getTime();
-      }
-
+      if (period === 'day') cutoff = startOfToday;
+      else if (period === 'week') cutoff = startOfToday - ((now.getDay() + 6) % 7) * 86400000;
+      else if (period === 'month') cutoff = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      else if (period === 'year') cutoff = new Date(now.getFullYear(), 0, 1).getTime();
       return list.filter(item => getRecordMs(item) >= cutoff);
     }
 
     function openReportModal() {
       const en = lang === 'en';
+      const allowMod = canUser('report', 'modify');
       openModal(ui('report', 'title'), `
         <div class="period-tabs">
-          <button type="button" class="period-tab ${currentReportPeriod === 'day' ? 'active' : ''}" data-period="day">${en ? 'Daily' : 'ប្រចាំថ្ងៃ'}</button>
-          <button type="button" class="period-tab ${currentReportPeriod === 'week' ? 'active' : ''}" data-period="week">${en ? 'Weekly' : 'សប្តាហ៍'}</button>
-          <button type="button" class="period-tab ${currentReportPeriod === 'month' ? 'active' : ''}" data-period="month">${en ? 'Monthly' : 'ខែ'}</button>
-          <button type="button" class="period-tab ${currentReportPeriod === 'year' ? 'active' : ''}" data-period="year">${en ? 'Yearly' : 'ឆ្នាំ'}</button>
-          <button type="button" class="period-tab ${currentReportPeriod === 'all' ? 'active' : ''}" data-period="all">${en ? 'All' : 'ទាំងអស់'}</button>
+          ${['day', 'week', 'month', 'year', 'all'].map(p => `<button type="button" class="period-tab ${currentReportPeriod === p ? 'active' : ''}" data-period="${p}">${p.toUpperCase()}</button>`).join('')}
         </div>
-
         <div id="reportStats" class="stats-grid"></div>
-
-        <div class="sub-heading">${escapeHtml(ui('report', 'addExpenseHeading'))}</div>
         <form id="expenseForm" class="expense-form-row" autocomplete="off">
-          <input name="title" type="text" placeholder="${en ? 'Expense note...' : 'មូលហេតុចំណាយ...'}" required />
-          <input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
-          <button type="submit" class="btn-gold" style="width:auto;padding:0 14px;">+ ${en ? 'Add' : 'ថែម'}</button>
+          <input name="title" type="text" required ${allowMod ? '' : 'disabled'} />
+          <input name="amount" type="number" min="0.01" step="0.01" required ${allowMod ? '' : 'disabled'} />
+          <button type="submit" class="btn-gold" style="width:auto;padding:0 14px;" ${allowMod ? '' : 'disabled'}>+ Add</button>
         </form>
-
         <div class="sub-heading">${escapeHtml(ui('report', 'invHeading'))}</div>
         <div id="reportInvoicesList" class="customer-list"></div>
-
         <div class="sub-heading">${escapeHtml(ui('report', 'expHeading'))}</div>
         <div id="reportExpensesList" class="customer-list"></div>
-
-        <div class="action-row">
-          <button type="button" id="btnPrintReport" class="btn-gold">🖨️ ${escapeHtml(ui('report', 'print'))}</button>
-          <button type="button" id="btnCloseReport" class="btn-secondary">${en ? 'Close' : 'បិទ'}</button>
-        </div>
       `, {
         fields: [
           { sec: 'buttons', key: 'report', label: 'Dashboard Button' },
           { sec: 'report', key: 'title', label: 'Report Title' },
-          { sec: 'report', key: 'income', label: 'Stat: Income' },
-          { sec: 'report', key: 'expense', label: 'Stat: Expense' },
-          { sec: 'report', key: 'profit', label: 'Stat: Net Profit' },
-          { sec: 'report', key: 'addExpenseHeading', label: 'Expense Form Title' },
-          { sec: 'report', key: 'invHeading', label: 'Invoices Table Title' },
-          { sec: 'report', key: 'expHeading', label: 'Expenses Table Title' },
-          { sec: 'report', key: 'print', label: 'Print Button' }
+          { sec: 'report', key: 'income', label: 'Income' },
+          { sec: 'report', key: 'expense', label: 'Expense' },
+          { sec: 'report', key: 'profit', label: 'Profit' }
         ],
         onSaved: openReportModal
       });
-
       document.querySelectorAll('.period-tab').forEach(tab => {
-        tab.onclick = () => {
-          currentReportPeriod = tab.getAttribute('data-period');
-          document.querySelectorAll('.period-tab').forEach(t => t.classList.toggle('active', t === tab));
-          renderReportContent();
-        };
+        tab.onclick = () => { currentReportPeriod = tab.getAttribute('data-period'); document.querySelectorAll('.period-tab').forEach(t => t.classList.toggle('active', t === tab)); renderReportContent(); };
       });
-
       document.getElementById('expenseForm').onsubmit = (e) => {
         e.preventDefault();
+        if (!canUser('report', 'modify')) return toast(en ? 'No permission' : 'គ្មានសិទ្ធិ');
         const fd = new FormData(e.target);
-        const title = String(fd.get('title') || '').trim();
-        const amount = Math.max(0, Number(fd.get('amount') || 0));
-        if (!title || amount <= 0) return;
-
-        db.expenses.unshift({
-          id: 'EXP-' + Date.now().toString().slice(-6),
-          title,
-          amount,
-          date: new Date().toLocaleString(),
-          createdAtMs: Date.now()
-        });
-        saveDb();
-        e.target.reset();
-        toast(en ? 'Expense added' : 'បានបន្ថែមចំណាយ');
-        renderReportContent();
+        db.expenses.unshift({ id: 'EXP-' + Date.now().toString().slice(-6), title: String(fd.get('title')).trim(), amount: Number(fd.get('amount')), date: new Date().toLocaleString(), createdAtMs: Date.now() });
+        saveDb(); e.target.reset(); renderReportContent();
       };
-
-      document.getElementById('btnPrintReport').onclick = printReportSummary;
-      document.getElementById('btnCloseReport').onclick = closeModal;
-
       renderReportContent();
     }
 
     function renderReportContent() {
       const invs = filterByPeriod(db.invoices, currentReportPeriod);
       const exps = filterByPeriod(db.expenses, currentReportPeriod);
-
       const income = invs.reduce((s, i) => s + Number(i.total || 0), 0);
       const expense = exps.reduce((s, e) => s + Number(e.amount || 0), 0);
       const profit = income - expense;
-
       document.getElementById('reportStats').innerHTML = `
-        <div class="stat-card">
-          <div class="stat-label">${escapeHtml(ui('report', 'income'))} (${invs.length})</div>
-          <div class="stat-val pos">${formatMoney(income)}</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">${escapeHtml(ui('report', 'expense'))} (${exps.length})</div>
-          <div class="stat-val neg">${formatMoney(expense)}</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">${escapeHtml(ui('report', 'profit'))}</div>
-          <div class="stat-val ${profit < 0 ? 'neg' : 'pos'}">${formatMoney(profit)}</div>
-        </div>
+        <div class="stat-card"><div class="stat-label">${escapeHtml(ui('report', 'income'))}</div><div class="stat-val pos">${formatMoney(income)}</div></div>
+        <div class="stat-card"><div class="stat-label">${escapeHtml(ui('report', 'expense'))}</div><div class="stat-val neg">${formatMoney(expense)}</div></div>
+        <div class="stat-card"><div class="stat-label">${escapeHtml(ui('report', 'profit'))}</div><div class="stat-val ${profit < 0 ? 'neg' : 'pos'}">${formatMoney(profit)}</div></div>
       `;
-
-      const invListEl = document.getElementById('reportInvoicesList');
-      invListEl.innerHTML = invs.length
-        ? invs.map(inv => `
-            <button type="button" class="customer-item" data-rep-inv="${escapeHtml(inv.id)}">
-              <div>
-                <div class="customer-name">${escapeHtml(inv.id)} — ${escapeHtml(inv.customerName)}</div>
-                <div class="customer-meta">${escapeHtml(inv.plate || '-')} • ${escapeHtml(inv.date || '-')}</div>
-              </div>
-              <span class="badge-count">${formatMoney(inv.total)}</span>
-            </button>
-          `).join('')
-        : `<div class="empty-msg">${lang === 'en' ? 'No invoices in this period' : 'មិនមាន Invoice ក្នុងកំឡុងពេលនេះទេ'}</div>`;
-
-      invListEl.querySelectorAll('[data-rep-inv]').forEach(btn => {
-        btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-rep-inv'));
-      });
-
-      const expListEl = document.getElementById('reportExpensesList');
-      expListEl.innerHTML = exps.length
-        ? exps.map(exp => `
-            <div class="customer-item" style="cursor:default;">
-              <div>
-                <div class="customer-name" style="color:#ff9aa8;">${escapeHtml(exp.title)}</div>
-                <div class="customer-meta">${escapeHtml(exp.date || '-')}</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="badge-count" style="color:#ff9aa8;border-color:rgba(255,110,128,0.45);background:rgba(255,92,112,0.14);">${formatMoney(exp.amount)}</span>
-                <button type="button" class="btn-remove-row" data-del-exp="${escapeHtml(exp.id)}" title="Delete">✕</button>
-              </div>
-            </div>
-          `).join('')
-        : `<div class="empty-msg">${lang === 'en' ? 'No expenses in this period' : 'មិនមានចំណាយក្នុងកំឡុងពេលនេះទេ'}</div>`;
-
-      expListEl.querySelectorAll('[data-del-exp]').forEach(btn => {
-        btn.onclick = () => {
-          const id = btn.getAttribute('data-del-exp');
-          db.expenses = db.expenses.filter(x => x.id !== id);
-          saveDb();
-          toast(lang === 'en' ? 'Expense removed' : 'បានលុបចំណាយ');
-          renderReportContent();
-        };
+      document.getElementById('reportInvoicesList').innerHTML = invs.length ? invs.map(inv => `<div class="customer-item" style="cursor:default;"><div><div class="customer-name">${escapeHtml(inv.id)} — ${escapeHtml(inv.customerName)}</div><div class="customer-meta">${escapeHtml(inv.date || '-')}</div></div><span class="badge-count">${formatMoney(inv.total)}</span></div>`).join('') : `<div class="empty-msg">-</div>`;
+      const allowMod = canUser('report', 'modify');
+      const expEl = document.getElementById('reportExpensesList');
+      expEl.innerHTML = exps.length ? exps.map(exp => `<div class="customer-item" style="cursor:default;"><div><div class="customer-name" style="color:#ff9aa8;">${escapeHtml(exp.title)}</div></div><div style="display:flex;gap:8px;align-items:center;"><span class="badge-count">${formatMoney(exp.amount)}</span>${allowMod ? `<button type="button" class="btn-remove-row" data-del-exp="${escapeHtml(exp.id)}">✕</button>` : ''}</div></div>`).join('') : `<div class="empty-msg">-</div>`;
+      expEl.querySelectorAll('[data-del-exp]').forEach(btn => {
+        btn.onclick = () => requireAdminForEdit(() => {
+          db.expenses = db.expenses.filter(x => x.id !== btn.getAttribute('data-del-exp')); saveDb(); renderReportContent();
+        });
       });
     }
-
-    function printReportSummary() {
-      const en = lang === 'en';
-      const labels = {
-        day: en ? 'Daily' : 'ប្រចាំថ្ងៃ',
-        week: en ? 'Weekly' : 'ប្រចាំសប្តាហ៍',
-        month: en ? 'Monthly' : 'ប្រចាំខែ',
-        year: en ? 'Yearly' : 'ប្រចាំឆ្នាំ',
-        all: en ? 'All Time' : 'ទាំងអស់'
-      };
-      const invs = filterByPeriod(db.invoices, currentReportPeriod);
-      const exps = filterByPeriod(db.expenses, currentReportPeriod);
-      const income = invs.reduce((s, i) => s + Number(i.total || 0), 0);
-      const expense = exps.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const profit = income - expense;
-
-      const printArea = document.getElementById('printArea');
-      printArea.innerHTML = `
-        <h2>ខេមបូ អេហ្វិច — CAMBO EFFECT</h2>
-        <p class="print-sub">${escapeHtml(ui('report', 'title'))} (${labels[currentReportPeriod] || currentReportPeriod}) • ${escapeHtml(new Date().toLocaleDateString())}</p>
-        <div class="print-meta">
-          <div><strong>Invoices:</strong> ${invs.length}</div>
-          <div><strong>${escapeHtml(ui('report', 'income'))}:</strong> ${formatMoney(income)}</div>
-          <div><strong>${escapeHtml(ui('report', 'expense'))}:</strong> ${formatMoney(expense)}</div>
-          <div><strong>${escapeHtml(ui('report', 'profit'))}:</strong> ${formatMoney(profit)}</div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>${escapeHtml(ui('register', 'name'))} / ${escapeHtml(ui('register', 'note'))}</th>
-              <th>${en ? 'Date' : 'កាលបរិច្ឆេទ'}</th>
-              <th>${escapeHtml(ui('invoice', 'colTotal'))}</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${invs.map(inv => `
-              <tr>
-                <td>${escapeHtml(inv.id)}</td>
-                <td>${escapeHtml(inv.customerName)}</td>
-                <td>${escapeHtml(inv.date || '-')}</td>
-                <td>+${formatMoney(inv.total)}</td>
-              </tr>
-            `).join('')}
-            ${exps.map(exp => `
-              <tr>
-                <td>${escapeHtml(exp.id)}</td>
-                <td>${escapeHtml(exp.title)}</td>
-                <td>${escapeHtml(exp.date || '-')}</td>
-                <td>-${formatMoney(exp.amount)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
-      window.print();
-    }
-
-    document.getElementById('btnRegister').onclick = openRegisterModal;
-    document.getElementById('btnInvoice').onclick = () => openInvoiceModal();
-    document.getElementById('btnReport').onclick = openReportModal;
 
     document.getElementById('btnForget').onclick = () => {
+      if (role === 'user' && !canUser('forget', 'access')) return toast('Disabled');
       openModal(ui('forget', 'title'), `
         <form id="fpForm">
           <div class="field"><label>${escapeHtml(ui('forget', 'account'))}</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div>
           <div class="field"><label>${escapeHtml(ui('forget', 'newPass'))}</label><input name="p" type="password" required minlength="3" /></div>
           <button class="btn-gold" type="submit">${escapeHtml(ui('forget', 'reset'))}</button>
         </form>
-      `, {
-        fields: [
-          { sec: 'buttons', key: 'forget', label: 'Login Link' },
-          { sec: 'forget', key: 'title', label: 'Modal Title' },
-          { sec: 'forget', key: 'account', label: 'Account Label' },
-          { sec: 'forget', key: 'newPass', label: 'Password Label' },
-          { sec: 'forget', key: 'reset', label: 'Submit Button' }
-        ],
-        onSaved: () => document.getElementById('btnForget').click()
-      });
+      `);
       document.getElementById('fpForm').onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         db.creds[fd.get('r')] = fd.get('p').trim();
-        saveDb();
-        closeModal();
-        toast('Password updated');
+        saveDb(); closeModal(); toast('Password updated');
       };
     };
 
