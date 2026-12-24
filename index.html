@@ -138,7 +138,7 @@
     .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; color: #e8edf5; }
     .input-wrap { position: relative; }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 12px 13px;
       border-radius: 12px;
@@ -149,7 +149,7 @@
       font-family: inherit;
       outline: none;
     }
-    input:focus, select:focus { border-color: var(--gold); }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
     .error-msg {
       margin: 8px 0 4px;
@@ -188,6 +188,29 @@
       width: 100%;
     }
 
+    .btn-secondary {
+      border: 1px solid rgba(245, 185, 33, 0.38);
+      border-radius: 13px;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      background: #172033;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-danger-sm {
+      border: 1px solid rgba(255, 110, 128, 0.45);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffd7de;
+      background: #3a1620;
+      cursor: pointer;
+    }
+
     .btn-dark-role {
       border: 1px solid rgba(245, 185, 33, 0.34);
       border-radius: 14px;
@@ -216,15 +239,21 @@
     .section-card { margin-top: 16px; }
     .grid-2x4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .empty-slot {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 20px 12px;
-      border-radius: 14px;
-      border: 1px dashed rgba(245, 185, 33, 0.28);
-      color: var(--muted);
-      font-size: 13px;
+    .dash-btn {
+      border: 1px solid rgba(245, 185, 33, 0.38);
+      border-radius: 16px;
+      padding: 16px 14px;
+      background: linear-gradient(180deg, #1b2438 0%, #111724 100%);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+    .dash-btn:hover { border-color: var(--gold-bright); }
 
     .btn-logout-bottom {
       width: 100%;
@@ -260,6 +289,8 @@
     .modal-box {
       width: 100%;
       max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: #121826;
       border: 1.5px solid var(--gold-soft);
       border-radius: 20px;
@@ -270,6 +301,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(245, 185, 33, 0.2);
@@ -286,14 +318,58 @@
       font-weight: 700;
     }
 
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+    .customer-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+    .customer-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid rgba(245, 185, 33, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #161e2f;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .customer-item:hover { border-color: var(--gold-bright); background: #1d273c; }
+
+    .customer-name { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
+    .customer-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .detail-box {
+      background: #161e2f;
+      border: 1px solid rgba(245, 185, 33, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .detail-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+    .detail-label { color: var(--muted); }
+    .detail-val { font-weight: 700; text-align: right; }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 10px;
+      border: 1px dashed rgba(245, 185, 33, 0.25);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #2b151c;
-      border: 1px solid #ff7b8e;
-      color: #ffe4e8;
+      background: #1b2538;
+      border: 1px solid var(--gold);
+      color: #fff;
       padding: 10px 18px;
       border-radius: 12px;
       font-size: 13px;
@@ -361,7 +437,7 @@
 
       <div class="frame-card section-card">
         <div id="buttonGrid" class="grid-2x4">
-          <div class="empty-slot" id="emptySlotText">មិនទាន់មានប៊ូតុង — ប្រាប់ខ្ញុំដើម្បីបង្កើតប៊ូតុងទី១</div>
+          <button type="button" id="btnRegister" class="dash-btn">📝 Register</button>
         </div>
       </div>
 
@@ -385,7 +461,10 @@
   <script>
     const KEY = 'cambo_effect_clean_v1';
     const LANG_KEY = 'cambo_effect_lang';
-    const DEFAULT_DB = { creds: { admin: 'admin123', user: 'user123' } };
+    const DEFAULT_DB = {
+      creds: { admin: 'admin123', user: 'user123' },
+      customers: []
+    };
 
     let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
     let role = null;
@@ -394,9 +473,12 @@
     function loadDb() {
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-        return { creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) } };
+        return {
+          creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) },
+          customers: Array.isArray(raw.customers) ? raw.customers : []
+        };
       } catch {
-        return { creds: { ...DEFAULT_DB.creds } };
+        return { creds: { ...DEFAULT_DB.creds }, customers: [] };
       }
     }
 
@@ -429,9 +511,19 @@
       document.getElementById('modalBackdrop').classList.remove('hidden');
     }
 
-    document.getElementById('closeModalBtn').onclick = () => {
+    function closeModal() {
       document.getElementById('modalBackdrop').classList.add('hidden');
-    };
+    }
+
+    document.getElementById('closeModalBtn').onclick = closeModal;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function applyLanguage() {
       const en = lang === 'en';
@@ -445,10 +537,8 @@
       document.getElementById('lblLoginPass').textContent = en ? 'Password' : 'ពាក្យសម្ងាត់ (Password)';
       document.getElementById('loginPass').placeholder = en ? 'Enter password' : 'បញ្ចូលពាក្យសម្ងាត់';
       document.getElementById('btnForget').textContent = en ? 'Forget Password' : 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)';
+      document.getElementById('btnRegister').textContent = en ? '📝 Register' : '📝 Register';
       document.getElementById('btnLogout').textContent = en ? '🚪 Logout' : '🚪 ចាកចេញ';
-      document.getElementById('emptySlotText').textContent = en
-        ? 'No buttons yet — tell me which button to build first'
-        : 'មិនទាន់មានប៊ូតុង — ប្រាប់ខ្ញុំដើម្បីបង្កើតប៊ូតុងទី១';
       renderRoleHint();
     }
 
@@ -479,7 +569,6 @@
       const user = document.getElementById('loginUser').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value.trim();
 
-      // ១. ផ្ទៀងផ្ទាត់ username មុនគេ
       if (!user || user !== targetRole) {
         const msg = lang === 'en'
           ? 'Wrong username'
@@ -488,7 +577,6 @@
         return toast(msg);
       }
 
-      // ២. ផ្ទៀងផ្ទាត់ password ជាបន្ត
       if (!pass || pass !== db.creds[targetRole]) {
         const msg = lang === 'en'
           ? 'Wrong password'
@@ -526,6 +614,144 @@
       document.getElementById('loginView').classList.remove('hidden');
     };
 
+    // REGISTER MODAL
+    function openRegisterModal() {
+      const en = lang === 'en';
+      openModal(en ? 'Register Customer' : 'ចុះឈ្មោះអតិថិជន (Register)', `
+        <form id="registerForm">
+          <div class="field">
+            <label>${en ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label>
+            <input name="name" type="text" required placeholder="${en ? 'Enter name' : 'បញ្ចូលឈ្មោះ'}" />
+          </div>
+          <div class="field">
+            <label>${en ? 'Phone Number' : 'លេខទូរស័ព្ទ'}</label>
+            <input name="phone" type="text" required placeholder="012 345 678" />
+          </div>
+          <div class="field">
+            <label>${en ? 'License Plate' : 'ផ្លាកលេខរថយន្ត'}</label>
+            <input name="plate" type="text" required placeholder="2AB-1234" />
+          </div>
+          <div class="field">
+            <label>${en ? 'Car Model' : 'ម៉ូដែលរថយន្ត'}</label>
+            <input name="model" type="text" placeholder="Toyota Camry" />
+          </div>
+          <div class="field">
+            <label>${en ? 'Notes' : 'កំណត់ចំណាំ'}</label>
+            <textarea name="note" rows="2" placeholder="${en ? 'Repair note...' : 'ព័ត៌មានបន្ថែម...'}""></textarea>
+          </div>
+          <div class="action-row">
+            <button type="submit" class="btn-gold">${en ? 'Save' : 'រក្សាទុក'}</button>
+            <button type="button" id="btnOpenCustomerList" class="btn-secondary">📋 List (${db.customers.length})</button>
+          </div>
+        </form>
+      `);
+
+      document.getElementById('registerForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const customer = {
+          id: 'CUS-' + Date.now(),
+          name: String(fd.get('name') || '').trim(),
+          phone: String(fd.get('phone') || '').trim(),
+          plate: String(fd.get('plate') || '').trim(),
+          model: String(fd.get('model') || '').trim(),
+          note: String(fd.get('note') || '').trim(),
+          createdAt: new Date().toLocaleString()
+        };
+        db.customers.unshift(customer);
+        saveDb();
+        toast(en ? 'Customer registered' : 'បានចុះឈ្មោះអតិថិជនរួចរាល់');
+        openCustomerListModal();
+      };
+
+      document.getElementById('btnOpenCustomerList').onclick = openCustomerListModal;
+    }
+
+    // CUSTOMER LIST MODAL WITH SEARCH
+    function openCustomerListModal() {
+      const en = lang === 'en';
+      openModal(en ? 'Customer List' : 'បញ្ជីអតិថិជន (List)', `
+        <div class="field">
+          <label>${en ? 'Search Customer' : 'ស្វែងរកអតិថិជន'}</label>
+          <input id="customerSearchInput" type="search" placeholder="${en ? 'Search by name, phone, or plate...' : 'ស្វែងរកតាមឈ្មោះ, លេខទូរស័ព្ទ, ឬផ្លាកលេខ...'}" />
+        </div>
+        <div id="customerListContainer" class="customer-list"></div>
+        <div class="action-row">
+          <button type="button" id="btnBackToRegister" class="btn-secondary">← ${en ? 'Register' : 'ចុះឈ្មោះថ្មី'}</button>
+          <button type="button" id="btnCloseListModal" class="btn-gold">${en ? 'Done' : 'រួចរាល់'}</button>
+        </div>
+      `);
+
+      const input = document.getElementById('customerSearchInput');
+      input.addEventListener('input', () => renderCustomerList(input.value));
+      document.getElementById('btnBackToRegister').onclick = openRegisterModal;
+      document.getElementById('btnCloseListModal').onclick = closeModal;
+
+      renderCustomerList('');
+      input.focus();
+    }
+
+    function renderCustomerList(query) {
+      const en = lang === 'en';
+      const q = String(query || '').trim().toLowerCase();
+      const filtered = db.customers.filter(c =>
+        [c.name, c.phone, c.plate, c.model].some(v => String(v || '').toLowerCase().includes(q))
+      );
+
+      const container = document.getElementById('customerListContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-msg">${en ? 'No customer found' : 'រកមិនឃើញអតិថិជន'}</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => `
+        <button type="button" class="customer-item" data-customer-id="${escapeHtml(c.id)}">
+          <div>
+            <div class="customer-name">${escapeHtml(c.name)}</div>
+            <div class="customer-meta">${escapeHtml(c.phone)} • ${escapeHtml(c.plate || '-')}</div>
+          </div>
+          <span style="color:var(--gold-bright);font-weight:800;">›</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('[data-customer-id]').forEach(btn => {
+        btn.onclick = () => openCustomerDetailModal(btn.getAttribute('data-customer-id'));
+      });
+    }
+
+    // CUSTOMER DETAIL MODAL
+    function openCustomerDetailModal(customerId) {
+      const en = lang === 'en';
+      const c = db.customers.find(item => item.id === customerId);
+      if (!c) return;
+
+      openModal(en ? 'Customer Details' : 'ព័ត៌មានលម្អិតអតិថិជន', `
+        <div class="detail-box">
+          <div class="detail-row"><span class="detail-label">ID</span><span class="detail-val">${escapeHtml(c.id)}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Name' : 'ឈ្មោះ'}</span><span class="detail-val">${escapeHtml(c.name)}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Phone' : 'លេខទូរស័ព្ទ'}</span><span class="detail-val">${escapeHtml(c.phone)}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Plate' : 'ផ្លាកលេខ'}</span><span class="detail-val">${escapeHtml(c.plate || '-')}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Car Model' : 'ម៉ូដែលរថយន្ត'}</span><span class="detail-val">${escapeHtml(c.model || '-')}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Notes' : 'កំណត់ចំណាំ'}</span><span class="detail-val">${escapeHtml(c.note || '-')}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Created' : 'កាលបរិច្ឆេទ'}</span><span class="detail-val">${escapeHtml(c.createdAt || '-')}</span></div>
+        </div>
+        <div class="action-row">
+          <button type="button" id="btnBackToList" class="btn-secondary">← ${en ? 'Back to List' : 'ត្រឡប់ទៅ List'}</button>
+          <button type="button" id="btnDeleteCustomer" class="btn-danger-sm">🗑 ${en ? 'Delete' : 'លុប'}</button>
+        </div>
+      `);
+
+      document.getElementById('btnBackToList').onclick = openCustomerListModal;
+      document.getElementById('btnDeleteCustomer').onclick = () => {
+        db.customers = db.customers.filter(item => item.id !== c.id);
+        saveDb();
+        toast(en ? 'Customer deleted' : 'បានលុបអតិថិជន');
+        openCustomerListModal();
+      };
+    }
+
+    document.getElementById('btnRegister').onclick = openRegisterModal;
+
     document.getElementById('btnForget').onclick = () => {
       openModal('Forget Password', `
         <form id="fpForm">
@@ -539,7 +765,7 @@
         const fd = new FormData(e.target);
         db.creds[fd.get('r')] = fd.get('p').trim();
         saveDb();
-        document.getElementById('modalBackdrop').classList.add('hidden');
+        closeModal();
         toast('Password updated');
       };
     };
