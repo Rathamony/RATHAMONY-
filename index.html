@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Cambo Effect (Per-Form Designer)</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System (Auto-Link)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-overlay: rgba(7, 9, 14, 0.74); --bg-image: none; --gold: #f5b921; --gold-bright: #ffe37d;
+      --bg-overlay: rgba(7, 9, 14, 0.74); --gold: #f5b921; --gold-bright: #ffe37d;
       --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.92); --card-bg-2: rgba(12, 17, 28, 0.96);
       --text: #f5f7fb; --muted: #9ea8b8;
       --font-km: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
@@ -27,7 +27,6 @@
     }
     html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn { line-height: 1.75; letter-spacing: 0; }
     html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.48; letter-spacing: 0.01em; }
-    body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: var(--bg-image) center/cover no-repeat; filter: blur(calc(var(--glass-blur) * 0.35)); transform: scale(1.04); }
     body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
     .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -36,24 +35,20 @@
 
     .app-wrap { max-width: var(--app-max-w); margin: 0 auto; }
     .brand-header { max-width: 760px; margin: 0 auto 18px; text-align: center; }
-    .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(26px, 6.5vw, 40px); font-weight: 400; line-height: 1.55; letter-spacing: 0; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(26px, 6.5vw, 40px); font-weight: 400; line-height: 1.55; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
     .brand-sub { margin: 6px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(12px, 2.8vw, 15px); font-weight: 800; letter-spacing: 0.34em; color: var(--muted); }
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
     .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.1); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; }
     .session-strip.active { display: flex; }
 
+    .link-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); font-size: 12px; }
+    .link-chip { padding: 3px 9px; border-radius: 999px; background: rgba(245,185,33,0.14); color: var(--gold-bright); border: 1px solid rgba(245,185,33,0.35); font-weight: 700; }
+
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: 1fr; }
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-    .plat-card {
-      position: relative; overflow: hidden;
-      background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2));
-      border: 1.5px var(--border-style) var(--gold-soft);
-      border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur));
-      padding: 18px; display: grid; gap: 12px; align-content: start;
-    }
-    .plat-card > * { position: relative; z-index: 2; }
+    .plat-card { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft); border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px; align-content: start; }
     .plat-card.size-compact { max-width: 480px; width: 100%; justify-self: center; padding: 16px; }
     .plat-card.size-wide { grid-column: 1 / -1; padding: 22px; }
     .plat-card.pos-left { max-width: 680px; width: 100%; justify-self: start; }
@@ -102,6 +97,7 @@
     .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; white-space: nowrap; }
     .tbl th { color: var(--gold-bright); font-weight: 700; }
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,185,33,0.18); color: var(--gold-bright); }
+    .src-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.16); color: #7dd3fc; }
     .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
     .role-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
@@ -153,7 +149,7 @@
     @media (max-width: 720px) { .workspace.layout-grid, .grid-3, .paper-meta { grid-template-columns: 1fr; } }
     @media print {
       body { background: #fff !important; padding: 0 !important; }
-      body::before, body::after, .top-bar, .brand-header, .workspace, .edit-fab, .edit-backdrop, .edit-drawer, .no-print { display: none !important; }
+      body::after, .top-bar, .brand-header, .workspace, .edit-fab, .edit-backdrop, .edit-drawer, .no-print { display: none !important; }
       #paperModal { display: flex !important; position: static !important; background: #fff !important; padding: 0 !important; }
       .paper-sheet { width: 100% !important; max-height: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
@@ -184,10 +180,8 @@
   <button class="edit-fab" id="openEditBtn" type="button">✎ EDIT</button>
   <div class="edit-backdrop" id="editBackdrop"></div>
 
-  <!-- Printable A4 Invoice Modal -->
   <div class="modal-backdrop" id="paperModal"><div class="paper-sheet" id="paperSheet"></div></div>
 
-  <!-- Customer History Modal -->
   <div class="modal-backdrop" id="historyModal">
     <div class="modal-card" style="width:min(620px,96vw);">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -198,7 +192,6 @@
     </div>
   </div>
 
-  <!-- Edit Auth Modal -->
   <div class="modal-backdrop" id="editAuthModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -216,7 +209,6 @@
     </div>
   </div>
 
-  <!-- Credentials Modal -->
   <div class="modal-backdrop" id="credsModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -234,7 +226,6 @@
     </div>
   </div>
 
-  <!-- Edit Studio Drawer -->
   <aside class="edit-drawer" id="editDrawer">
     <div class="drawer-head">
       <strong style="color:var(--gold-bright);">GARAGE EDIT STUDIO</strong>
@@ -275,7 +266,6 @@
         </div>
       </div>
 
-      <!-- Per-Form Designer (Menu + Any Form) -->
       <div id="cardDesignTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>ជ្រើស Form ដើម្បី Design (Menu / Customers / Invoice...)</h4>
@@ -359,148 +349,127 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_garage_cardui_v4', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_autolink_v5', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
     const todayISO = () => new Date().toISOString().slice(0, 10);
 
     const cardThemes = {
-      gold: { accent:'#f5b921', text:'#f5f7fb', bg1:'#171d2c', bg2:'#0c111c' },
-      emerald: { accent:'#10b981', text:'#ecfdf5', bg1:'#082922', bg2:'#041613' },
-      cyber: { accent:'#38bdf8', text:'#f0f9ff', bg1:'#0b223d', bg2:'#061121' },
-      ivory: { accent:'#d97706', text:'#fefce8', bg1:'#2b251c', bg2:'#171410' },
-      aurora: { accent:'#c084fc', text:'#faf5ff', bg1:'#24123d', bg2:'#120821' },
-      mono: { accent:'#e5e7eb', text:'#f9fafb', bg1:'#1f232b', bg2:'#111318' }
+      gold:{accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c'}, emerald:{accent:'#10b981',text:'#ecfdf5',bg1:'#082922',bg2:'#041613'},
+      cyber:{accent:'#38bdf8',text:'#f0f9ff',bg1:'#0b223d',bg2:'#061121'}, ivory:{accent:'#d97706',text:'#fefce8',bg1:'#2b251c',bg2:'#171410'},
+      aurora:{accent:'#c084fc',text:'#faf5ff',bg1:'#24123d',bg2:'#120821'}, mono:{accent:'#e5e7eb',text:'#f9fafb',bg1:'#1f232b',bg2:'#111318'}
     };
-
     const i18n = {
-      km: { brandTitle:'ខេមបូ អេហ្វិច', brandSub:'AUTO GARAGE SYSTEM', toggle:'EN', creds:'គណនី', home:'⌂ ម៉ឺនុយដើម', logout:'ចាកចេញ', back:'← ថយក្រោយ',
-        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)', menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)', custTitle:'អតិថិជន (Customers)', vehTitle:'រថយន្ត (Vehicles)',
-        repTitle:'ការជួសជុល (Repairs)', stkTitle:'ស្តុកចេញចូល (Stock In/Out)', invTitle:'វិក្កយបត្រ (Invoice A4)', rptTitle:'របាយការណ៍ (Report)',
-        stockInList:'បញ្ជីស្តុកចូល (Stock IN List)', stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)', stockBalance:'ស្តុកនៅសល់ (Balance)',
-        repDaily:'ប្រចាំថ្ងៃ', repWeekly:'ប្រចាំសប្តាហ៍', repMonthly:'ប្រចាំខែ', repYearly:'ប្រចាំឆ្នាំ', repAll:'ទាំងអស់',
-        searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរស័ព្ទ / ស្លាកលេខ / លេខម៉ាស៊ីន)', openPaper:'ក្រដាស A4' },
-      en: { brandTitle:'CAMBO EFFECT', brandSub:'AUTO GARAGE SYSTEM', toggle:'ខ្មែរ', creds:'Accounts', home:'⌂ Home Menu', logout:'Logout', back:'← Back',
-        loginTitle:'Garage Login', menuTitle:'Menu Hub', custTitle:'Customers', vehTitle:'Vehicles',
-        repTitle:'Repairs', stkTitle:'Stock In/Out', invTitle:'Invoice A4', rptTitle:'Report',
-        stockInList:'Stock IN List', stockOutList:'Stock OUT List', stockBalance:'Stock Balance',
-        repDaily:'Daily', repWeekly:'Weekly', repMonthly:'Monthly', repYearly:'Yearly', repAll:'All',
-        searchCust:'Search Customer (Name / Phone / Plate / Engine No)', openPaper:'A4 Sheet' }
+      km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
+        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'អតិថិជន (Customers)',vehTitle:'រថយន្ត (Vehicles)',
+        repTitle:'ការជួសជុល (Repairs)',stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
+        stockInList:'បញ្ជីស្តុកចូល (Stock IN List)',stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)',stockBalance:'ស្តុកនៅសល់ (Balance)',
+        repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
+        searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរស័ព្ទ / ស្លាកលេខ / លេខម៉ាស៊ីន)',openPaper:'ក្រដាស A4'},
+      en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
+        loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Customers',vehTitle:'Vehicles',
+        repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
+        stockInList:'Stock IN List',stockOutList:'Stock OUT List',stockBalance:'Stock Balance',
+        repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
+        searchCust:'Search Customer (Name / Phone / Plate / Engine No)',openPaper:'A4 Sheet'}
     };
-    let currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
-    const T = () => i18n[currentLang] || i18n.km;
+    let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
+    const T = () => i18n[currentLang]||i18n.km;
 
     let credsCache = null;
-    async function getCreds() {
-      if (credsCache) return credsCache;
-      const saved = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null');
-      if (saved?.admin && saved?.user) { credsCache = saved; return credsCache; }
-      credsCache = {
-        admin: { user:'admin', salt:'cambo_admin_salt_2026', hash: await sha256('cambo_admin_salt_2026:Cambo@Admin2026') },
-        user: { user:'user', salt:'cambo_user_salt_2026', hash: await sha256('cambo_user_salt_2026:Cambo@User2026') }
-      };
+    async function getCreds(){
+      if(credsCache)return credsCache;
+      const saved=JSON.parse(localStorage.getItem(CREDS_KEY)||'null');
+      if(saved?.admin&&saved?.user){credsCache=saved;return credsCache;}
+      credsCache={admin:{user:'admin',salt:'cambo_admin_salt_2026',hash:await sha256('cambo_admin_salt_2026:Cambo@Admin2026')},user:{user:'user',salt:'cambo_user_salt_2026',hash:await sha256('cambo_user_salt_2026:Cambo@User2026')}};
       return credsCache;
     }
 
     const defaultGarageData = () => ({
-      customers: [{ id:1, date:'2026-12-20', name:'សុខ ដារ៉ា', phone:'012 345 678', note:'VIP' }],
-      vehicles: [{ id:1, date:'2026-12-20', plate:'2CD-8899', model:'Toyota Camry 2022', engineNo:'2GR-998877', owner:'សុខ ដារ៉ា' }],
-      repairs: [{ id:1, date:'2026-12-25', plate:'2CD-8899', job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង', tech:'ជាង វណ្ណា', status:'In Repair', labor:65 }],
-      stockIn: [{ id:1, date:'2026-12-20', sku:'OIL-5W30', name:'ប្រេងម៉ាស៊ីន 5W-30', qty:30, price:28 }],
-      stockOut: [{ id:1, date:'2026-12-25', sku:'OIL-5W30', name:'ប្រេងម៉ាស៊ីន 5W-30', qty:5, price:28 }],
-      invoices: [{ id:1, invNo:'INV-2026-001', date:'2026-12-25', customer:'សុខ ដារ៉ា', phone:'012 345 678', plate:'2CD-8899', engineNo:'2GR-998877', job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង', qty:5, retailPrice:28, labor:65, status:'Paid' }]
+      customers:[{id:1,date:'2026-12-20',name:'សុខ ដារ៉ា',phone:'012 345 678',source:'Customers'}],
+      vehicles:[{id:1,date:'2026-12-20',plate:'2CD-8899',model:'Toyota Camry 2022',engineNo:'2GR-998877',owner:'សុខ ដារ៉ា',source:'Customers'}],
+      repairs:[{id:1,date:'2026-12-25',plate:'2CD-8899',owner:'សុខ ដារ៉ា',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',tech:'ជាង វណ្ណា',status:'In Repair',labor:65,source:'Vehicles'}],
+      stockIn:[{id:1,date:'2026-12-20',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:30,price:28,source:'Manual IN'}],
+      stockOut:[{id:1,date:'2026-12-25',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:5,price:28,source:'INV-001'}],
+      invoices:[{id:1,invNo:'INV-001',date:'2026-12-25',customer:'សុខ ដារ៉ា',phone:'012 345 678',plate:'2CD-8899',engineNo:'2GR-998877',sku:'OIL-5W30',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',qty:5,retailPrice:28,labor:65,status:'Paid',source:'Auto-Linked'}]
     });
 
-    const makeForm = (type, customId = '') => {
-      const id = customId || `${type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,5)}`;
-      const t = T();
-      const map = { login:t.loginTitle, menu:t.menuTitle, customers:t.custTitle, vehicles:t.vehTitle, repairs:t.repTitle, stock:t.stkTitle, invoice:t.invTitle, report:t.rptTitle };
-      const base = { id, type, visible:true, size:(type==='repairs'||type==='stock'||type==='invoice'||type==='report')?'wide':(type==='login'?'compact':'normal'), pos:'auto', fontSize:14, radius:20, accent:'#f5b921', text:'#f5f7fb', bg1:'#171d2c', bg2:'#0c111c', bgImage:'', logo:'', title:map[type]||type };
-      if (type === 'login') base.role = 'admin';
-      if (type === 'menu') base.buttons = [];
-      return base;
+    const makeForm = (type, customId='') => {
+      const id=customId||`${type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,5)}`;
+      const t=T(), map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,vehicles:t.vehTitle,repairs:t.repTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
+      const base={id,type,visible:true,size:(type==='repairs'||type==='stock'||type==='invoice'||type==='report')?'wide':(type==='login'?'compact':'normal'),pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:'',logo:'',title:map[type]||type};
+      if(type==='login')base.role='admin'; if(type==='menu')base.buttons=[]; return base;
     };
-
     const createGarageSystem = () => {
-      const fLogin = makeForm('login', 'g_login'), fMenu = makeForm('menu', 'g_menu'), fCust = makeForm('customers', 'g_cust');
-      const fVeh = makeForm('vehicles', 'g_veh'), fRep = makeForm('repairs', 'g_rep'), fStk = makeForm('stock', 'g_stk');
-      const fInv = makeForm('invoice', 'g_inv'), fRpt = makeForm('report', 'g_rpt');
-      fMenu.buttons = [
-        { id:'m1', label:'Customers', targets:[fCust.id], kind:'nav' },
-        { id:'m2', label:'Vehicles', targets:[fVeh.id], kind:'nav' },
-        { id:'m3', label:'Repairs', targets:[fRep.id], kind:'nav' },
-        { id:'m4', label:'Stock In/Out', targets:[fStk.id], kind:'nav' },
-        { id:'m5', label:'Invoice A4', targets:[fInv.id], kind:'nav' },
-        { id:'m6', label:'Report', targets:[fRpt.id], kind:'nav' },
-        { id:'m7', label:'Logout', targets:[], kind:'logout' }
-      ];
-      return { forms:[fLogin, fMenu, fCust, fVeh, fRep, fStk, fInv, fRpt], flow:{ mode:'step', firstId:fLogin.id, afterLoginTargets:[fMenu.id] } };
+      const fLogin=makeForm('login','g_login'),fMenu=makeForm('menu','g_menu'),fCust=makeForm('customers','g_cust'),fVeh=makeForm('vehicles','g_veh'),fRep=makeForm('repairs','g_rep'),fStk=makeForm('stock','g_stk'),fInv=makeForm('invoice','g_inv'),fRpt=makeForm('report','g_rpt');
+      fMenu.buttons=[{id:'m1',label:'Customers',targets:[fCust.id],kind:'nav'},{id:'m2',label:'Vehicles',targets:[fVeh.id],kind:'nav'},{id:'m3',label:'Repairs',targets:[fRep.id],kind:'nav'},{id:'m4',label:'Stock In/Out',targets:[fStk.id],kind:'nav'},{id:'m5',label:'Invoice A4',targets:[fInv.id],kind:'nav'},{id:'m6',label:'Report',targets:[fRpt.id],kind:'nav'},{id:'m7',label:'Logout',targets:[],kind:'logout'}];
+      return {forms:[fLogin,fMenu,fCust,fVeh,fRep,fStk,fInv,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
+    const starter=createGarageSystem();
+    const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
+    const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
 
-    const starter = createGarageSystem();
-    const DEFAULT_STATE = { company:{ name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)', phone:'012 888 999', address:'ផ្លូវ ២៧១ ភ្នំពេញ' }, layoutMode:'stack', forms:starter.forms, flow:starter.flow, garage:defaultGarageData() };
-    const loadState = () => { try { const r = JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); return r?.forms?.length ? { ...structuredClone(DEFAULT_STATE), ...r, garage:{...defaultGarageData(),...(r.garage||{})} } : structuredClone(DEFAULT_STATE); } catch { return structuredClone(DEFAULT_STATE); } };
+    let savedState=loadState(),draftState=structuredClone(savedState),isDirty=false;
+    let session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
+    let activeFormIds=[draftState.flow.firstId||draftState.forms[0]?.id];
+    let historyStack=[],selectedSource=null,invSearchQuery='',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
 
-    let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false;
-    let session = JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
-    let activeFormIds = [draftState.flow.firstId || draftState.forms[0]?.id];
-    let historyStack = [], selectedSource = null, invSearchQuery = '', reportPeriod = 'all', reportRefDate = todayISO(), selectedCardId = draftState.forms[1]?.id || draftState.forms[0]?.id;
+    const navigateTo=(targetIds,pushHist=true)=>{const arr=(Array.isArray(targetIds)?targetIds:[targetIds]).filter(Boolean);if(!arr.length)return;if(pushHist)historyStack.push([...activeFormIds]);activeFormIds=arr;renderWorkspace();};
+    const doLogout=()=>{session=null;historyStack=[];sessionStorage.removeItem(SESSION_KEY);const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];updateAccessUI();renderWorkspace();};
+    const updateAccessUI=()=>{sessionStrip.classList.toggle('active',!!session);if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;};
 
-    const navigateTo = (targetIds, pushHist = true) => { const arr=(Array.isArray(targetIds)?targetIds:[targetIds]).filter(Boolean); if(!arr.length)return; if(pushHist)historyStack.push([...activeFormIds]); activeFormIds=arr; renderWorkspace(); };
-    const doLogout = () => { session=null; historyStack=[]; sessionStorage.removeItem(SESSION_KEY); const lf=draftState.forms.find(f=>f.type==='login'); activeFormIds=[lf?.id||draftState.forms[0]?.id]; updateAccessUI(); renderWorkspace(); };
-    const updateAccessUI = () => { sessionStrip.classList.toggle('active', !!session); if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`; };
-
-    function calcStockBalance() {
-      const map = new Map();
+    function calcStockBalance(){
+      const map=new Map();
       (draftState.garage.stockIn||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty+=(+tx.qty||0);c.price=+tx.price||c.price;map.set(tx.sku,c);});
       (draftState.garage.stockOut||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty-=(+tx.qty||0);map.set(tx.sku,c);});
       return [...map.values()];
     }
-    function inPeriod(dateStr, period, refStr) {
+    function inPeriod(dateStr,period,refStr){
       if(period==='all'||!dateStr)return true;
-      const d=new Date(dateStr+'T00:00:00'), ref=new Date((refStr||todayISO())+'T00:00:00');
+      const d=new Date(dateStr+'T00:00:00'),ref=new Date((refStr||todayISO())+'T00:00:00');
       if(Number.isNaN(d.getTime())||Number.isNaN(ref.getTime()))return true;
       if(period==='daily')return dateStr===(refStr||todayISO());
       if(period==='monthly')return d.getFullYear()===ref.getFullYear()&&d.getMonth()===ref.getMonth();
       if(period==='yearly')return d.getFullYear()===ref.getFullYear();
       return Math.abs(ref-d)/86400000<=7&&d.getFullYear()===ref.getFullYear();
     }
-    function openInvoicePaper(inv) {
-      const c=draftState.company||DEFAULT_STATE.company, bulk=(+inv.qty||1)*(+inv.retailPrice||0), grand=bulk+(+inv.labor||0);
+    function openInvoicePaper(inv){
+      const c=draftState.company||DEFAULT_STATE.company,bulk=(+inv.qty||1)*(+inv.retailPrice||0),grand=bulk+(+inv.labor||0);
       paperSheet.innerHTML=`<div class="paper-head"><div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div><div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div></div></div>
         <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}</div></div>
-        <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Retail ($)</th><th>Bulk / Total ($)</th></tr></thead><tbody><tr><td>1</td><td>${esc(inv.job||'')}</td><td>${inv.qty||1}</td><td>$${inv.retailPrice||0}</td><td>$${bulk}</td></tr><tr><td>2</td><td>Labor Fee</td><td>1</td><td>$${inv.labor||0}</td><td>$${inv.labor||0}</td></tr></tbody></table>
+        <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>SKU</th><th>Qty</th><th>Retail ($)</th><th>Total ($)</th></tr></thead><tbody><tr><td>1</td><td>${esc(inv.job||'')}</td><td>${esc(inv.sku||'-')}</td><td>${inv.qty||1}</td><td>$${inv.retailPrice||0}</td><td>$${bulk}</td></tr><tr><td>2</td><td>Labor Fee</td><td>-</td><td>1</td><td>$${inv.labor||0}</td><td>$${inv.labor||0}</td></tr></tbody></table>
         <div class="paper-total">Grand Total: $${grand}</div>
         <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;" class="no-print"><button class="btn btn-gold" type="button" onclick="window.print()">🖨 Print A4</button><button class="btn" type="button" style="color:#111;border-color:#94a3b8;" onclick="paperModal.classList.remove('open')">Close</button></div>`;
       paperModal.classList.add('open');
     }
-    function openCustomerHistory(customerName) {
+    function openCustomerHistory(customerName){
       const invs=draftState.garage.invoices.filter(i=>(i.customer||'').toLowerCase()===customerName.toLowerCase());
       historyTitle.textContent=`${customerName} (${invs.length})`;
       historyBody.innerHTML=invs.length?invs.map(v=>`<div class="perm-row"><span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · $${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</span><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button></div>`).join(''):'<div class="save-hint">No past invoices.</div>';
       historyModal.classList.add('open');
     }
 
-    function renderWorkspace() {
-      const t=T();
-      workspaceView.classList.toggle('layout-grid', draftState.layoutMode==='grid');
-      workspaceView.innerHTML='';
+    function renderWorkspace(){
+      const t=T(); workspaceView.classList.toggle('layout-grid',draftState.layoutMode==='grid'); workspaceView.innerHTML='';
       const visible=draftState.forms.filter(f=>f.visible!==false);
       const list=draftState.flow.mode==='step'?visible.filter(f=>activeFormIds.includes(f.id)):visible;
-      const g=draftState.garage;
+      const g=draftState.garage, bal=calcStockBalance();
+
+      const linkBar=`<div class="link-bar"><strong>Auto-Link Trace:</strong>
+        <span class="link-chip">Customers: ${g.customers.length}</span>
+        <span class="link-chip">Vehicles: ${g.vehicles.length}</span>
+        <span class="link-chip">Repairs: ${g.repairs.length}</span>
+        <span class="link-chip">Stock IN: ${(g.stockIn||[]).length}</span>
+        <span class="link-chip">Stock OUT: ${(g.stockOut||[]).length}</span>
+        <span class="link-chip">Invoices: ${g.invoices.length}</span></div>`;
 
       list.forEach(f=>{
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
         card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}`;
-        card.style.fontSize = (f.fontSize||14)+'px';
-        card.style.borderRadius = (f.radius??20)+'px';
-        card.style.color = f.text || '#f5f7fb';
-        card.style.borderColor = f.accent || 'var(--gold-soft)';
-        card.style.background = f.bgImage
-          ? `linear-gradient(180deg, rgba(10,14,22,0.78), rgba(8,11,18,0.88)), url("${f.bgImage}") center/cover no-repeat`
-          : `linear-gradient(180deg, ${f.bg1||'#171d2c'}, ${f.bg2||'#0c111c'})`;
+        card.style.fontSize=(f.fontSize||14)+'px'; card.style.borderRadius=(f.radius??20)+'px'; card.style.color=f.text||'#f5f7fb'; card.style.borderColor=f.accent||'var(--gold-soft)';
+        card.style.background=f.bgImage?`linear-gradient(180deg,rgba(10,14,22,0.78),rgba(8,11,18,0.88)),url("${f.bgImage}") center/cover no-repeat`:`linear-gradient(180deg,${f.bg1||'#171d2c'},${f.bg2||'#0c111c'})`;
 
         let body='';
         if(f.type==='login'){
@@ -508,21 +477,34 @@
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl">Username<input class="field-control" name="username" required /></label><label class="field-lbl">Password<input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
-          body=`<div class="menu-grid">${(f.buttons||[]).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
+          body=`${linkBar}<div class="menu-grid">${(f.buttons||[]).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
-          body=`<form data-add-cust="1" class="grid-3"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="name" placeholder="Name" required /><input class="field-control" name="phone" placeholder="Phone" required /><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ Add</button></form>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td>${esc(c.date||'')}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td><button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
+          body=`<form data-add-cust="1" class="grid-3"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="name" placeholder="Customer Name" required /><input class="field-control" name="phone" placeholder="Phone" required /><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ Add Customer (Auto-links to Vehicles & Invoice)</button></form>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Source</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td>${esc(c.date||'')}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td><span class="src-tag">${esc(c.source||'Customers')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='vehicles'){
-          body=`<form data-add-veh="1" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="owner" placeholder="Owner" required /><input class="field-control" name="plate" placeholder="Plate" required /><input class="field-control" name="engineNo" placeholder="Engine No" required /><input class="field-control" name="model" placeholder="Model" required /><button class="btn btn-gold btn-sm" type="submit">+ Add</button></form>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Engine</th><th>Owner</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.engineNo||'-')}</td><td>${esc(v.owner)}</td><td><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
+          body=`<form data-add-veh="1" class="grid-2">
+            <input class="field-control" type="date" name="date" value="${todayISO()}" required />
+            <select class="field-control" name="owner" required><option value="">-- Select Customer (From Customers) --</option>${g.customers.map(c=>`<option value="${esc(c.name)}">${esc(c.name)} (${esc(c.phone)})</option>`).join('')}</select>
+            <input class="field-control" name="plate" placeholder="Plate (e.g. 2CD-8899)" required />
+            <input class="field-control" name="engineNo" placeholder="Engine No" required />
+            <input class="field-control" name="model" placeholder="Model" required />
+            <button class="btn btn-gold btn-sm" type="submit">+ Add Vehicle (Auto-links to Repairs & Invoice)</button>
+          </form>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Engine</th><th>Owner</th><th>Source</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.engineNo||'-')}</td><td>${esc(v.owner)}</td><td><span class="src-tag">${esc(v.source||'Customers')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='repairs'){
-          body=`<form data-add-rep="1" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="plate" placeholder="Plate" required /><input class="field-control" name="job" placeholder="Job" required /><input class="field-control" name="tech" placeholder="Mechanic" required /><input class="field-control" type="number" name="labor" placeholder="Labor ($)" required /><button class="btn btn-gold btn-sm" type="submit">+ Add</button></form>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Job</th><th>Labor</th><th>Status</th></tr></thead><tbody>${g.repairs.map((r,i)=>`<tr><td>${esc(r.date||'')}</td><td><strong>${esc(r.plate)}</strong></td><td>${esc(r.job)}</td><td>$${r.labor}</td><td><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></td></tr>`).join('')}</tbody></table></div>`;
+          body=`<form data-add-rep="1" class="grid-2">
+            <input class="field-control" type="date" name="date" value="${todayISO()}" required />
+            <select class="field-control" name="plate" required><option value="">-- Select Vehicle (From Vehicles) --</option>${g.vehicles.map(v=>`<option value="${esc(v.plate)}">${esc(v.plate)} · ${esc(v.owner)}</option>`).join('')}</select>
+            <input class="field-control" name="job" placeholder="Job Description" required />
+            <input class="field-control" name="tech" placeholder="Mechanic" required />
+            <input class="field-control" type="number" name="labor" placeholder="Labor ($)" required />
+            <button class="btn btn-gold btn-sm" type="submit">+ Add Repair (Auto-links Owner & Plate)</button>
+          </form>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Owner</th><th>Job</th><th>Labor</th><th>Source</th><th>Status</th></tr></thead><tbody>${g.repairs.map((r,i)=>`<tr><td>${esc(r.date||'')}</td><td><strong>${esc(r.plate)}</strong></td><td>${esc(r.owner||'-')}</td><td>${esc(r.job)}</td><td>$${r.labor}</td><td><span class="src-tag">${esc(r.source||'Vehicles')}</span></td><td><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='stock'){
-          const bal=calcStockBalance();
           body=`<div class="grid-2">
-            <div class="sub-panel in"><strong>${t.stockInList}</strong><form data-add-stock="IN" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="sku" placeholder="SKU" required /><input class="field-control" name="name" placeholder="Part Name" required /><div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Stock IN</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th>$</th><th></th></tr></thead><tbody>${(g.stockIn||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>+${x.qty}</strong></td><td>$${x.price}</td><td><button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
-            <div class="sub-panel out"><strong>${t.stockOutList}</strong><form data-add-stock="OUT" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="sku" placeholder="SKU" required /><input class="field-control" name="name" placeholder="Part Name" required /><div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div><button class="btn btn-danger btn-sm" type="submit" style="grid-column:span 2;">- Stock OUT</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th>$</th><th></th></tr></thead><tbody>${(g.stockOut||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>-${x.qty}</strong></td><td>$${x.price}</td><td><button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
+            <div class="sub-panel in"><strong>${t.stockInList}</strong><form data-add-stock="IN" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="sku" placeholder="SKU" required /><input class="field-control" name="name" placeholder="Part Name" required /><div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Stock IN</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th>Source</th><th></th></tr></thead><tbody>${(g.stockIn||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>+${x.qty}</strong></td><td><span class="src-tag">${esc(x.source||'IN')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
+            <div class="sub-panel out"><strong>${t.stockOutList}</strong><form data-add-stock="OUT" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><select class="field-control" name="sku" required><option value="">-- Select Stock SKU --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (Bal: ${b.qty})</option>`).join('')}</select><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /><button class="btn btn-danger btn-sm" type="submit" style="grid-column:span 2;">- Stock OUT</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th>Source</th><th></th></tr></thead><tbody>${(g.stockOut||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>-${x.qty}</strong></td><td><span class="src-tag">${esc(x.source||'OUT')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
           </div>
           <div class="sub-panel"><strong>${t.stockBalance}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th>Part</th><th>Balance</th><th>Price</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div></div>`;
         } else if(f.type==='invoice'){
@@ -530,14 +512,23 @@
           const matched=q?g.customers.filter(c=>c.name.toLowerCase().includes(q)||c.phone.toLowerCase().includes(q)||g.invoices.some(iv=>iv.customer===c.name&&(iv.plate.toLowerCase().includes(q)||(iv.engineNo||'').toLowerCase().includes(q)))):g.customers;
           body=`<label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" /></label>
             <div class="search-results">${matched.map(c=>{const cnt=g.invoices.filter(iv=>iv.customer===c.name).length;return `<button class="cust-hit" type="button" data-hist-cust="${esc(c.name)}"><span><strong>${esc(c.name)}</strong> · ${esc(c.phone)}</span><span class="badge">${cnt}</span></button>`;}).join('')}</div>
-            <form data-add-inv="1" class="grid-3"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="customer" placeholder="Customer" required /><input class="field-control" name="phone" placeholder="Phone" /><input class="field-control" name="plate" placeholder="Plate" required /><input class="field-control" name="engineNo" placeholder="Engine No" /><input class="field-control" name="job" placeholder="Description" required /><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="retailPrice" placeholder="Retail ($)" min="0" required /><input class="field-control" type="number" name="labor" placeholder="Labor ($)" min="0" required /><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ Create Invoice A4</button></form>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Customer</th><th>Plate</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td>${esc(v.plate)}</td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td><td><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
+            <form data-add-inv="1" class="grid-3">
+              <input class="field-control" type="date" name="date" value="${todayISO()}" required />
+              <select class="field-control" name="plate" required><option value="">-- Auto-Link Vehicle & Customer --</option>${g.vehicles.map(v=>`<option value="${esc(v.plate)}">${esc(v.plate)} · ${esc(v.owner)}</option>`).join('')}</select>
+              <select class="field-control" name="sku"><option value="">-- Auto-Deduct Stock SKU --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (${b.name} · Bal:${b.qty})</option>`).join('')}</select>
+              <input class="field-control" name="job" placeholder="Description / Repair Job" required />
+              <input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required />
+              <input class="field-control" type="number" name="retailPrice" placeholder="Retail ($)" min="0" required />
+              <input class="field-control" type="number" name="labor" placeholder="Labor ($)" min="0" required />
+              <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Create Invoice A4 (Auto Stock OUT)</button>
+            </form>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Customer</th><th>Plate</th><th>SKU</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td>${esc(v.plate)}</td><td><span class="src-tag">${esc(v.sku||'-')}</span></td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td><td><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
         } else {
-          const fInv=g.invoices.filter(v=>inPeriod(v.date,reportPeriod,reportRefDate)), fIn=(g.stockIn||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate)), fOut=(g.stockOut||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
-          const rev=fInv.reduce((a,b)=>a+((+b.qty||1)*(+b.retailPrice||0))+(+b.labor||0),0), outCost=fOut.reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
+          const fInv=g.invoices.filter(v=>inPeriod(v.date,reportPeriod,reportRefDate)),fIn=(g.stockIn||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate)),fOut=(g.stockOut||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
+          const rev=fInv.reduce((a,b)=>a+((+b.qty||1)*(+b.retailPrice||0))+(+b.labor||0),0),outCost=fOut.reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
           body=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='weekly'?'active':''}" data-rperiod="weekly">${t.repWeekly}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button><button class="filter-pill ${reportPeriod==='yearly'?'active':''}" data-rperiod="yearly">${t.repYearly}</button><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button></div><input class="field-control" style="max-width:170px;" type="date" id="reportRefDateInput" value="${esc(reportRefDate)}" /></div>
             <div class="kpi-grid"><div class="kpi-box"><small style="color:var(--muted);">Invoices</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small style="color:var(--muted);">Revenue</small><div class="kpi-val">$${rev}</div></div><div class="kpi-box"><small style="color:var(--muted);">Stock IN / OUT</small><div class="kpi-val">${fIn.length} / ${fOut.length}</div></div><div class="kpi-box"><small style="color:var(--muted);">Net</small><div class="kpi-val">$${rev-outCost}</div></div></div>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Customer</th><th>Plate</th><th>Total</th></tr></thead><tbody>${fInv.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td>${esc(v.customer||'')}</td><td>${esc(v.plate)}</td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td></tr>`).join('')}</tbody></table></div>`;
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Customer</th><th>Plate</th><th>Source</th><th>Total</th></tr></thead><tbody>${fInv.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td>${esc(v.customer||'')}</td><td>${esc(v.plate)}</td><td><span class="src-tag">${esc(v.source||'Auto-Linked')}</span></td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td></tr>`).join('')}</tbody></table></div>`;
         }
 
         const actions=[];
@@ -548,53 +539,47 @@
       });
     }
 
-    function syncCardDesignerUI() {
-      cardTargetSelect.innerHTML = draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
-      if(!draftState.forms.some(f=>f.id===selectedCardId)) selectedCardId = draftState.forms[0]?.id || '';
-      cardTargetSelect.value = selectedCardId;
-      const f = draftState.forms.find(x=>x.id===selectedCardId);
-      if(!f) return;
-      cFontSize.value = f.fontSize || 14; cRadius.value = f.radius ?? 20; cSize.value = f.size || 'normal'; cPos.value = f.pos || 'auto';
-      cAccent.value = f.accent || '#f5b921'; cText.value = f.text || '#f5f7fb'; cBg1.value = f.bg1 || '#171d2c'; cBg2.value = f.bg2 || '#0c111c';
-      cBgUrl.value = f.bgImage || '';
+    function syncCardDesignerUI(){
+      cardTargetSelect.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
+      if(!draftState.forms.some(f=>f.id===selectedCardId))selectedCardId=draftState.forms[0]?.id||'';
+      cardTargetSelect.value=selectedCardId;
+      const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;
+      cFontSize.value=f.fontSize||14;cRadius.value=f.radius??20;cSize.value=f.size||'normal';cPos.value=f.pos||'auto';cAccent.value=f.accent||'#f5b921';cText.value=f.text||'#f5f7fb';cBg1.value=f.bg1||'#171d2c';cBg2.value=f.bg2||'#0c111c';cBgUrl.value=f.bgImage||'';
     }
-    cardTargetSelect.onchange = () => { selectedCardId = cardTargetSelect.value; syncCardDesignerUI(); };
-    document.querySelectorAll('[data-ctheme]').forEach(b => b.onclick = () => {
-      const f=draftState.forms.find(x=>x.id===selectedCardId), th=cardThemes[b.dataset.ctheme];
-      if(!f||!th)return; f.accent=th.accent; f.text=th.text; f.bg1=th.bg1; f.bg2=th.bg2; syncCardDesignerUI(); applyDraft(true);
-    });
-    const bindCard = (el, key, num=false) => el.addEventListener('input', () => { const f=draftState.forms.find(x=>x.id===selectedCardId); if(!f)return; f[key]=num?Number(el.value):el.value; applyDraft(true); });
-    bindCard(cFontSize,'fontSize',true); bindCard(cRadius,'radius',true); bindCard(cAccent,'accent'); bindCard(cText,'text'); bindCard(cBg1,'bg1'); bindCard(cBg2,'bg2'); bindCard(cBgUrl,'bgImage');
-    cSize.onchange = () => { const f=draftState.forms.find(x=>x.id===selectedCardId); if(f){f.size=cSize.value;applyDraft(true);} };
-    cPos.onchange = () => { const f=draftState.forms.find(x=>x.id===selectedCardId); if(f){f.pos=cPos.value;applyDraft(true);} };
-    cBgFile.onchange = e => { const file=e.target.files?.[0]; if(!file)return; const r=new FileReader(); r.onload=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage=String(r.result||'');syncCardDesignerUI();applyDraft(true);}}; r.readAsDataURL(file); };
-    cClearBg.onclick = () => { const f=draftState.forms.find(x=>x.id===selectedCardId); if(f){f.bgImage='';syncCardDesignerUI();applyDraft(true);} };
-    cResetStyle.onclick = () => { const f=draftState.forms.find(x=>x.id===selectedCardId); if(!f)return; Object.assign(f,{size:'normal',pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:''}); syncCardDesignerUI(); applyDraft(true); };
+    cardTargetSelect.onchange=()=>{selectedCardId=cardTargetSelect.value;syncCardDesignerUI();};
+    document.querySelectorAll('[data-ctheme]').forEach(b=>b.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId),th=cardThemes[b.dataset.ctheme];if(!f||!th)return;f.accent=th.accent;f.text=th.text;f.bg1=th.bg1;f.bg2=th.bg2;syncCardDesignerUI();applyDraft(true);});
+    const bindCard=(el,key,num=false)=>el.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f[key]=num?Number(el.value):el.value;applyDraft(true);});
+    bindCard(cFontSize,'fontSize',true);bindCard(cRadius,'radius',true);bindCard(cAccent,'accent');bindCard(cText,'text');bindCard(cBg1,'bg1');bindCard(cBg2,'bg2');bindCard(cBgUrl,'bgImage');
+    cSize.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.size=cSize.value;applyDraft(true);}};
+    cPos.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.pos=cPos.value;applyDraft(true);}};
+    cBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage=String(r.result||'');syncCardDesignerUI();applyDraft(true);}};r.readAsDataURL(file);};
+    cClearBg.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage='';syncCardDesignerUI();applyDraft(true);}};
+    cResetStyle.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;Object.assign(f,{size:'normal',pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:''});syncCardDesignerUI();applyDraft(true);};
 
-    function applyLangUI() {
-      const t=T(); document.documentElement.lang=currentLang; brandTitle.textContent=t.brandTitle; brandTitle.classList.toggle('en-mode',currentLang==='en');
-      brandSub.textContent=t.brandSub; langLabel.textContent=t.toggle; openCredsBtn.textContent=t.creds; homeMenuBtn.textContent=t.home; logoutBtn.textContent=t.logout;
+    function applyLangUI(){
+      const t=T();document.documentElement.lang=currentLang;brandTitle.textContent=t.brandTitle;brandTitle.classList.toggle('en-mode',currentLang==='en');
+      brandSub.textContent=t.brandSub;langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
       const map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,vehicles:t.vehTitle,repairs:t.repTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
       draftState.forms.forEach(f=>{if(map[f.type])f.title=map[f.type];});
-      localStorage.setItem(LANG_KEY,currentLang); syncCardDesignerUI(); renderWorkspace();
+      localStorage.setItem(LANG_KEY,currentLang);syncCardDesignerUI();renderWorkspace();
     }
-    langToggleBtn.onclick = () => { currentLang=currentLang==='km'?'en':'km'; applyLangUI(); };
+    langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
 
-    function renderDiagram() {
-      const mf=draftState.forms.find(f=>f.type==='menu'), lf=draftState.forms.find(f=>f.type==='login');
-      const sources=[]; if(lf)sources.push({id:'login_after',label:'Login → After',sub:'Multi-Target'}); (mf?.buttons||[]).forEach((b,bi)=>sources.push({id:`btn:${bi}`,label:b.label,sub:b.kind==='logout'?'Logout':`${(b.targets||[]).length} Target(s)`}));
+    function renderDiagram(){
+      const mf=draftState.forms.find(f=>f.type==='menu'),lf=draftState.forms.find(f=>f.type==='login');
+      const sources=[];if(lf)sources.push({id:'login_after',label:'Login → After',sub:'Multi-Target'});(mf?.buttons||[]).forEach((b,bi)=>sources.push({id:`btn:${bi}`,label:b.label,sub:b.kind==='logout'?'Logout':`${(b.targets||[]).length} Target(s)`}));
       const targets=draftState.forms.filter(f=>f.type!=='login').map(f=>({id:f.id,label:f.title,sub:f.type.toUpperCase()}));
       diagSources.innerHTML=sources.map(s=>`<button type="button" class="diag-node ${selectedSource===s.id?'selected':''} linked" data-dsrc="${esc(s.id)}"><span>${esc(s.label)}</span><small>${esc(s.sub)}</small></button>`).join('');
       diagTargets.innerHTML=targets.map(t=>`<button type="button" class="diag-node" data-dtgt="${esc(t.id)}"><span>${esc(t.label)}</span><small>${esc(t.sub)}</small></button>`).join('');
       requestAnimationFrame(()=>{const sr=diagramStage.getBoundingClientRect();let paths='';const draw=(sEl,tEl,col)=>{if(!sEl||!tEl)return;const r1=sEl.getBoundingClientRect(),r2=tEl.getBoundingClientRect(),x1=r1.right-sr.left,y1=r1.top+r1.height/2-sr.top,x2=r2.left-sr.left,y2=r2.top+r2.height/2-sr.top,cx=(x1+x2)/2;paths+=`<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="2.2" />`;};if(lf)(draftState.flow.afterLoginTargets||[]).forEach(tid=>draw(diagSources.querySelector('[data-dsrc="login_after"]'),diagTargets.querySelector(`[data-dtgt="${tid}"]`),'#38bdf8'));(mf?.buttons||[]).forEach((b,bi)=>(b.targets||[]).forEach(tid=>draw(diagSources.querySelector(`[data-dsrc="btn:${bi}"]`),diagTargets.querySelector(`[data-dtgt="${tid}"]`),'#f5b921')));diagramSvg.innerHTML=paths;});
     }
-    function renderManager() { formManagerList.innerHTML=draftState.forms.map((f,i)=>`<div class="form-item"><div style="display:flex;justify-content:space-between;"><strong>#${i+1} ${f.type.toUpperCase()}</strong><div><button class="btn btn-sm" data-move="${i}:-1">↑</button> <button class="btn btn-sm" data-move="${i}:1">↓</button></div></div><label class="check-row"><input type="checkbox" data-vis="${i}" ${f.visible!==false?'checked':''}/> Show / Hide</label><input class="field-control" data-t="${i}" value="${esc(f.title)}" /></div>`).join(''); }
-    function applyDraft(dirty=false) {
-      if(dirty)isDirty=true; inpCompanyName.value=draftState.company?.name||''; inpCompanyPhone.value=draftState.company?.phone||''; inpCompanyAddr.value=draftState.company?.address||'';
-      flowEntryMode.value=draftState.flow.mode||'step'; workspaceLayoutMode.value=draftState.layoutMode||'stack';
-      flowFirstForm.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)}</option>`).join(''); flowFirstForm.value=draftState.flow.firstId||'';
-      inpJsonData.value=JSON.stringify(draftState,null,2); saveStatus.textContent=isDirty?'Draft':'Saved';
-      updateAccessUI(); renderWorkspace(); renderManager(); renderDiagram(); syncCardDesignerUI();
+    function renderManager(){formManagerList.innerHTML=draftState.forms.map((f,i)=>`<div class="form-item"><div style="display:flex;justify-content:space-between;"><strong>#${i+1} ${f.type.toUpperCase()}</strong><div><button class="btn btn-sm" data-move="${i}:-1">↑</button> <button class="btn btn-sm" data-move="${i}:1">↓</button></div></div><label class="check-row"><input type="checkbox" data-vis="${i}" ${f.visible!==false?'checked':''}/> Show / Hide</label><input class="field-control" data-t="${i}" value="${esc(f.title)}" /></div>`).join('');}
+    function applyDraft(dirty=false){
+      if(dirty)isDirty=true;inpCompanyName.value=draftState.company?.name||'';inpCompanyPhone.value=draftState.company?.phone||'';inpCompanyAddr.value=draftState.company?.address||'';
+      flowEntryMode.value=draftState.flow.mode||'step';workspaceLayoutMode.value=draftState.layoutMode||'stack';
+      flowFirstForm.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)}</option>`).join('');flowFirstForm.value=draftState.flow.firstId||'';
+      inpJsonData.value=JSON.stringify(draftState,null,2);saveStatus.textContent=isDirty?'Draft':'Saved';
+      updateAccessUI();renderWorkspace();renderManager();renderDiagram();syncCardDesignerUI();
     }
 
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
@@ -615,11 +600,32 @@
     workspaceView.onsubmit=async e=>{
       const f=e.target,g=draftState.garage;
       if(f.dataset.login!==undefined){e.preventDefault();const i=+f.dataset.login,role=draftState.forms[i]?.role==='user'?'user':'admin',msg=f.querySelector(`[data-msg="l-${i}"]`);const creds=await getCreds(),acc=creds[role];if(f.username?.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${f.password?.value||''}`),acc.hash)){msg.className='status-msg err';msg.textContent='Invalid credentials';return;}session={role,user:acc.user};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);}
-      if(f.dataset.addCust){e.preventDefault();g.customers.push({id:Date.now(),date:f.date.value,name:f.name.value.trim(),phone:f.phone.value.trim()});applyDraft(true);}
-      if(f.dataset.addVeh){e.preventDefault();g.vehicles.push({id:Date.now(),date:f.date.value,owner:f.owner.value.trim(),plate:f.plate.value.trim(),engineNo:f.engineNo.value.trim(),model:f.model.value.trim()});applyDraft(true);}
-      if(f.dataset.addRep){e.preventDefault();g.repairs.push({id:Date.now(),date:f.date.value,plate:f.plate.value.trim(),job:f.job.value.trim(),tech:f.tech.value.trim(),labor:+f.labor.value||0,status:'Pending'});applyDraft(true);}
-      if(f.dataset.addStock){e.preventDefault();const k=f.dataset.addStock==='IN'?'stockIn':'stockOut';g[k]=g[k]||[];g[k].push({id:Date.now(),date:f.date.value,sku:f.sku.value.trim().toUpperCase(),name:f.name.value.trim(),qty:+f.qty.value||1,price:+f.price.value||0});applyDraft(true);}
-      if(f.dataset.addInv){e.preventDefault();const inv={id:Date.now(),invNo:'INV-'+String(g.invoices.length+1).padStart(3,'0'),date:f.date.value,customer:f.customer.value.trim(),phone:f.phone?.value.trim()||'',plate:f.plate.value.trim(),engineNo:f.engineNo?.value.trim()||'',job:f.job.value.trim(),qty:+f.qty.value||1,retailPrice:+f.retailPrice.value||0,labor:+f.labor.value||0,status:'Paid'};g.invoices.push(inv);applyDraft(true);openInvoicePaper(inv);}
+      if(f.dataset.addCust){e.preventDefault();g.customers.push({id:Date.now(),date:f.date.value,name:f.name.value.trim(),phone:f.phone.value.trim(),source:'Customers'});applyDraft(true);}
+      if(f.dataset.addVeh){e.preventDefault();g.vehicles.push({id:Date.now(),date:f.date.value,owner:f.owner.value,plate:f.plate.value.trim(),engineNo:f.engineNo.value.trim(),model:f.model.value.trim(),source:'Customers'});applyDraft(true);}
+      if(f.dataset.addRep){
+        e.preventDefault();const veh=g.vehicles.find(v=>v.plate===f.plate.value);
+        g.repairs.push({id:Date.now(),date:f.date.value,plate:f.plate.value,owner:veh?.owner||'-',job:f.job.value.trim(),tech:f.tech.value.trim(),labor:+f.labor.value||0,status:'Pending',source:'Vehicles'});
+        applyDraft(true);
+      }
+      if(f.dataset.addStock){
+        e.preventDefault();const k=f.dataset.addStock==='IN'?'stockIn':'stockOut';g[k]=g[k]||[];
+        const balItem=calcStockBalance().find(b=>b.sku===f.sku?.value);
+        const sku=(f.sku?.value||'').trim().toUpperCase(), name=(f.name?.value||balItem?.name||sku).trim();
+        g[k].push({id:Date.now(),date:f.date.value,sku,name,qty:+f.qty.value||1,price:+f.price.value||balItem?.price||0,source:k==='stockIn'?'Manual IN':'Manual OUT'});
+        applyDraft(true);
+      }
+      if(f.dataset.addInv){
+        e.preventDefault();
+        const veh=g.vehicles.find(v=>v.plate===f.plate.value)||{};
+        const cust=g.customers.find(c=>c.name===veh.owner)||{};
+        const sku=(f.sku?.value||'').trim().toUpperCase();
+        const balItem=calcStockBalance().find(b=>b.sku===sku);
+        const qty=+f.qty.value||1, invNo='INV-'+String(g.invoices.length+1).padStart(3,'0');
+        const inv={id:Date.now(),invNo,date:f.date.value,customer:veh.owner||'-',phone:cust.phone||'',plate:f.plate.value,engineNo:veh.engineNo||'',sku,job:f.job.value.trim(),qty,retailPrice:+f.retailPrice.value||0,labor:+f.labor.value||0,status:'Paid',source:'Vehicles+Stock'};
+        g.invoices.push(inv);
+        if(sku){g.stockOut=g.stockOut||[];g.stockOut.push({id:Date.now()+1,date:f.date.value,sku,name:balItem?.name||sku,qty,price:+f.retailPrice.value||balItem?.price||0,source:invNo});}
+        applyDraft(true);openInvoicePaper(inv);
+      }
     };
 
     historyBody.onclick=e=>{if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv);}}};
