@@ -15,7 +15,7 @@
       --font-km: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
       --font-en: 'Plus Jakarta Sans', 'Inter', sans-serif;
       --font-active: var(--font-km);
-      --font-size: 14px; --app-max-w: 900px; --radius-card: 22px; --border-style: solid; --glass-blur: 12px; --block-gap: 14px;
+      --font-size: 14px; --app-max-w: 920px; --radius-card: 22px; --border-style: solid; --glass-blur: 12px; --block-gap: 14px;
       --btn-justify: flex-start; --btn-width: auto;
     }
     * { box-sizing: border-box; }
@@ -48,41 +48,38 @@
 
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: 1fr; }
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .workspace:empty { display: none; }
     .plat-card { background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft); border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px; align-content: start; }
-    .plat-card.size-compact { max-width: 460px; width: 100%; justify-self: center; padding: 14px; }
-    .plat-card.size-wide { grid-column: 1 / -1; padding: 24px; }
+    .plat-card.size-compact { max-width: 460px; width: 100%; justify-self: center; padding: 16px; }
+    .plat-card.size-wide { grid-column: 1 / -1; padding: 22px; }
     .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; }
+    .plat-brand { display: flex; align-items: center; gap: 10px; }
+    .plat-logo { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); }
     .plat-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--gold-bright); }
+    .field-lbl { display: grid; gap: 4px; font-size: 0.85em; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .menu-tile { padding: 14px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; text-align: left; display: grid; gap: 4px; }
     .menu-tile:hover { border-color: var(--gold-bright); background: rgba(245,185,33,0.12); }
+    .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); color: #fecaca; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
 
-    .tbl { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.9em; }
     .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
     .tbl th { color: var(--gold-bright); font-weight: 700; }
-    .total-row { display: flex; justify-content: space-between; font-weight: 700; color: var(--gold-bright); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .kpi-box { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
-    .kpi-val { font-size: 1.3em; font-weight: 700; color: var(--gold-bright); margin-top: 4px; }
     .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
     .role-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,185,33,0.18); color: var(--gold-bright); }
-    .status-msg { padding: 8px 12px; border-radius: 10px; font-size: 0.88em; display: none; }
+    .status-msg { padding: 8px 12px; border-radius: 10px; font-size: 0.86em; display: none; }
     .status-msg.ok { display: block; background: rgba(34,197,94,0.16); color: #bbf7d0; }
     .status-msg.err { display: block; background: rgba(239,68,68,0.16); color: #fecaca; }
 
     .field-control { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.14); background: rgba(6,9,15,0.68); color: var(--text); font-family: inherit; }
-    textarea.field-control { min-height: 110px; font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace; font-size: 12px; }
+    textarea.field-control { min-height: 100px; font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace; font-size: 12px; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: var(--btn-justify); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; width: var(--btn-width); padding: 8px 12px; border-radius: 11px; border: 1px solid var(--gold-soft); font-family: inherit; font-weight: 700; font-size: 0.86em; cursor: pointer; color: var(--text); background: rgba(255,255,255,0.06); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; width: var(--btn-width); padding: 8px 12px; border-radius: 11px; border: 1px solid var(--gold-soft); font-family: inherit; font-weight: 700; font-size: 0.85em; cursor: pointer; color: var(--text); background: rgba(255,255,255,0.06); }
     .btn-gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
     .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
     .btn-sm { padding: 6px 9px; font-size: 0.78em; width: auto; }
-    .link-btn { background: none; border: none; color: var(--gold-bright); font-family: inherit; font-size: 0.85em; text-decoration: underline; cursor: pointer; justify-self: start; padding: 0; }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.68); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
@@ -94,19 +91,19 @@
     .edit-fab.pos-bl { right: auto; left: 18px; }
     .edit-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .edit-backdrop.open { opacity: 1; pointer-events: auto; }
-    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(470px, 96vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
+    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(490px, 96vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
     .edit-drawer.open { transform: translateX(0); }
-    .drawer-head, .drawer-foot { padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .drawer-head, .drawer-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .drawer-head { border-bottom: 1px solid rgba(255,255,255,0.09); }
     .drawer-foot { border-top: 1px solid rgba(255,255,255,0.09); }
-    .drawer-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 8px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .drawer-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.72em; cursor: pointer; }
     .tab-btn.active { background: var(--gold); color: #141005; }
-    .drawer-body { padding: 14px 16px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
+    .drawer-body { padding: 14px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
     .tool-section { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: grid; gap: 9px; }
     .tool-section h4 { margin: 0; font-size: 13px; color: var(--gold); font-weight: 700; }
     .form-item { padding: 10px; border-radius: 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.1); display: grid; gap: 7px; }
-    .pending-box { padding: 12px; border-radius: 12px; background: rgba(245,185,33,0.08); border: 1px solid var(--gold); display: grid; gap: 8px; }
+    .field-row-edit { display: grid; grid-template-columns: 1fr auto auto auto; gap: 4px; align-items: center; }
     .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .preset-chip { padding: 9px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
     .save-hint { font-size: 12px; color: var(--muted); }
@@ -137,26 +134,25 @@
       <div class="session-strip" id="sessionStrip">
         <span id="sessionInfo"></span>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm" id="homeMenuBtn" type="button">Menu Hub</button>
-          <button class="btn btn-sm" id="logoutBtn" type="button">Logout</button>
+          <button class="btn btn-sm" id="homeMenuBtn" type="button">⌂ Home Menu</button>
+          <button class="btn btn-sm btn-danger" id="logoutBtn" type="button">Logout</button>
         </div>
       </div>
     </header>
     <main class="workspace" id="workspaceView"></main>
   </div>
 
-  <!-- Always visible floating EDIT button -->
   <button class="edit-fab" id="openEditBtn" type="button">✎ EDIT</button>
   <div class="edit-backdrop" id="editBackdrop"></div>
 
-  <!-- Edit Auth Gate Modal (Username + Password required to open Edit Studio) -->
+  <!-- Edit Auth Gate Modal -->
   <div class="modal-backdrop" id="editAuthModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong style="color:var(--gold-bright);">ផ្ទៀងផ្ទាត់សិទ្ធិចូល Edit Studio</strong>
         <button class="btn btn-sm" id="closeEditAuthBtn" type="button">✕</button>
       </div>
-      <div class="save-hint">Admin អាចចូលបានជានិច្ច។ User ចូលបានតែពេល Admin អនុញ្ញាត។</div>
+      <div class="save-hint">Admin: <code>admin</code> / <code>Cambo@Admin2026</code> | User: <code>user</code> / <code>Cambo@User2026</code></div>
       <form id="editAuthForm" style="display:grid;gap:9px;">
         <select class="field-control" id="editAuthRole">
           <option value="admin">Admin</option>
@@ -166,35 +162,35 @@
         <input class="field-control" id="editAuthPass" type="password" placeholder="Password" required />
         <div class="status-msg" id="editAuthMsg"></div>
         <div class="grid-2">
-          <button class="btn btn-gold" type="submit">ផ្ទៀងផ្ទាត់ & បើក EDIT</button>
+          <button class="btn btn-gold" type="submit">បើក EDIT Studio</button>
           <button class="btn" type="button" id="cancelEditAuthBtn">បោះបង់</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Permissions Modal (Admin only) -->
+  <!-- Permissions Modal -->
   <div class="modal-backdrop" id="permModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:var(--gold-bright);">កំណត់សិទ្ធិប្រើប្រាស់ (Admin → User)</strong>
+        <strong style="color:var(--gold-bright);">កំណត់សិទ្ធិ (Admin → User)</strong>
         <button class="btn btn-sm" id="closePermBtn" type="button">✕</button>
       </div>
       <div id="permList" style="display:grid;gap:7px;"></div>
-      <label class="check-row"><input type="checkbox" id="permUserEditStudio" /> ផ្តល់សិទ្ធិឱ្យ User បើក ✎ EDIT Studio</label>
+      <label class="check-row"><input type="checkbox" id="permUserEditStudio" /> អនុញ្ញាតឱ្យ User បើក ✎ EDIT Studio</label>
       <div class="status-msg" id="permMsg"></div>
       <div class="grid-2">
-        <button class="btn btn-gold" id="savePermBtn" type="button">រក្សាទុកសិទ្ធិ</button>
+        <button class="btn btn-gold" id="savePermBtn" type="button">រក្សាទុក</button>
         <button class="btn" id="cancelPermBtn" type="button">បិទ</button>
       </div>
     </div>
   </div>
 
-  <!-- Credentials Modal (Admin only) -->
+  <!-- Credentials Modal -->
   <div class="modal-backdrop" id="credsModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:var(--gold-bright);">គ្រប់គ្រង Username & Password (Admin)</strong>
+        <strong style="color:var(--gold-bright);">ប្តូរ Username & Password (SHA-256)</strong>
         <button class="btn btn-sm" id="closeCredsBtn" type="button">✕</button>
       </div>
       <form id="credsForm" style="display:grid;gap:9px;">
@@ -219,53 +215,45 @@
     </div>
 
     <div class="drawer-tabs">
-      <button class="tab-btn active" data-tab="tplTab" type="button">Tpl</button>
+      <button class="tab-btn active" data-tab="tplTab" type="button">Add</button>
+      <button class="tab-btn" data-tab="formTab" type="button">Forms</button>
       <button class="tab-btn" data-tab="flowTab" type="button">Flow</button>
-      <button class="tab-btn" data-tab="formTab" type="button">Form</button>
-      <button class="tab-btn" data-tab="dataTab" type="button">Data</button>
-      <button class="tab-btn" data-tab="designTab" type="button">Design</button>
+      <button class="tab-btn" data-tab="designTab" type="button">Style</button>
       <button class="tab-btn" data-tab="bgTab" type="button">BG</button>
-      <button class="tab-btn" data-tab="gapTab" type="button">Gap</button>
+      <button class="tab-btn" data-tab="dataTab" type="button">JSON</button>
     </div>
 
     <div class="drawer-body">
-      <div id="tplTab" class="tab-panel" style="display:grid; gap:10px;">
+      <div id="tplTab" class="tab-panel" style="display:grid;gap:10px;">
         <div class="tool-section">
-          <h4>ជ្រើស Form / System Tool (ត្រូវចុច «យល់ព្រម»)</h4>
+          <h4>បន្ថែម Form / Tool ភ្លាមៗ</h4>
           <div class="grid-2">
-            <button class="btn btn-gold btn-sm" type="button" data-pick="login">Login</button>
-            <button class="btn btn-gold btn-sm" type="button" data-pick="menu">Menu Hub</button>
-            <button class="btn btn-gold btn-sm" type="button" data-pick="register">Register</button>
-            <button class="btn btn-sm" type="button" data-pick="report">Report Builder</button>
-            <button class="btn btn-sm" type="button" data-pick="invoice">Invoice + Print</button>
-            <button class="btn btn-sm" type="button" data-pick="list">Data List</button>
-            <button class="btn btn-sm" type="button" data-pick="kpi">Dashboard KPI</button>
-            <button class="btn btn-sm" type="button" data-pick="approval">Approval Queue</button>
-            <button class="btn btn-sm" type="button" data-pick="expense">Expense / Budget</button>
-            <button class="btn btn-sm" type="button" data-pick="inventory">Inventory / Stock</button>
-            <button class="btn btn-sm" type="button" data-pick="tickets">Task / Ticket</button>
-            <button class="btn btn-sm" type="button" data-pick="logs">Audit Log</button>
+            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="login">+ Login Form</button>
+            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="menu">+ Menu Hub</button>
+            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="register">+ Register Form</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="report">+ Report Table</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="invoice">+ Invoice Table</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="list">+ Data List</button>
           </div>
         </div>
-        <div id="pendingConfirmBox" class="pending-box" style="display:none;">
-          <div style="font-size:12px;color:var(--gold-bright);font-weight:700;" id="pendingTitle"></div>
-          <div style="font-size:12px;color:var(--muted);" id="pendingFields"></div>
-          <div class="grid-2">
-            <button class="btn btn-gold btn-sm" id="acceptPendingBtn" type="button">យល់ព្រម</button>
-            <button class="btn btn-sm" id="cancelPendingBtn" type="button">បោះបង់</button>
-          </div>
+        <div class="tool-section">
+          <h4>Starter Platform (1-Click)</h4>
+          <button class="btn btn-gold btn-sm" id="loadStarterBtn" type="button">Load: Login → Menu Hub → Register / Report / Invoice</button>
         </div>
       </div>
 
-      <div id="flowTab" class="tab-panel" style="display:none; gap:10px;">
+      <div id="formTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>1-Click Flow Preset</h4>
-          <button class="btn btn-gold btn-sm" id="applyFlowPresetBtn" type="button">Login → Menu Hub → Register/Report/Invoice</button>
+          <h4>កែ Logo, Label, Field, Table Column & ទំហំ</h4>
+          <div id="formManagerList" style="display:grid;gap:8px;"></div>
         </div>
+      </div>
+
+      <div id="flowTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>លំដាប់ចេញមុន & ទីតាំង Tool ខាងក្រៅ</h4>
+          <h4>Flow & Layout</h4>
           <select class="field-control" id="flowEntryMode">
-            <option value="step">Step / Flow (ម្តងមួយតាមលំដាប់)</option>
+            <option value="step">Step / Flow (ម្តងមួយផ្ទាំង)</option>
             <option value="all">All (បង្ហាញទាំងអស់)</option>
           </select>
           <select class="field-control" id="workspaceLayoutMode">
@@ -289,80 +277,59 @@
           <select class="field-control" id="flowAfterLogin"></select>
         </div>
         <div class="tool-section">
-          <h4>Menu Hub Links</h4>
-          <div id="flowMenuLinks" style="display:grid;gap:7px;"></div>
-        </div>
-      </div>
-
-      <div id="formTab" class="tab-panel" style="display:none; gap:10px;">
-        <div class="tool-section">
-          <h4>រៀបលំដាប់ / ទំហំ / Field / Edit Button</h4>
-          <div id="formManagerList" style="display:grid; gap:8px;"></div>
-        </div>
-      </div>
-
-      <div id="dataTab" class="tab-panel" style="display:none; gap:10px;">
-        <div class="tool-section">
-          <h4>JSON Backup / Restore</h4>
-          <textarea class="field-control" id="inpJsonData"></textarea>
+          <h4>Menu Hub Buttons (បន្ថែម / ភ្ជាប់ Form / Logout)</h4>
+          <div id="menuButtonsEditor" style="display:grid;gap:6px;"></div>
           <div class="grid-2">
-            <button class="btn btn-gold btn-sm" id="applyJsonBtn" type="button">អនុវត្ត</button>
-            <button class="btn btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
-            <label class="btn btn-sm" style="margin:0;">Import JSON<input type="file" id="importJsonFile" accept="application/json" style="display:none;" /></label>
-            <button class="btn btn-danger btn-sm" id="clearAllFormsBtn" type="button">លុបទាំងអស់</button>
+            <input class="field-control" id="newMenuLabel" placeholder="ឈ្មោះប៊ូតុង (ឧ. Report)" />
+            <select class="field-control" id="newMenuTarget"></select>
           </div>
-          <div class="status-msg" id="jsonMsg"></div>
+          <div class="grid-2">
+            <button class="btn btn-gold btn-sm" id="addMenuBtn" type="button">+ បន្ថែម Menu Button</button>
+            <button class="btn btn-danger btn-sm" id="addLogoutMenuBtn" type="button">+ ប៊ូតុង Logout</button>
+          </div>
         </div>
       </div>
 
-      <div id="designTab" class="tab-panel" style="display:none; gap:10px;">
+      <div id="designTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>Design Moods</h4>
           <div class="preset-grid">
             <button class="preset-chip" type="button" data-mood="gold" style="background:#2a1f05;">Royal Gold</button>
             <button class="preset-chip" type="button" data-mood="emerald" style="background:#06291e;">Emerald Pro</button>
             <button class="preset-chip" type="button" data-mood="cyber" style="background:#091d36;">Cyber Neon</button>
-            <button class="preset-chip" type="button" data-mood="ivory" style="background:#3a352c;">Warm Ivory</button>
-            <button class="preset-chip" type="button" data-mood="aurora" style="background:#231138;">Glass Aurora</button>
-            <button class="preset-chip" type="button" data-mood="mono" style="background:#1c1f24;">Minimal Mono</button>
           </div>
         </div>
         <div class="tool-section">
-          <h4>Font (Safe Khmer Pairing), Colors & Style</h4>
+          <h4>Font (Safe KM/EN) & Size</h4>
           <select class="field-control" id="inpFontKm">
             <option value="'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif">KM: Kantumruy Pro</option>
             <option value="'Noto Sans Khmer', 'Battambang', sans-serif">KM: Noto Sans Khmer</option>
             <option value="'Battambang', 'Noto Sans Khmer', sans-serif">KM: Battambang</option>
-            <option value="'Siemreap', 'Noto Sans Khmer', sans-serif">KM: Siemreap</option>
             <option value="'Noto Serif Khmer', 'Battambang', serif">KM: Noto Serif Khmer</option>
           </select>
           <select class="field-control" id="inpFontEn">
             <option value="'Plus Jakarta Sans', 'Inter', sans-serif">EN: Plus Jakarta Sans</option>
             <option value="'Inter', 'Plus Jakarta Sans', sans-serif">EN: Inter</option>
             <option value="'Poppins', 'Inter', sans-serif">EN: Poppins</option>
-            <option value="'JetBrains Mono', monospace">EN: JetBrains Mono</option>
           </select>
+          <div class="grid-2">
+            <label><span class="save-hint">Font <span id="fontSizeVal">14px</span></span><input type="range" min="12" max="20" value="14" id="inpFontSize" /></label>
+            <label><span class="save-hint">MaxW <span id="maxWVal">920px</span></span><input type="range" min="520" max="1180" step="20" value="920" id="inpMaxW" /></label>
+            <input class="field-control" type="color" id="inpGold" value="#f5b921" style="height:38px;padding:3px;" />
+            <input class="field-control" type="color" id="inpText" value="#f5f7fb" style="height:38px;padding:3px;" />
+            <label><span class="save-hint">Radius <span id="radiusVal">22px</span></span><input type="range" min="0" max="36" value="22" id="inpRadius" /></label>
+            <label><span class="save-hint">Blur <span id="blurVal">12px</span></span><input type="range" min="0" max="28" value="12" id="inpBlur" /></label>
+          </div>
           <select class="field-control" id="inpBtnAlign">
             <option value="left">Button Align: Left</option>
             <option value="center">Button Align: Center</option>
             <option value="right">Button Align: Right</option>
             <option value="full">Button Align: Full Width</option>
           </select>
-          <div class="grid-2">
-            <label><span class="save-hint">Font <span id="fontSizeVal">14px</span></span><input type="range" min="12" max="20" value="14" id="inpFontSize" /></label>
-            <label><span class="save-hint">MaxW <span id="maxWVal">900px</span></span><input type="range" min="480" max="1180" step="20" value="900" id="inpMaxW" /></label>
-            <input class="field-control" type="color" id="inpGold" value="#f5b921" style="height:38px;padding:3px;" />
-            <input class="field-control" type="color" id="inpText" value="#f5f7fb" style="height:38px;padding:3px;" />
-            <label><span class="save-hint">Radius <span id="radiusVal">22px</span></span><input type="range" min="0" max="36" value="22" id="inpRadius" /></label>
-            <label><span class="save-hint">Blur <span id="blurVal">12px</span></span><input type="range" min="0" max="28" value="12" id="inpBlur" /></label>
-          </div>
-          <select class="field-control" id="inpBorderStyle">
-            <option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option><option value="double">Double</option>
-          </select>
         </div>
       </div>
 
-      <div id="bgTab" class="tab-panel" style="display:none; gap:10px;">
+      <div id="bgTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>Background</h4>
           <div class="preset-grid">
@@ -373,54 +340,37 @@
           <input class="field-control" id="inpBgUrl" type="url" placeholder="https://..." />
           <input class="field-control" id="inpBgFile" type="file" accept="image/*" />
           <label><span class="save-hint">Overlay <span id="overlayVal">72%</span></span><input type="range" min="10" max="95" value="72" id="inpOverlay" /></label>
-          <button class="btn btn-danger btn-sm" id="clearBgBtn" type="button">លុបរូបភាព</button>
         </div>
       </div>
 
-      <div id="gapTab" class="tab-panel" style="display:none; gap:10px;">
+      <div id="dataTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>Gap (<span id="blockGapVal">14px</span>)</h4>
-          <input type="range" min="4" max="36" value="14" id="inpBlockGap" />
+          <h4>JSON Backup / Restore</h4>
+          <textarea class="field-control" id="inpJsonData"></textarea>
+          <div class="grid-2">
+            <button class="btn btn-gold btn-sm" id="applyJsonBtn" type="button">អនុវត្ត</button>
+            <button class="btn btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
+          </div>
+          <div class="status-msg" id="jsonMsg"></div>
         </div>
       </div>
     </div>
 
     <div class="drawer-foot">
       <span class="save-hint" id="saveStatus">Saved</span>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex;gap:6px;">
         <button class="btn btn-sm" id="discardBtn" type="button">បោះបង់</button>
-        <button class="btn btn-danger btn-sm" id="resetBtn" type="button">Reset</button>
         <button class="btn btn-gold btn-sm" id="confirmSaveBtn" type="button">រក្សាទុក</button>
       </div>
     </div>
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_effect_v11', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v11', CREDS_KEY = 'cambo_effect_creds_v11', SESSION_KEY = 'cambo_effect_session_v11';
-    const DEFAULT_STATE = {
-      fontKm: "'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",
-      fontEn: "'Plus Jakarta Sans', 'Inter', sans-serif",
-      fontSize: 14, maxWidth: 900, gold: '#f5b921', text: '#f5f7fb',
-      cardBg: 'rgba(18, 24, 38, 0.9)', cardBg2: 'rgba(12, 17, 28, 0.95)',
-      btnAlign: 'left', layoutMode: 'stack', topBarPos: 'right', editFabPos: 'br',
-      radius: 22, blur: 12, borderStyle: 'solid', bgImage: '', bgPreset: 'gold-dark', overlay: 0.72, blockGap: 14,
-      forms: [],
-      flow: { mode: 'step', firstId: '', afterLoginId: '', menuLinks: {} },
-      userEditStudio: false,
-      userPerms: {
-        login:{view:true,edit:false,print:false}, menu:{view:true,edit:false,print:false}, register:{view:true,edit:true,print:false},
-        report:{view:true,edit:false,print:true}, invoice:{view:true,edit:false,print:true}, list:{view:true,edit:false,print:true},
-        kpi:{view:true,edit:false,print:false}, approval:{view:true,edit:false,print:false}, expense:{view:true,edit:true,print:true},
-        inventory:{view:true,edit:true,print:true}, tickets:{view:true,edit:true,print:false}, logs:{view:false,edit:false,print:false}
-      }
-    };
+    const STORAGE_KEY = 'cambo_effect_v12', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v12', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const moods = {
       gold: { gold:'#f5b921', text:'#f5f7fb', cardBg:'rgba(18,24,38,0.9)', cardBg2:'rgba(12,17,28,0.95)', bgPreset:'gold-dark' },
       emerald: { gold:'#10b981', text:'#ecfdf5', cardBg:'rgba(8,31,26,0.9)', cardBg2:'rgba(5,19,17,0.95)', bgPreset:'royal-blue' },
-      cyber: { gold:'#38bdf8', text:'#f0f9ff', cardBg:'rgba(10,24,46,0.9)', cardBg2:'rgba(6,13,28,0.95)', bgPreset:'royal-blue' },
-      ivory: { gold:'#d97706', text:'#fefce8', cardBg:'rgba(36,31,24,0.92)', cardBg2:'rgba(20,18,15,0.96)', bgPreset:'gold-dark' },
-      aurora: { gold:'#c084fc', text:'#faf5ff', cardBg:'rgba(28,15,48,0.9)', cardBg2:'rgba(15,8,28,0.95)', bgPreset:'crimson' },
-      mono: { gold:'#e5e7eb', text:'#f9fafb', cardBg:'rgba(24,27,33,0.92)', cardBg2:'rgba(13,15,19,0.96)', bgPreset:'gold-dark' }
+      cyber: { gold:'#38bdf8', text:'#f0f9ff', cardBg:'rgba(10,24,46,0.9)', cardBg2:'rgba(6,13,28,0.95)', bgPreset:'royal-blue' }
     };
     const presets = {
       'gold-dark': 'radial-gradient(circle at 50% 0%, rgba(245,185,33,0.28), transparent 55%), linear-gradient(180deg, #17130a, #07090e)',
@@ -429,7 +379,7 @@
     };
 
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    const rgba = (h, a) => { const c = h.replace('#',''); if (c.length!==6 && c.length!==3) return `rgba(245,185,33,${a})`; const n = parseInt(c.length===3?c.split('').map(x=>x+x).join(''):c,16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; };
+    const rgba = (h, a) => { const c = h.replace('#',''); if (c.length!==6) return `rgba(245,185,33,${a})`; const n = parseInt(c,16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; };
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
 
@@ -445,49 +395,77 @@
       return credsCache;
     }
 
+    const makeForm = (type, customId = '') => {
+      const id = customId || `${type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,5)}`;
+      if (type === 'login') return { id, type, size:'compact', logo:'', title:'ចូលប្រើប្រាស់ (Login)', role:'admin', fields:[{key:'username',label:'Username'},{key:'password',label:'Password',type:'password'}] };
+      if (type === 'menu') return { id, type, size:'normal', logo:'', title:'ផ្ទាំងម៉ឺនុយ (Menu Hub)', buttons:[] };
+      if (type === 'register') return { id, type, size:'normal', logo:'', title:'ចុះឈ្មោះ (Register)', fields:[{key:'fullname',label:'ឈ្មោះពេញ'},{key:'phone',label:'លេខទូរស័ព្ទ'},{key:'email',label:'អ៊ីមែល'}] };
+      if (type === 'report') return { id, type, size:'wide', logo:'', title:'របាយការណ៍ (Report)', columns:['ផ្នែក','ចំនួន','ស្ថានភាព'], rows:[['លក់','4,250','Completed'],['ចំណាយ','1,180','Reviewed']] };
+      if (type === 'invoice') return { id, type, size:'normal', logo:'', title:'វិក្កយបត្រ (Invoice)', columns:['ទំនិញ','ចំនួន','តម្លៃ'], rows:[['UI Design','1','$250'],['Hosting','1','$75']] };
+      return { id, type:'list', size:'normal', logo:'', title:'បញ្ជីទិន្នន័យ (Data List)', columns:['ឈ្មោះ','តួនាទី','អ៊ីមែល'], rows:[['Admin Cambo','admin','admin@cambo.local']] };
+    };
+
+    const createStarter = () => {
+      const fLogin = makeForm('login', 'f_login');
+      const fMenu = makeForm('menu', 'f_menu');
+      const fReg = makeForm('register', 'f_reg');
+      const fRep = makeForm('report', 'f_rep');
+      const fInv = makeForm('invoice', 'f_inv');
+      const fList = makeForm('list', 'f_list');
+      fMenu.buttons = [
+        { id:'b1', label:'ចុះឈ្មោះ (Register)', targetId: fReg.id, kind:'nav' },
+        { id:'b2', label:'របាយការណ៍ (Report)', targetId: fRep.id, kind:'nav' },
+        { id:'b3', label:'វិក្កយបត្រ (Invoice)', targetId: fInv.id, kind:'nav' },
+        { id:'b4', label:'បញ្ជី (List)', targetId: fList.id, kind:'nav' },
+        { id:'b5', label:'ចាកចេញ (Logout)', targetId: fLogin.id, kind:'logout' }
+      ];
+      return { forms:[fLogin, fMenu, fReg, fRep, fInv, fList], flow:{ mode:'step', firstId:fLogin.id, afterLoginId:fMenu.id } };
+    };
+
+    const starter = createStarter();
+    const DEFAULT_STATE = {
+      fontKm: "'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",
+      fontEn: "'Plus Jakarta Sans', 'Inter', sans-serif",
+      fontSize: 14, maxWidth: 920, gold: '#f5b921', text: '#f5f7fb',
+      cardBg: 'rgba(18, 24, 38, 0.9)', cardBg2: 'rgba(12, 17, 28, 0.95)',
+      btnAlign: 'left', layoutMode: 'stack', topBarPos: 'right', editFabPos: 'br',
+      radius: 22, blur: 12, borderStyle: 'solid', bgImage: '', bgPreset: 'gold-dark', overlay: 0.72, blockGap: 14,
+      forms: starter.forms, flow: starter.flow,
+      userEditStudio: false,
+      userPerms: { login:{view:true}, menu:{view:true}, register:{view:true}, report:{view:true}, invoice:{view:true}, list:{view:true} }
+    };
+
     const loadState = () => {
       try {
         const r = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (!r) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...r, forms: Array.isArray(r.forms)?r.forms:[], flow:{...structuredClone(DEFAULT_STATE.flow),...(r.flow||{})}, userPerms:{...DEFAULT_STATE.userPerms,...(r.userPerms||{})} };
+        if (!r || !Array.isArray(r.forms) || !r.forms.length) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...r, flow:{...structuredClone(DEFAULT_STATE.flow),...(r.flow||{})} };
       } catch { return structuredClone(DEFAULT_STATE); }
     };
 
-    let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false, pendingTpl = null, editVerified = false;
+    let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false, editVerified = false;
     let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
     let activeFormId = draftState.flow.firstId || draftState.forms[0]?.id || '';
-    let members = [{ id: 1, fullname: 'Admin Cambo', role: 'admin', email: 'admin@cambo.local' }];
-    let approvals = [{ id: 1, doc: 'PO-2026-01', amount: '$1,200', status: 'Pending' }];
-    let expenses = [{ id: 1, item: 'Cloud Server', amount: 120, cat: 'IT' }];
-    let stock = [{ id: 1, sku: 'SKU-01', name: 'POS Scanner', qty: 18 }];
-    let tickets = [{ id: 1, title: 'Setup Printer', priority: 'High', status: 'Open' }];
-    let logs = ['System ready'], editingMemberId = null;
+    let historyStack = [];
 
     const currentRole = () => session?.role || 'guest';
     const isAdmin = () => currentRole() === 'admin';
-    const canView = t => isAdmin() || !!draftState.userPerms?.[t]?.view;
-    const canEditData = t => isAdmin() || !!draftState.userPerms?.[t]?.edit;
-    const canPrint = t => isAdmin() || !!draftState.userPerms?.[t]?.print;
+    const canView = t => isAdmin() || draftState.userPerms?.[t]?.view !== false;
 
-    const makeForm = type => {
-      const id = `${type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,5)}`;
-      const allTypes = ['register','report','invoice','list','kpi','approval','expense','inventory','tickets','logs'];
-      const map = {
-        login: { id, type, size:'compact', title:'Login', role:'admin', showEditBtn:false, fields:['username','password','forget'] },
-        menu: { id, type, size:'normal', title:'Menu Hub', showEditBtn:false, tiles:allTypes },
-        register: { id, type, size:'normal', title:'Register', showEditBtn:true, fields:['fullname','role','email'] },
-        report: { id, type, size:'wide', title:'Report Builder', showEditBtn:true, rows:[['Revenue','$4,250'],['Expense','$1,180'],['Profit','$3,070']] },
-        invoice: { id, type, size:'normal', title:'Invoice #INV-001', showEditBtn:false, items:[['UI Design',1,250],['Support',2,75]] },
-        list: { id, type, size:'normal', title:'Data List', showEditBtn:true },
-        kpi: { id, type, size:'normal', title:'Dashboard KPI', showEditBtn:false, stats:[['Members',String(members.length)],['Stock',String(stock.length)],['Tickets',String(tickets.length)]] },
-        approval: { id, type, size:'normal', title:'Approval Queue', showEditBtn:true },
-        expense: { id, type, size:'normal', title:'Expense / Budget', showEditBtn:true },
-        inventory: { id, type, size:'normal', title:'Inventory / Stock', showEditBtn:true },
-        tickets: { id, type, size:'normal', title:'Task / Ticket', showEditBtn:true },
-        logs: { id, type, size:'normal', title:'Audit Log', showEditBtn:false }
-      };
-      return map[type];
-    };
+    function navigateTo(targetId, pushHist = true) {
+      if (!targetId) return;
+      if (pushHist && activeFormId && activeFormId !== targetId) historyStack.push(activeFormId);
+      activeFormId = targetId;
+      renderWorkspace();
+    }
+
+    function doLogout() {
+      session = null; editVerified = false; historyStack = [];
+      sessionStorage.removeItem(SESSION_KEY);
+      const loginForm = draftState.forms.find(f => f.type === 'login');
+      activeFormId = loginForm?.id || draftState.flow.firstId || draftState.forms[0]?.id || '';
+      updateAccessUI(); renderWorkspace();
+    }
 
     function updateAccessUI() {
       sessionStrip.classList.toggle('active', !!session);
@@ -495,93 +473,86 @@
       openPermBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
       openCredsBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
       if (!isAdmin() && !(currentRole() === 'user' && draftState.userEditStudio)) {
-        editVerified = false;
-        editDrawer.classList.remove('open');
-        editBackdrop.classList.remove('open');
+        editVerified = false; editDrawer.classList.remove('open'); editBackdrop.classList.remove('open');
       }
     }
 
-    function navigateTo(formId) { if (!formId) return; activeFormId = formId; renderWorkspace(); }
-
     function renderWorkspace() {
-      const wrap = workspaceView;
-      wrap.classList.toggle('layout-grid', draftState.layoutMode === 'grid');
-      wrap.innerHTML = '';
-      const visibleForms = draftState.forms.filter(f => canView(f.type));
-      if (!visibleForms.length) return;
+      workspaceView.classList.toggle('layout-grid', draftState.layoutMode === 'grid');
+      workspaceView.innerHTML = '';
+      const visible = draftState.forms.filter(f => canView(f.type));
+      if (!visible.length) return;
+      if (draftState.flow.mode === 'step' && !visible.some(f => f.id === activeFormId)) activeFormId = visible[0].id;
+      const list = draftState.flow.mode === 'step' ? visible.filter(f => f.id === activeFormId) : visible;
 
-      if (draftState.flow.mode === 'step' && !visibleForms.some(f => f.id === activeFormId)) {
-        activeFormId = (visibleForms.find(f => f.id === draftState.flow.firstId) || visibleForms[0]).id;
-      }
-      const listToRender = draftState.flow.mode === 'step' ? visibleForms.filter(f => f.id === activeFormId) : visibleForms;
-
-      listToRender.forEach(f => {
-        const i = draftState.forms.findIndex(x => x.id === f.id);
+      list.forEach((f, idx) => {
+        const fi = draftState.forms.findIndex(x => x.id === f.id);
         const card = document.createElement('section');
         card.className = `plat-card size-${f.size || 'normal'}`;
         let body = '';
 
-        if (f.type === 'menu') {
-          const tiles = (f.tiles || []).filter(t => canView(t));
-          body = `<div class="menu-grid">${tiles.map(t => {
-            const targetId = draftState.flow.menuLinks?.[t] || draftState.forms.find(x => x.type === t)?.id || '';
-            const targetTitle = draftState.forms.find(x => x.id === targetId)?.title || t.toUpperCase();
-            return `<button class="menu-tile" type="button" data-go="${esc(targetId)}"><span>${esc(t.toUpperCase())}</span><small>→ ${esc(targetTitle)}</small></button>`;
-          }).join('')}</div>`;
-        } else if (f.type === 'kpi') {
-          body = `<div class="kpi-grid">${(f.stats||[]).map(([k,v])=>`<div class="kpi-box"><div style="font-size:0.82em;color:var(--muted);">${esc(k)}</div><div class="kpi-val">${esc(v)}</div></div>`).join('')}</div>`;
-        } else if (f.type === 'login') {
+        if (f.type === 'login') {
           const r = f.role === 'user' ? 'user' : 'admin';
-          const fields = f.fields || ['username','password','forget'];
-          body = `<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${i}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${i}:user">User</button></div>
-            <form data-login="${i}" style="display:grid;gap:8px;">
-              ${fields.includes('username')?`<input class="field-control" name="username" placeholder="Username (${r})" required />`:''}
-              ${fields.includes('password')?`<input class="field-control" type="password" name="password" placeholder="Password" required />`:''}
+          body = `<div class="role-pills">
+              <button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button>
+              <button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button>
+            </div>
+            <form data-login="${fi}" style="display:grid;gap:8px;">
+              ${(f.fields||[]).map(fl => `<label class="field-lbl">${esc(fl.label)}<input class="field-control" name="${esc(fl.key)}" type="${fl.type==='password'?'password':'text'}" required /></label>`).join('')}
               <div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div>
-              ${fields.includes('forget')?`<button class="link-btn" type="button" data-forget="${i}">Forget Password?</button>`:''}
-              <div class="status-msg" data-msg="l-${i}"></div>
+              <div class="status-msg" data-msg="l-${fi}"></div>
             </form>`;
+        } else if (f.type === 'menu') {
+          body = `<div class="menu-grid">${(f.buttons||[]).map(b => {
+            const isOut = b.kind === 'logout';
+            const tgtTitle = isOut ? 'Login Form' : (draftState.forms.find(x => x.id === b.targetId)?.title || 'Form');
+            return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(b.targetId||'')}"><span>${esc(b.label)}</span><small>${isOut?'↩ Logout':'→ '+esc(tgtTitle)}</small></button>`;
+          }).join('')}</div>`;
         } else if (f.type === 'register') {
-          const fields = f.fields || ['fullname','role','email'], editing = members.find(m => m.id === editingMemberId);
-          body = `<form data-reg="${i}" style="display:grid;gap:8px;"><div class="grid-2">
-            ${fields.includes('fullname')?`<input class="field-control" name="fullname" placeholder="Full Name" value="${esc(editing?.fullname||'')}" required />`:''}
-            ${fields.includes('role')?`<select class="field-control" name="role"><option value="user" ${editing?.role==='user'?'selected':''}>User</option><option value="admin" ${editing?.role==='admin'?'selected':''}>Admin</option></select>`:''}
-          </div>${fields.includes('email')?`<input class="field-control" type="email" name="email" placeholder="Email" value="${esc(editing?.email||'')}" />`:''}
-          <div class="btn-row"><button class="btn btn-gold" type="submit">${editing?'Save Edit':'Register'}</button>${editing?`<button class="btn" type="button" data-cancel-edit="1">Cancel</button>`:''}</div></form>`;
-        } else if (f.type === 'report') {
-          const rows = (f.rows||[]).map(([k,v],ri)=>`<tr><td>${esc(k)}</td><td style="text-align:right;font-weight:700;">${esc(v)}</td>${canEditData('report')&&f.showEditBtn?`<td style="width:56px;"><button class="btn btn-danger btn-sm" data-del-rep="${i}:${ri}">✕</button></td>`:''}</tr>`).join('');
-          body = `<table class="tbl"><tbody>${rows}</tbody></table>${canEditData('report')&&f.showEditBtn?`<form data-add-rep="${i}" class="grid-2"><input class="field-control" name="label" placeholder="Metric" required /><input class="field-control" name="value" placeholder="Value" required /><div class="btn-row" style="grid-column:span 2;"><button class="btn btn-gold btn-sm" type="submit">+ Add Row</button></div></form>`:''}`;
-        } else if (f.type === 'invoice') {
-          let tot = 0;
-          const rows = (f.items||[]).map(([n,q,p])=>{const s=(+q||0)*(+p||0);tot+=s;return`<tr><td>${esc(n)}</td><td>${q}</td><td>$${p}</td><td style="text-align:right;">$${s}</td></tr>`;}).join('');
-          body = `<table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th style="text-align:right;">Total</th></tr></thead><tbody>${rows}</tbody></table><div class="total-row"><span>Total</span><span>$${tot}</span></div>`;
-        } else if (f.type === 'approval') {
-          body = `<table class="tbl"><thead><tr><th>Doc</th><th>Amount</th><th>Status</th>${canEditData('approval')&&f.showEditBtn?'<th>Action</th>':''}</tr></thead><tbody>${approvals.map(a=>`<tr><td>${esc(a.doc)}</td><td>${esc(a.amount)}</td><td><span class="badge">${esc(a.status)}</span></td>${canEditData('approval')&&f.showEditBtn?`<td><button class="btn btn-gold btn-sm" data-app="${a.id}:Approved">Approve</button> <button class="btn btn-danger btn-sm" data-app="${a.id}:Rejected">Reject</button></td>`:''}</tr>`).join('')}</tbody></table>`;
-        } else if (f.type === 'expense') {
-          const sum = expenses.reduce((a,b)=>a+(+b.amount||0),0);
-          body = `<table class="tbl"><thead><tr><th>Item</th><th>Cat</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${expenses.map(x=>`<tr><td>${esc(x.item)}</td><td>${esc(x.cat)}</td><td style="text-align:right;">$${x.amount}</td></tr>`).join('')}</tbody></table><div class="total-row"><span>Total Expense</span><span>$${sum}</span></div>${canEditData('expense')&&f.showEditBtn?`<form data-add-exp="1" class="grid-2"><input class="field-control" name="item" placeholder="Expense item" required /><input class="field-control" type="number" name="amount" placeholder="Amount" required /><div class="btn-row" style="grid-column:span 2;"><button class="btn btn-gold btn-sm" type="submit">+ Add Expense</button></div></form>`:''}`;
-        } else if (f.type === 'inventory') {
-          body = `<table class="tbl"><thead><tr><th>SKU</th><th>Name</th><th style="text-align:right;">Qty</th></tr></thead><tbody>${stock.map(s=>`<tr><td>${esc(s.sku)}</td><td>${esc(s.name)}</td><td style="text-align:right;">${s.qty}</td></tr>`).join('')}</tbody></table>${canEditData('inventory')&&f.showEditBtn?`<form data-add-stk="1" class="grid-2"><input class="field-control" name="name" placeholder="Product" required /><input class="field-control" type="number" name="qty" placeholder="Qty" required /><div class="btn-row" style="grid-column:span 2;"><button class="btn btn-gold btn-sm" type="submit">+ Add Stock</button></div></form>`:''}`;
-        } else if (f.type === 'tickets') {
-          body = `<table class="tbl"><thead><tr><th>Task</th><th>Priority</th><th>Status</th></tr></thead><tbody>${tickets.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(t.priority)}</td><td><span class="badge">${esc(t.status)}</span></td></tr>`).join('')}</tbody></table>${canEditData('tickets')&&f.showEditBtn?`<form data-add-tkt="1" class="grid-2"><input class="field-control" name="title" placeholder="Task title" required /><select class="field-control" name="priority"><option>High</option><option>Normal</option></select><div class="btn-row" style="grid-column:span 2;"><button class="btn btn-gold btn-sm" type="submit">+ Add Ticket</button></div></form>`:''}`;
-        } else if (f.type === 'logs') {
-          body = `<ul style="margin:0;padding-left:18px;">${logs.slice(-8).reverse().map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+          body = `<form data-reg="${fi}" style="display:grid;gap:8px;">
+            ${(f.fields||[]).map(fl => `<label class="field-lbl">${esc(fl.label)}<input class="field-control" name="${esc(fl.key)}" required /></label>`).join('')}
+            <div class="btn-row"><button class="btn btn-gold" type="submit">រក្សាទុក (Submit)</button></div>
+            <div class="status-msg" data-msg="r-${fi}"></div>
+          </form>`;
         } else {
-          const allowRowEdit = canEditData('list') && f.showEditBtn;
-          body = `<input class="field-control" data-filter-list="1" placeholder="Search member..." /><table class="tbl"><thead><tr><th>#</th><th>Name</th><th>Role</th>${allowRowEdit?'<th>Data</th>':''}</tr></thead><tbody>${members.map((m,idx)=>`<tr><td>${idx+1}</td><td>${esc(m.fullname)}</td><td>${esc(m.role)}</td>${allowRowEdit?`<td><button class="btn btn-sm" data-edit-member="${m.id}">Edit</button></td>`:''}</tr>`).join('')}</tbody></table>`;
+          const cols = f.columns || ['Col 1','Col 2'];
+          const rows = f.rows || [];
+          body = `<table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}<th style="width:52px;"></th></tr></thead><tbody>${rows.map((row,ri)=>`<tr>${cols.map((_,ci)=>`<td>${esc(row[ci]||'')}</td>`).join('')}<td><button class="btn btn-danger btn-sm" data-del-row="${fi}:${ri}">✕</button></td></tr>`).join('')}</tbody></table>
+            <form data-add-row="${fi}" class="grid-2">${cols.map((c,ci)=>`<input class="field-control" name="c${ci}" placeholder="${esc(c)}" required />`).join('')}<div class="btn-row" style="grid-column:span 2;"><button class="btn btn-gold btn-sm" type="submit">+ បន្ថែមជួរ</button></div></form>`;
         }
 
         const actions = [];
-        if (draftState.flow.mode === 'step' && f.type !== 'menu') {
+        if (draftState.flow.mode === 'step' && f.type !== 'login') {
+          if (historyStack.length) actions.push(`<button class="btn btn-sm" type="button" data-back="1">← ថយក្រោយ</button>`);
           const menuForm = draftState.forms.find(x => x.type === 'menu');
-          if (menuForm) actions.push(`<button class="btn btn-sm" type="button" data-go="${menuForm.id}">← Menu</button>`);
-          const idxInVis = visibleForms.findIndex(x => x.id === f.id);
-          if (idxInVis < visibleForms.length - 1) actions.push(`<button class="btn btn-sm" type="button" data-go="${visibleForms[idxInVis+1].id}">Next →</button>`);
+          if (menuForm && f.type !== 'menu') actions.push(`<button class="btn btn-sm" type="button" data-go="${menuForm.id}">⌂ Home Menu</button>`);
         }
-        if (canPrint(f.type) && ['report','invoice','list','expense','inventory'].includes(f.type)) actions.push(`<button class="btn btn-sm" type="button" data-print="${i}">Print</button>`);
-        if (f.type === 'report') actions.push(`<button class="btn btn-sm" type="button" data-csv="${i}">CSV</button>`);
-        card.innerHTML = `<div class="plat-head"><h2 class="plat-title">${esc(f.title||f.type)}</h2><div class="plat-actions" style="display:flex;gap:6px;flex-wrap:wrap;">${actions.join('')}</div></div>${body}`;
-        wrap.appendChild(card);
+        if (f.type === 'report' || f.type === 'invoice' || f.type === 'list') actions.push(`<button class="btn btn-sm" type="button" data-print="${idx}">Print</button>`);
+
+        const logoHtml = f.logo ? `<img class="plat-logo" src="${esc(f.logo)}" alt="logo" />` : '';
+        card.innerHTML = `<div class="plat-head"><div class="plat-brand">${logoHtml}<h2 class="plat-title">${esc(f.title||f.type)}</h2></div><div class="plat-actions" style="display:flex;gap:6px;flex-wrap:wrap;">${actions.join('')}</div></div>${body}`;
+        workspaceView.appendChild(card);
+      });
+    }
+
+    function renderManager() {
+      formManagerList.innerHTML = '';
+      draftState.forms.forEach((f, i) => {
+        const d = document.createElement('div');
+        d.className = 'form-item';
+        let sub = '';
+        if (Array.isArray(f.fields)) {
+          sub = f.fields.map((fl, fi) => `<div class="field-row-edit"><input class="field-control" data-flabel="${i}:${fi}" value="${esc(fl.label)}" /><button class="btn btn-sm" data-fmove="${i}:${fi}:-1">↑</button><button class="btn btn-sm" data-fmove="${i}:${fi}:1">↓</button><button class="btn btn-danger btn-sm" data-frm="${i}:${fi}">✕</button></div>`).join('')
+            + `<button class="btn btn-gold btn-sm" data-fadd="${i}">+ បន្ថែម Label / Field</button>`;
+        } else if (Array.isArray(f.columns)) {
+          sub = `<div style="display:flex;gap:4px;flex-wrap:wrap;">${f.columns.map((c,ci)=>`<input class="field-control" style="max-width:110px;" data-col="${i}:${ci}" value="${esc(c)}" />`).join('')}<button class="btn btn-gold btn-sm" data-coladd="${i}">+ Col</button><button class="btn btn-danger btn-sm" data-colrm="${i}">- Col</button></div>`;
+        }
+        d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;"><strong style="font-size:12px;color:var(--gold-bright);">#${i+1} ${f.type.toUpperCase()}</strong><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-move="${i}:-1">↑</button><button class="btn btn-sm" data-move="${i}:1">↓</button><button class="btn btn-danger btn-sm" data-del="${i}">លុប</button></div></div>
+          <input class="field-control" data-t="${i}" value="${esc(f.title||'')}" placeholder="ចំណងជើង Form" />
+          <input class="field-control" data-logo="${i}" value="${esc(f.logo||'')}" placeholder="Logo URL (https://...)" />
+          <select class="field-control" data-s="${i}"><option value="compact" ${f.size==='compact'?'selected':''}>Compact</option><option value="normal" ${f.size==='normal'?'selected':''}>Normal</option><option value="wide" ${f.size==='wide'?'selected':''}>Wide</option></select>
+          ${sub}`;
+        formManagerList.appendChild(d);
       });
     }
 
@@ -590,27 +561,13 @@
       workspaceLayoutMode.value = draftState.layoutMode || 'stack';
       topBarPos.value = draftState.topBarPos || 'right';
       editFabPos.value = draftState.editFabPos || 'br';
-      const opts = `<option value="">-- Auto --</option>` + draftState.forms.map(f => `<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
+      const opts = draftState.forms.map(f => `<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
       flowFirstForm.innerHTML = opts; flowFirstForm.value = draftState.flow.firstId || '';
       flowAfterLogin.innerHTML = opts; flowAfterLogin.value = draftState.flow.afterLoginId || '';
-      const keys = ['register','report','invoice','list','kpi','approval','expense','inventory','tickets','logs'];
-      flowMenuLinks.innerHTML = keys.map(k => `<div class="perm-row"><strong>${k.toUpperCase()}</strong><select class="field-control" style="max-width:210px;" data-mlink="${k}">${opts}</select></div>`).join('');
-      flowMenuLinks.querySelectorAll('select[data-mlink]').forEach(s => { s.value = draftState.flow.menuLinks?.[s.dataset.mlink] || ''; });
-    }
+      newMenuTarget.innerHTML = opts;
 
-    function renderManager() {
-      formManagerList.innerHTML = draftState.forms.length ? '' : '<div class="save-hint">គ្មាន Form ទេ។ ជ្រើសនៅ tab Tpl។</div>';
-      draftState.forms.forEach((f, i) => {
-        const chips = Array.isArray(f.fields) ? f.fields.map(k => `<button class="btn btn-sm" type="button" data-rm-field="${i}:${k}">${esc(k)} ✕</button>`).join('') : '';
-        const d = document.createElement('div');
-        d.className = 'form-item';
-        d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;"><strong style="font-size:12px;color:var(--gold-bright);">#${i+1} ${f.type.toUpperCase()}</strong><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-move="${i}:-1">↑</button><button class="btn btn-sm" data-move="${i}:1">↓</button><button class="btn btn-danger btn-sm" data-del="${i}">លុប</button></div></div>
-          <input class="field-control" data-t="${i}" value="${esc(f.title||'')}" />
-          <select class="field-control" data-s="${i}"><option value="compact" ${f.size==='compact'?'selected':''}>Compact</option><option value="normal" ${f.size==='normal'?'selected':''}>Normal</option><option value="wide" ${f.size==='wide'?'selected':''}>Wide</option></select>
-          <label class="check-row"><input type="checkbox" data-show-edit="${i}" ${f.showEditBtn?'checked':''} /> បង្ហាញប៊ូតុង Edit ទិន្នន័យ</label>
-          ${Array.isArray(f.fields)?`<div style="display:flex;gap:4px;flex-wrap:wrap;">${chips}<button class="btn btn-gold btn-sm" type="button" data-add-field="${i}">+ Field</button></div>`:''}`;
-        formManagerList.appendChild(d);
-      });
+      const menuForm = draftState.forms.find(f => f.type === 'menu');
+      menuButtonsEditor.innerHTML = (menuForm?.buttons || []).map((b, bi) => `<div class="perm-row"><span>${esc(b.label)} (${b.kind})</span><button class="btn btn-danger btn-sm" data-del-mbtn="${bi}">✕</button></div>`).join('');
     }
 
     function applyDraft(dirty = false) {
@@ -631,31 +588,16 @@
       openEditBtn.classList.toggle('pos-bl', draftState.editFabPos === 'bl');
 
       inpFontKm.value = draftState.fontKm; inpFontEn.value = draftState.fontEn; inpBtnAlign.value = draftState.btnAlign;
-      inpGold.value = draftState.gold; inpText.value = draftState.text; inpBorderStyle.value = draftState.borderStyle;
+      inpGold.value = draftState.gold; inpText.value = draftState.text;
       fontSizeVal.textContent=draftState.fontSize+'px'; maxWVal.textContent=draftState.maxWidth+'px';
       radiusVal.textContent=draftState.radius+'px'; blurVal.textContent=draftState.blur+'px';
-      overlayVal.textContent=Math.round(draftState.overlay*100)+'%'; blockGapVal.textContent=draftState.blockGap+'px';
-      inpJsonData.value = JSON.stringify({ forms: draftState.forms, flow: draftState.flow, userPerms: draftState.userPerms, userEditStudio: draftState.userEditStudio }, null, 2);
+      overlayVal.textContent=Math.round(draftState.overlay*100)+'%';
+      inpJsonData.value = JSON.stringify({ forms:draftState.forms, flow:draftState.flow, userPerms:draftState.userPerms, userEditStudio:draftState.userEditStudio }, null, 2);
       saveStatus.textContent = isDirty ? 'Draft' : 'Saved'; saveStatus.classList.toggle('dirty', isDirty);
       updateAccessUI(); renderFlowTab(); renderWorkspace(); renderManager();
     }
 
-    // 1-Click Flow Preset
-    applyFlowPresetBtn.onclick = () => {
-      const fLogin = makeForm('login'), fMenu = makeForm('menu'), fReg = makeForm('register'), fRep = makeForm('report'), fInv = makeForm('invoice');
-      draftState.forms = [fLogin, fMenu, fReg, fRep, fInv];
-      draftState.flow = {
-        mode: 'step',
-        firstId: fLogin.id,
-        afterLoginId: fMenu.id,
-        menuLinks: { register: fReg.id, report: fRep.id, invoice: fInv.id }
-      };
-      activeFormId = fLogin.id;
-      logs.push('Applied Flow Preset');
-      applyDraft(true);
-    };
-
-    // Edit FAB Auth Gate
+    // Auth gate for EDIT button
     openEditBtn.onclick = () => {
       if (isAdmin() || (currentRole() === 'user' && draftState.userEditStudio && editVerified)) {
         editDrawer.classList.add('open'); editBackdrop.classList.add('open'); return;
@@ -667,154 +609,140 @@
     editAuthForm.onsubmit = async e => {
       e.preventDefault();
       const role = editAuthRole.value;
-      if (role === 'user' && !draftState.userEditStudio) {
-        editAuthMsg.className = 'status-msg err'; editAuthMsg.textContent = 'Admin មិនទាន់ផ្តល់សិទ្ធិ Edit ឱ្យ User ទេ។';
-        logs.push('Denied User Edit Studio'); return;
-      }
+      if (role === 'user' && !draftState.userEditStudio) { editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Admin មិនទាន់ផ្តល់សិទ្ធិ Edit ឱ្យ User ទេ។'; return; }
       const lock = JSON.parse(sessionStorage.getItem(LOCK_KEY)||'{"fails":0,"until":0}');
-      if (lock.until > Date.now()) { editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Locked temporarily'; return; }
+      if (lock.until > Date.now()) { editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Locked'; return; }
       const creds = await getCreds(), acc = creds[role];
       if (editAuthUser.value.trim() !== acc.user || !eq(await sha256(`${acc.salt}:${editAuthPass.value}`), acc.hash)) {
         const fails = (lock.fails||0)+1; sessionStorage.setItem(LOCK_KEY,JSON.stringify({fails,until:fails>=3?Date.now()+(fails-2)*15000:0}));
         editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Username ឬ Password មិនត្រឹមត្រូវ'; return;
       }
-      session = { role, user: acc.user }; sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      editVerified = true; editAuthModal.classList.remove('open');
-      logs.push(`Opened Edit Studio: ${role}`);
-      updateAccessUI(); editDrawer.classList.add('open'); editBackdrop.classList.add('open');
+      session = { role, user: acc.user }; editVerified = true; sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      editAuthModal.classList.remove('open'); updateAccessUI(); editDrawer.classList.add('open'); editBackdrop.classList.add('open');
     };
 
-    document.querySelectorAll('[data-mood]').forEach(b => b.onclick = () => { const m = moods[b.dataset.mood]; if (m) { Object.assign(draftState, m); applyDraft(true); } });
-    flowEntryMode.onchange = () => { draftState.flow.mode = flowEntryMode.value; applyDraft(true); };
-    workspaceLayoutMode.onchange = () => { draftState.layoutMode = workspaceLayoutMode.value; applyDraft(true); };
-    topBarPos.onchange = () => { draftState.topBarPos = topBarPos.value; applyDraft(true); };
-    editFabPos.onchange = () => { draftState.editFabPos = editFabPos.value; applyDraft(true); };
-    flowFirstForm.onchange = () => { draftState.flow.firstId = flowFirstForm.value; activeFormId = flowFirstForm.value; applyDraft(true); };
-    flowAfterLogin.onchange = () => { draftState.flow.afterLoginId = flowAfterLogin.value; applyDraft(true); };
-    flowMenuLinks.onchange = e => { if (e.target.dataset.mlink) { draftState.flow.menuLinks[e.target.dataset.mlink] = e.target.value; applyDraft(true); } };
-    homeMenuBtn.onclick = () => { const m = draftState.forms.find(x => x.type === 'menu'); if (m) navigateTo(m.id); };
+    // Add templates & starter
+    document.querySelectorAll('[data-add-tpl]').forEach(b => b.onclick = () => {
+      const nf = makeForm(b.dataset.addTpl); draftState.forms.push(nf); activeFormId = nf.id; applyDraft(true);
+    });
+    loadStarterBtn.onclick = () => {
+      const st = createStarter(); draftState.forms = st.forms; draftState.flow = st.flow; activeFormId = st.flow.firstId; historyStack = []; applyDraft(true);
+    };
 
-    function renderPermModal() {
-      permList.innerHTML = Object.keys(DEFAULT_STATE.userPerms).map(t => {
-        const p = draftState.userPerms[t] || {};
-        return `<div class="perm-row"><strong>${t.toUpperCase()}</strong><div class="perm-checks"><label class="check-row"><input type="checkbox" data-p="${t}:view" ${p.view?'checked':''}/>View</label><label class="check-row"><input type="checkbox" data-p="${t}:edit" ${p.edit?'checked':''}/>Edit</label><label class="check-row"><input type="checkbox" data-p="${t}:print" ${p.print?'checked':''}/>Print</label></div></div>`;
-      }).join('');
-      permUserEditStudio.checked = !!draftState.userEditStudio;
-    }
-    openPermBtn.onclick = () => { if (!isAdmin()) return; renderPermModal(); permMsg.className='status-msg'; permModal.classList.add('open'); };
+    // Menu buttons editor
+    addMenuBtn.onclick = () => {
+      const mf = draftState.forms.find(f => f.type === 'menu'); if (!mf) return;
+      mf.buttons = mf.buttons || [];
+      mf.buttons.push({ id:'b_'+Date.now(), label:newMenuLabel.value.trim()||'Form', targetId:newMenuTarget.value, kind:'nav' });
+      newMenuLabel.value = ''; applyDraft(true);
+    };
+    addLogoutMenuBtn.onclick = () => {
+      const mf = draftState.forms.find(f => f.type === 'menu'); if (!mf) return;
+      const lf = draftState.forms.find(f => f.type === 'login');
+      mf.buttons = mf.buttons || [];
+      mf.buttons.push({ id:'b_out_'+Date.now(), label:'Logout', targetId:lf?.id||'', kind:'logout' });
+      applyDraft(true);
+    };
+    menuButtonsEditor.onclick = e => {
+      if (e.target.dataset.delMbtn!==undefined) { const mf = draftState.forms.find(f => f.type === 'menu'); mf?.buttons?.splice(+e.target.dataset.delMbtn,1); applyDraft(true); }
+    };
+
+    // Workspace actions
+    workspaceView.onclick = e => {
+      if (e.target.dataset.back) { const prev = historyStack.pop(); if (prev) navigateTo(prev, false); return; }
+      const tile = e.target.closest('[data-menu-kind]');
+      if (tile) { if (tile.dataset.menuKind === 'logout') { doLogout(); return; } navigateTo(tile.dataset.go); return; }
+      const go = e.target.closest('[data-go]')?.dataset.go;
+      if (go) { navigateTo(go); return; }
+      if (e.target.dataset.role) { const [i,r]=e.target.dataset.role.split(':'); draftState.forms[+i].role=r; applyDraft(true); }
+      if (e.target.dataset.delRow) { const [i,ri]=e.target.dataset.delRow.split(':').map(Number); draftState.forms[i]?.rows?.splice(ri,1); applyDraft(true); }
+      if (e.target.dataset.print!==undefined) { const cs=[...workspaceView.children]; cs.forEach((c,i)=>c.classList.toggle('print-target',i===+e.target.dataset.print)); window.print(); setTimeout(()=>cs.forEach(c=>c.classList.remove('print-target')),250); }
+    };
+    workspaceView.onsubmit = async e => {
+      const f = e.target;
+      if (f.dataset.login!==undefined) {
+        e.preventDefault(); const i=+f.dataset.login, role=draftState.forms[i]?.role==='user'?'user':'admin', msg=f.querySelector(`[data-msg="l-${i}"]`);
+        const creds = await getCreds(), acc = creds[role];
+        if (f.username?.value.trim() !== acc.user || !eq(await sha256(`${acc.salt}:${f.password?.value||''}`), acc.hash)) {
+          msg.className='status-msg err'; msg.textContent='Invalid credentials'; return;
+        }
+        session = { role, user: acc.user }; sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        updateAccessUI();
+        const target = draftState.flow.afterLoginId || draftState.forms.find(x=>x.type==='menu')?.id;
+        if (target && draftState.flow.mode === 'step') navigateTo(target); else renderWorkspace();
+      }
+      if (f.dataset.reg!==undefined) {
+        e.preventDefault(); const i=+f.dataset.reg, msg=f.querySelector(`[data-msg="r-${i}"]`);
+        const listForm = draftState.forms.find(x => x.type === 'list');
+        if (listForm) { listForm.rows = listForm.rows || []; listForm.rows.push([f.fullname?.value||'', f.phone?.value||'', f.email?.value||'']); }
+        msg.className='status-msg ok'; msg.textContent='បានរក្សាទុកក្នុង Data List រួចរាល់!'; f.reset();
+      }
+      if (f.dataset.addRow!==undefined) {
+        e.preventDefault(); const i=+f.dataset.addRow, cols=draftState.forms[i].columns||[];
+        draftState.forms[i].rows = draftState.forms[i].rows || [];
+        draftState.forms[i].rows.push(cols.map((_,ci)=>f[`c${ci}`]?.value||''));
+        applyDraft(true);
+      }
+    };
+
+    // Form Manager edits
+    formManagerList.oninput = e => {
+      if (e.target.dataset.t!==undefined) { draftState.forms[+e.target.dataset.t].title=e.target.value; renderWorkspace(); isDirty=true; }
+      if (e.target.dataset.logo!==undefined) { draftState.forms[+e.target.dataset.logo].logo=e.target.value.trim(); renderWorkspace(); isDirty=true; }
+      if (e.target.dataset.flabel) { const [i,fi]=e.target.dataset.flabel.split(':').map(Number); draftState.forms[i].fields[fi].label=e.target.value; renderWorkspace(); isDirty=true; }
+      if (e.target.dataset.col) { const [i,ci]=e.target.dataset.col.split(':').map(Number); draftState.forms[i].columns[ci]=e.target.value; renderWorkspace(); isDirty=true; }
+    };
+    formManagerList.onchange = e => { if (e.target.dataset.s!==undefined) { draftState.forms[+e.target.dataset.s].size=e.target.value; applyDraft(true); } };
+    formManagerList.onclick = e => {
+      if (e.target.dataset.del!==undefined) { draftState.forms.splice(+e.target.dataset.del,1); applyDraft(true); }
+      if (e.target.dataset.move) { const [i,d]=e.target.dataset.move.split(':').map(Number), t=i+d; if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);applyDraft(true);} }
+      if (e.target.dataset.fadd!==undefined) { const fm=draftState.forms[+e.target.dataset.fadd], lbl=prompt('ឈ្មោះ Label ថ្មី:'); if(lbl){const key='f_'+Date.now().toString(36);fm.fields.push({key,label:lbl.trim()});applyDraft(true);} }
+      if (e.target.dataset.frm) { const [i,fi]=e.target.dataset.frm.split(':').map(Number); draftState.forms[i].fields.splice(fi,1); applyDraft(true); }
+      if (e.target.dataset.fmove) { const [i,fi,d]=e.target.dataset.fmove.split(':').map(Number), arr=draftState.forms[i].fields, t=fi+d; if(t>=0&&t<arr.length){const[p]=arr.splice(fi,1);arr.splice(t,0,p);applyDraft(true);} }
+      if (e.target.dataset.coladd!==undefined) { const fm=draftState.forms[+e.target.dataset.coladd]; fm.columns.push('Col '+(fm.columns.length+1)); applyDraft(true); }
+      if (e.target.dataset.colrm!==undefined) { const fm=draftState.forms[+e.target.dataset.colrm]; if(fm.columns.length>1)fm.columns.pop(); applyDraft(true); }
+    };
+
+    // Drawer & modals
+    closeEditBtn.onclick = editBackdrop.onclick = () => { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); };
+    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none'); document.getElementById(b.dataset.tab).style.display='grid'; });
+    homeMenuBtn.onclick = () => { const m = draftState.forms.find(f=>f.type==='menu'); if(m) navigateTo(m.id); };
+    logoutBtn.onclick = doLogout;
+
+    flowEntryMode.onchange = () => { draftState.flow.mode=flowEntryMode.value; applyDraft(true); };
+    workspaceLayoutMode.onchange = () => { draftState.layoutMode=workspaceLayoutMode.value; applyDraft(true); };
+    topBarPos.onchange = () => { draftState.topBarPos=topBarPos.value; applyDraft(true); };
+    editFabPos.onchange = () => { draftState.editFabPos=editFabPos.value; applyDraft(true); };
+    flowFirstForm.onchange = () => { draftState.flow.firstId=flowFirstForm.value; activeFormId=flowFirstForm.value; applyDraft(true); };
+    flowAfterLogin.onchange = () => { draftState.flow.afterLoginId=flowAfterLogin.value; applyDraft(true); };
+
+    document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{ const m=moods[b.dataset.mood]; if(m){Object.assign(draftState,m);applyDraft(true);} });
+    const bind=(el,k,fn=v=>v)=>el.addEventListener('input',e=>{draftState[k]=fn(e.target.value);applyDraft(true);});
+    bind(inpFontKm,'fontKm'); bind(inpFontEn,'fontEn'); bind(inpBtnAlign,'btnAlign'); bind(inpFontSize,'fontSize',Number); bind(inpMaxW,'maxWidth',Number);
+    bind(inpGold,'gold'); bind(inpText,'text'); bind(inpRadius,'radius',Number); bind(inpBlur,'blur',Number); bind(inpOverlay,'overlay',v=>Number(v)/100);
+    inpBgUrl.oninput = e => { draftState.bgImage=e.target.value.trim(); applyDraft(true); };
+    inpBgFile.onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{draftState.bgImage=String(r.result||'');applyDraft(true);}; r.readAsDataURL(f); };
+    document.querySelectorAll('.preset-chip[data-preset]').forEach(c=>c.onclick=()=>{draftState.bgImage='';draftState.bgPreset=c.dataset.preset;applyDraft(true);});
+
+    openPermBtn.onclick = () => { if(!isAdmin())return; permList.innerHTML=Object.keys(DEFAULT_STATE.userPerms).map(t=>`<div class="perm-row"><strong>${t.toUpperCase()}</strong><div class="perm-checks"><label class="check-row"><input type="checkbox" data-p="${t}" ${draftState.userPerms[t]?.view!==false?'checked':''}/>View</label></div></div>`).join(''); permUserEditStudio.checked=!!draftState.userEditStudio; permModal.classList.add('open'); };
     closePermBtn.onclick = cancelPermBtn.onclick = () => permModal.classList.remove('open');
-    savePermBtn.onclick = () => {
-      permList.querySelectorAll('input[data-p]').forEach(ch => { const [t,k]=ch.dataset.p.split(':'); draftState.userPerms[t]={...(draftState.userPerms[t]||{}),[k]:ch.checked}; });
-      draftState.userEditStudio = permUserEditStudio.checked;
-      savedState = structuredClone(draftState); localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
-      logs.push(`Admin updated User Edit permission: ${draftState.userEditStudio}`);
-      permMsg.className = 'status-msg ok'; permMsg.textContent = 'រក្សាទុកសិទ្ធិរួចរាល់'; applyDraft(false);
-    };
+    savePermBtn.onclick = () => { permList.querySelectorAll('input[data-p]').forEach(ch=>{draftState.userPerms[ch.dataset.p]={view:ch.checked};}); draftState.userEditStudio=permUserEditStudio.checked; savedState=structuredClone(draftState); localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState)); permMsg.className='status-msg ok'; permMsg.textContent='Saved'; applyDraft(false); };
 
-    openCredsBtn.onclick = async () => { if (!isAdmin()) return; const c=await getCreds(); credNewUser.value=c[credTargetRole.value].user; credNewPass.value=credConfirmPass.value=''; credsMsg.className='status-msg'; credsModal.classList.add('open'); };
+    openCredsBtn.onclick = async () => { if(!isAdmin())return; const c=await getCreds(); credNewUser.value=c[credTargetRole.value].user; credNewPass.value=credConfirmPass.value=''; credsModal.classList.add('open'); };
     credTargetRole.onchange = async () => { const c=await getCreds(); credNewUser.value=c[credTargetRole.value].user; };
     closeCredsBtn.onclick = cancelCredsBtn.onclick = () => credsModal.classList.remove('open');
-    credsForm.onsubmit = async e => {
-      e.preventDefault();
-      if (credNewPass.value.length<8 || credNewPass.value!==credConfirmPass.value) { credsMsg.className='status-msg err'; credsMsg.textContent='8+ chars & match required'; return; }
-      const c=await getCreds(), role=credTargetRole.value, salt=`cambo_${role}_salt_${Date.now()}`;
-      c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};
-      localStorage.setItem(CREDS_KEY,JSON.stringify(c)); credsCache=c; logs.push(`Admin updated ${role} credentials`);
-      credsMsg.className='status-msg ok'; credsMsg.textContent='Updated';
-    };
+    credsForm.onsubmit = async e => { e.preventDefault(); if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='8+ chars & match required';return;} const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_salt_${Date.now()}`; c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)}; localStorage.setItem(CREDS_KEY,JSON.stringify(c)); credsCache=c; credsMsg.className='status-msg ok'; credsMsg.textContent='Updated'; };
+
+    applyJsonBtn.onclick = () => { try { const p=JSON.parse(inpJsonData.value); if(Array.isArray(p.forms)){draftState.forms=p.forms;if(p.flow)draftState.flow={...DEFAULT_STATE.flow,...p.flow};activeFormId=draftState.flow.firstId||draftState.forms[0]?.id||'';applyDraft(true);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied';} } catch { jsonMsg.className='status-msg err'; jsonMsg.textContent='Invalid JSON'; } };
+    exportJsonBtn.onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inpJsonData.value],{type:'application/json'})); a.download='cambo-effect-v12.json'; a.click(); };
 
     const langMap = { km:{l:'km',t:'ខេមបូ អេហ្វិច',s:'CAMBO EFFECT',b:'EN',en:false}, en:{l:'en',t:'CAMBO EFFECT',s:'ខេមបូ អេហ្វិច',b:'ខ្មែរ',en:true} };
     const setLang = l => { const c=langMap[l]||langMap.km; document.documentElement.lang=c.l; brandTitle.textContent=c.t; brandTitle.classList.toggle('en-mode',c.en); brandSub.textContent=c.s; langLabel.textContent=c.b; localStorage.setItem(LANG_KEY,c.l); };
     setLang(localStorage.getItem(LANG_KEY)||'km');
     langToggleBtn.onclick = () => setLang((localStorage.getItem(LANG_KEY)||'km')==='km'?'en':'km');
 
-    document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
-      pendingTpl = makeForm(b.dataset.pick);
-      pendingTitle.textContent = `យល់ព្រមបន្ថែម: ${pendingTpl.title}?`;
-      pendingFields.textContent = pendingTpl.fields ? `Fields: ${pendingTpl.fields.join(', ')}` : 'System module';
-      pendingConfirmBox.style.display = 'grid';
-    });
-    acceptPendingBtn.onclick = () => {
-      if (!pendingTpl) return; draftState.forms.push(pendingTpl);
-      if (!draftState.flow.firstId) draftState.flow.firstId = pendingTpl.id;
-      if (pendingTpl.type === 'menu' && !draftState.flow.afterLoginId) draftState.flow.afterLoginId = pendingTpl.id;
-      activeFormId = pendingTpl.id; pendingTpl = null; pendingConfirmBox.style.display = 'none'; applyDraft(true);
-    };
-    cancelPendingBtn.onclick = () => { pendingTpl = null; pendingConfirmBox.style.display = 'none'; };
-
-    workspaceView.onclick = e => {
-      const go = e.target.closest('[data-go]')?.dataset.go;
-      if (go) { navigateTo(go); return; }
-      if (e.target.dataset.role) { const [i,r]=e.target.dataset.role.split(':'); draftState.forms[+i].role=r; applyDraft(true); }
-      if (e.target.dataset.print!==undefined) { const cs=[...workspaceView.children]; cs.forEach((c,i)=>c.classList.toggle('print-target',i===+e.target.dataset.print)); window.print(); setTimeout(()=>cs.forEach(c=>c.classList.remove('print-target')),250); }
-      if (e.target.dataset.csv!==undefined) { const f=draftState.forms[+e.target.dataset.csv], csv=(f?.rows||[]).map(r=>`"${r[0]}","${r[1]}"`).join('\n'), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='report.csv'; a.click(); }
-      if (e.target.dataset.forget!==undefined) { const msg=workspaceView.querySelector(`[data-msg="l-${e.target.dataset.forget}"]`); if(msg){msg.className='status-msg ok';msg.textContent='Reset link sent (demo).';} }
-      if (e.target.dataset.editMember) { editingMemberId=Number(e.target.dataset.editMember); renderWorkspace(); }
-      if (e.target.dataset.cancelEdit) { editingMemberId=null; renderWorkspace(); }
-      if (e.target.dataset.delRep) { const [i,ri]=e.target.dataset.delRep.split(':').map(Number); draftState.forms[i]?.rows?.splice(ri,1); applyDraft(true); }
-      if (e.target.dataset.app) { const [id,st]=e.target.dataset.app.split(':'); approvals=approvals.map(a=>a.id===+id?{...a,status:st}:a); renderWorkspace(); }
-    };
-    workspaceView.oninput = e => {
-      if (e.target.dataset.filterList) {
-        const q = e.target.value.toLowerCase();
-        e.target.nextElementSibling?.querySelectorAll('tbody tr').forEach(tr => { tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-      }
-    };
-    workspaceView.onsubmit = async e => {
-      const f = e.target;
-      if (f.dataset.login!==undefined) {
-        e.preventDefault(); const i=+f.dataset.login, role=draftState.forms[i]?.role==='user'?'user':'admin', msg=f.querySelector(`[data-msg="l-${i}"]`);
-        const lock=JSON.parse(sessionStorage.getItem(LOCK_KEY)||'{"fails":0,"until":0}');
-        if (lock.until>Date.now()) { msg.className='status-msg err'; msg.textContent='Locked'; return; }
-        const creds=await getCreds(), acc=creds[role];
-        if (f.username?.value.trim()!==acc.user || !eq(await sha256(`${acc.salt}:${f.password?.value||''}`), acc.hash)) {
-          const fails=(lock.fails||0)+1; sessionStorage.setItem(LOCK_KEY,JSON.stringify({fails,until:fails>=3?Date.now()+(fails-2)*15000:0}));
-          msg.className='status-msg err'; msg.textContent='Invalid credentials'; return;
-        }
-        session={role,user:acc.user}; sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));
-        logs.push(`Login: ${role}`); updateAccessUI();
-        const target = draftState.flow.afterLoginId || draftState.forms.find(x=>x.type==='menu')?.id;
-        if (target && draftState.flow.mode === 'step') navigateTo(target); else renderWorkspace();
-      }
-      if (f.dataset.reg!==undefined) { e.preventDefault(); const fullname=f.fullname?.value.trim()||'Member', role=f.role?.value||'user', email=f.email?.value.trim()||''; if(editingMemberId!==null){members=members.map(m=>m.id===editingMemberId?{...m,fullname,role,email}:m);editingMemberId=null;}else members.push({id:Date.now(),fullname,role,email}); renderWorkspace(); }
-      if (f.dataset.addRep!==undefined) { e.preventDefault(); const i=+f.dataset.addRep; draftState.forms[i].rows=draftState.forms[i].rows||[]; draftState.forms[i].rows.push([f.label.value.trim(),f.value.value.trim()]); applyDraft(true); }
-      if (f.dataset.addExp) { e.preventDefault(); expenses.push({id:Date.now(),item:f.item.value.trim(),amount:+f.amount.value||0,cat:'General'}); renderWorkspace(); }
-      if (f.dataset.addStk) { e.preventDefault(); stock.push({id:Date.now(),sku:`SKU-${stock.length+1}`,name:f.name.value.trim(),qty:+f.qty.value||0}); renderWorkspace(); }
-      if (f.dataset.addTkt) { e.preventDefault(); tickets.push({id:Date.now(),title:f.title.value.trim(),priority:f.priority.value,status:'Open'}); renderWorkspace(); }
-    };
-    logoutBtn.onclick = () => { session=null; editVerified=false; sessionStorage.removeItem(SESSION_KEY); activeFormId=draftState.flow.firstId||draftState.forms[0]?.id||''; updateAccessUI(); renderWorkspace(); };
-
-    const closeDrawer = () => { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); };
-    closeEditBtn.onclick = editBackdrop.onclick = closeDrawer;
-    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none'); document.getElementById(b.dataset.tab).style.display='grid'; });
-    formManagerList.oninput = e => { if (e.target.dataset.t!==undefined) { draftState.forms[+e.target.dataset.t].title=e.target.value; renderWorkspace(); isDirty=true; saveStatus.textContent='Draft'; saveStatus.classList.add('dirty'); } };
-    formManagerList.onchange = e => {
-      if (e.target.dataset.s!==undefined) { draftState.forms[+e.target.dataset.s].size=e.target.value; applyDraft(true); }
-      if (e.target.dataset.showEdit!==undefined) { draftState.forms[+e.target.dataset.showEdit].showEditBtn=e.target.checked; applyDraft(true); }
-    };
-    formManagerList.onclick = e => {
-      if (e.target.dataset.del!==undefined) { draftState.forms.splice(+e.target.dataset.del,1); applyDraft(true); }
-      if (e.target.dataset.move) { const [i,d]=e.target.dataset.move.split(':').map(Number), t=i+d; if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);applyDraft(true);} }
-      if (e.target.dataset.rmField) { const [i,k]=e.target.dataset.rmField.split(':'); const fm=draftState.forms[+i]; if(fm?.fields){fm.fields=fm.fields.filter(x=>x!==k);applyDraft(true);} }
-      if (e.target.dataset.addField!==undefined) { const fm=draftState.forms[+e.target.dataset.addField], n=prompt('Field name:')?.trim().toLowerCase(); if(n&&fm?.fields&&!fm.fields.includes(n)){fm.fields.push(n);applyDraft(true);} }
-    };
-
-    applyJsonBtn.onclick = () => { try { const p=JSON.parse(inpJsonData.value); if(Array.isArray(p.forms)){draftState.forms=p.forms;if(p.flow)draftState.flow={...DEFAULT_STATE.flow,...p.flow};if(p.userPerms)draftState.userPerms={...DEFAULT_STATE.userPerms,...p.userPerms};if(typeof p.userEditStudio==='boolean')draftState.userEditStudio=p.userEditStudio;applyDraft(true);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied';} } catch { jsonMsg.className='status-msg err'; jsonMsg.textContent='Invalid JSON'; } };
-    exportJsonBtn.onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inpJsonData.value],{type:'application/json'})); a.download='cambo-effect-auth-gate.json'; a.click(); };
-    importJsonFile.onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{inpJsonData.value=String(r.result||'');applyJsonBtn.click();}; r.readAsText(f); };
-    clearAllFormsBtn.onclick = () => { draftState.forms=[]; applyDraft(true); };
-
-    const bind=(el,k,fn=v=>v)=>el.addEventListener('input',e=>{draftState[k]=fn(e.target.value);applyDraft(true);});
-    bind(inpFontKm,'fontKm'); bind(inpFontEn,'fontEn'); bind(inpBtnAlign,'btnAlign'); bind(inpFontSize,'fontSize',Number); bind(inpMaxW,'maxWidth',Number);
-    bind(inpGold,'gold'); bind(inpText,'text'); bind(inpRadius,'radius',Number); bind(inpBlur,'blur',Number);
-    bind(inpBorderStyle,'borderStyle'); bind(inpOverlay,'overlay',v=>Number(v)/100); bind(inpBlockGap,'blockGap',Number);
-    inpBgUrl.oninput = e => { draftState.bgImage=e.target.value.trim(); applyDraft(true); };
-    inpBgFile.onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{draftState.bgImage=String(r.result||'');applyDraft(true);}; r.readAsDataURL(f); };
-    document.querySelectorAll('.preset-chip[data-preset]').forEach(c=>c.onclick=()=>{draftState.bgImage='';draftState.bgPreset=c.dataset.preset;applyDraft(true);});
-    clearBgBtn.onclick = () => { draftState.bgImage=''; inpBgUrl.value=''; inpBgFile.value=''; applyDraft(true); };
     confirmSaveBtn.onclick = () => { savedState=structuredClone(draftState); localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState)); isDirty=false; applyDraft(false); };
     discardBtn.onclick = () => { draftState=structuredClone(savedState); isDirty=false; applyDraft(false); };
-    resetBtn.onclick = () => { draftState=structuredClone(DEFAULT_STATE); applyDraft(true); };
 
     applyDraft(false);
   </script>
