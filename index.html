@@ -26,12 +26,8 @@
       padding: 68px 16px 96px; position: relative; text-rendering: optimizeLegibility;
       background: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.18), transparent 55%), linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
-    html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn {
-      line-height: 1.75; letter-spacing: 0;
-    }
-    html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn {
-      line-height: 1.48; letter-spacing: 0.01em;
-    }
+    html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn { line-height: 1.75; letter-spacing: 0; }
+    html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.48; letter-spacing: 0.01em; }
     body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: var(--bg-image) center/cover no-repeat; filter: blur(calc(var(--glass-blur) * 0.35)); transform: scale(1.04); }
     body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
@@ -43,11 +39,7 @@
 
     .app-wrap { max-width: var(--app-max-w); margin: 0 auto; }
     .brand-header { max-width: 720px; margin: 0 auto 18px; text-align: center; }
-    .brand-title {
-      margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif;
-      font-size: clamp(28px, 7vw, 42px); font-weight: 400; line-height: 1.55; letter-spacing: 0;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(28px, 7vw, 42px); font-weight: 400; line-height: 1.55; letter-spacing: 0; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
     .brand-sub { margin: 6px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(12px, 2.8vw, 15px); font-weight: 800; letter-spacing: 0.34em; color: var(--muted); }
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
@@ -94,13 +86,12 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.68); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: min(520px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
+    .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
     .perm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 12px; }
     .perm-checks { display: flex; gap: 10px; }
 
     .edit-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--gold-bright); background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #130f04; font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif; font-weight: 800; cursor: pointer; }
     .edit-fab.pos-bl { right: auto; left: 18px; }
-    .edit-fab.hidden { display: none; }
     .edit-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .edit-backdrop.open { opacity: 1; pointer-events: auto; }
     .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(470px, 96vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
@@ -154,10 +145,35 @@
     <main class="workspace" id="workspaceView"></main>
   </div>
 
+  <!-- Always visible floating EDIT button -->
   <button class="edit-fab" id="openEditBtn" type="button">✎ EDIT</button>
   <div class="edit-backdrop" id="editBackdrop"></div>
 
-  <!-- Permissions Modal -->
+  <!-- Edit Auth Gate Modal (Username + Password required to open Edit Studio) -->
+  <div class="modal-backdrop" id="editAuthModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:var(--gold-bright);">ផ្ទៀងផ្ទាត់សិទ្ធិចូល Edit Studio</strong>
+        <button class="btn btn-sm" id="closeEditAuthBtn" type="button">✕</button>
+      </div>
+      <div class="save-hint">Admin អាចចូលបានជានិច្ច។ User ចូលបានតែពេល Admin អនុញ្ញាត។</div>
+      <form id="editAuthForm" style="display:grid;gap:9px;">
+        <select class="field-control" id="editAuthRole">
+          <option value="admin">Admin</option>
+          <option value="user">User (ត្រូវការសិទ្ធិពី Admin)</option>
+        </select>
+        <input class="field-control" id="editAuthUser" placeholder="Username" required />
+        <input class="field-control" id="editAuthPass" type="password" placeholder="Password" required />
+        <div class="status-msg" id="editAuthMsg"></div>
+        <div class="grid-2">
+          <button class="btn btn-gold" type="submit">ផ្ទៀងផ្ទាត់ & បើក EDIT</button>
+          <button class="btn" type="button" id="cancelEditAuthBtn">បោះបង់</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Permissions Modal (Admin only) -->
   <div class="modal-backdrop" id="permModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -165,7 +181,7 @@
         <button class="btn btn-sm" id="closePermBtn" type="button">✕</button>
       </div>
       <div id="permList" style="display:grid;gap:7px;"></div>
-      <label class="check-row"><input type="checkbox" id="permUserEditStudio" /> អនុញ្ញាតឱ្យ User បើក ✎ EDIT Studio</label>
+      <label class="check-row"><input type="checkbox" id="permUserEditStudio" /> ផ្តល់សិទ្ធិឱ្យ User បើក ✎ EDIT Studio</label>
       <div class="status-msg" id="permMsg"></div>
       <div class="grid-2">
         <button class="btn btn-gold" id="savePermBtn" type="button">រក្សាទុកសិទ្ធិ</button>
@@ -174,11 +190,11 @@
     </div>
   </div>
 
-  <!-- Credentials Modal -->
+  <!-- Credentials Modal (Admin only) -->
   <div class="modal-backdrop" id="credsModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:var(--gold-bright);">ប្តូរ Username & Password (SHA-256)</strong>
+        <strong style="color:var(--gold-bright);">គ្រប់គ្រង Username & Password (Admin)</strong>
         <button class="btn btn-sm" id="closeCredsBtn" type="button">✕</button>
       </div>
       <form id="credsForm" style="display:grid;gap:9px;">
@@ -242,6 +258,10 @@
       </div>
 
       <div id="flowTab" class="tab-panel" style="display:none; gap:10px;">
+        <div class="tool-section">
+          <h4>1-Click Flow Preset</h4>
+          <button class="btn btn-gold btn-sm" id="applyFlowPresetBtn" type="button">Login → Menu Hub → Register/Report/Invoice</button>
+        </div>
         <div class="tool-section">
           <h4>លំដាប់ចេញមុន & ទីតាំង Tool ខាងក្រៅ</h4>
           <select class="field-control" id="flowEntryMode">
@@ -310,7 +330,7 @@
         <div class="tool-section">
           <h4>Font (Safe Khmer Pairing), Colors & Style</h4>
           <select class="field-control" id="inpFontKm">
-            <option value="'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif">KM: Kantumruy Pro (ស្អាត/ស្មើ)</option>
+            <option value="'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif">KM: Kantumruy Pro</option>
             <option value="'Noto Sans Khmer', 'Battambang', sans-serif">KM: Noto Sans Khmer</option>
             <option value="'Battambang', 'Noto Sans Khmer', sans-serif">KM: Battambang</option>
             <option value="'Siemreap', 'Noto Sans Khmer', sans-serif">KM: Siemreap</option>
@@ -376,7 +396,7 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_effect_v10', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v10', CREDS_KEY = 'cambo_effect_creds_v10', SESSION_KEY = 'cambo_effect_session_v10';
+    const STORAGE_KEY = 'cambo_effect_v11', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v11', CREDS_KEY = 'cambo_effect_creds_v11', SESSION_KEY = 'cambo_effect_session_v11';
     const DEFAULT_STATE = {
       fontKm: "'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",
       fontEn: "'Plus Jakarta Sans', 'Inter', sans-serif",
@@ -433,7 +453,7 @@
       } catch { return structuredClone(DEFAULT_STATE); }
     };
 
-    let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false, pendingTpl = null;
+    let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false, pendingTpl = null, editVerified = false;
     let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
     let activeFormId = draftState.flow.firstId || draftState.forms[0]?.id || '';
     let members = [{ id: 1, fullname: 'Admin Cambo', role: 'admin', email: 'admin@cambo.local' }];
@@ -472,11 +492,13 @@
     function updateAccessUI() {
       sessionStrip.classList.toggle('active', !!session);
       if (session) sessionInfo.textContent = `Role: ${session.role.toUpperCase()} (${session.user})`;
-      const allowStudio = isAdmin() || (currentRole() === 'user' && draftState.userEditStudio);
-      openEditBtn.classList.toggle('hidden', !allowStudio);
-      if (!allowStudio) { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); }
       openPermBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
       openCredsBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
+      if (!isAdmin() && !(currentRole() === 'user' && draftState.userEditStudio)) {
+        editVerified = false;
+        editDrawer.classList.remove('open');
+        editBackdrop.classList.remove('open');
+      }
     }
 
     function navigateTo(formId) { if (!formId) return; activeFormId = formId; renderWorkspace(); }
@@ -594,10 +616,8 @@
     function applyDraft(dirty = false) {
       if (dirty) isDirty = true;
       const r = document.documentElement.style;
-      r.setProperty('--font-km', draftState.fontKm);
-      r.setProperty('--font-en', draftState.fontEn);
-      r.setProperty('--font-size', draftState.fontSize+'px');
-      r.setProperty('--app-max-w', draftState.maxWidth+'px');
+      r.setProperty('--font-km', draftState.fontKm); r.setProperty('--font-en', draftState.fontEn);
+      r.setProperty('--font-size', draftState.fontSize+'px'); r.setProperty('--app-max-w', draftState.maxWidth+'px');
       r.setProperty('--gold', draftState.gold); r.setProperty('--gold-bright', draftState.gold); r.setProperty('--gold-soft', rgba(draftState.gold, 0.42));
       r.setProperty('--text', draftState.text); r.setProperty('--card-bg', draftState.cardBg); r.setProperty('--card-bg-2', draftState.cardBg2);
       r.setProperty('--radius-card', draftState.radius+'px'); r.setProperty('--glass-blur', draftState.blur+'px'); r.setProperty('--border-style', draftState.borderStyle);
@@ -620,10 +640,51 @@
       updateAccessUI(); renderFlowTab(); renderWorkspace(); renderManager();
     }
 
-    document.querySelectorAll('[data-mood]').forEach(b => b.onclick = () => {
-      const m = moods[b.dataset.mood]; if (!m) return;
-      Object.assign(draftState, m); applyDraft(true);
-    });
+    // 1-Click Flow Preset
+    applyFlowPresetBtn.onclick = () => {
+      const fLogin = makeForm('login'), fMenu = makeForm('menu'), fReg = makeForm('register'), fRep = makeForm('report'), fInv = makeForm('invoice');
+      draftState.forms = [fLogin, fMenu, fReg, fRep, fInv];
+      draftState.flow = {
+        mode: 'step',
+        firstId: fLogin.id,
+        afterLoginId: fMenu.id,
+        menuLinks: { register: fReg.id, report: fRep.id, invoice: fInv.id }
+      };
+      activeFormId = fLogin.id;
+      logs.push('Applied Flow Preset');
+      applyDraft(true);
+    };
+
+    // Edit FAB Auth Gate
+    openEditBtn.onclick = () => {
+      if (isAdmin() || (currentRole() === 'user' && draftState.userEditStudio && editVerified)) {
+        editDrawer.classList.add('open'); editBackdrop.classList.add('open'); return;
+      }
+      editAuthMsg.className = 'status-msg'; editAuthUser.value = ''; editAuthPass.value = '';
+      editAuthModal.classList.add('open');
+    };
+    closeEditAuthBtn.onclick = cancelEditAuthBtn.onclick = () => editAuthModal.classList.remove('open');
+    editAuthForm.onsubmit = async e => {
+      e.preventDefault();
+      const role = editAuthRole.value;
+      if (role === 'user' && !draftState.userEditStudio) {
+        editAuthMsg.className = 'status-msg err'; editAuthMsg.textContent = 'Admin មិនទាន់ផ្តល់សិទ្ធិ Edit ឱ្យ User ទេ។';
+        logs.push('Denied User Edit Studio'); return;
+      }
+      const lock = JSON.parse(sessionStorage.getItem(LOCK_KEY)||'{"fails":0,"until":0}');
+      if (lock.until > Date.now()) { editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Locked temporarily'; return; }
+      const creds = await getCreds(), acc = creds[role];
+      if (editAuthUser.value.trim() !== acc.user || !eq(await sha256(`${acc.salt}:${editAuthPass.value}`), acc.hash)) {
+        const fails = (lock.fails||0)+1; sessionStorage.setItem(LOCK_KEY,JSON.stringify({fails,until:fails>=3?Date.now()+(fails-2)*15000:0}));
+        editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Username ឬ Password មិនត្រឹមត្រូវ'; return;
+      }
+      session = { role, user: acc.user }; sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      editVerified = true; editAuthModal.classList.remove('open');
+      logs.push(`Opened Edit Studio: ${role}`);
+      updateAccessUI(); editDrawer.classList.add('open'); editBackdrop.classList.add('open');
+    };
+
+    document.querySelectorAll('[data-mood]').forEach(b => b.onclick = () => { const m = moods[b.dataset.mood]; if (m) { Object.assign(draftState, m); applyDraft(true); } });
     flowEntryMode.onchange = () => { draftState.flow.mode = flowEntryMode.value; applyDraft(true); };
     workspaceLayoutMode.onchange = () => { draftState.layoutMode = workspaceLayoutMode.value; applyDraft(true); };
     topBarPos.onchange = () => { draftState.topBarPos = topBarPos.value; applyDraft(true); };
@@ -640,13 +701,14 @@
       }).join('');
       permUserEditStudio.checked = !!draftState.userEditStudio;
     }
-    openPermBtn.onclick = () => { if (!isAdmin()) return; renderPermModal(); permModal.classList.add('open'); };
+    openPermBtn.onclick = () => { if (!isAdmin()) return; renderPermModal(); permMsg.className='status-msg'; permModal.classList.add('open'); };
     closePermBtn.onclick = cancelPermBtn.onclick = () => permModal.classList.remove('open');
     savePermBtn.onclick = () => {
       permList.querySelectorAll('input[data-p]').forEach(ch => { const [t,k]=ch.dataset.p.split(':'); draftState.userPerms[t]={...(draftState.userPerms[t]||{}),[k]:ch.checked}; });
       draftState.userEditStudio = permUserEditStudio.checked;
       savedState = structuredClone(draftState); localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
-      permMsg.className = 'status-msg ok'; permMsg.textContent = 'Saved'; applyDraft(false);
+      logs.push(`Admin updated User Edit permission: ${draftState.userEditStudio}`);
+      permMsg.className = 'status-msg ok'; permMsg.textContent = 'រក្សាទុកសិទ្ធិរួចរាល់'; applyDraft(false);
     };
 
     openCredsBtn.onclick = async () => { if (!isAdmin()) return; const c=await getCreds(); credNewUser.value=c[credTargetRole.value].user; credNewPass.value=credConfirmPass.value=''; credsMsg.className='status-msg'; credsModal.classList.add('open'); };
@@ -657,7 +719,8 @@
       if (credNewPass.value.length<8 || credNewPass.value!==credConfirmPass.value) { credsMsg.className='status-msg err'; credsMsg.textContent='8+ chars & match required'; return; }
       const c=await getCreds(), role=credTargetRole.value, salt=`cambo_${role}_salt_${Date.now()}`;
       c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};
-      localStorage.setItem(CREDS_KEY,JSON.stringify(c)); credsMsg.className='status-msg ok'; credsMsg.textContent='Updated';
+      localStorage.setItem(CREDS_KEY,JSON.stringify(c)); credsCache=c; logs.push(`Admin updated ${role} credentials`);
+      credsMsg.className='status-msg ok'; credsMsg.textContent='Updated';
     };
 
     const langMap = { km:{l:'km',t:'ខេមបូ អេហ្វិច',s:'CAMBO EFFECT',b:'EN',en:false}, en:{l:'en',t:'CAMBO EFFECT',s:'ខេមបូ អេហ្វិច',b:'ខ្មែរ',en:true} };
@@ -672,12 +735,10 @@
       pendingConfirmBox.style.display = 'grid';
     });
     acceptPendingBtn.onclick = () => {
-      if (!pendingTpl) return;
-      draftState.forms.push(pendingTpl);
+      if (!pendingTpl) return; draftState.forms.push(pendingTpl);
       if (!draftState.flow.firstId) draftState.flow.firstId = pendingTpl.id;
       if (pendingTpl.type === 'menu' && !draftState.flow.afterLoginId) draftState.flow.afterLoginId = pendingTpl.id;
-      activeFormId = pendingTpl.id;
-      pendingTpl = null; pendingConfirmBox.style.display = 'none'; applyDraft(true);
+      activeFormId = pendingTpl.id; pendingTpl = null; pendingConfirmBox.style.display = 'none'; applyDraft(true);
     };
     cancelPendingBtn.onclick = () => { pendingTpl = null; pendingConfirmBox.style.display = 'none'; };
 
@@ -721,11 +782,10 @@
       if (f.dataset.addStk) { e.preventDefault(); stock.push({id:Date.now(),sku:`SKU-${stock.length+1}`,name:f.name.value.trim(),qty:+f.qty.value||0}); renderWorkspace(); }
       if (f.dataset.addTkt) { e.preventDefault(); tickets.push({id:Date.now(),title:f.title.value.trim(),priority:f.priority.value,status:'Open'}); renderWorkspace(); }
     };
-    logoutBtn.onclick = () => { session=null; sessionStorage.removeItem(SESSION_KEY); activeFormId=draftState.flow.firstId||draftState.forms[0]?.id||''; updateAccessUI(); renderWorkspace(); };
+    logoutBtn.onclick = () => { session=null; editVerified=false; sessionStorage.removeItem(SESSION_KEY); activeFormId=draftState.flow.firstId||draftState.forms[0]?.id||''; updateAccessUI(); renderWorkspace(); };
 
-    openEditBtn.onclick = () => { editDrawer.classList.add('open'); editBackdrop.classList.add('open'); };
-    const close = () => { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); };
-    closeEditBtn.onclick = editBackdrop.onclick = close;
+    const closeDrawer = () => { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); };
+    closeEditBtn.onclick = editBackdrop.onclick = closeDrawer;
     document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none'); document.getElementById(b.dataset.tab).style.display='grid'; });
     formManagerList.oninput = e => { if (e.target.dataset.t!==undefined) { draftState.forms[+e.target.dataset.t].title=e.target.value; renderWorkspace(); isDirty=true; saveStatus.textContent='Draft'; saveStatus.classList.add('dirty'); } };
     formManagerList.onchange = e => {
@@ -740,7 +800,7 @@
     };
 
     applyJsonBtn.onclick = () => { try { const p=JSON.parse(inpJsonData.value); if(Array.isArray(p.forms)){draftState.forms=p.forms;if(p.flow)draftState.flow={...DEFAULT_STATE.flow,...p.flow};if(p.userPerms)draftState.userPerms={...DEFAULT_STATE.userPerms,...p.userPerms};if(typeof p.userEditStudio==='boolean')draftState.userEditStudio=p.userEditStudio;applyDraft(true);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied';} } catch { jsonMsg.className='status-msg err'; jsonMsg.textContent='Invalid JSON'; } };
-    exportJsonBtn.onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inpJsonData.value],{type:'application/json'})); a.download='cambo-effect-font-safe.json'; a.click(); };
+    exportJsonBtn.onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inpJsonData.value],{type:'application/json'})); a.download='cambo-effect-auth-gate.json'; a.click(); };
     importJsonFile.onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{inpJsonData.value=String(r.result||'');applyJsonBtn.click();}; r.readAsText(f); };
     clearAllFormsBtn.onclick = () => { draftState.forms=[]; applyDraft(true); };
 
