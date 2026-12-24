@@ -322,7 +322,7 @@
         <h2 class="login-heading" id="loginHeading">ចូលប្រើប្រាស់ប្រព័ន្ធ</h2>
         <p class="login-sub" id="loginSub">ជំហានទី១ — ជ្រើសរើស Admin, User ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ</p>
 
-        <form id="loginForm">
+        <form id="loginForm" novalidate>
           <div class="field">
             <label for="loginUser" id="lblLoginUser">ឈ្មោះគណនី (Username)</label>
             <input id="loginUser" type="text" placeholder="admin ឬ user" required />
@@ -472,22 +472,31 @@
       inp.type = inp.type === 'password' ? 'text' : 'password';
     };
 
+    document.getElementById('loginUser').addEventListener('input', () => setLoginError(''));
     document.getElementById('loginPass').addEventListener('input', () => setLoginError(''));
 
     function loginAs(targetRole) {
+      const user = document.getElementById('loginUser').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value.trim();
-      if (!pass) {
-        const msg = lang === 'en' ? 'Please enter your password' : 'សូមបញ្ចូលពាក្យសម្ងាត់';
-        setLoginError(msg);
-        return toast(msg);
-      }
-      if (pass !== db.creds[targetRole]) {
+
+      // ១. ផ្ទៀងផ្ទាត់ username មុនគេ
+      if (!user || user !== targetRole) {
         const msg = lang === 'en'
-          ? `Wrong password for ${targetRole.toUpperCase()}`
-          : `ពាក្យសម្ងាត់ខុស (Wrong password) សម្រាប់ ${targetRole.toUpperCase()}`;
+          ? 'Wrong username'
+          : 'បញ្ចូល username មិនត្រឹមត្រូវ (Wrong username)';
         setLoginError(msg);
         return toast(msg);
       }
+
+      // ២. ផ្ទៀងផ្ទាត់ password ជាបន្ត
+      if (!pass || pass !== db.creds[targetRole]) {
+        const msg = lang === 'en'
+          ? 'Wrong password'
+          : 'ពាក្យសម្ងាត់ខុស (Wrong password)';
+        setLoginError(msg);
+        return toast(msg);
+      }
+
       setLoginError('');
       role = targetRole;
       document.getElementById('loginView').classList.add('hidden');
@@ -498,7 +507,13 @@
     document.getElementById('loginForm').onsubmit = (e) => {
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim().toLowerCase();
-      loginAs(u.includes('user') ? 'user' : 'admin');
+      if (u === 'admin') return loginAs('admin');
+      if (u === 'user') return loginAs('user');
+      const msg = lang === 'en'
+        ? 'Wrong username'
+        : 'បញ្ចូល username មិនត្រឹមត្រូវ (Wrong username)';
+      setLoginError(msg);
+      toast(msg);
     };
     document.getElementById('btnLoginAdmin').onclick = () => loginAs('admin');
     document.getElementById('btnLoginUser').onclick = () => loginAs('user');
