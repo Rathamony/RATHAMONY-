@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Tool Create Studio</title>
+  <title>ខេមបូ អេហ្វិច — Form Design Template</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,7 +21,7 @@
       --muted: #9ea8b8;
       --font-family: 'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif;
       --font-size: 14px;
-      --btn-pad-y: 16px;
+      --btn-pad-y: 15px;
       --btn-pad-x: 12px;
       --col-gap: 12px;
       --input-pad-y: 12px;
@@ -72,7 +72,7 @@
 
     .app-wrap { max-width: var(--app-max-w); margin: 0 auto; }
 
-    .outer-shell, .frame-card, .login-panel, .modal-box {
+    .outer-shell, .frame-card, .form-panel {
       background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%);
       border: 1.5px var(--border-style) var(--gold-soft);
       border-radius: var(--radius-card);
@@ -82,10 +82,10 @@
 
     .outer-shell { padding: 20px 16px 24px; }
     .frame-card { padding: 22px 18px; margin-top: 14px; }
-    .login-panel { padding: 22px 18px; margin-top: 14px; }
+    .form-panel { padding: 22px 18px; margin-top: 14px; }
 
     .top-bar-row { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
-    .btn-lang, .btn-bottom-edit, .edit-toggle-btn {
+    .btn-pill {
       border: 1px solid var(--gold-soft);
       background: #172033;
       color: var(--gold-bright);
@@ -95,7 +95,6 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .edit-toggle-btn.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #161206; }
 
     .brand-header { text-align: center; }
     .brand-title {
@@ -110,9 +109,13 @@
     .brand-sub { margin: 4px 0 10px; font-weight: 800; letter-spacing: 0.32em; color: var(--muted); }
     .gold-rule { width: 200px; height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
+    .form-heading { margin: 0 0 6px; text-align: center; font-size: 1.35em; color: var(--gold-bright); }
+    .form-sub { margin: 0 0 18px; text-align: center; font-size: 0.9em; color: var(--muted); }
+
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.92em; font-weight: 700; margin-bottom: 6px; }
     .input-wrap { position: relative; }
+
     input, select, textarea {
       width: 100%;
       padding: var(--input-pad-y) 12px;
@@ -124,8 +127,7 @@
       font-size: 1em;
       outline: none;
     }
-    input[type="color"] { padding: 2px; height: 38px; cursor: pointer; }
-    input[type="range"] { padding: 4px 0; accent-color: var(--gold); border: 0; background: transparent; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
     .eye-btn {
       position: absolute;
@@ -139,64 +141,31 @@
       font-size: 17px;
     }
 
-    .error-msg {
-      margin: 8px 0 4px;
-      padding: 10px 12px;
-      border-radius: var(--radius-input);
-      background: rgba(255, 92, 112, 0.14);
-      border: 1px solid rgba(255, 110, 128, 0.55);
-      color: #ff9aa8;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
-    .grid-2.cols-1 { grid-template-columns: 1fr; }
 
     .btn-gold {
       width: 100%;
       border: 0;
       border-radius: var(--radius-input);
-      padding: 12px 14px;
+      padding: var(--btn-pad-y) var(--btn-pad-x);
       font-weight: 800;
       color: #161206;
       background: linear-gradient(180deg, var(--gold-bright), var(--gold));
       cursor: pointer;
     }
+
     .btn-secondary {
       width: 100%;
       border: 1px solid var(--gold-soft);
       border-radius: var(--radius-input);
-      padding: 11px 14px;
+      padding: var(--btn-pad-y) var(--btn-pad-x);
       font-weight: 800;
       color: var(--gold-bright);
       background: var(--input-dark);
       cursor: pointer;
     }
-    .btn-danger-sm {
-      border: 1px solid rgba(255, 110, 128, 0.45);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffd7de;
-      background: #3a1620;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-search {
-      border: 1px solid var(--gold-soft);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold-bright);
-      background: #1c273d;
-      cursor: pointer;
-      white-space: nowrap;
-    }
 
-    .forget-link {
+    .link-btn {
       display: block;
       width: 100%;
       margin-top: 14px;
@@ -209,814 +178,80 @@
       text-underline-offset: 5px;
       cursor: pointer;
     }
-
-    .grid-menu { display: grid; gap: var(--col-gap); }
-    .dash-btn {
-      border: 1px var(--border-style) var(--gold-soft);
-      border-radius: calc(var(--radius-input) + 4px);
-      padding: var(--btn-pad-y) var(--btn-pad-x);
-      background: linear-gradient(180deg, color-mix(in srgb, var(--card-bg) 82%, #fff 18%), var(--card-bg-2));
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-    .dash-btn:hover { border-color: var(--gold-bright); }
-
-    .platform-slot { margin-top: 12px; display: grid; gap: 10px; }
-    .platform-panel {
-      background: var(--input-dark);
-      border: 1px var(--border-style) var(--gold-soft);
-      border-radius: var(--radius-input);
-      padding: 12px 14px;
-    }
-
-    .tab-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
-    .tab-btn {
-      border: 1px solid var(--gold-soft);
-      background: #151d2e;
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 8px 4px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .tab-btn.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #161206; }
-
-    .sub-heading { margin: 14px 0 8px; font-size: 13px; font-weight: 800; color: var(--gold-bright); }
-    .list-col { display: flex; flex-direction: column; gap: 8px; }
-    .list-item {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: var(--radius-input);
-      background: var(--input-dark);
-      border: 1px solid rgba(245, 185, 33, 0.25);
-      color: var(--text);
-    }
-    .item-title { font-weight: 800; color: var(--gold-bright); }
-    .item-meta { font-size: 12px; color: var(--muted); }
-
-    .field-builder-row { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 6px; margin-bottom: 8px; }
-    .chip-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #1a2438; border: 1px solid var(--gold-soft); font-size: 12px; font-weight: 700; }
-
-    .col-edit-card {
-      background: var(--input-dark);
-      border: 1px solid rgba(245, 185, 33, 0.28);
-      border-radius: var(--radius-input);
-      padding: 10px 12px;
-      display: grid;
-      gap: 8px;
-    }
-    .col-edit-top { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 6px; align-items: center; }
-
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-    table.dynamic-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.dynamic-table th, table.dynamic-table td { border: 1px solid rgba(245, 185, 33, 0.25); padding: 8px 10px; text-align: left; }
-    table.dynamic-table th { background: #1a2438; color: var(--gold-bright); }
-
-    .check-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-input); background: var(--input-dark); border: 1px solid rgba(245, 185, 33, 0.22); }
-    .check-row input[type="checkbox"] { width: auto; }
-    .check-row.done span { text-decoration: line-through; color: var(--muted); }
-
-    .total-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      border-radius: var(--radius-input);
-      background: rgba(245, 185, 33, 0.12);
-      border: 1px solid var(--gold-soft);
-      margin: 10px 0 12px;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
-
-    .modal { position: fixed; inset: 0; background: rgba(5, 7, 12, 0.84); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
-    #authModalBackdrop { z-index: 80; }
-    .modal-box { width: 100%; max-width: var(--app-max-w); max-height: 90vh; overflow-y: auto; padding: 20px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid rgba(245, 185, 33, 0.22); }
-    .modal-head h3 { margin: 0; color: var(--gold-bright); }
-    .close-x { border: 0; background: #222b3d; color: var(--text); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 800; }
-    .inline-edit-panel { background: rgba(245, 185, 33, 0.08); border: 1px solid var(--gold-soft); border-radius: var(--radius-input); padding: 14px; margin-bottom: 14px; }
-    .modal-footer-edit { display: flex; justify-content: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(245, 185, 33, 0.16); }
-
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1b2538; border: 1px solid var(--gold); color: #fff; padding: 10px 18px; border-radius: 12px; font-weight: 700; z-index: 95; }
-    .empty-msg { text-align: center; color: var(--muted); padding: 16px; border: 1px dashed rgba(245, 185, 33, 0.25); border-radius: var(--radius-input); }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="app-wrap">
-    <!-- LOGIN PLATFORM -->
-    <section id="loginView" class="outer-shell">
+    <section class="outer-shell">
       <div class="top-bar-row">
-        <button type="button" class="btn-lang" id="btnLangLogin">🌐 EN / ខ្មែរ</button>
+        <button type="button" class="btn-pill">🌐 EN / ខ្មែរ</button>
       </div>
+
       <div class="brand-header">
-        <h1 class="brand-title" id="brandTitleLogin">ខេមបូ អេហ្វិច</h1>
+        <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
         <p class="brand-sub">CAMBO EFFECT</p>
         <div class="gold-rule"></div>
       </div>
 
-      <div class="login-panel">
-        <form id="loginForm" novalidate>
+      <div class="form-panel">
+        <h2 class="form-heading">Form Design Template</h2>
+        <p class="form-sub">ទម្រង់ Form Design ទទេ សម្រាប់រក្សារចនាប័ទ្ម</p>
+
+        <form onsubmit="return false;">
           <div class="field">
-            <label for="loginUser">Username</label>
-            <input id="loginUser" type="text" placeholder="admin ឬ user" required />
+            <label for="fieldUser">Username</label>
+            <input id="fieldUser" type="text" placeholder="Enter username" />
           </div>
+
           <div class="field">
-            <label for="loginPass">Password</label>
+            <label for="fieldPass">Password</label>
             <div class="input-wrap">
-              <input id="loginPass" type="password" placeholder="••••••••" required />
-              <button type="button" id="toggleEye" class="eye-btn" aria-label="Show password">👁</button>
+              <input id="fieldPass" type="password" placeholder="••••••••" />
+              <button type="button" class="eye-btn" aria-label="Toggle password">👁</button>
             </div>
-            <div id="loginError" class="error-msg hidden" role="alert"></div>
           </div>
+
           <div class="grid-2">
-            <button type="button" id="btnLoginAdmin" class="btn-gold">🛡️ Admin</button>
-            <button type="button" id="btnLoginUser" class="btn-secondary">👤 User</button>
+            <div class="field">
+              <label for="fieldCol1">Column 1</label>
+              <input id="fieldCol1" type="text" placeholder="Field A" />
+            </div>
+            <div class="field">
+              <label for="fieldCol2">Column 2</label>
+              <input id="fieldCol2" type="text" placeholder="Field B" />
+            </div>
           </div>
-          <button type="button" id="btnForget" class="forget-link">ភ្លេចពាក្យសម្ងាត់ (Forget Password)</button>
+
+          <div class="field">
+            <label for="fieldSelect">Option</label>
+            <select id="fieldSelect">
+              <option value="">Select option</option>
+              <option value="1">Option 1</option>
+              <option value="2">Option 2</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fieldNote">Note</label>
+            <textarea id="fieldNote" rows="3" placeholder="Write note..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <button type="submit" class="btn-gold">Primary Action</button>
+            <button type="reset" class="btn-secondary">Secondary Action</button>
+          </div>
+
+          <button type="button" class="link-btn">Secondary Link</button>
         </form>
-        <div id="loginPlatformSlot" class="platform-slot"></div>
       </div>
 
-      <div style="display:flex;justify-content:center;margin-top:12px;">
-        <button type="button" id="btnEditLogin" class="btn-bottom-edit">🔒 ✏️ Edit</button>
+      <div class="frame-card">
+        <div class="grid-2">
+          <button type="button" class="btn-secondary">Menu Slot 1</button>
+          <button type="button" class="btn-secondary">Menu Slot 2</button>
+        </div>
       </div>
     </section>
-
-    <!-- DASHBOARD PLATFORM (ONLY TOOL CREATE BUTTON) -->
-    <section id="dashView" class="hidden">
-      <div class="frame-card">
-        <div class="top-bar-row">
-          <button type="button" class="btn-lang" id="btnLangDash">🌐 EN / ខ្មែរ</button>
-        </div>
-        <div class="brand-header">
-          <h1 class="brand-title" id="brandTitleDash">ខេមបូ អេហ្វិច</h1>
-          <p class="brand-sub">CAMBO EFFECT</p>
-          <div class="gold-rule"></div>
-        </div>
-      </div>
-
-      <div class="frame-card">
-        <div id="buttonGrid" class="grid-menu"></div>
-        <div id="dashPlatformSlot" class="platform-slot"></div>
-      </div>
-
-      <div class="grid-2" style="margin-top:12px;">
-        <button type="button" id="btnEditDash" class="btn-secondary">🔒 ✏️ Edit Design</button>
-        <button type="button" id="btnLogout" class="btn-danger-sm" style="padding:12px;">🚪 ចាកចេញ</button>
-      </div>
-    </section>
   </div>
-
-  <!-- MAIN MODAL -->
-  <div id="modalBackdrop" class="modal hidden">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modalTitle">Modal</h3>
-        <button type="button" id="closeModalBtn" class="close-x">✕</button>
-      </div>
-      <div id="modalInlineEditor" class="inline-edit-panel hidden"></div>
-      <div id="modalBody"></div>
-      <div id="modalFooterEdit" class="modal-footer-edit hidden">
-        <button type="button" id="modalEditBtn" class="edit-toggle-btn">🔒 ✏️ Edit</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN VERIFICATION MODAL -->
-  <div id="authModalBackdrop" class="modal hidden">
-    <div class="modal-box" style="max-width:400px;">
-      <div class="modal-head">
-        <h3>🛡️ Admin Verification</h3>
-        <button type="button" id="closeAuthModalBtn" class="close-x">✕</button>
-      </div>
-      <form id="authForm" autocomplete="off">
-        <div class="field"><label>Admin Username</label><input id="authUser" type="text" required /></div>
-        <div class="field"><label>Admin Password</label><input id="authPass" type="password" required /></div>
-        <div id="authError" class="error-msg hidden" role="alert"></div>
-        <div class="grid-2">
-          <button type="submit" class="btn-gold">🔓 Verify</button>
-          <button type="button" id="btnAuthCancel" class="btn-secondary">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-
-  <script>
-    const KEY = 'cambo_tool_create_v1';
-    const FONT_STYLES = {
-      kantumruy: "'Kantumruy Pro', 'Battambang', sans-serif",
-      battambang: "'Battambang', 'Kantumruy Pro', sans-serif",
-      moul: "'Moul', 'Battambang', serif",
-      jakarta: "'Plus Jakarta Sans', sans-serif"
-    };
-
-    const DEFAULT_DB = {
-      lang: 'km',
-      creds: { admin: 'admin123', user: 'user123' },
-      layout: {
-        menuColumns: 1,
-        formColumns: 1,
-        fontStyle: 'kantumruy',
-        fontSize: 14,
-        btnPadY: 16,
-        btnPadX: 12,
-        colGap: 12,
-        inputPadY: 12,
-        appMaxW: 580,
-        radiusCard: 22,
-        radiusInput: 12,
-        borderStyle: 'solid',
-        glassBlur: 10,
-        shadowStrength: 0.48,
-        gold: '#f5b921',
-        goldBright: '#ffd95a',
-        cardBg: '#121826',
-        cardBg2: '#0d121d',
-        inputDark: '#161b26',
-        text: '#f5f7fb',
-        bgImage: '',
-        overlayAlpha: 0.72
-      },
-      customTools: [],
-      userPerms: {
-        toolCreate: { access: false, modify: false },
-        custom: {}
-      }
-    };
-
-    let db = loadDb();
-    let role = null;
-    let adminVerified = false;
-    let pendingAuthCb = null;
-    let activeTab = 'form-menu';
-    let draftFields = [
-      { name: 'title', label: 'ឈ្មោះ / ចំណងជើង', type: 'text', options: '' },
-      { name: 'value', label: 'តម្លៃ / ចំនួន', type: 'number', options: '' }
-    ];
-    let editToolDraftFields = [];
-    let activeCtx = null;
-    let inlineOpen = false;
-
-    function loadDb() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-        return {
-          lang: raw.lang === 'en' ? 'en' : 'km',
-          creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) },
-          layout: { ...DEFAULT_DB.layout, ...(raw.layout || {}) },
-          customTools: Array.isArray(raw.customTools) ? raw.customTools : [],
-          userPerms: {
-            toolCreate: { ...DEFAULT_DB.userPerms.toolCreate, ...(raw.userPerms?.toolCreate || {}) },
-            custom: { ...(raw.userPerms?.custom || {}) }
-          }
-        };
-      } catch { return structuredClone(DEFAULT_DB); }
-    }
-
-    function saveDb() {
-      try { localStorage.setItem(KEY, JSON.stringify(db)); }
-      catch { toast(db.lang === 'en' ? 'Storage full' : 'ទំហំរក្សាទុកពេញ'); }
-    }
-
-    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const canCustom = (id, m = 'access') => role === 'admin' ? true : !!(db.userPerms.custom[id]?.[m]);
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-
-    function applyDesign() {
-      const l = db.layout;
-      const r = document.documentElement.style;
-      r.setProperty('--font-family', FONT_STYLES[l.fontStyle] || FONT_STYLES.kantumruy);
-      r.setProperty('--font-size', `${l.fontSize}px`);
-      r.setProperty('--btn-pad-y', `${l.btnPadY}px`);
-      r.setProperty('--btn-pad-x', `${l.btnPadX}px`);
-      r.setProperty('--col-gap', `${l.colGap}px`);
-      r.setProperty('--input-pad-y', `${l.inputPadY}px`);
-      r.setProperty('--app-max-w', `${l.appMaxW}px`);
-      r.setProperty('--radius-card', `${l.radiusCard}px`);
-      r.setProperty('--radius-input', `${l.radiusInput}px`);
-      r.setProperty('--border-style', l.borderStyle);
-      r.setProperty('--glass-blur', `${l.glassBlur}px`);
-      r.setProperty('--shadow-strength', `${l.shadowStrength}`);
-      r.setProperty('--gold', l.gold);
-      r.setProperty('--gold-bright', l.goldBright);
-      r.setProperty('--gold-soft', `${l.gold}73`);
-      r.setProperty('--card-bg', l.cardBg);
-      r.setProperty('--card-bg-2', l.cardBg2);
-      r.setProperty('--input-dark', l.inputDark);
-      r.setProperty('--text', l.text);
-      r.setProperty('--bg-image', l.bgImage ? `url("${l.bgImage}")` : 'none');
-      r.setProperty('--bg-overlay', `rgba(7, 9, 14, ${l.overlayAlpha})`);
-      const txt = db.lang === 'en' ? '🌐 ខ្មែរ / EN' : '🌐 EN / ខ្មែរ';
-      document.getElementById('btnLangLogin').textContent = txt;
-      document.getElementById('btnLangDash').textContent = txt;
-    }
-
-    function requireAdmin(cb) {
-      if (role === 'admin' && adminVerified) return cb();
-      pendingAuthCb = cb;
-      document.getElementById('authError').classList.add('hidden');
-      document.getElementById('authUser').value = role === 'admin' ? 'admin' : '';
-      document.getElementById('authPass').value = '';
-      document.getElementById('authModalBackdrop').classList.remove('hidden');
-    }
-    document.getElementById('closeAuthModalBtn').onclick = () => document.getElementById('authModalBackdrop').classList.add('hidden');
-    document.getElementById('btnAuthCancel').onclick = () => document.getElementById('authModalBackdrop').classList.add('hidden');
-    document.getElementById('authForm').onsubmit = (e) => {
-      e.preventDefault();
-      const err = document.getElementById('authError');
-      if (document.getElementById('authUser').value.trim().toLowerCase() !== 'admin' || document.getElementById('authPass').value.trim() !== db.creds.admin) {
-        err.textContent = db.lang === 'en' ? 'Invalid Admin credentials.' : 'ព័ត៌មាន Admin មិនត្រឹមត្រូវ។';
-        return err.classList.remove('hidden');
-      }
-      adminVerified = true;
-      document.getElementById('authModalBackdrop').classList.add('hidden');
-      const cb = pendingAuthCb; pendingAuthCb = null;
-      if (cb) cb();
-    };
-
-    function openModal(title, html, ctx = null, openEdit = false) {
-      activeCtx = ctx; inlineOpen = false;
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = html;
-      const editor = document.getElementById('modalInlineEditor');
-      editor.classList.add('hidden'); editor.innerHTML = '';
-      const footer = document.getElementById('modalFooterEdit');
-      if (ctx) {
-        footer.classList.remove('hidden');
-        document.getElementById('modalEditBtn').classList.remove('active');
-        document.getElementById('modalEditBtn').textContent = '🔒 ✏️ Edit';
-        if (openEdit) requireAdmin(() => toggleInline(true));
-      } else footer.classList.add('hidden');
-      document.getElementById('modalBackdrop').classList.remove('hidden');
-    }
-    document.getElementById('closeModalBtn').onclick = () => document.getElementById('modalBackdrop').classList.add('hidden');
-
-    function toggleInline(force = null) {
-      if (!activeCtx) return;
-      inlineOpen = typeof force === 'boolean' ? force : !inlineOpen;
-      const btn = document.getElementById('modalEditBtn');
-      const ed = document.getElementById('modalInlineEditor');
-      if (!inlineOpen) { btn.classList.remove('active'); btn.textContent = '🔒 ✏️ Edit'; return ed.classList.add('hidden'); }
-      btn.classList.add('active'); btn.textContent = '✓ Editing';
-      const l = db.layout;
-      ed.innerHTML = `
-        <div class="sub-heading">Design & Layout Studio</div>
-        <div class="grid-2">
-          <div class="field"><label>Menu Columns</label><select id="edMenuCols"><option value="1" ${l.menuColumns===1?'selected':''}>1</option><option value="2" ${l.menuColumns===2?'selected':''}>2</option><option value="3" ${l.menuColumns===3?'selected':''}>3</option><option value="4" ${l.menuColumns===4?'selected':''}>4</option></select></div>
-          <div class="field"><label>Form Columns</label><select id="edFormCols"><option value="1" ${l.formColumns===1?'selected':''}>1</option><option value="2" ${l.formColumns===2?'selected':''}>2</option></select></div>
-          <div class="field"><label>Font Style</label><select id="edFont"><option value="kantumruy" ${l.fontStyle==='kantumruy'?'selected':''}>Kantumruy Pro</option><option value="battambang" ${l.fontStyle==='battambang'?'selected':''}>Battambang</option><option value="moul" ${l.fontStyle==='moul'?'selected':''}>Moul</option><option value="jakarta" ${l.fontStyle==='jakarta'?'selected':''}>Jakarta</option></select></div>
-          <div class="field"><label>Font Size (${l.fontSize}px)</label><input type="range" id="edFontSize" min="12" max="22" value="${l.fontSize}" /></div>
-          <div class="field"><label>Text Color</label><input type="color" id="edText" value="${l.text}" /></div>
-          <div class="field"><label>Accent Color</label><input type="color" id="edGold" value="${l.gold}" /></div>
-          <div class="field"><label>BG Image</label><input type="file" id="edBgFile" accept="image/*" /></div>
-          <div class="field"><label>Overlay (${Math.round(l.overlayAlpha*100)}%)</label><input type="range" id="edOverlay" min="0.15" max="0.96" step="0.02" value="${l.overlayAlpha}" /></div>
-        </div>
-      `;
-      ed.classList.remove('hidden');
-      ed.querySelector('#edMenuCols').onchange = (e) => { db.layout.menuColumns = Number(e.target.value); saveDb(); renderDash(); };
-      ed.querySelector('#edFormCols').onchange = (e) => { db.layout.formColumns = Number(e.target.value); saveDb(); };
-      ed.querySelector('#edFont').onchange = (e) => { db.layout.fontStyle = e.target.value; applyDesign(); saveDb(); };
-      ed.querySelector('#edFontSize').oninput = (e) => { db.layout.fontSize = Number(e.target.value); applyDesign(); saveDb(); };
-      ed.querySelector('#edText').oninput = (e) => { db.layout.text = e.target.value; applyDesign(); saveDb(); };
-      ed.querySelector('#edGold').oninput = (e) => { db.layout.gold = e.target.value; applyDesign(); saveDb(); };
-      ed.querySelector('#edOverlay').oninput = (e) => { db.layout.overlayAlpha = Number(e.target.value); applyDesign(); saveDb(); };
-      ed.querySelector('#edBgFile').onchange = (e) => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const rd = new FileReader(); rd.onload = () => { db.layout.bgImage = String(rd.result || ''); applyDesign(); saveDb(); }; rd.readAsDataURL(f);
-      };
-    }
-    document.getElementById('modalEditBtn').onclick = () => inlineOpen ? toggleInline(false) : requireAdmin(() => toggleInline(true));
-
-    function renderDash() {
-      const grid = document.getElementById('buttonGrid');
-      grid.style.gridTemplateColumns = `repeat(${db.layout.menuColumns}, 1fr)`;
-      const dashSlot = document.getElementById('dashPlatformSlot');
-      const loginSlot = document.getElementById('loginPlatformSlot');
-      grid.innerHTML = ''; dashSlot.innerHTML = ''; loginSlot.innerHTML = '';
-
-      if (role === 'admin' || db.userPerms.toolCreate?.access) {
-        const tcBtn = document.createElement('button');
-        tcBtn.type = 'button';
-        tcBtn.className = 'dash-btn';
-        tcBtn.textContent = '🛠️ Tool Create';
-        tcBtn.onclick = openToolCreateModal;
-        grid.appendChild(tcBtn);
-      }
-
-      db.customTools.forEach(item => {
-        if (!item.enabled) return;
-        if (role === 'user' && !canCustom(item.id, 'access')) return;
-        const label = `${item.icon || '🧩'} ${item.name}`;
-        if (item.platform === 'login-panel') {
-          const p = document.createElement('div');
-          p.className = 'platform-panel';
-          p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(label)}</strong><button type="button" class="btn-search">Open</button></div>`;
-          p.querySelector('button').onclick = () => openCustomToolModal(item.id);
-          loginSlot.appendChild(p);
-        } else if (item.platform === 'dashboard-panel') {
-          const p = document.createElement('div');
-          p.className = 'platform-panel';
-          p.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(label)}</strong><button type="button" class="btn-search">Open</button></div>`;
-          p.querySelector('button').onclick = () => openCustomToolModal(item.id);
-          dashSlot.appendChild(p);
-        } else {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'dash-btn';
-          b.textContent = label;
-          b.onclick = () => openCustomToolModal(item.id);
-          grid.appendChild(b);
-        }
-      });
-    }
-
-    function syncEditDraftFromDom(container) {
-      if (!container) return;
-      container.querySelectorAll('.col-edit-card').forEach((card, i) => {
-        if (!editToolDraftFields[i]) return;
-        editToolDraftFields[i].label = card.querySelector('.ce-lbl').value.trim() || editToolDraftFields[i].label;
-        editToolDraftFields[i].type = card.querySelector('.ce-tp').value;
-        const optEl = card.querySelector('.ce-opt');
-        editToolDraftFields[i].options = optEl ? optEl.value.trim() : '';
-      });
-    }
-
-    function openEditToolColumnsModal(toolId, returnToTool = false) {
-      const tool = db.customTools.find(x => x.id === toolId);
-      if (!tool) return;
-      editToolDraftFields = structuredClone(tool.fields || []);
-
-      const renderEditor = () => {
-        openModal(`✏️ Edit Columns — ${tool.icon} ${tool.name}`, `
-          <form id="editColsForm">
-            <div id="editColsList" class="list-col">
-              ${editToolDraftFields.map((f, i) => `
-                <div class="col-edit-card">
-                  <div class="col-edit-top">
-                    <input class="ce-lbl" value="${esc(f.label)}" placeholder="ឈ្មោះ Column" required />
-                    <select class="ce-tp">
-                      <option value="text" ${f.type==='text'?'selected':''}>Text</option>
-                      <option value="number" ${f.type==='number'?'selected':''}>Number</option>
-                      <option value="date" ${f.type==='date'?'selected':''}>Date</option>
-                      <option value="select" ${f.type==='select'?'selected':''}>Select</option>
-                    </select>
-                    <div style="display:flex;gap:4px;">
-                      <button type="button" class="btn-search" data-mv="${i}" data-d="-1">↑</button>
-                      <button type="button" class="btn-search" data-mv="${i}" data-d="1">↓</button>
-                      <button type="button" class="btn-danger-sm" data-rm="${i}">✕</button>
-                    </div>
-                  </div>
-                  <div class="ce-opt-wrap ${f.type==='select'?'':'hidden'}">
-                    <input class="ce-opt" value="${esc(f.options||'')}" placeholder="ជម្រើស (បំបែកដោយក្បៀស ឧ. Pending,Done)" />
-                  </div>
-                </div>
-              `).join('') || '<div class="empty-msg">គ្មាន Column</div>'}
-            </div>
-
-            <div class="sub-heading">ថែម Column ថ្មី</div>
-            <div class="field-builder-row">
-              <input id="newColLbl" placeholder="ឈ្មោះ Column ថ្មី" />
-              <select id="newColTp">
-                <option value="text">Text</option>
-                <option value="number">Number</option>
-                <option value="date">Date</option>
-                <option value="select">Select</option>
-              </select>
-              <button type="button" id="btnAddNewCol" class="btn-search">+ ថែម</button>
-            </div>
-            <div id="newColOptWrap" class="field hidden">
-              <input id="newColOpts" placeholder="ជម្រើស (បំបែកដោយក្បៀស)" />
-            </div>
-
-            <div class="grid-2" style="margin-top:12px;">
-              <button type="submit" class="btn-gold">💾 រក្សាទុក Columns</button>
-              <button type="button" id="btnCancelCols" class="btn-secondary">← ត្រឡប់ក្រោយ</button>
-            </div>
-          </form>
-        `);
-
-        const form = document.getElementById('editColsForm');
-        const newTp = document.getElementById('newColTp');
-        newTp.onchange = () => document.getElementById('newColOptWrap').classList.toggle('hidden', newTp.value !== 'select');
-
-        form.querySelectorAll('.ce-tp').forEach((sel, i) => {
-          sel.onchange = () => {
-            syncEditDraftFromDom(form);
-            editToolDraftFields[i].type = sel.value;
-            renderEditor();
-          };
-        });
-
-        form.querySelectorAll('[data-mv]').forEach(btn => {
-          btn.onclick = () => {
-            syncEditDraftFromDom(form);
-            const i = Number(btn.dataset.mv);
-            const j = i + Number(btn.dataset.d);
-            if (j < 0 || j >= editToolDraftFields.length) return;
-            [editToolDraftFields[i], editToolDraftFields[j]] = [editToolDraftFields[j], editToolDraftFields[i]];
-            renderEditor();
-          };
-        });
-
-        form.querySelectorAll('[data-rm]').forEach(btn => {
-          btn.onclick = () => {
-            syncEditDraftFromDom(form);
-            editToolDraftFields.splice(Number(btn.dataset.rm), 1);
-            renderEditor();
-          };
-        });
-
-        document.getElementById('btnAddNewCol').onclick = () => {
-          const lbl = document.getElementById('newColLbl').value.trim();
-          if (!lbl) return;
-          syncEditDraftFromDom(form);
-          const type = newTp.value;
-          const options = type === 'select' ? document.getElementById('newColOpts').value.trim() : '';
-          editToolDraftFields.push({ name: 'f_' + Date.now().toString().slice(-4), label: lbl, type, options });
-          renderEditor();
-        };
-
-        document.getElementById('btnCancelCols').onclick = () => {
-          if (returnToTool) openCustomToolModal(toolId);
-          else { activeTab = 'list'; openToolCreateModal(); }
-        };
-
-        form.onsubmit = (e) => {
-          e.preventDefault();
-          syncEditDraftFromDom(form);
-          tool.fields = editToolDraftFields.length
-            ? structuredClone(editToolDraftFields)
-            : [{ name: 'title', label: 'Title', type: 'text', options: '' }];
-          saveDb();
-          toast('Columns updated');
-          if (returnToTool) openCustomToolModal(toolId);
-          else { activeTab = 'list'; openToolCreateModal(); }
-        };
-      };
-
-      renderEditor();
-    }
-
-    function openToolCreateModal() {
-      openModal('🛠️ Tool Create Studio', `
-        <div class="tab-row-5">
-          <button type="button" class="tab-btn ${activeTab==='form-menu'?'active':''}" data-t="form-menu">+ Form/Menu</button>
-          <button type="button" class="tab-btn ${activeTab==='list'?'active':''}" data-t="list">List (${db.customTools.length})</button>
-          <button type="button" class="tab-btn ${activeTab==='columns'?'active':''}" data-t="columns">Columns</button>
-          <button type="button" class="tab-btn ${activeTab==='perms'?'active':''}" data-t="perms">Perms</button>
-          <button type="button" class="tab-btn ${activeTab==='backup'?'active':''}" data-t="backup">JSON</button>
-        </div>
-        <div id="tcBody"></div>
-      `, { section: 'toolCreate' });
-
-      document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { activeTab = b.dataset.t; openToolCreateModal(); });
-      const body = document.getElementById('tcBody');
-
-      if (activeTab === 'list') {
-        body.innerHTML = `<div class="list-col">${db.customTools.length ? db.customTools.map(t => `
-          <div class="list-item">
-            <div><div class="item-title">${esc(t.icon)} ${esc(t.name)}</div><div class="item-meta">${esc(t.kind)} • ${esc(t.platform)} • ${t.fields?.length||0} cols • ${t.entries?.length||0} items</div></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn-search" data-open="${esc(t.id)}">Open</button>
-              ${t.kind === 'form-list' ? `<button type="button" class="btn-search" data-cols="${esc(t.id)}">✏️ Cols</button>` : ''}
-              <button type="button" class="btn-danger-sm" data-del="${esc(t.id)}">✕</button>
-            </div>
-          </div>
-        `).join('') : '<div class="empty-msg">មិនទាន់មាន Tool / Form / Menu</div>'}</div>`;
-        body.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openCustomToolModal(b.dataset.open));
-        body.querySelectorAll('[data-cols]').forEach(b => b.onclick = () => requireAdmin(() => openEditToolColumnsModal(b.dataset.cols, false)));
-        body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => requireAdmin(() => {
-          db.customTools = db.customTools.filter(x => x.id !== b.dataset.del);
-          delete db.userPerms.custom[b.dataset.del];
-          saveDb(); renderDash(); openToolCreateModal();
-        }));
-        return;
-      }
-
-      if (activeTab === 'columns') {
-        body.innerHTML = `
-          <div class="grid-2">
-            <div class="field"><label>Menu Columns</label><select id="tcMc"><option value="1" ${db.layout.menuColumns===1?'selected':''}>1</option><option value="2" ${db.layout.menuColumns===2?'selected':''}>2</option><option value="3" ${db.layout.menuColumns===3?'selected':''}>3</option><option value="4" ${db.layout.menuColumns===4?'selected':''}>4</option></select></div>
-            <div class="field"><label>Form Columns</label><select id="tcFc"><option value="1" ${db.layout.formColumns===1?'selected':''}>1</option><option value="2" ${db.layout.formColumns===2?'selected':''}>2</option></select></div>
-          </div>
-          <button type="button" id="btnSaveCols" class="btn-gold">💾 Save Columns</button>
-        `;
-        body.querySelector('#btnSaveCols').onclick = () => requireAdmin(() => {
-          db.layout.menuColumns = Number(body.querySelector('#tcMc').value);
-          db.layout.formColumns = Number(body.querySelector('#tcFc').value);
-          saveDb(); renderDash(); toast('Saved');
-        });
-        return;
-      }
-
-      if (activeTab === 'perms') {
-        const rows = [
-          { t: 'core', k: 'toolCreate', label: '🛠️ Tool Create', p: db.userPerms.toolCreate || { access: false, modify: false } },
-          ...db.customTools.map(it => ({ t: 'custom', k: it.id, label: `${it.icon} ${it.name}`, p: db.userPerms.custom[it.id] || { access: true, modify: false } }))
-        ];
-        body.innerHTML = `<div class="list-col">${rows.map(r => `
-          <div class="list-item">
-            <div class="item-title">${esc(r.label)}</div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn-search" data-t="${r.t}" data-k="${esc(r.k)}" data-m="access">${r.p.access?'✅ Use':'❌ Block'}</button>
-              <button type="button" class="btn-search" data-t="${r.t}" data-k="${esc(r.k)}" data-m="modify">${r.p.modify?'✏️ Edit':'🚫 View'}</button>
-            </div>
-          </div>
-        `).join('')}</div>`;
-        body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => requireAdmin(() => {
-          const p = b.dataset.t === 'core' ? db.userPerms.toolCreate : (db.userPerms.custom[b.dataset.k] ||= { access: true, modify: false });
-          p[b.dataset.m] = !p[b.dataset.m]; if (!p.access) p.modify = false;
-          saveDb(); renderDash(); openToolCreateModal();
-        }));
-        return;
-      }
-
-      if (activeTab === 'backup') {
-        body.innerHTML = `
-          <div class="field"><label>JSON Backup / Restore</label><textarea id="jsonBox" rows="7">${esc(JSON.stringify(db.customTools, null, 2))}</textarea></div>
-          <div class="grid-2">
-            <button type="button" id="btnExportJson" class="btn-secondary">📤 Copy JSON</button>
-            <button type="button" id="btnImportJson" class="btn-gold">📥 Import JSON</button>
-          </div>
-        `;
-        body.querySelector('#btnExportJson').onclick = () => { navigator.clipboard?.writeText(body.querySelector('#jsonBox').value); toast('Copied'); };
-        body.querySelector('#btnImportJson').onclick = () => requireAdmin(() => {
-          try {
-            const parsed = JSON.parse(body.querySelector('#jsonBox').value);
-            if (!Array.isArray(parsed)) return toast('Must be an array');
-            db.customTools = parsed; saveDb(); renderDash(); toast('Imported');
-          } catch { toast('Invalid JSON'); }
-        });
-        return;
-      }
-
-      body.innerHTML = `
-        <form id="tcForm">
-          <div class="grid-2">
-            <div class="field"><label>Icon</label><input name="icon" value="🧩" required /></div>
-            <div class="field"><label>ឈ្មោះ (Form / Menu / Tool)</label><input name="name" required /></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>Kind</label><select name="kind"><option value="form-list">Form + List/Table</option><option value="checklist">Checklist</option><option value="calculator">Calculator</option><option value="menu-button">Menu Button</option></select></div>
-            <div class="field"><label>Platform</label><select name="platform"><option value="dashboard-menu">Dashboard Menu</option><option value="dashboard-panel">Dashboard Panel</option><option value="login-panel">Login Panel</option></select></div>
-          </div>
-          <div class="sub-heading">Columns / Fields Builder</div>
-          <div class="field-builder-row">
-            <input id="fbLbl" placeholder="ឈ្មោះ Column (ឧ. ផ្លាកលេខ)" />
-            <select id="fbTp"><option value="text">Text</option><option value="number">Number</option><option value="date">Date</option><option value="select">Select</option></select>
-            <button type="button" id="btnAddFb" class="btn-search">+ ថែម</button>
-          </div>
-          <div id="fbOptsWrap" class="field hidden"><input id="fbOpts" placeholder="ជម្រើស (បំបែកដោយក្បៀស ឧ. Pending,Done)" /></div>
-          <div id="fbChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
-          <button type="submit" class="btn-gold">🔒 ➕ បង្កើត Tool</button>
-        </form>
-      `;
-
-      const tpSel = body.querySelector('#fbTp');
-      tpSel.onchange = () => body.querySelector('#fbOptsWrap').classList.toggle('hidden', tpSel.value !== 'select');
-
-      const chips = () => {
-        const el = document.getElementById('fbChips');
-        el.innerHTML = draftFields.map((f, i) => `<span class="chip-tag">${esc(f.label)} (${esc(f.type)}) <button type="button" data-rm="${i}" style="border:0;background:none;color:#ff9aa8;cursor:pointer;">✕</button></span>`).join('');
-        el.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { draftFields.splice(Number(b.dataset.rm), 1); chips(); });
-      };
-      chips();
-
-      body.querySelector('#btnAddFb').onclick = () => {
-        const lbl = body.querySelector('#fbLbl').value.trim(); if (!lbl) return;
-        const type = tpSel.value;
-        const options = type === 'select' ? body.querySelector('#fbOpts').value.trim() : '';
-        draftFields.push({ name: 'f_' + Date.now().toString().slice(-4), label: lbl, type, options });
-        body.querySelector('#fbLbl').value = ''; body.querySelector('#fbOpts').value = '';
-        chips();
-      };
-
-      body.querySelector('#tcForm').onsubmit = (e) => {
-        e.preventDefault(); const fd = new FormData(e.target);
-        const item = {
-          id: 'TOOL-' + Date.now().toString().slice(-6),
-          icon: String(fd.get('icon')).trim() || '🧩',
-          name: String(fd.get('name')).trim(),
-          kind: String(fd.get('kind')),
-          platform: String(fd.get('platform')),
-          enabled: true,
-          fields: draftFields.length ? structuredClone(draftFields) : [{ name: 'title', label: 'Title', type: 'text', options: '' }],
-          entries: []
-        };
-        requireAdmin(() => {
-          db.customTools.unshift(item);
-          db.userPerms.custom[item.id] = { access: true, modify: false };
-          saveDb(); renderDash(); toast('Created'); activeTab = 'list'; openToolCreateModal();
-        });
-      };
-    }
-
-    function openCustomToolModal(id) {
-      const item = db.customTools.find(x => x.id === id); if (!item) return;
-      const allowMod = canCustom(item.id, 'modify');
-
-      if (item.kind === 'calculator') {
-        openModal(`${item.icon} ${item.name}`, `
-          <div class="field"><label>A</label><input id="calcA" type="number" step="0.01" /></div>
-          <div class="field"><label>B</label><input id="calcB" type="number" step="0.01" value="1" /></div>
-          <button type="button" id="btnCalc" class="btn-gold">⚡ Calculate</button>
-          <div class="total-box"><span>Result</span><span id="calcOut">0</span></div>
-        `);
-        document.getElementById('btnCalc').onclick = () => {
-          document.getElementById('calcOut').textContent = (Number(document.getElementById('calcA').value||0) * Number(document.getElementById('calcB').value||0)).toFixed(2);
-        };
-        return;
-      }
-
-      if (item.kind === 'checklist') {
-        openModal(`${item.icon} ${item.name}`, `
-          ${allowMod ? `<form id="chkForm" class="field-builder-row"><input name="label" required placeholder="បន្ថែមធាតុ..." /><button type="submit" class="btn-gold" style="width:auto;padding:0 14px;">+ Add</button></form>` : ''}
-          <div class="list-col">${(item.entries||[]).map((r, i) => `
-            <div class="check-row ${r.done?'done':''}">
-              <input type="checkbox" data-ci="${i}" ${r.done?'checked':''} ${allowMod?'':'disabled'} />
-              <span style="flex:1;">${esc(r.label)}</span>
-              ${allowMod ? `<button type="button" class="btn-danger-sm" data-cd="${i}">✕</button>` : ''}
-            </div>
-          `).join('') || '<div class="empty-msg">Empty</div>'}</div>
-        `);
-        const f = document.getElementById('chkForm');
-        if (f) f.onsubmit = (e) => { e.preventDefault(); item.entries.unshift({ label: new FormData(e.target).get('label').trim(), done: false }); saveDb(); openCustomToolModal(id); };
-        document.querySelectorAll('[data-ci]').forEach(c => c.onchange = () => { item.entries[Number(c.dataset.ci)].done = c.checked; saveDb(); openCustomToolModal(id); });
-        document.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => { item.entries.splice(Number(b.dataset.cd), 1); saveDb(); openCustomToolModal(id); });
-        return;
-      }
-
-      const cols = db.layout.formColumns === 2 ? 'grid-2' : 'grid-2 cols-1';
-      openModal(`${item.icon} ${item.name}`, `
-        ${role === 'admin' ? `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button type="button" id="btnEditToolCols" class="btn-search">✏️ Edit Columns</button></div>` : ''}
-        ${allowMod ? `
-          <form id="dynForm">
-            <div class="${cols}">
-              ${item.fields.map(f => {
-                if (f.type === 'select') {
-                  const opts = String(f.options || '').split(',').map(s => s.trim()).filter(Boolean);
-                  return `<div class="field"><label>${esc(f.label)}</label><select name="${esc(f.name)}">${(opts.length?opts:['Option 1','Option 2']).map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></div>`;
-                }
-                return `<div class="field"><label>${esc(f.label)}</label><input name="${esc(f.name)}" type="${esc(f.type)}" required /></div>`;
-              }).join('')}
-            </div>
-            <button type="submit" class="btn-gold">💾 រក្សាទុក</button>
-          </form>
-        ` : ''}
-        <div class="table-wrap">
-          <table class="dynamic-table">
-            <thead><tr>${item.fields.map(f => `<th>${esc(f.label)}</th>`).join('')}${allowMod?'<th>Del</th>':''}</tr></thead>
-            <tbody>${(item.entries||[]).map((r, i) => `<tr>${item.fields.map(f => `<td>${esc(r[f.name]||'')}</td>`).join('')}${allowMod?`<td><button type="button" class="btn-danger-sm" data-rd="${i}">✕</button></td>`:''}</tr>`).join('')}</tbody>
-          </table>
-        </div>
-      `);
-      const editColsBtn = document.getElementById('btnEditToolCols');
-      if (editColsBtn) editColsBtn.onclick = () => requireAdmin(() => openEditToolColumnsModal(id, true));
-      const f = document.getElementById('dynForm');
-      if (f) f.onsubmit = (e) => { e.preventDefault(); const fd = new FormData(e.target); const rec = {}; item.fields.forEach(x => rec[x.name] = fd.get(x.name)); item.entries.unshift(rec); saveDb(); openCustomToolModal(id); };
-      document.querySelectorAll('[data-rd]').forEach(b => b.onclick = () => { item.entries.splice(Number(b.dataset.rd), 1); saveDb(); openCustomToolModal(id); });
-    }
-
-    function doLogin(r) {
-      const u = document.getElementById('loginUser').value.trim().toLowerCase();
-      const p = document.getElementById('loginPass').value.trim();
-      const err = document.getElementById('loginError');
-      if (u !== r || p !== db.creds[r]) { err.textContent = 'Username ឬ Password មិនត្រឹមត្រូវ'; return err.classList.remove('hidden'); }
-      err.classList.add('hidden'); role = r; adminVerified = false;
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('dashView').classList.remove('hidden');
-      renderDash();
-    }
-    document.getElementById('btnLoginAdmin').onclick = () => doLogin('admin');
-    document.getElementById('btnLoginUser').onclick = () => doLogin('user');
-    document.getElementById('btnLogout').onclick = () => { role = null; adminVerified = false; document.getElementById('dashView').classList.add('hidden'); document.getElementById('loginView').classList.remove('hidden'); renderDash(); };
-    document.getElementById('toggleEye').onclick = () => { const i = document.getElementById('loginPass'); i.type = i.type === 'password' ? 'text' : 'password'; };
-    const toggleLang = () => { db.lang = db.lang === 'km' ? 'en' : 'km'; saveDb(); applyDesign(); };
-    document.getElementById('btnLangLogin').onclick = toggleLang;
-    document.getElementById('btnLangDash').onclick = toggleLang;
-    document.getElementById('btnEditLogin').onclick = () => requireAdmin(() => openModal('Edit Login', '<div class="item-meta">Use Edit below</div>', { section: 'login' }, true));
-    document.getElementById('btnEditDash').onclick = () => requireAdmin(() => openModal('Edit Dashboard', '<div class="item-meta">Use Edit below</div>', { section: 'dash' }, true));
-    document.getElementById('btnForget').onclick = () => openModal('កំណត់ពាក្យសម្ងាត់ឡើងវិញ', `<form id="fpForm"><div class="field"><label>Account</label><select name="r"><option value="admin">Admin</option><option value="user">User</option></select></div><div class="field"><label>New Password</label><input name="p" type="password" required minlength="3" /></div><button class="btn-gold" type="submit">Save</button></form>`);
-
-    applyDesign();
-    renderDash();
-  </script>
 </body>
 </html>
