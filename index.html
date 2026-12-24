@@ -322,6 +322,53 @@
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .action-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
 
+    .period-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .period-tab {
+      border: 1px solid rgba(245, 185, 33, 0.3);
+      background: #151d2e;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .period-tab.active {
+      background: linear-gradient(180deg, #ffe066 0%, #e5a110 100%);
+      color: #161206;
+      border-color: var(--gold-bright);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-card {
+      background: #161e2f;
+      border: 1px solid rgba(245, 185, 33, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 15px; font-weight: 800; margin-top: 4px; color: var(--gold-bright); }
+    .stat-val.neg { color: #ff9aa8; }
+    .stat-val.pos { color: #7ef2a6; }
+
+    .expense-form-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .search-bar-row {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -542,6 +589,7 @@
         <div id="buttonGrid" class="grid-2x4">
           <button type="button" id="btnRegister" class="dash-btn">📝 Register</button>
           <button type="button" id="btnInvoice" class="dash-btn">🧾 Invoice</button>
+          <button type="button" id="btnReport" class="dash-btn">📊 Report</button>
         </div>
       </div>
 
@@ -569,12 +617,14 @@
     const DEFAULT_DB = {
       creds: { admin: 'admin123', user: 'user123' },
       customers: [],
-      invoices: []
+      invoices: [],
+      expenses: []
     };
 
     let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
     let role = null;
     let db = loadDb();
+    let currentReportPeriod = 'month';
 
     function loadDb() {
       try {
@@ -582,10 +632,11 @@
         return {
           creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) },
           customers: Array.isArray(raw.customers) ? raw.customers : [],
-          invoices: Array.isArray(raw.invoices) ? raw.invoices : []
+          invoices: Array.isArray(raw.invoices) ? raw.invoices : [],
+          expenses: Array.isArray(raw.expenses) ? raw.expenses : []
         };
       } catch {
-        return { creds: { ...DEFAULT_DB.creds }, customers: [], invoices: [] };
+        return { creds: { ...DEFAULT_DB.creds }, customers: [], invoices: [], expenses: [] };
       }
     }
 
@@ -650,6 +701,7 @@
       document.getElementById('btnForget').textContent = en ? 'Forget Password' : 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)';
       document.getElementById('btnRegister').textContent = en ? '📝 Register' : '📝 Register';
       document.getElementById('btnInvoice').textContent = en ? '🧾 Invoice' : '🧾 Invoice';
+      document.getElementById('btnReport').textContent = en ? '📊 Report' : '📊 Report';
       document.getElementById('btnLogout').textContent = en ? '🚪 Logout' : '🚪 ចាកចេញ';
       renderRoleHint();
     }
@@ -1181,7 +1233,8 @@
           plate: customer.plate,
           items,
           total,
-          date: new Date().toLocaleString()
+          date: new Date().toLocaleString(),
+          createdAtMs: Date.now()
         };
 
         db.invoices.unshift(inv);
@@ -1328,8 +1381,224 @@
       };
     }
 
+    // REPORT MODAL (Weekly / Monthly / Yearly / All + Income/Expense/Profit)
+    function getRecordMs(rec) {
+      if (typeof rec.createdAtMs === 'number' && !Number.isNaN(rec.createdAtMs)) return rec.createdAtMs;
+      const parsed = Date.parse(rec.date || '');
+      return Number.isNaN(parsed) ? Date.now() : parsed;
+    }
+
+    function filterByPeriod(list, period) {
+      if (period === 'all') return list;
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      let cutoff = 0;
+
+      if (period === 'week') {
+        const day = now.getDay();
+        const diffToMonday = (day + 6) % 7;
+        cutoff = startOfToday - diffToMonday * 86400000;
+      } else if (period === 'month') {
+        cutoff = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      } else if (period === 'year') {
+        cutoff = new Date(now.getFullYear(), 0, 1).getTime();
+      }
+
+      return list.filter(item => getRecordMs(item) >= cutoff);
+    }
+
+    function openReportModal() {
+      const en = lang === 'en';
+      openModal(en ? 'Report Summary' : 'របាយការណ៍សរុប (Report)', `
+        <div class="period-tabs">
+          <button type="button" class="period-tab ${currentReportPeriod === 'week' ? 'active' : ''}" data-period="week">${en ? 'Weekly' : 'ប្រចាំសប្តាហ៍'}</button>
+          <button type="button" class="period-tab ${currentReportPeriod === 'month' ? 'active' : ''}" data-period="month">${en ? 'Monthly' : 'ប្រចាំខែ'}</button>
+          <button type="button" class="period-tab ${currentReportPeriod === 'year' ? 'active' : ''}" data-period="year">${en ? 'Yearly' : 'ប្រចាំឆ្នាំ'}</button>
+          <button type="button" class="period-tab ${currentReportPeriod === 'all' ? 'active' : ''}" data-period="all">${en ? 'All' : 'ទាំងអស់'}</button>
+        </div>
+
+        <div id="reportStats" class="stats-grid"></div>
+
+        <div class="sub-heading">${en ? 'Add Expense' : 'កត់ត្រាចំណាយ (Expense)'}</div>
+        <form id="expenseForm" class="expense-form-row" autocomplete="off">
+          <input name="title" type="text" placeholder="${en ? 'Expense note...' : 'មូលហេតុចំណាយ...'}" required />
+          <input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+          <button type="submit" class="btn-gold" style="width:auto;padding:0 14px;">+ ${en ? 'Add' : 'ថែម'}</button>
+        </form>
+
+        <div class="sub-heading">${en ? 'Invoices in Period' : 'បញ្ជី Invoice ក្នុងកំឡុងពេល'}</div>
+        <div id="reportInvoicesList" class="customer-list"></div>
+
+        <div class="sub-heading">${en ? 'Expenses in Period' : 'បញ្ជីចំណាយក្នុងកំឡុងពេល'}</div>
+        <div id="reportExpensesList" class="customer-list"></div>
+
+        <div class="action-row">
+          <button type="button" id="btnPrintReport" class="btn-gold">🖨️ ${en ? 'Print Report' : 'បោះពុម្ពរបាយការណ៍'}</button>
+          <button type="button" id="btnCloseReport" class="btn-secondary">${en ? 'Close' : 'បិទ'}</button>
+        </div>
+      `);
+
+      document.querySelectorAll('.period-tab').forEach(tab => {
+        tab.onclick = () => {
+          currentReportPeriod = tab.getAttribute('data-period');
+          document.querySelectorAll('.period-tab').forEach(t => t.classList.toggle('active', t === tab));
+          renderReportContent();
+        };
+      });
+
+      document.getElementById('expenseForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const title = String(fd.get('title') || '').trim();
+        const amount = Math.max(0, Number(fd.get('amount') || 0));
+        if (!title || amount <= 0) return;
+
+        db.expenses.unshift({
+          id: 'EXP-' + Date.now().toString().slice(-6),
+          title,
+          amount,
+          date: new Date().toLocaleString(),
+          createdAtMs: Date.now()
+        });
+        saveDb();
+        e.target.reset();
+        toast(en ? 'Expense added' : 'បានបន្ថែមចំណាយ');
+        renderReportContent();
+      };
+
+      document.getElementById('btnPrintReport').onclick = printReportSummary;
+      document.getElementById('btnCloseReport').onclick = closeModal;
+
+      renderReportContent();
+    }
+
+    function renderReportContent() {
+      const en = lang === 'en';
+      const invs = filterByPeriod(db.invoices, currentReportPeriod);
+      const exps = filterByPeriod(db.expenses, currentReportPeriod);
+
+      const income = invs.reduce((s, i) => s + Number(i.total || 0), 0);
+      const expense = exps.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const profit = income - expense;
+
+      document.getElementById('reportStats').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">${en ? 'Income' : 'ចំណូល'} (${invs.length})</div>
+          <div class="stat-val pos">${formatMoney(income)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">${en ? 'Expense' : 'ចំណាយ'} (${exps.length})</div>
+          <div class="stat-val neg">${formatMoney(expense)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">${en ? 'Net Profit' : 'សុទ្ធ'}</div>
+          <div class="stat-val ${profit < 0 ? 'neg' : 'pos'}">${formatMoney(profit)}</div>
+        </div>
+      `;
+
+      const invListEl = document.getElementById('reportInvoicesList');
+      invListEl.innerHTML = invs.length
+        ? invs.map(inv => `
+            <button type="button" class="customer-item" data-rep-inv="${escapeHtml(inv.id)}">
+              <div>
+                <div class="customer-name">${escapeHtml(inv.id)} — ${escapeHtml(inv.customerName)}</div>
+                <div class="customer-meta">${escapeHtml(inv.plate || '-')} • ${escapeHtml(inv.date || '-')}</div>
+              </div>
+              <span class="badge-count">${formatMoney(inv.total)}</span>
+            </button>
+          `).join('')
+        : `<div class="empty-msg">${en ? 'No invoices in this period' : 'មិនមាន Invoice ក្នុងកំឡុងពេលនេះទេ'}</div>`;
+
+      invListEl.querySelectorAll('[data-rep-inv]').forEach(btn => {
+        btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-rep-inv'));
+      });
+
+      const expListEl = document.getElementById('reportExpensesList');
+      expListEl.innerHTML = exps.length
+        ? exps.map(exp => `
+            <div class="customer-item" style="cursor:default;">
+              <div>
+                <div class="customer-name" style="color:#ff9aa8;">${escapeHtml(exp.title)}</div>
+                <div class="customer-meta">${escapeHtml(exp.date || '-')}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="badge-count" style="color:#ff9aa8;border-color:rgba(255,110,128,0.45);background:rgba(255,92,112,0.14);">${formatMoney(exp.amount)}</span>
+                <button type="button" class="btn-remove-row" data-del-exp="${escapeHtml(exp.id)}" title="Delete">✕</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="empty-msg">${en ? 'No expenses in this period' : 'មិនមានចំណាយក្នុងកំឡុងពេលនេះទេ'}</div>`;
+
+      expListEl.querySelectorAll('[data-del-exp]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute('data-del-exp');
+          db.expenses = db.expenses.filter(x => x.id !== id);
+          saveDb();
+          toast(en ? 'Expense removed' : 'បានលុបចំណាយ');
+          renderReportContent();
+        };
+      });
+    }
+
+    function printReportSummary() {
+      const en = lang === 'en';
+      const labels = {
+        week: en ? 'Weekly' : 'ប្រចាំសប្តាហ៍',
+        month: en ? 'Monthly' : 'ប្រចាំខែ',
+        year: en ? 'Yearly' : 'ប្រចាំឆ្នាំ',
+        all: en ? 'All Time' : 'ទាំងអស់'
+      };
+      const invs = filterByPeriod(db.invoices, currentReportPeriod);
+      const exps = filterByPeriod(db.expenses, currentReportPeriod);
+      const income = invs.reduce((s, i) => s + Number(i.total || 0), 0);
+      const expense = exps.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const profit = income - expense;
+
+      const printArea = document.getElementById('printArea');
+      printArea.innerHTML = `
+        <h2>ខេមបូ អេហ្វិច — CAMBO EFFECT</h2>
+        <p class="print-sub">${en ? 'Report' : 'របាយការណ៍សរុប'} (${labels[currentReportPeriod] || currentReportPeriod})</p>
+        <div class="print-meta">
+          <div><strong>${en ? 'Invoices' : 'ចំនួន Invoice'}:</strong> ${invs.length}</div>
+          <div><strong>${en ? 'Income' : 'ចំណូល'}:</strong> ${formatMoney(income)}</div>
+          <div><strong>${en ? 'Expenses' : 'ចំណាយ'}:</strong> ${formatMoney(expense)}</div>
+          <div><strong>${en ? 'Net Profit' : 'ប្រាក់ចំណេញសុទ្ធ'}:</strong> ${formatMoney(profit)}</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>${en ? 'Customer / Note' : 'អតិថិជន / មូលហេតុ'}</th>
+              <th>${en ? 'Date' : 'កាលបរិច្ឆេទ'}</th>
+              <th>${en ? 'Amount' : 'ទឹកប្រាក់'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${invs.map(inv => `
+              <tr>
+                <td>${escapeHtml(inv.id)}</td>
+                <td>${escapeHtml(inv.customerName)}</td>
+                <td>${escapeHtml(inv.date || '-')}</td>
+                <td>+${formatMoney(inv.total)}</td>
+              </tr>
+            `).join('')}
+            ${exps.map(exp => `
+              <tr>
+                <td>${escapeHtml(exp.id)}</td>
+                <td>${escapeHtml(exp.title)}</td>
+                <td>${escapeHtml(exp.date || '-')}</td>
+                <td>-${formatMoney(exp.amount)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      window.print();
+    }
+
     document.getElementById('btnRegister').onclick = openRegisterModal;
     document.getElementById('btnInvoice').onclick = () => openInvoiceModal();
+    document.getElementById('btnReport').onclick = openReportModal;
 
     document.getElementById('btnForget').onclick = () => {
       openModal('Forget Password', `
