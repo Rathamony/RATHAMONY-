@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — CAMBO EFFECT</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System + Link Diagram</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-overlay: rgba(7, 9, 14, 0.72); --bg-image: none; --gold: #f5b921; --gold-bright: #ffe37d;
-      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.9); --card-bg-2: rgba(12, 17, 28, 0.95);
+      --bg-overlay: rgba(7, 9, 14, 0.74); --bg-image: none; --gold: #f5b921; --gold-bright: #ffe37d;
+      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.92); --card-bg-2: rgba(12, 17, 28, 0.96);
       --text: #f5f7fb; --muted: #9ea8b8;
       --font-km: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
       --font-en: 'Plus Jakarta Sans', 'Inter', sans-serif;
       --font-active: var(--font-km);
-      --font-size: 14px; --app-max-w: 920px; --radius-card: 22px; --border-style: solid; --glass-blur: 12px; --block-gap: 14px;
+      --font-size: 14px; --app-max-w: 980px; --radius-card: 20px; --border-style: solid; --glass-blur: 12px; --block-gap: 14px;
       --btn-justify: flex-start; --btn-width: auto;
     }
     * { box-sizing: border-box; }
@@ -38,8 +38,8 @@
     .pill-btn.gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
     .app-wrap { max-width: var(--app-max-w); margin: 0 auto; }
-    .brand-header { max-width: 720px; margin: 0 auto 18px; text-align: center; }
-    .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(28px, 7vw, 42px); font-weight: 400; line-height: 1.55; letter-spacing: 0; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-header { max-width: 760px; margin: 0 auto 18px; text-align: center; }
+    .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(26px, 6.5vw, 40px); font-weight: 400; line-height: 1.55; letter-spacing: 0; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
     .brand-sub { margin: 6px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(12px, 2.8vw, 15px); font-weight: 800; letter-spacing: 0.34em; color: var(--muted); }
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
@@ -49,23 +49,31 @@
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: 1fr; }
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plat-card { background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft); border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px; align-content: start; }
-    .plat-card.size-compact { max-width: 460px; width: 100%; justify-self: center; padding: 16px; }
+    .plat-card.size-compact { max-width: 470px; width: 100%; justify-self: center; padding: 16px; }
     .plat-card.size-wide { grid-column: 1 / -1; padding: 22px; }
     .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; }
     .plat-brand { display: flex; align-items: center; gap: 10px; }
-    .plat-logo { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); }
+    .plat-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); }
     .plat-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--gold-bright); }
     .field-lbl { display: grid; gap: 4px; font-size: 0.85em; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .kpi-box { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+    .kpi-val { font-size: 1.25em; font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
     .menu-tile { padding: 14px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; text-align: left; display: grid; gap: 4px; }
     .menu-tile:hover { border-color: var(--gold-bright); background: rgba(245,185,33,0.12); }
     .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); color: #fecaca; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
 
-    .tbl { width: 100%; border-collapse: collapse; font-size: 0.9em; }
-    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    .tbl-wrap { overflow-x: auto; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; white-space: nowrap; }
     .tbl th { color: var(--gold-bright); font-weight: 700; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,185,33,0.16); color: var(--gold-bright); }
+    .badge.in { background: rgba(34,197,94,0.18); color: #86efac; }
+    .badge.out { background: rgba(239,68,68,0.18); color: #fca5a5; }
     .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
     .role-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
@@ -79,25 +87,25 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; width: var(--btn-width); padding: 8px 12px; border-radius: 11px; border: 1px solid var(--gold-soft); font-family: inherit; font-weight: 700; font-size: 0.85em; cursor: pointer; color: var(--text); background: rgba(255,255,255,0.06); }
     .btn-gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
     .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
-    .btn-sm { padding: 6px 9px; font-size: 0.78em; width: auto; }
+    .btn-sm { padding: 5px 8px; font-size: 0.76em; width: auto; }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.68); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
-    .perm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 12px; }
+    .perm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 12px; }
     .perm-checks { display: flex; gap: 10px; }
 
     .edit-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--gold-bright); background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #130f04; font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif; font-weight: 800; cursor: pointer; }
     .edit-fab.pos-bl { right: auto; left: 18px; }
     .edit-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .edit-backdrop.open { opacity: 1; pointer-events: auto; }
-    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(490px, 96vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
+    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(540px, 97vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
     .edit-drawer.open { transform: translateX(0); }
     .drawer-head, .drawer-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .drawer-head { border-bottom: 1px solid rgba(255,255,255,0.09); }
     .drawer-foot { border-top: 1px solid rgba(255,255,255,0.09); }
-    .drawer-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.72em; cursor: pointer; }
+    .drawer-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.7em; cursor: pointer; }
     .tab-btn.active { background: var(--gold); color: #141005; }
     .drawer-body { padding: 14px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
     .tool-section { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: grid; gap: 9px; }
@@ -110,7 +118,16 @@
     .save-hint.dirty { color: var(--gold-bright); }
     .check-row { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); cursor: pointer; }
 
-    @media (max-width: 720px) { .workspace.layout-grid { grid-template-columns: 1fr; } }
+    /* Visual Diagram Connector */
+    .diagram-stage { position: relative; display: grid; grid-template-columns: 1fr 76px 1fr; gap: 6px; align-items: start; background: rgba(4,7,12,0.72); border: 1px solid rgba(245,185,33,0.28); border-radius: 14px; padding: 10px; min-height: 290px; }
+    .diagram-col { display: grid; gap: 7px; z-index: 2; }
+    .diag-node { padding: 8px 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(18,24,38,0.95); font-size: 11px; font-weight: 700; cursor: pointer; text-align: left; color: var(--text); }
+    .diag-node.selected { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(245,185,33,0.35); background: rgba(245,185,33,0.18); }
+    .diag-node.linked { border-color: rgba(34,197,94,0.65); }
+    .diag-node small { display: block; color: var(--muted); font-weight: 400; font-size: 10px; }
+    .diagram-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+    @media (max-width: 720px) { .workspace.layout-grid, .grid-3 { grid-template-columns: 1fr; } }
     @media print {
       body { background: #fff; color: #111; padding: 0; }
       body::before, body::after, .top-bar, .session-strip, .edit-fab, .edit-backdrop, .edit-drawer, .modal-backdrop, .plat-actions { display: none !important; }
@@ -129,7 +146,7 @@
   <div class="app-wrap">
     <header class="brand-header">
       <h1 class="brand-title" id="brandTitle">ខេមបូ អេហ្វិច</h1>
-      <p class="brand-sub" id="brandSub">CAMBO EFFECT</p>
+      <p class="brand-sub" id="brandSub">AUTO GARAGE SYSTEM</p>
       <div class="gold-rule"></div>
       <div class="session-strip" id="sessionStrip">
         <span id="sessionInfo"></span>
@@ -210,15 +227,16 @@
   <!-- Edit Studio Drawer -->
   <aside class="edit-drawer" id="editDrawer">
     <div class="drawer-head">
-      <strong style="color:var(--gold-bright);">EDIT STUDIO</strong>
+      <strong style="color:var(--gold-bright);">GARAGE EDIT STUDIO</strong>
       <button class="btn btn-sm" id="closeEditBtn" type="button">✕ បិទ</button>
     </div>
 
     <div class="drawer-tabs">
       <button class="tab-btn active" data-tab="tplTab" type="button">Add</button>
       <button class="tab-btn" data-tab="formTab" type="button">Forms</button>
+      <button class="tab-btn" data-tab="diagTab" type="button">Diagram</button>
       <button class="tab-btn" data-tab="flowTab" type="button">Flow</button>
-      <button class="tab-btn" data-tab="designTab" type="button">Style</button>
+      <button class="tab-btn" data-tab="designTab" type="button">Design</button>
       <button class="tab-btn" data-tab="bgTab" type="button">BG</button>
       <button class="tab-btn" data-tab="dataTab" type="button">JSON</button>
     </div>
@@ -226,26 +244,47 @@
     <div class="drawer-body">
       <div id="tplTab" class="tab-panel" style="display:grid;gap:10px;">
         <div class="tool-section">
-          <h4>បន្ថែម Form / Tool ភ្លាមៗ</h4>
-          <div class="grid-2">
-            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="login">+ Login Form</button>
-            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="menu">+ Menu Hub</button>
-            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="register">+ Register Form</button>
-            <button class="btn btn-sm" type="button" data-add-tpl="report">+ Report Table</button>
-            <button class="btn btn-sm" type="button" data-add-tpl="invoice">+ Invoice Table</button>
-            <button class="btn btn-sm" type="button" data-add-tpl="list">+ Data List</button>
-          </div>
+          <h4>1-Click Full Garage System</h4>
+          <button class="btn btn-gold btn-sm" id="loadGarageBtn" type="button">Load Full Garage (Login → Menu → Customers/Vehicles/Repairs/Stock/Invoice/Report)</button>
         </div>
         <div class="tool-section">
-          <h4>Starter Platform (1-Click)</h4>
-          <button class="btn btn-gold btn-sm" id="loadStarterBtn" type="button">Load: Login → Menu Hub → Register / Report / Invoice</button>
+          <h4>បន្ថែម Template តាមលំដាប់</h4>
+          <div class="grid-2">
+            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="login">+ Login</button>
+            <button class="btn btn-gold btn-sm" type="button" data-add-tpl="menu">+ Menu Hub</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="customers">+ Customers</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="vehicles">+ Vehicles</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="repairs">+ Repairs</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="stock">+ Stock In/Out</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="invoice">+ Invoice</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="report">+ Report</button>
+          </div>
         </div>
       </div>
 
       <div id="formTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>កែ Logo, Label, Field, Table Column & ទំហំ</h4>
+          <h4>រៀបលំដាប់ (↑/↓) · Show/Hide · Logo · Labels</h4>
           <div id="formManagerList" style="display:grid;gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Visual Diagram Link Connector -->
+      <div id="diagTab" class="tab-panel" style="display:none;gap:10px;">
+        <div class="tool-section">
+          <h4>គូសភ្ជាប់ប៊ូតុង → តារាង / Form / Link (Click 2 Nodes)</h4>
+          <div class="save-hint" id="diagStatus">១. ចុចជ្រើស Source ខាងឆ្វេង → ២. ចុច Target ខាងស្តាំដើម្បីភ្ជាប់</div>
+          <div class="diagram-stage" id="diagramStage">
+            <svg class="diagram-svg" id="diagramSvg"></svg>
+            <div class="diagram-col" id="diagSources"></div>
+            <div style="text-align:center;font-size:11px;color:var(--gold);padding-top:20px;">⇄</div>
+            <div class="diagram-col" id="diagTargets"></div>
+          </div>
+          <div class="grid-2">
+            <input class="field-control" id="extLinkUrl" placeholder="External Link (https://...)" />
+            <button class="btn btn-gold btn-sm" id="connectExtBtn" type="button">ភ្ជាប់ Link ខាងក្រៅ</button>
+          </div>
+          <div id="diagLinksList" style="display:grid;gap:6px;"></div>
         </div>
       </div>
 
@@ -276,48 +315,41 @@
           <label class="save-hint">After Login → Target</label>
           <select class="field-control" id="flowAfterLogin"></select>
         </div>
-        <div class="tool-section">
-          <h4>Menu Hub Buttons (បន្ថែម / ភ្ជាប់ Form / Logout)</h4>
-          <div id="menuButtonsEditor" style="display:grid;gap:6px;"></div>
-          <div class="grid-2">
-            <input class="field-control" id="newMenuLabel" placeholder="ឈ្មោះប៊ូតុង (ឧ. Report)" />
-            <select class="field-control" id="newMenuTarget"></select>
-          </div>
-          <div class="grid-2">
-            <button class="btn btn-gold btn-sm" id="addMenuBtn" type="button">+ បន្ថែម Menu Button</button>
-            <button class="btn btn-danger btn-sm" id="addLogoutMenuBtn" type="button">+ ប៊ូតុង Logout</button>
-          </div>
-        </div>
       </div>
 
       <div id="designTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>Design Moods</h4>
+          <h4>Design Moods (6 ទម្រង់)</h4>
           <div class="preset-grid">
             <button class="preset-chip" type="button" data-mood="gold" style="background:#2a1f05;">Royal Gold</button>
             <button class="preset-chip" type="button" data-mood="emerald" style="background:#06291e;">Emerald Pro</button>
             <button class="preset-chip" type="button" data-mood="cyber" style="background:#091d36;">Cyber Neon</button>
+            <button class="preset-chip" type="button" data-mood="ivory" style="background:#3a352c;">Warm Ivory</button>
+            <button class="preset-chip" type="button" data-mood="aurora" style="background:#231138;">Glass Aurora</button>
+            <button class="preset-chip" type="button" data-mood="mono" style="background:#1c1f24;">Minimal Mono</button>
           </div>
         </div>
         <div class="tool-section">
-          <h4>Font (Safe KM/EN) & Size</h4>
+          <h4>Font (Safe KM/EN) & Style</h4>
           <select class="field-control" id="inpFontKm">
             <option value="'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif">KM: Kantumruy Pro</option>
             <option value="'Noto Sans Khmer', 'Battambang', sans-serif">KM: Noto Sans Khmer</option>
             <option value="'Battambang', 'Noto Sans Khmer', sans-serif">KM: Battambang</option>
+            <option value="'Siemreap', 'Noto Sans Khmer', sans-serif">KM: Siemreap</option>
             <option value="'Noto Serif Khmer', 'Battambang', serif">KM: Noto Serif Khmer</option>
           </select>
           <select class="field-control" id="inpFontEn">
             <option value="'Plus Jakarta Sans', 'Inter', sans-serif">EN: Plus Jakarta Sans</option>
             <option value="'Inter', 'Plus Jakarta Sans', sans-serif">EN: Inter</option>
             <option value="'Poppins', 'Inter', sans-serif">EN: Poppins</option>
+            <option value="'JetBrains Mono', monospace">EN: JetBrains Mono</option>
           </select>
           <div class="grid-2">
             <label><span class="save-hint">Font <span id="fontSizeVal">14px</span></span><input type="range" min="12" max="20" value="14" id="inpFontSize" /></label>
-            <label><span class="save-hint">MaxW <span id="maxWVal">920px</span></span><input type="range" min="520" max="1180" step="20" value="920" id="inpMaxW" /></label>
+            <label><span class="save-hint">MaxW <span id="maxWVal">980px</span></span><input type="range" min="540" max="1220" step="20" value="980" id="inpMaxW" /></label>
             <input class="field-control" type="color" id="inpGold" value="#f5b921" style="height:38px;padding:3px;" />
             <input class="field-control" type="color" id="inpText" value="#f5f7fb" style="height:38px;padding:3px;" />
-            <label><span class="save-hint">Radius <span id="radiusVal">22px</span></span><input type="range" min="0" max="36" value="22" id="inpRadius" /></label>
+            <label><span class="save-hint">Radius <span id="radiusVal">20px</span></span><input type="range" min="0" max="36" value="20" id="inpRadius" /></label>
             <label><span class="save-hint">Blur <span id="blurVal">12px</span></span><input type="range" min="0" max="28" value="12" id="inpBlur" /></label>
           </div>
           <select class="field-control" id="inpBtnAlign">
@@ -339,17 +371,18 @@
           </div>
           <input class="field-control" id="inpBgUrl" type="url" placeholder="https://..." />
           <input class="field-control" id="inpBgFile" type="file" accept="image/*" />
-          <label><span class="save-hint">Overlay <span id="overlayVal">72%</span></span><input type="range" min="10" max="95" value="72" id="inpOverlay" /></label>
+          <label><span class="save-hint">Overlay <span id="overlayVal">74%</span></span><input type="range" min="10" max="95" value="74" id="inpOverlay" /></label>
         </div>
       </div>
 
       <div id="dataTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>JSON Backup / Restore</h4>
+          <h4>Backup / Restore & Export HTML</h4>
           <textarea class="field-control" id="inpJsonData"></textarea>
-          <div class="grid-2">
+          <div class="grid-3">
             <button class="btn btn-gold btn-sm" id="applyJsonBtn" type="button">អនុវត្ត</button>
             <button class="btn btn-sm" id="exportJsonBtn" type="button">Export JSON</button>
+            <button class="btn btn-gold btn-sm" id="exportHtmlBtn" type="button">Export HTML</button>
           </div>
           <div class="status-msg" id="jsonMsg"></div>
         </div>
@@ -366,11 +399,14 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_effect_v12', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v12', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_diag_v1', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v12', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const moods = {
-      gold: { gold:'#f5b921', text:'#f5f7fb', cardBg:'rgba(18,24,38,0.9)', cardBg2:'rgba(12,17,28,0.95)', bgPreset:'gold-dark' },
-      emerald: { gold:'#10b981', text:'#ecfdf5', cardBg:'rgba(8,31,26,0.9)', cardBg2:'rgba(5,19,17,0.95)', bgPreset:'royal-blue' },
-      cyber: { gold:'#38bdf8', text:'#f0f9ff', cardBg:'rgba(10,24,46,0.9)', cardBg2:'rgba(6,13,28,0.95)', bgPreset:'royal-blue' }
+      gold: { gold:'#f5b921', text:'#f5f7fb', cardBg:'rgba(18,24,38,0.92)', cardBg2:'rgba(12,17,28,0.96)', bgPreset:'gold-dark' },
+      emerald: { gold:'#10b981', text:'#ecfdf5', cardBg:'rgba(8,31,26,0.92)', cardBg2:'rgba(5,19,17,0.96)', bgPreset:'royal-blue' },
+      cyber: { gold:'#38bdf8', text:'#f0f9ff', cardBg:'rgba(10,24,46,0.92)', cardBg2:'rgba(6,13,28,0.96)', bgPreset:'royal-blue' },
+      ivory: { gold:'#d97706', text:'#fefce8', cardBg:'rgba(36,31,24,0.94)', cardBg2:'rgba(20,18,15,0.97)', bgPreset:'gold-dark' },
+      aurora: { gold:'#c084fc', text:'#faf5ff', cardBg:'rgba(28,15,48,0.92)', cardBg2:'rgba(15,8,28,0.96)', bgPreset:'crimson' },
+      mono: { gold:'#e5e7eb', text:'#f9fafb', cardBg:'rgba(24,27,33,0.94)', cardBg2:'rgba(13,15,19,0.97)', bgPreset:'gold-dark' }
     };
     const presets = {
       'gold-dark': 'radial-gradient(circle at 50% 0%, rgba(245,185,33,0.28), transparent 55%), linear-gradient(180deg, #17130a, #07090e)',
@@ -395,75 +431,96 @@
       return credsCache;
     }
 
+    const defaultGarageData = () => ({
+      customers: [{ id:1, name:'សុខ ដារ៉ា', phone:'012 345 678', note:'VIP Client' }],
+      vehicles: [{ id:1, plate:'2CD-8899', model:'Toyota Camry 2022', owner:'សុខ ដារ៉ា', km:'42,500' }],
+      repairs: [{ id:1, plate:'2CD-8899', job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង', tech:'ជាង វណ្ណា', status:'In Repair', labor:65 }],
+      stockTx: [
+        { id:1, sku:'OIL-5W30', name:'ប្រេងម៉ាស៊ីន 5W-30', type:'IN', qty:30, price:28 },
+        { id:2, sku:'OIL-5W30', name:'ប្រេងម៉ាស៊ីន 5W-30', type:'OUT', qty:5, price:28 }
+      ],
+      invoices: [{ id:1, invNo:'INV-2026-001', plate:'2CD-8899', parts:140, labor:65, status:'Paid' }]
+    });
+
     const makeForm = (type, customId = '') => {
       const id = customId || `${type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,5)}`;
-      if (type === 'login') return { id, type, size:'compact', logo:'', title:'ចូលប្រើប្រាស់ (Login)', role:'admin', fields:[{key:'username',label:'Username'},{key:'password',label:'Password',type:'password'}] };
-      if (type === 'menu') return { id, type, size:'normal', logo:'', title:'ផ្ទាំងម៉ឺនុយ (Menu Hub)', buttons:[] };
-      if (type === 'register') return { id, type, size:'normal', logo:'', title:'ចុះឈ្មោះ (Register)', fields:[{key:'fullname',label:'ឈ្មោះពេញ'},{key:'phone',label:'លេខទូរស័ព្ទ'},{key:'email',label:'អ៊ីមែល'}] };
-      if (type === 'report') return { id, type, size:'wide', logo:'', title:'របាយការណ៍ (Report)', columns:['ផ្នែក','ចំនួន','ស្ថានភាព'], rows:[['លក់','4,250','Completed'],['ចំណាយ','1,180','Reviewed']] };
-      if (type === 'invoice') return { id, type, size:'normal', logo:'', title:'វិក្កយបត្រ (Invoice)', columns:['ទំនិញ','ចំនួន','តម្លៃ'], rows:[['UI Design','1','$250'],['Hosting','1','$75']] };
-      return { id, type:'list', size:'normal', logo:'', title:'បញ្ជីទិន្នន័យ (Data List)', columns:['ឈ្មោះ','តួនាទី','អ៊ីមែល'], rows:[['Admin Cambo','admin','admin@cambo.local']] };
+      if (type === 'login') return { id, type, visible:true, size:'compact', logo:'', title:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)', role:'admin', fields:[{key:'username',label:'Username',required:true},{key:'password',label:'Password',type:'password',required:true}] };
+      if (type === 'menu') return { id, type, visible:true, size:'normal', logo:'', title:'ផ្ទាំងម៉ឺនុយការ៉ាស់ (Menu Hub)', buttons:[] };
+      if (type === 'customers') return { id, type, visible:true, size:'normal', logo:'', title:'បញ្ជីអតិថិជន (Customers)' };
+      if (type === 'vehicles') return { id, type, visible:true, size:'normal', logo:'', title:'តារាងរថយន្ត (Vehicles)' };
+      if (type === 'repairs') return { id, type, visible:true, size:'wide', logo:'', title:'ការជួសជុល (Repairs)' };
+      if (type === 'stock') return { id, type, visible:true, size:'wide', logo:'', title:'ស្តុកចេញចូល (Stock In/Out)' };
+      if (type === 'invoice') return { id, type, visible:true, size:'normal', logo:'', title:'វិក្កយបត្រ (Invoice)' };
+      return { id, type:'report', visible:true, size:'wide', logo:'', title:'របាយការណ៍ (Report)' };
     };
 
-    const createStarter = () => {
-      const fLogin = makeForm('login', 'f_login');
-      const fMenu = makeForm('menu', 'f_menu');
-      const fReg = makeForm('register', 'f_reg');
-      const fRep = makeForm('report', 'f_rep');
-      const fInv = makeForm('invoice', 'f_inv');
-      const fList = makeForm('list', 'f_list');
+    const createGarageSystem = () => {
+      const fLogin = makeForm('login', 'g_login'), fMenu = makeForm('menu', 'g_menu'), fCust = makeForm('customers', 'g_cust');
+      const fVeh = makeForm('vehicles', 'g_veh'), fRep = makeForm('repairs', 'g_rep'), fStk = makeForm('stock', 'g_stk');
+      const fInv = makeForm('invoice', 'g_inv'), fRpt = makeForm('report', 'g_rpt');
       fMenu.buttons = [
-        { id:'b1', label:'ចុះឈ្មោះ (Register)', targetId: fReg.id, kind:'nav' },
-        { id:'b2', label:'របាយការណ៍ (Report)', targetId: fRep.id, kind:'nav' },
-        { id:'b3', label:'វិក្កយបត្រ (Invoice)', targetId: fInv.id, kind:'nav' },
-        { id:'b4', label:'បញ្ជី (List)', targetId: fList.id, kind:'nav' },
-        { id:'b5', label:'ចាកចេញ (Logout)', targetId: fLogin.id, kind:'logout' }
+        { id:'m1', label:'អតិថិជន (Customers)', targetId:fCust.id, kind:'nav' },
+        { id:'m2', label:'រថយន្ត (Vehicles)', targetId:fVeh.id, kind:'nav' },
+        { id:'m3', label:'ការជួសជុល (Repairs)', targetId:fRep.id, kind:'nav' },
+        { id:'m4', label:'ស្តុកចេញចូល (Stock)', targetId:fStk.id, kind:'nav' },
+        { id:'m5', label:'វិក្កយបត្រ (Invoice)', targetId:fInv.id, kind:'nav' },
+        { id:'m6', label:'របាយការណ៍ (Report)', targetId:fRpt.id, kind:'nav' },
+        { id:'m7', label:'ចាកចេញ (Logout)', targetId:fLogin.id, kind:'logout' }
       ];
-      return { forms:[fLogin, fMenu, fReg, fRep, fInv, fList], flow:{ mode:'step', firstId:fLogin.id, afterLoginId:fMenu.id } };
+      return { forms:[fLogin, fMenu, fCust, fVeh, fRep, fStk, fInv, fRpt], flow:{ mode:'step', firstId:fLogin.id, afterLoginId:fMenu.id } };
     };
 
-    const starter = createStarter();
+    const starter = createGarageSystem();
     const DEFAULT_STATE = {
       fontKm: "'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",
       fontEn: "'Plus Jakarta Sans', 'Inter', sans-serif",
-      fontSize: 14, maxWidth: 920, gold: '#f5b921', text: '#f5f7fb',
-      cardBg: 'rgba(18, 24, 38, 0.9)', cardBg2: 'rgba(12, 17, 28, 0.95)',
+      fontSize: 14, maxWidth: 980, gold: '#f5b921', text: '#f5f7fb',
+      cardBg: 'rgba(18, 24, 38, 0.92)', cardBg2: 'rgba(12, 17, 28, 0.96)',
       btnAlign: 'left', layoutMode: 'stack', topBarPos: 'right', editFabPos: 'br',
-      radius: 22, blur: 12, borderStyle: 'solid', bgImage: '', bgPreset: 'gold-dark', overlay: 0.72, blockGap: 14,
-      forms: starter.forms, flow: starter.flow,
-      userEditStudio: false,
-      userPerms: { login:{view:true}, menu:{view:true}, register:{view:true}, report:{view:true}, invoice:{view:true}, list:{view:true} }
+      radius: 20, blur: 12, borderStyle: 'solid', bgImage: '', bgPreset: 'gold-dark', overlay: 0.74, blockGap: 14,
+      forms: starter.forms, flow: starter.flow, garage: defaultGarageData(),
+      userEditStudio: false, userPerms: {}
     };
 
     const loadState = () => {
       try {
         const r = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (!r || !Array.isArray(r.forms) || !r.forms.length) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...r, flow:{...structuredClone(DEFAULT_STATE.flow),...(r.flow||{})} };
+        return { ...structuredClone(DEFAULT_STATE), ...r, flow:{...structuredClone(DEFAULT_STATE.flow),...(r.flow||{})}, garage:{...defaultGarageData(),...(r.garage||{})} };
       } catch { return structuredClone(DEFAULT_STATE); }
     };
 
     let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false, editVerified = false;
     let session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
     let activeFormId = draftState.flow.firstId || draftState.forms[0]?.id || '';
-    let historyStack = [];
+    let historyStack = [], selectedSource = null;
 
     const currentRole = () => session?.role || 'guest';
     const isAdmin = () => currentRole() === 'admin';
-    const canView = t => isAdmin() || draftState.userPerms?.[t]?.view !== false;
+    const canView = f => isAdmin() || (f.visible !== false && draftState.userPerms?.[f.type]?.view !== false);
+
+    function calcStockBalance() {
+      const map = new Map();
+      (draftState.garage.stockTx || []).forEach(tx => {
+        const cur = map.get(tx.sku) || { sku:tx.sku, name:tx.name, qty:0, price:tx.price||0 };
+        cur.qty += tx.type === 'IN' ? (+tx.qty||0) : -(+tx.qty||0);
+        cur.price = +tx.price || cur.price;
+        map.set(tx.sku, cur);
+      });
+      return [...map.values()];
+    }
 
     function navigateTo(targetId, pushHist = true) {
       if (!targetId) return;
       if (pushHist && activeFormId && activeFormId !== targetId) historyStack.push(activeFormId);
-      activeFormId = targetId;
-      renderWorkspace();
+      activeFormId = targetId; renderWorkspace();
     }
 
     function doLogout() {
       session = null; editVerified = false; historyStack = [];
       sessionStorage.removeItem(SESSION_KEY);
-      const loginForm = draftState.forms.find(f => f.type === 'login');
-      activeFormId = loginForm?.id || draftState.flow.firstId || draftState.forms[0]?.id || '';
+      const lf = draftState.forms.find(f => f.type === 'login');
+      activeFormId = lf?.id || draftState.flow.firstId || draftState.forms[0]?.id || '';
       updateAccessUI(); renderWorkspace();
     }
 
@@ -480,10 +537,11 @@
     function renderWorkspace() {
       workspaceView.classList.toggle('layout-grid', draftState.layoutMode === 'grid');
       workspaceView.innerHTML = '';
-      const visible = draftState.forms.filter(f => canView(f.type));
+      const visible = draftState.forms.filter(canView);
       if (!visible.length) return;
       if (draftState.flow.mode === 'step' && !visible.some(f => f.id === activeFormId)) activeFormId = visible[0].id;
       const list = draftState.flow.mode === 'step' ? visible.filter(f => f.id === activeFormId) : visible;
+      const g = draftState.garage;
 
       list.forEach((f, idx) => {
         const fi = draftState.forms.findIndex(x => x.id === f.id);
@@ -493,45 +551,95 @@
 
         if (f.type === 'login') {
           const r = f.role === 'user' ? 'user' : 'admin';
-          body = `<div class="role-pills">
-              <button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button>
-              <button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button>
-            </div>
+          body = `<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;">
-              ${(f.fields||[]).map(fl => `<label class="field-lbl">${esc(fl.label)}<input class="field-control" name="${esc(fl.key)}" type="${fl.type==='password'?'password':'text'}" required /></label>`).join('')}
+              ${(f.fields||[]).map(fl => `<label class="field-lbl">${esc(fl.label)}<input class="field-control" name="${esc(fl.key)}" type="${fl.type==='password'?'password':'text'}" ${fl.required!==false?'required':''} /></label>`).join('')}
               <div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div>
               <div class="status-msg" data-msg="l-${fi}"></div>
             </form>`;
         } else if (f.type === 'menu') {
           body = `<div class="menu-grid">${(f.buttons||[]).map(b => {
-            const isOut = b.kind === 'logout';
-            const tgtTitle = isOut ? 'Login Form' : (draftState.forms.find(x => x.id === b.targetId)?.title || 'Form');
-            return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(b.targetId||'')}"><span>${esc(b.label)}</span><small>${isOut?'↩ Logout':'→ '+esc(tgtTitle)}</small></button>`;
+            const isOut = b.kind === 'logout', isExt = b.kind === 'url';
+            const tgt = isOut ? 'Logout' : (isExt ? b.url : (draftState.forms.find(x => x.id === b.targetId)?.title || 'Form'));
+            return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(b.targetId||'')}" data-url="${esc(b.url||'')}"><span>${esc(b.label)}</span><small>${isOut?'↩ Logout':(isExt?'↗ Link':'→ '+esc(tgt))}</small></button>`;
           }).join('')}</div>`;
-        } else if (f.type === 'register') {
-          body = `<form data-reg="${fi}" style="display:grid;gap:8px;">
-            ${(f.fields||[]).map(fl => `<label class="field-lbl">${esc(fl.label)}<input class="field-control" name="${esc(fl.key)}" required /></label>`).join('')}
-            <div class="btn-row"><button class="btn btn-gold" type="submit">រក្សាទុក (Submit)</button></div>
-            <div class="status-msg" data-msg="r-${fi}"></div>
-          </form>`;
+        } else if (f.type === 'customers') {
+          body = `<form data-add-cust="1" class="grid-3"><input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /><input class="field-control" name="phone" placeholder="លេខទូរស័ព្ទ" required /><button class="btn btn-gold btn-sm" type="submit">+ បន្ថែម</button></form>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>ឈ្មោះ</th><th>ទូរស័ព្ទ</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td><button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
+        } else if (f.type === 'vehicles') {
+          body = `<form data-add-veh="1" class="grid-2"><input class="field-control" name="plate" placeholder="ស្លាកលេខ" required /><input class="field-control" name="model" placeholder="ម៉ាក/ម៉ូដែល" required /><input class="field-control" name="owner" placeholder="ម្ចាស់" required /><button class="btn btn-gold btn-sm" type="submit">+ បន្ថែម</button></form>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>ស្លាកលេខ</th><th>ម៉ូដែល</th><th>ម្ចាស់</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>`<tr><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.model)}</td><td>${esc(v.owner)}</td><td><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
+        } else if (f.type === 'repairs') {
+          body = `<form data-add-rep="1" class="grid-2"><input class="field-control" name="plate" placeholder="ស្លាកលេខ" required /><input class="field-control" name="job" placeholder="ការងារជួសជុល" required /><input class="field-control" name="tech" placeholder="ជាង" required /><input class="field-control" type="number" name="labor" placeholder="ឈ្នួល ($)" required /></form>
+            <div class="btn-row"><button class="btn btn-gold btn-sm" data-submit-rep="1">+ បន្ថែម Job Card</button></div>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>រថយន្ត</th><th>ការងារ</th><th>ជាង</th><th>ឈ្នួល</th><th>ស្ថានភាព</th><th>ប្តូរ</th></tr></thead><tbody>${g.repairs.map((r,i)=>`<tr><td><strong>${esc(r.plate)}</strong></td><td>${esc(r.job)}</td><td>${esc(r.tech)}</td><td>$${r.labor}</td><td><span class="badge">${esc(r.status)}</span></td><td><button class="btn btn-sm" data-rep-status="${i}">Next</button></td></tr>`).join('')}</tbody></table></div>`;
+        } else if (f.type === 'stock') {
+          const bal = calcStockBalance();
+          body = `<form data-add-stk="1" class="grid-2"><input class="field-control" name="sku" placeholder="SKU" required /><input class="field-control" name="name" placeholder="គ្រឿងបន្លាស់" required /><select class="field-control" name="type"><option value="IN">IN</option><option value="OUT">OUT</option></select><div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div><div class="btn-row" style="grid-column:span 2;"><button class="btn btn-gold btn-sm" type="submit">+ កត់ត្រា</button></div></form>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th>ទំនិញ</th><th>ស្តុកនៅសល់</th><th>តម្លៃ</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div>`;
+        } else if (f.type === 'invoice') {
+          body = `<form data-add-inv="1" class="grid-3"><input class="field-control" name="plate" placeholder="ស្លាកលេខ" required /><input class="field-control" type="number" name="parts" placeholder="គ្រឿង $" required /><input class="field-control" type="number" name="labor" placeholder="ឈ្នួល $" required /><div class="btn-row" style="grid-column:span 3;"><button class="btn btn-gold btn-sm" type="submit">+ បង្កើតវិក្កយបត្រ</button></div></form>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>លេខ</th><th>រថយន្ត</th><th>សរុប</th><th>ស្ថានភាព</th></tr></thead><tbody>${g.invoices.map((v,i)=>`<tr><td>${esc(v.invNo)}</td><td><strong>${esc(v.plate)}</strong></td><td><strong>$${(+v.parts||0)+(+v.labor||0)}</strong></td><td><button class="btn btn-sm" data-inv-paid="${i}">${esc(v.status)}</button></td></tr>`).join('')}</tbody></table></div>`;
         } else {
-          const cols = f.columns || ['Col 1','Col 2'];
-          const rows = f.rows || [];
-          body = `<table class="tbl"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}<th style="width:52px;"></th></tr></thead><tbody>${rows.map((row,ri)=>`<tr>${cols.map((_,ci)=>`<td>${esc(row[ci]||'')}</td>`).join('')}<td><button class="btn btn-danger btn-sm" data-del-row="${fi}:${ri}">✕</button></td></tr>`).join('')}</tbody></table>
-            <form data-add-row="${fi}" class="grid-2">${cols.map((c,ci)=>`<input class="field-control" name="c${ci}" placeholder="${esc(c)}" required />`).join('')}<div class="btn-row" style="grid-column:span 2;"><button class="btn btn-gold btn-sm" type="submit">+ បន្ថែមជួរ</button></div></form>`;
+          const rev = g.invoices.reduce((a,b)=>a+(+b.parts||0)+(+b.labor||0),0);
+          const outCost = g.stockTx.filter(x=>x.type==='OUT').reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
+          body = `<div class="kpi-grid"><div class="kpi-box"><small style="color:var(--muted);">អតិថិជន / រថយន្ត</small><div class="kpi-val">${g.customers.length} / ${g.vehicles.length}</div></div><div class="kpi-box"><small style="color:var(--muted);">ចំណូល</small><div class="kpi-val">$${rev}</div></div><div class="kpi-box"><small style="color:var(--muted);">ប្រាក់ចំណេញ</small><div class="kpi-val">$${rev-outCost}</div></div></div>`;
         }
 
         const actions = [];
         if (draftState.flow.mode === 'step' && f.type !== 'login') {
           if (historyStack.length) actions.push(`<button class="btn btn-sm" type="button" data-back="1">← ថយក្រោយ</button>`);
-          const menuForm = draftState.forms.find(x => x.type === 'menu');
-          if (menuForm && f.type !== 'menu') actions.push(`<button class="btn btn-sm" type="button" data-go="${menuForm.id}">⌂ Home Menu</button>`);
+          const mf = draftState.forms.find(x => x.type === 'menu');
+          if (mf && f.type !== 'menu') actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}">⌂ Home Menu</button>`);
         }
-        if (f.type === 'report' || f.type === 'invoice' || f.type === 'list') actions.push(`<button class="btn btn-sm" type="button" data-print="${idx}">Print</button>`);
-
+        if (['customers','vehicles','repairs','stock','invoice','report'].includes(f.type)) actions.push(`<button class="btn btn-sm" type="button" data-print="${idx}">Print</button>`);
         const logoHtml = f.logo ? `<img class="plat-logo" src="${esc(f.logo)}" alt="logo" />` : '';
         card.innerHTML = `<div class="plat-head"><div class="plat-brand">${logoHtml}<h2 class="plat-title">${esc(f.title||f.type)}</h2></div><div class="plat-actions" style="display:flex;gap:6px;flex-wrap:wrap;">${actions.join('')}</div></div>${body}`;
         workspaceView.appendChild(card);
+      });
+    }
+
+    function renderDiagram() {
+      const mf = draftState.forms.find(f => f.type === 'menu');
+      const lf = draftState.forms.find(f => f.type === 'login');
+      const sources = [];
+      if (lf) sources.push({ id:'login_after', label:'Login → After', sub:'Auth redirect' });
+      (mf?.buttons || []).forEach((b, bi) => sources.push({ id:`btn:${bi}`, label:b.label, sub:b.kind==='logout'?'Logout':(b.kind==='url'?'External Link':'Menu Button') }));
+
+      const targets = draftState.forms.filter(f => f.type !== 'login').map(f => ({ id:f.id, label:f.title, sub:f.type.toUpperCase() }));
+      targets.push({ id:'__logout__', label:'Logout (ចាកចេញ)', sub:'SYSTEM' });
+
+      diagSources.innerHTML = sources.map(s => `<button type="button" class="diag-node ${selectedSource===s.id?'selected':''} linked" data-dsrc="${esc(s.id)}"><span>${esc(s.label)}</span><small>${esc(s.sub)}</small></button>`).join('');
+      diagTargets.innerHTML = targets.map(t => `<button type="button" class="diag-node" data-dtgt="${esc(t.id)}"><span>${esc(t.label)}</span><small>${esc(t.sub)}</small></button>`).join('');
+
+      const linkRows = [];
+      if (lf) {
+        const tgtTitle = draftState.forms.find(x => x.id === draftState.flow.afterLoginId)?.title || 'Menu Hub';
+        linkRows.push(`<div class="perm-row"><span><strong>Login</strong> → <strong>${esc(tgtTitle)}</strong></span><span class="badge">FLOW</span></div>`);
+      }
+      (mf?.buttons || []).forEach((b, bi) => {
+        const tgt = b.kind === 'logout' ? 'Logout' : (b.kind === 'url' ? b.url : (draftState.forms.find(x => x.id === b.targetId)?.title || 'None'));
+        linkRows.push(`<div class="perm-row"><span>#${bi+1} <strong>${esc(b.label)}</strong> → <strong>${esc(tgt)}</strong></span><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-mmove="${bi}:-1">↑</button><button class="btn btn-sm" data-mmove="${bi}:1">↓</button><button class="btn btn-danger btn-sm" data-del-mbtn="${bi}">✕</button></div></div>`);
+      });
+      diagLinksList.innerHTML = linkRows.join('');
+
+      requestAnimationFrame(() => {
+        const stageRect = diagramStage.getBoundingClientRect();
+        let paths = '';
+        const drawCurve = (srcEl, tgtEl, color) => {
+          if (!srcEl || !tgtEl) return;
+          const r1 = srcEl.getBoundingClientRect(), r2 = tgtEl.getBoundingClientRect();
+          const x1 = r1.right - stageRect.left, y1 = r1.top + r1.height/2 - stageRect.top;
+          const x2 = r2.left - stageRect.left, y2 = r2.top + r2.height/2 - stageRect.top;
+          const cx = (x1 + x2) / 2;
+          paths += `<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="2.2" />`;
+        };
+        if (lf && draftState.flow.afterLoginId) drawCurve(diagSources.querySelector('[data-dsrc="login_after"]'), diagTargets.querySelector(`[data-dtgt="${draftState.flow.afterLoginId}"]`), '#38bdf8');
+        (mf?.buttons || []).forEach((b, bi) => {
+          const tId = b.kind === 'logout' ? '__logout__' : b.targetId;
+          drawCurve(diagSources.querySelector(`[data-dsrc="btn:${bi}"]`), diagTargets.querySelector(`[data-dtgt="${tId}"]`), b.kind === 'logout' ? '#f87171' : '#f5b921');
+        });
+        diagramSvg.innerHTML = paths;
       });
     }
 
@@ -543,31 +651,16 @@
         let sub = '';
         if (Array.isArray(f.fields)) {
           sub = f.fields.map((fl, fi) => `<div class="field-row-edit"><input class="field-control" data-flabel="${i}:${fi}" value="${esc(fl.label)}" /><button class="btn btn-sm" data-fmove="${i}:${fi}:-1">↑</button><button class="btn btn-sm" data-fmove="${i}:${fi}:1">↓</button><button class="btn btn-danger btn-sm" data-frm="${i}:${fi}">✕</button></div>`).join('')
-            + `<button class="btn btn-gold btn-sm" data-fadd="${i}">+ បន្ថែម Label / Field</button>`;
-        } else if (Array.isArray(f.columns)) {
-          sub = `<div style="display:flex;gap:4px;flex-wrap:wrap;">${f.columns.map((c,ci)=>`<input class="field-control" style="max-width:110px;" data-col="${i}:${ci}" value="${esc(c)}" />`).join('')}<button class="btn btn-gold btn-sm" data-coladd="${i}">+ Col</button><button class="btn btn-danger btn-sm" data-colrm="${i}">- Col</button></div>`;
+            + `<button class="btn btn-gold btn-sm" data-fadd="${i}">+ បន្ថែម Field (Email/PIN)</button>`;
         }
-        d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;"><strong style="font-size:12px;color:var(--gold-bright);">#${i+1} ${f.type.toUpperCase()}</strong><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-move="${i}:-1">↑</button><button class="btn btn-sm" data-move="${i}:1">↓</button><button class="btn btn-danger btn-sm" data-del="${i}">លុប</button></div></div>
-          <input class="field-control" data-t="${i}" value="${esc(f.title||'')}" placeholder="ចំណងជើង Form" />
+        d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;"><strong style="font-size:12px;color:var(--gold-bright);">#${i+1} ${f.type.toUpperCase()}</strong><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-move="${i}:-1">↑</button><button class="btn btn-sm" data-move="${i}:1">↓</button><button class="btn btn-danger btn-sm" data-del="${i}">លុប</button></div></div>
+          <label class="check-row"><input type="checkbox" data-vis="${i}" ${f.visible!==false?'checked':''}/> បង្ហាញផ្ទាំងនេះ (Show / Hide)</label>
+          <input class="field-control" data-t="${i}" value="${esc(f.title||'')}" placeholder="ចំណងជើង" />
           <input class="field-control" data-logo="${i}" value="${esc(f.logo||'')}" placeholder="Logo URL (https://...)" />
           <select class="field-control" data-s="${i}"><option value="compact" ${f.size==='compact'?'selected':''}>Compact</option><option value="normal" ${f.size==='normal'?'selected':''}>Normal</option><option value="wide" ${f.size==='wide'?'selected':''}>Wide</option></select>
           ${sub}`;
         formManagerList.appendChild(d);
       });
-    }
-
-    function renderFlowTab() {
-      flowEntryMode.value = draftState.flow.mode || 'step';
-      workspaceLayoutMode.value = draftState.layoutMode || 'stack';
-      topBarPos.value = draftState.topBarPos || 'right';
-      editFabPos.value = draftState.editFabPos || 'br';
-      const opts = draftState.forms.map(f => `<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
-      flowFirstForm.innerHTML = opts; flowFirstForm.value = draftState.flow.firstId || '';
-      flowAfterLogin.innerHTML = opts; flowAfterLogin.value = draftState.flow.afterLoginId || '';
-      newMenuTarget.innerHTML = opts;
-
-      const menuForm = draftState.forms.find(f => f.type === 'menu');
-      menuButtonsEditor.innerHTML = (menuForm?.buttons || []).map((b, bi) => `<div class="perm-row"><span>${esc(b.label)} (${b.kind})</span><button class="btn btn-danger btn-sm" data-del-mbtn="${bi}">✕</button></div>`).join('');
     }
 
     function applyDraft(dirty = false) {
@@ -586,29 +679,51 @@
       r.setProperty('--btn-justify', bj); r.setProperty('--btn-width', bw);
       topBar.className = `top-bar pos-${draftState.topBarPos || 'right'}`;
       openEditBtn.classList.toggle('pos-bl', draftState.editFabPos === 'bl');
-
       inpFontKm.value = draftState.fontKm; inpFontEn.value = draftState.fontEn; inpBtnAlign.value = draftState.btnAlign;
       inpGold.value = draftState.gold; inpText.value = draftState.text;
       fontSizeVal.textContent=draftState.fontSize+'px'; maxWVal.textContent=draftState.maxWidth+'px';
-      radiusVal.textContent=draftState.radius+'px'; blurVal.textContent=draftState.blur+'px';
-      overlayVal.textContent=Math.round(draftState.overlay*100)+'%';
-      inpJsonData.value = JSON.stringify({ forms:draftState.forms, flow:draftState.flow, userPerms:draftState.userPerms, userEditStudio:draftState.userEditStudio }, null, 2);
+      radiusVal.textContent=draftState.radius+'px'; blurVal.textContent=draftState.blur+'px'; overlayVal.textContent=Math.round(draftState.overlay*100)+'%';
+      flowEntryMode.value = draftState.flow.mode || 'step'; workspaceLayoutMode.value = draftState.layoutMode || 'stack';
+      topBarPos.value = draftState.topBarPos || 'right'; editFabPos.value = draftState.editFabPos || 'br';
+      const opts = draftState.forms.map(f => `<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
+      flowFirstForm.innerHTML = opts; flowFirstForm.value = draftState.flow.firstId || '';
+      flowAfterLogin.innerHTML = opts; flowAfterLogin.value = draftState.flow.afterLoginId || '';
+      inpJsonData.value = JSON.stringify({ forms:draftState.forms, flow:draftState.flow, garage:draftState.garage }, null, 2);
       saveStatus.textContent = isDirty ? 'Draft' : 'Saved'; saveStatus.classList.toggle('dirty', isDirty);
-      updateAccessUI(); renderFlowTab(); renderWorkspace(); renderManager();
+      updateAccessUI(); renderWorkspace(); renderManager(); renderDiagram();
     }
 
-    // Auth gate for EDIT button
-    openEditBtn.onclick = () => {
-      if (isAdmin() || (currentRole() === 'user' && draftState.userEditStudio && editVerified)) {
-        editDrawer.classList.add('open'); editBackdrop.classList.add('open'); return;
+    // Diagram click-to-connect
+    diagSources.onclick = e => { const n = e.target.closest('[data-dsrc]'); if (!n) return; selectedSource = n.dataset.dsrc; diagStatus.textContent = `បានជ្រើស ${selectedSource} → ឥឡូវចុច Target ខាងស្តាំ`; renderDiagram(); };
+    diagTargets.onclick = e => {
+      const n = e.target.closest('[data-dtgt]'); if (!n || !selectedSource) return;
+      const tId = n.dataset.dtgt, mf = draftState.forms.find(f => f.type === 'menu');
+      if (selectedSource === 'login_after') { draftState.flow.afterLoginId = tId === '__logout__' ? '' : tId; }
+      else if (selectedSource.startsWith('btn:') && mf?.buttons) {
+        const bi = +selectedSource.split(':')[1], b = mf.buttons[bi];
+        if (b) { if (tId === '__logout__') { b.kind='logout'; b.targetId=''; } else { b.kind='nav'; b.targetId=tId; } }
       }
-      editAuthMsg.className = 'status-msg'; editAuthUser.value = ''; editAuthPass.value = '';
-      editAuthModal.classList.add('open');
+      selectedSource = null; diagStatus.textContent = 'ភ្ជាប់រួចរាល់!'; applyDraft(true);
+    };
+    connectExtBtn.onclick = () => {
+      const url = extLinkUrl.value.trim(); if (!url || !selectedSource?.startsWith('btn:')) return;
+      const mf = draftState.forms.find(f => f.type === 'menu'), bi = +selectedSource.split(':')[1];
+      if (mf?.buttons?.[bi]) { mf.buttons[bi].kind = 'url'; mf.buttons[bi].url = url; extLinkUrl.value = ''; selectedSource = null; applyDraft(true); }
+    };
+    diagLinksList.onclick = e => {
+      const mf = draftState.forms.find(f => f.type === 'menu'); if (!mf?.buttons) return;
+      if (e.target.dataset.delMbtn!==undefined) { mf.buttons.splice(+e.target.dataset.delMbtn,1); applyDraft(true); }
+      if (e.target.dataset.mmove) { const [i,d]=e.target.dataset.mmove.split(':').map(Number), t=i+d; if(t>=0&&t<mf.buttons.length){const[p]=mf.buttons.splice(i,1);mf.buttons.splice(t,0,p);applyDraft(true);} }
+    };
+
+    // Auth gate for EDIT
+    openEditBtn.onclick = () => {
+      if (isAdmin() || (currentRole() === 'user' && draftState.userEditStudio && editVerified)) { editDrawer.classList.add('open'); editBackdrop.classList.add('open'); renderDiagram(); return; }
+      editAuthMsg.className = 'status-msg'; editAuthUser.value = ''; editAuthPass.value = ''; editAuthModal.classList.add('open');
     };
     closeEditAuthBtn.onclick = cancelEditAuthBtn.onclick = () => editAuthModal.classList.remove('open');
     editAuthForm.onsubmit = async e => {
-      e.preventDefault();
-      const role = editAuthRole.value;
+      e.preventDefault(); const role = editAuthRole.value;
       if (role === 'user' && !draftState.userEditStudio) { editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Admin មិនទាន់ផ្តល់សិទ្ធិ Edit ឱ្យ User ទេ។'; return; }
       const lock = JSON.parse(sessionStorage.getItem(LOCK_KEY)||'{"fails":0,"until":0}');
       if (lock.until > Date.now()) { editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Locked'; return; }
@@ -618,95 +733,63 @@
         editAuthMsg.className='status-msg err'; editAuthMsg.textContent='Username ឬ Password មិនត្រឹមត្រូវ'; return;
       }
       session = { role, user: acc.user }; editVerified = true; sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      editAuthModal.classList.remove('open'); updateAccessUI(); editDrawer.classList.add('open'); editBackdrop.classList.add('open');
+      editAuthModal.classList.remove('open'); updateAccessUI(); editDrawer.classList.add('open'); editBackdrop.classList.add('open'); renderDiagram();
     };
 
-    // Add templates & starter
-    document.querySelectorAll('[data-add-tpl]').forEach(b => b.onclick = () => {
-      const nf = makeForm(b.dataset.addTpl); draftState.forms.push(nf); activeFormId = nf.id; applyDraft(true);
-    });
-    loadStarterBtn.onclick = () => {
-      const st = createStarter(); draftState.forms = st.forms; draftState.flow = st.flow; activeFormId = st.flow.firstId; historyStack = []; applyDraft(true);
-    };
+    loadGarageBtn.onclick = () => { const st = createGarageSystem(); draftState.forms = st.forms; draftState.flow = st.flow; activeFormId = st.flow.firstId; historyStack = []; applyDraft(true); };
+    document.querySelectorAll('[data-add-tpl]').forEach(b => b.onclick = () => { const nf = makeForm(b.dataset.addTpl); draftState.forms.push(nf); activeFormId = nf.id; applyDraft(true); });
 
-    // Menu buttons editor
-    addMenuBtn.onclick = () => {
-      const mf = draftState.forms.find(f => f.type === 'menu'); if (!mf) return;
-      mf.buttons = mf.buttons || [];
-      mf.buttons.push({ id:'b_'+Date.now(), label:newMenuLabel.value.trim()||'Form', targetId:newMenuTarget.value, kind:'nav' });
-      newMenuLabel.value = ''; applyDraft(true);
-    };
-    addLogoutMenuBtn.onclick = () => {
-      const mf = draftState.forms.find(f => f.type === 'menu'); if (!mf) return;
-      const lf = draftState.forms.find(f => f.type === 'login');
-      mf.buttons = mf.buttons || [];
-      mf.buttons.push({ id:'b_out_'+Date.now(), label:'Logout', targetId:lf?.id||'', kind:'logout' });
-      applyDraft(true);
-    };
-    menuButtonsEditor.onclick = e => {
-      if (e.target.dataset.delMbtn!==undefined) { const mf = draftState.forms.find(f => f.type === 'menu'); mf?.buttons?.splice(+e.target.dataset.delMbtn,1); applyDraft(true); }
-    };
-
-    // Workspace actions
     workspaceView.onclick = e => {
       if (e.target.dataset.back) { const prev = historyStack.pop(); if (prev) navigateTo(prev, false); return; }
       const tile = e.target.closest('[data-menu-kind]');
-      if (tile) { if (tile.dataset.menuKind === 'logout') { doLogout(); return; } navigateTo(tile.dataset.go); return; }
+      if (tile) { const k = tile.dataset.menuKind; if (k==='logout') { doLogout(); return; } if (k==='url' && tile.dataset.url) { window.open(tile.dataset.url, '_blank', 'noopener'); return; } navigateTo(tile.dataset.go); return; }
       const go = e.target.closest('[data-go]')?.dataset.go;
       if (go) { navigateTo(go); return; }
       if (e.target.dataset.role) { const [i,r]=e.target.dataset.role.split(':'); draftState.forms[+i].role=r; applyDraft(true); }
-      if (e.target.dataset.delRow) { const [i,ri]=e.target.dataset.delRow.split(':').map(Number); draftState.forms[i]?.rows?.splice(ri,1); applyDraft(true); }
+      if (e.target.dataset.delArr) { const [k,i]=e.target.dataset.delArr.split(':'); draftState.garage[k].splice(+i,1); applyDraft(true); }
+      if (e.target.dataset.repStatus!==undefined) { const st=['Pending','In Repair','Done'], r=draftState.garage.repairs[+e.target.dataset.repStatus]; r.status=st[(st.indexOf(r.status)+1)%st.length]; applyDraft(true); }
+      if (e.target.dataset.invPaid!==undefined) { const inv=draftState.garage.invoices[+e.target.dataset.invPaid]; inv.status=inv.status==='Paid'?'Unpaid':'Paid'; applyDraft(true); }
+      if (e.target.dataset.submitRep) { const fm=e.target.closest('.plat-card').querySelector('form[data-add-rep]'); fm?.requestSubmit(); }
       if (e.target.dataset.print!==undefined) { const cs=[...workspaceView.children]; cs.forEach((c,i)=>c.classList.toggle('print-target',i===+e.target.dataset.print)); window.print(); setTimeout(()=>cs.forEach(c=>c.classList.remove('print-target')),250); }
     };
+
     workspaceView.onsubmit = async e => {
-      const f = e.target;
+      const f = e.target, g = draftState.garage;
       if (f.dataset.login!==undefined) {
         e.preventDefault(); const i=+f.dataset.login, role=draftState.forms[i]?.role==='user'?'user':'admin', msg=f.querySelector(`[data-msg="l-${i}"]`);
-        const creds = await getCreds(), acc = creds[role];
-        if (f.username?.value.trim() !== acc.user || !eq(await sha256(`${acc.salt}:${f.password?.value||''}`), acc.hash)) {
-          msg.className='status-msg err'; msg.textContent='Invalid credentials'; return;
-        }
-        session = { role, user: acc.user }; sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        updateAccessUI();
+        const creds=await getCreds(), acc=creds[role];
+        if (f.username?.value.trim()!==acc.user || !eq(await sha256(`${acc.salt}:${f.password?.value||''}`), acc.hash)) { msg.className='status-msg err'; msg.textContent='Invalid credentials'; return; }
+        session={role,user:acc.user}; sessionStorage.setItem(SESSION_KEY,JSON.stringify(session)); updateAccessUI();
         const target = draftState.flow.afterLoginId || draftState.forms.find(x=>x.type==='menu')?.id;
-        if (target && draftState.flow.mode === 'step') navigateTo(target); else renderWorkspace();
+        if (target && draftState.flow.mode==='step') navigateTo(target); else renderWorkspace();
       }
-      if (f.dataset.reg!==undefined) {
-        e.preventDefault(); const i=+f.dataset.reg, msg=f.querySelector(`[data-msg="r-${i}"]`);
-        const listForm = draftState.forms.find(x => x.type === 'list');
-        if (listForm) { listForm.rows = listForm.rows || []; listForm.rows.push([f.fullname?.value||'', f.phone?.value||'', f.email?.value||'']); }
-        msg.className='status-msg ok'; msg.textContent='បានរក្សាទុកក្នុង Data List រួចរាល់!'; f.reset();
-      }
-      if (f.dataset.addRow!==undefined) {
-        e.preventDefault(); const i=+f.dataset.addRow, cols=draftState.forms[i].columns||[];
-        draftState.forms[i].rows = draftState.forms[i].rows || [];
-        draftState.forms[i].rows.push(cols.map((_,ci)=>f[`c${ci}`]?.value||''));
-        applyDraft(true);
-      }
+      if (f.dataset.addCust) { e.preventDefault(); g.customers.push({id:Date.now(),name:f.name.value.trim(),phone:f.phone.value.trim(),note:''}); applyDraft(true); }
+      if (f.dataset.addVeh) { e.preventDefault(); g.vehicles.push({id:Date.now(),plate:f.plate.value.trim(),model:f.model.value.trim(),owner:f.owner.value.trim(),km:'0'}); applyDraft(true); }
+      if (f.dataset.addRep) { e.preventDefault(); g.repairs.push({id:Date.now(),plate:f.plate.value.trim(),job:f.job.value.trim(),tech:f.tech.value.trim(),labor:+f.labor.value||0,status:'Pending'}); applyDraft(true); }
+      if (f.dataset.addStk) { e.preventDefault(); g.stockTx.push({id:Date.now(),sku:f.sku.value.trim().toUpperCase(),name:f.name.value.trim(),type:f.type.value,qty:+f.qty.value||1,price:+f.price.value||0}); applyDraft(true); }
+      if (f.dataset.addInv) { e.preventDefault(); g.invoices.push({id:Date.now(),invNo:'INV-'+String(g.invoices.length+1).padStart(3,'0'),plate:f.plate.value.trim(),parts:+f.parts.value||0,labor:+f.labor.value||0,status:'Unpaid'}); applyDraft(true); }
     };
 
-    // Form Manager edits
     formManagerList.oninput = e => {
-      if (e.target.dataset.t!==undefined) { draftState.forms[+e.target.dataset.t].title=e.target.value; renderWorkspace(); isDirty=true; }
+      if (e.target.dataset.t!==undefined) { draftState.forms[+e.target.dataset.t].title=e.target.value; renderWorkspace(); renderDiagram(); isDirty=true; }
       if (e.target.dataset.logo!==undefined) { draftState.forms[+e.target.dataset.logo].logo=e.target.value.trim(); renderWorkspace(); isDirty=true; }
       if (e.target.dataset.flabel) { const [i,fi]=e.target.dataset.flabel.split(':').map(Number); draftState.forms[i].fields[fi].label=e.target.value; renderWorkspace(); isDirty=true; }
-      if (e.target.dataset.col) { const [i,ci]=e.target.dataset.col.split(':').map(Number); draftState.forms[i].columns[ci]=e.target.value; renderWorkspace(); isDirty=true; }
     };
-    formManagerList.onchange = e => { if (e.target.dataset.s!==undefined) { draftState.forms[+e.target.dataset.s].size=e.target.value; applyDraft(true); } };
+    formManagerList.onchange = e => {
+      if (e.target.dataset.s!==undefined) { draftState.forms[+e.target.dataset.s].size=e.target.value; applyDraft(true); }
+      if (e.target.dataset.vis!==undefined) { draftState.forms[+e.target.dataset.vis].visible=e.target.checked; applyDraft(true); }
+    };
     formManagerList.onclick = e => {
       if (e.target.dataset.del!==undefined) { draftState.forms.splice(+e.target.dataset.del,1); applyDraft(true); }
       if (e.target.dataset.move) { const [i,d]=e.target.dataset.move.split(':').map(Number), t=i+d; if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);applyDraft(true);} }
-      if (e.target.dataset.fadd!==undefined) { const fm=draftState.forms[+e.target.dataset.fadd], lbl=prompt('ឈ្មោះ Label ថ្មី:'); if(lbl){const key='f_'+Date.now().toString(36);fm.fields.push({key,label:lbl.trim()});applyDraft(true);} }
+      if (e.target.dataset.fadd!==undefined) { const fm=draftState.forms[+e.target.dataset.fadd], lbl=prompt('ឈ្មោះ Field (ឧ. Email / PIN):'); if(lbl){fm.fields.push({key:'f_'+Date.now().toString(36),label:lbl.trim(),required:false});applyDraft(true);} }
       if (e.target.dataset.frm) { const [i,fi]=e.target.dataset.frm.split(':').map(Number); draftState.forms[i].fields.splice(fi,1); applyDraft(true); }
       if (e.target.dataset.fmove) { const [i,fi,d]=e.target.dataset.fmove.split(':').map(Number), arr=draftState.forms[i].fields, t=fi+d; if(t>=0&&t<arr.length){const[p]=arr.splice(fi,1);arr.splice(t,0,p);applyDraft(true);} }
-      if (e.target.dataset.coladd!==undefined) { const fm=draftState.forms[+e.target.dataset.coladd]; fm.columns.push('Col '+(fm.columns.length+1)); applyDraft(true); }
-      if (e.target.dataset.colrm!==undefined) { const fm=draftState.forms[+e.target.dataset.colrm]; if(fm.columns.length>1)fm.columns.pop(); applyDraft(true); }
     };
 
-    // Drawer & modals
     closeEditBtn.onclick = editBackdrop.onclick = () => { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); };
-    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none'); document.getElementById(b.dataset.tab).style.display='grid'; });
-    homeMenuBtn.onclick = () => { const m = draftState.forms.find(f=>f.type==='menu'); if(m) navigateTo(m.id); };
+    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none'); document.getElementById(b.dataset.tab).style.display='grid'; if(b.dataset.tab==='diagTab')renderDiagram(); });
+    homeMenuBtn.onclick = () => { const m=draftState.forms.find(f=>f.type==='menu'); if(m)navigateTo(m.id); };
     logoutBtn.onclick = doLogout;
 
     flowEntryMode.onchange = () => { draftState.flow.mode=flowEntryMode.value; applyDraft(true); };
@@ -724,19 +807,28 @@
     inpBgFile.onchange = e => { const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{draftState.bgImage=String(r.result||'');applyDraft(true);}; r.readAsDataURL(f); };
     document.querySelectorAll('.preset-chip[data-preset]').forEach(c=>c.onclick=()=>{draftState.bgImage='';draftState.bgPreset=c.dataset.preset;applyDraft(true);});
 
-    openPermBtn.onclick = () => { if(!isAdmin())return; permList.innerHTML=Object.keys(DEFAULT_STATE.userPerms).map(t=>`<div class="perm-row"><strong>${t.toUpperCase()}</strong><div class="perm-checks"><label class="check-row"><input type="checkbox" data-p="${t}" ${draftState.userPerms[t]?.view!==false?'checked':''}/>View</label></div></div>`).join(''); permUserEditStudio.checked=!!draftState.userEditStudio; permModal.classList.add('open'); };
+    openPermBtn.onclick = () => { if(!isAdmin())return; const types=['login','menu','customers','vehicles','repairs','stock','invoice','report']; permList.innerHTML=types.map(t=>`<div class="perm-row"><strong>${t.toUpperCase()}</strong><div class="perm-checks"><label class="check-row"><input type="checkbox" data-p="${t}" ${draftState.userPerms?.[t]?.view!==false?'checked':''}/>View</label></div></div>`).join(''); permUserEditStudio.checked=!!draftState.userEditStudio; permModal.classList.add('open'); };
     closePermBtn.onclick = cancelPermBtn.onclick = () => permModal.classList.remove('open');
     savePermBtn.onclick = () => { permList.querySelectorAll('input[data-p]').forEach(ch=>{draftState.userPerms[ch.dataset.p]={view:ch.checked};}); draftState.userEditStudio=permUserEditStudio.checked; savedState=structuredClone(draftState); localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState)); permMsg.className='status-msg ok'; permMsg.textContent='Saved'; applyDraft(false); };
 
-    openCredsBtn.onclick = async () => { if(!isAdmin())return; const c=await getCreds(); credNewUser.value=c[credTargetRole.value].user; credNewPass.value=credConfirmPass.value=''; credsModal.classList.add('open'); };
+    openCredsBtn.onclick = async () => { if(!isAdmin())return; const c=await getCreds(); credNewUser.value=c[credTargetRole.value].user; credNewPass.value=credConfirmPass.value=''; credsMsg.className='status-msg'; credsModal.classList.add('open'); };
     credTargetRole.onchange = async () => { const c=await getCreds(); credNewUser.value=c[credTargetRole.value].user; };
     closeCredsBtn.onclick = cancelCredsBtn.onclick = () => credsModal.classList.remove('open');
     credsForm.onsubmit = async e => { e.preventDefault(); if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='8+ chars & match required';return;} const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_salt_${Date.now()}`; c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)}; localStorage.setItem(CREDS_KEY,JSON.stringify(c)); credsCache=c; credsMsg.className='status-msg ok'; credsMsg.textContent='Updated'; };
 
-    applyJsonBtn.onclick = () => { try { const p=JSON.parse(inpJsonData.value); if(Array.isArray(p.forms)){draftState.forms=p.forms;if(p.flow)draftState.flow={...DEFAULT_STATE.flow,...p.flow};activeFormId=draftState.flow.firstId||draftState.forms[0]?.id||'';applyDraft(true);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied';} } catch { jsonMsg.className='status-msg err'; jsonMsg.textContent='Invalid JSON'; } };
-    exportJsonBtn.onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inpJsonData.value],{type:'application/json'})); a.download='cambo-effect-v12.json'; a.click(); };
+    applyJsonBtn.onclick = () => { try { const p=JSON.parse(inpJsonData.value); if(Array.isArray(p.forms)){draftState.forms=p.forms;if(p.flow)draftState.flow={...DEFAULT_STATE.flow,...p.flow};if(p.garage)draftState.garage={...defaultGarageData(),...p.garage};activeFormId=draftState.flow.firstId||draftState.forms[0]?.id||'';applyDraft(true);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied';} } catch { jsonMsg.className='status-msg err'; jsonMsg.textContent='Invalid JSON'; } };
+    exportJsonBtn.onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([inpJsonData.value],{type:'application/json'})); a.download='cambo-garage-backup.json'; a.click(); };
+    exportHtmlBtn.onclick = () => {
+      const clone = document.documentElement.cloneNode(true);
+      const seed = JSON.stringify(draftState).replace(/</g,'\\u003c');
+      const sc = clone.querySelector('script');
+      if (sc) sc.textContent = `window.__CAMBO_SEED__ = ${seed};\n` + sc.textContent.replace('let savedState = loadState()', 'let savedState = window.__CAMBO_SEED__ || loadState()');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'}));
+      a.download = 'cambo-garage-system.html'; a.click();
+    };
 
-    const langMap = { km:{l:'km',t:'ខេមបូ អេហ្វិច',s:'CAMBO EFFECT',b:'EN',en:false}, en:{l:'en',t:'CAMBO EFFECT',s:'ខេមបូ អេហ្វិច',b:'ខ្មែរ',en:true} };
+    const langMap = { km:{l:'km',t:'ខេមបូ អេហ្វិច',s:'AUTO GARAGE SYSTEM',b:'EN',en:false}, en:{l:'en',t:'AUTO GARAGE SYSTEM',s:'ខេមបូ អេហ្វិច',b:'ខ្មែរ',en:true} };
     const setLang = l => { const c=langMap[l]||langMap.km; document.documentElement.lang=c.l; brandTitle.textContent=c.t; brandTitle.classList.toggle('en-mode',c.en); brandSub.textContent=c.s; langLabel.textContent=c.b; localStorage.setItem(LANG_KEY,c.l); };
     setLang(localStorage.getItem(LANG_KEY)||'km');
     langToggleBtn.onclick = () => setLang((localStorage.getItem(LANG_KEY)||'km')==='km'?'en':'km');
