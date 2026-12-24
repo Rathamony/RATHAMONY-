@@ -322,7 +322,33 @@
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .action-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
 
-    .customer-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .search-bar-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-search {
+      border: 1px solid rgba(245, 185, 33, 0.45);
+      border-radius: 12px;
+      padding: 0 14px;
+      background: #1c273d;
+      color: var(--gold-bright);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sub-heading {
+      margin: 14px 0 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.03em;
+    }
+
+    .customer-list { display: flex; flex-direction: column; gap: 10px; }
 
     .customer-item {
       width: 100%;
@@ -342,6 +368,16 @@
 
     .customer-name { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
     .customer-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badge-count {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 185, 33, 0.14);
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
 
     .detail-box {
       background: #161e2f;
@@ -355,10 +391,52 @@
     .detail-label { color: var(--muted); }
     .detail-val { font-weight: 700; text-align: right; }
 
+    .item-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .item-row-grid {
+      display: grid;
+      grid-template-columns: 2fr 0.8fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-remove-row {
+      border: 1px solid rgba(255, 110, 128, 0.45);
+      background: #3a1620;
+      color: #ffd7de;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(245, 185, 33, 0.12);
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      margin: 10px 0 12px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .invoice-items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .invoice-items-table th, .invoice-items-table td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+    .invoice-items-table th { color: var(--gold-bright); }
+
     .empty-msg {
       text-align: center;
       color: var(--muted);
-      padding: 18px 10px;
+      padding: 16px 10px;
       border: 1px dashed rgba(245, 185, 33, 0.25);
       border-radius: 12px;
       font-size: 13px;
@@ -440,6 +518,7 @@
       <div class="frame-card section-card">
         <div id="buttonGrid" class="grid-2x4">
           <button type="button" id="btnRegister" class="dash-btn">📝 Register</button>
+          <button type="button" id="btnInvoice" class="dash-btn">🧾 Invoice</button>
         </div>
       </div>
 
@@ -465,7 +544,8 @@
     const LANG_KEY = 'cambo_effect_lang';
     const DEFAULT_DB = {
       creds: { admin: 'admin123', user: 'user123' },
-      customers: []
+      customers: [],
+      invoices: []
     };
 
     let lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'km';
@@ -477,10 +557,11 @@
         const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
         return {
           creds: { ...DEFAULT_DB.creds, ...(raw.creds || {}) },
-          customers: Array.isArray(raw.customers) ? raw.customers : []
+          customers: Array.isArray(raw.customers) ? raw.customers : [],
+          invoices: Array.isArray(raw.invoices) ? raw.invoices : []
         };
       } catch {
-        return { creds: { ...DEFAULT_DB.creds }, customers: [] };
+        return { creds: { ...DEFAULT_DB.creds }, customers: [], invoices: [] };
       }
     }
 
@@ -527,6 +608,10 @@
         .replace(/"/g, '&quot;');
     }
 
+    function formatMoney(num) {
+      return '$' + Number(num || 0).toFixed(2);
+    }
+
     function applyLanguage() {
       const en = lang === 'en';
       document.documentElement.lang = lang;
@@ -540,6 +625,7 @@
       document.getElementById('loginPass').placeholder = en ? 'Enter password' : 'បញ្ចូលពាក្យសម្ងាត់';
       document.getElementById('btnForget').textContent = en ? 'Forget Password' : 'ភ្លេចពាក្យសម្ងាត់ (Forget Password)';
       document.getElementById('btnRegister').textContent = en ? '📝 Register' : '📝 Register';
+      document.getElementById('btnInvoice').textContent = en ? '🧾 Invoice' : '🧾 Invoice';
       document.getElementById('btnLogout').textContent = en ? '🚪 Logout' : '🚪 ចាកចេញ';
       renderRoleHint();
     }
@@ -669,7 +755,6 @@
       document.getElementById('btnOpenCustomerList').onclick = openCustomerListModal;
     }
 
-    // CUSTOMER LIST MODAL WITH SEARCH
     function openCustomerListModal() {
       const en = lang === 'en';
       openModal(en ? 'Customer List' : 'បញ្ជីអតិថិជន (List)', `
@@ -721,7 +806,6 @@
       });
     }
 
-    // CUSTOMER DETAIL MODAL
     function openCustomerDetailModal(customerId) {
       const en = lang === 'en';
       const c = db.customers.find(item => item.id === customerId);
@@ -755,7 +839,6 @@
       };
     }
 
-    // CUSTOMER EDIT MODAL
     function openCustomerEditModal(customerId) {
       const en = lang === 'en';
       const c = db.customers.find(item => item.id === customerId);
@@ -807,7 +890,308 @@
       document.getElementById('btnCancelEdit').onclick = () => openCustomerDetailModal(c.id);
     }
 
+    // INVOICE MODAL (List + Search Customers + New Invoice)
+    function openInvoiceModal(initialQuery = '') {
+      const en = lang === 'en';
+      openModal(en ? 'Invoice' : 'វិក្កយបត្រ (Invoice)', `
+        <div class="action-row" style="margin-top:0;margin-bottom:12px;">
+          <button type="button" id="btnNewInvoice" class="btn-gold">➕ ${en ? 'New Invoice' : 'បង្កើត New Invoice'}</button>
+          <button type="button" id="btnFocusSearch" class="btn-secondary">🔍 ${en ? 'Search' : 'ស្វែងរកអតិថិជន'}</button>
+        </div>
+
+        <div class="search-bar-row">
+          <input id="invoiceSearchInput" type="search" value="${escapeHtml(initialQuery)}" placeholder="${en ? 'Search customer name, phone, plate, or INV-...' : 'ស្វែងរកឈ្មោះអតិថិជន, លេខទូរស័ព្ទ, ផ្លាកលេខ, ឬ INV-...'}" />
+          <button type="button" id="btnRunInvoiceSearch" class="btn-search">Search</button>
+        </div>
+
+        <div class="sub-heading">${en ? 'Matched Customers (Click to view repair invoices)' : 'អតិថិជនដែលត្រូវគ្នា (ចុចដើម្បីមើល Invoice ដែលធ្លាប់ជួសជុល)'}</div>
+        <div id="invoiceCustomerMatches" class="customer-list"></div>
+
+        <div class="sub-heading">${en ? 'Invoice List' : 'បញ្ជី Invoice ទាំងអស់'}</div>
+        <div id="invoiceListContainer" class="customer-list"></div>
+      `);
+
+      const input = document.getElementById('invoiceSearchInput');
+      const runSearch = () => renderInvoiceHub(input.value);
+
+      document.getElementById('btnNewInvoice').onclick = () => openNewInvoiceModal();
+      document.getElementById('btnFocusSearch').onclick = () => {
+        input.focus();
+        runSearch();
+      };
+      document.getElementById('btnRunInvoiceSearch').onclick = runSearch;
+      input.addEventListener('input', runSearch);
+
+      renderInvoiceHub(initialQuery);
+    }
+
+    function renderInvoiceHub(query) {
+      const en = lang === 'en';
+      const q = String(query || '').trim().toLowerCase();
+
+      const matchedCustomers = db.customers.filter(c =>
+        [c.name, c.phone, c.plate, c.model].some(v => String(v || '').toLowerCase().includes(q))
+      );
+
+      const matchesEl = document.getElementById('invoiceCustomerMatches');
+      if (!matchedCustomers.length) {
+        matchesEl.innerHTML = `<div class="empty-msg">${en ? 'No registered customer found' : 'មិនទាន់មានអតិថិជនដែលត្រូវគ្នា (ចុះឈ្មោះក្នុង Register ជាមុន)'}</div>`;
+      } else {
+        matchesEl.innerHTML = matchedCustomers.slice(0, 6).map(c => {
+          const count = db.invoices.filter(inv => inv.customerId === c.id).length;
+          return `
+            <button type="button" class="customer-item" data-inv-customer-id="${escapeHtml(c.id)}">
+              <div>
+                <div class="customer-name">${escapeHtml(c.name)}</div>
+                <div class="customer-meta">${escapeHtml(c.phone)} • ${escapeHtml(c.plate || '-')}</div>
+              </div>
+              <span class="badge-count">${count} ${en ? 'Invoices' : 'វិក្កយបត្រ'}</span>
+            </button>
+          `;
+        }).join('');
+
+        matchesEl.querySelectorAll('[data-inv-customer-id]').forEach(btn => {
+          btn.onclick = () => openCustomerInvoicesModal(btn.getAttribute('data-inv-customer-id'));
+        });
+      }
+
+      const filteredInvoices = db.invoices.filter(inv => {
+        const cust = db.customers.find(c => c.id === inv.customerId);
+        const hay = [
+          inv.id,
+          inv.customerName,
+          cust?.phone,
+          cust?.plate,
+          inv.date
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      const listEl = document.getElementById('invoiceListContainer');
+      if (!filteredInvoices.length) {
+        listEl.innerHTML = `<div class="empty-msg">${en ? 'No invoices yet' : 'មិនទាន់មាន Invoice'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredInvoices.map(inv => `
+        <button type="button" class="customer-item" data-invoice-id="${escapeHtml(inv.id)}">
+          <div>
+            <div class="customer-name">${escapeHtml(inv.id)} — ${escapeHtml(inv.customerName)}</div>
+            <div class="customer-meta">${escapeHtml(inv.plate || '-')} • ${escapeHtml(inv.date || '-')}</div>
+          </div>
+          <span class="badge-count">${formatMoney(inv.total)}</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('[data-invoice-id]').forEach(btn => {
+        btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-invoice-id'));
+      });
+    }
+
+    function openCustomerInvoicesModal(customerId) {
+      const en = lang === 'en';
+      const c = db.customers.find(item => item.id === customerId);
+      if (!c) return;
+
+      const custInvoices = db.invoices.filter(inv => inv.customerId === c.id);
+
+      openModal(`${c.name} — ${en ? 'Invoices' : 'ប្រវត្តិ Invoice'}`, `
+        <div class="detail-box" style="margin-bottom:12px;">
+          <div class="detail-row"><span class="detail-label">${en ? 'Phone' : 'លេខទូរស័ព្ទ'}</span><span class="detail-val">${escapeHtml(c.phone)}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Plate' : 'ផ្លាកលេខ'}</span><span class="detail-val">${escapeHtml(c.plate || '-')}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Car Model' : 'ម៉ូដែល'}</span><span class="detail-val">${escapeHtml(c.model || '-')}</span></div>
+        </div>
+
+        <div class="action-row" style="margin-top:0;margin-bottom:12px;">
+          <button type="button" id="btnNewInvoiceForCustomer" class="btn-gold">➕ ${en ? 'New Invoice' : 'បង្កើត New Invoice'}</button>
+          <button type="button" id="btnBackToInvoiceHub" class="btn-secondary">← ${en ? 'All Invoices' : 'ត្រឡប់ទៅ Invoice'}</button>
+        </div>
+
+        <div class="customer-list">
+          ${custInvoices.length ? custInvoices.map(inv => `
+            <button type="button" class="customer-item" data-invoice-id="${escapeHtml(inv.id)}">
+              <div>
+                <div class="customer-name">${escapeHtml(inv.id)}</div>
+                <div class="customer-meta">${escapeHtml(inv.date || '-')} • ${(inv.items || []).length} ${en ? 'items' : 'មុខ'}</div>
+              </div>
+              <span class="badge-count">${formatMoney(inv.total)}</span>
+            </button>
+          `).join('') : `<div class="empty-msg">${en ? 'No repair invoices for this customer yet' : 'អតិថិជននេះមិនទាន់មាន Invoice ជួសជុលនៅឡើយទេ'}</div>`}
+        </div>
+      `);
+
+      document.getElementById('btnNewInvoiceForCustomer').onclick = () => openNewInvoiceModal(c.id);
+      document.getElementById('btnBackToInvoiceHub').onclick = () => openInvoiceModal();
+      document.querySelectorAll('[data-invoice-id]').forEach(btn => {
+        btn.onclick = () => openInvoiceDetailModal(btn.getAttribute('data-invoice-id'));
+      });
+    }
+
+    function openNewInvoiceModal(preselectedCustomerId = '') {
+      const en = lang === 'en';
+      if (!db.customers.length) {
+        toast(en ? 'Please register a customer first' : 'សូមចុះឈ្មោះអតិថិជនក្នុង Register ជាមុនសិន');
+        return openRegisterModal();
+      }
+
+      const optionsHtml = db.customers.map(c => `
+        <option value="${escapeHtml(c.id)}" ${c.id === preselectedCustomerId ? 'selected' : ''}>
+          ${escapeHtml(c.name)} (${escapeHtml(c.plate || c.phone)})
+        </option>
+      `).join('');
+
+      openModal(en ? 'New Invoice' : 'បង្កើត New Invoice', `
+        <form id="newInvoiceForm">
+          <div class="field">
+            <label>${en ? 'Customer' : 'ជ្រើសរើសអតិថិជន'}</label>
+            <select name="customerId" required>${optionsHtml}</select>
+          </div>
+
+          <div class="sub-heading">${en ? 'Items / Repair Services' : 'មុខទំនិញ / សេវាកម្មជួសជុល'}</div>
+          <div id="invoiceItemRows" class="item-rows"></div>
+          <button type="button" id="btnAddInvoiceRow" class="btn-secondary" style="margin-bottom:8px;">+ ${en ? 'Add Item' : 'បន្ថែមជួរ'}</button>
+
+          <div class="total-box">
+            <span>${en ? 'Total' : 'សរុប (Total)'}</span>
+            <span id="invoiceTotalPreview">$0.00</span>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn-gold">💾 ${en ? 'Save Invoice' : 'រក្សាទុក Invoice'}</button>
+            <button type="button" id="btnCancelNewInvoice" class="btn-secondary">${en ? 'Cancel' : 'បោះបង់'}</button>
+          </div>
+        </form>
+      `);
+
+      const rowsContainer = document.getElementById('invoiceItemRows');
+      function addRow(name = '', qty = 1, price = 0) {
+        const row = document.createElement('div');
+        row.className = 'item-row-grid';
+        row.innerHTML = `
+          <input type="text" class="item-name" placeholder="${en ? 'Service / Part' : 'ឈ្មោះសេវា/គ្រឿងបន្លាស់'}" value="${escapeHtml(name)}" required />
+          <input type="number" class="item-qty" min="1" step="1" value="${Number(qty) || 1}" required />
+          <input type="number" class="item-price" min="0" step="0.01" placeholder="0.00" value="${Number(price) || ''}" required />
+          <button type="button" class="btn-remove-row" title="Remove">✕</button>
+        `;
+        row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcTotal));
+        row.querySelector('.btn-remove-row').onclick = () => {
+          if (rowsContainer.children.length > 1) {
+            row.remove();
+            recalcTotal();
+          }
+        };
+        rowsContainer.appendChild(row);
+        recalcTotal();
+      }
+
+      function recalcTotal() {
+        let sum = 0;
+        rowsContainer.querySelectorAll('.item-row-grid').forEach(row => {
+          const qty = Number(row.querySelector('.item-qty').value || 0);
+          const price = Number(row.querySelector('.item-price').value || 0);
+          sum += qty * price;
+        });
+        document.getElementById('invoiceTotalPreview').textContent = formatMoney(sum);
+      }
+
+      addRow();
+      document.getElementById('btnAddInvoiceRow').onclick = () => addRow();
+      document.getElementById('btnCancelNewInvoice').onclick = () =>
+        preselectedCustomerId ? openCustomerInvoicesModal(preselectedCustomerId) : openInvoiceModal();
+
+      document.getElementById('newInvoiceForm').onsubmit = (e) => {
+        e.preventDefault();
+        const customerId = new FormData(e.target).get('customerId');
+        const customer = db.customers.find(c => c.id === customerId);
+        if (!customer) return;
+
+        const items = [];
+        let total = 0;
+        rowsContainer.querySelectorAll('.item-row-grid').forEach(row => {
+          const name = row.querySelector('.item-name').value.trim();
+          const qty = Math.max(1, Number(row.querySelector('.item-qty').value || 1));
+          const price = Math.max(0, Number(row.querySelector('.item-price').value || 0));
+          const lineTotal = qty * price;
+          total += lineTotal;
+          items.push({ name, qty, price, lineTotal });
+        });
+
+        const inv = {
+          id: 'INV-' + Date.now().toString().slice(-6),
+          customerId: customer.id,
+          customerName: customer.name,
+          phone: customer.phone,
+          plate: customer.plate,
+          items,
+          total,
+          date: new Date().toLocaleString()
+        };
+
+        db.invoices.unshift(inv);
+        saveDb();
+        toast(en ? 'Invoice saved' : 'បានរក្សាទុក Invoice រួចរាល់');
+        openInvoiceDetailModal(inv.id);
+      };
+    }
+
+    function openInvoiceDetailModal(invoiceId) {
+      const en = lang === 'en';
+      const inv = db.invoices.find(item => item.id === invoiceId);
+      if (!inv) return;
+
+      const rowsHtml = (inv.items || []).map(it => `
+        <tr>
+          <td>${escapeHtml(it.name)}</td>
+          <td>${Number(it.qty)}</td>
+          <td>${formatMoney(it.price)}</td>
+          <td>${formatMoney(it.lineTotal)}</td>
+        </tr>
+      `).join('');
+
+      openModal(`${inv.id}`, `
+        <div class="detail-box">
+          <div class="detail-row"><span class="detail-label">${en ? 'Customer' : 'អតិថិជន'}</span><span class="detail-val">${escapeHtml(inv.customerName)}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Phone' : 'ទូរស័ព្ទ'}</span><span class="detail-val">${escapeHtml(inv.phone || '-')}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Plate' : 'ផ្លាកលេខ'}</span><span class="detail-val">${escapeHtml(inv.plate || '-')}</span></div>
+          <div class="detail-row"><span class="detail-label">${en ? 'Date' : 'កាលបរិច្ឆេទ'}</span><span class="detail-val">${escapeHtml(inv.date || '-')}</span></div>
+        </div>
+
+        <table class="invoice-items-table">
+          <thead>
+            <tr>
+              <th>${en ? 'Item' : 'មុខទំនិញ'}</th>
+              <th>${en ? 'Qty' : 'ចំនួន'}</th>
+              <th>${en ? 'Price' : 'តម្លៃ'}</th>
+              <th>${en ? 'Total' : 'សរុប'}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+
+        <div class="total-box">
+          <span>${en ? 'Grand Total' : 'សរុបរួម'}</span>
+          <span>${formatMoney(inv.total)}</span>
+        </div>
+
+        <div class="action-row-3">
+          <button type="button" id="btnCustHistory" class="btn-secondary">${en ? 'History' : 'ប្រវត្តិ'}</button>
+          <button type="button" id="btnBackToInvoices" class="btn-gold">${en ? 'List' : 'បញ្ជី'}</button>
+          <button type="button" id="btnDeleteInvoice" class="btn-danger-sm">🗑 ${en ? 'Delete' : 'លុប'}</button>
+        </div>
+      `);
+
+      document.getElementById('btnCustHistory').onclick = () => openCustomerInvoicesModal(inv.customerId);
+      document.getElementById('btnBackToInvoices').onclick = () => openInvoiceModal();
+      document.getElementById('btnDeleteInvoice').onclick = () => {
+        db.invoices = db.invoices.filter(item => item.id !== inv.id);
+        saveDb();
+        toast(en ? 'Invoice deleted' : 'បានលុប Invoice');
+        openInvoiceModal();
+      };
+    }
+
     document.getElementById('btnRegister').onclick = openRegisterModal;
+    document.getElementById('btnInvoice').onclick = () => openInvoiceModal();
 
     document.getElementById('btnForget').onclick = () => {
       openModal('Forget Password', `
