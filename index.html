@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Auto Garage System (LAN IP & QR Tool)</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System (Master Design Tool)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-overlay: rgba(7, 9, 14, 0.74); --gold: #f5b921; --gold-bright: #ffe37d;
-      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.92); --card-bg-2: rgba(12, 17, 28, 0.96);
+      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.86); --card-bg-2: rgba(12, 17, 28, 0.92);
       --text: #f5f7fb; --muted: #9ea8b8;
       --font-km: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
       --font-en: 'Plus Jakarta Sans', 'Inter', sans-serif;
       --font-active: var(--font-km);
       --font-size: 14px; --app-max-w: 1040px; --radius-card: 20px; --border-style: solid; --glass-blur: 12px; --block-gap: 14px;
+      --master-bg-image: none;
     }
     * { box-sizing: border-box; }
     html:lang(km) { --font-active: var(--font-km); }
@@ -23,7 +24,13 @@
     body {
       margin: 0; min-height: 100vh; font-family: var(--font-active); font-size: var(--font-size); color: var(--text);
       padding: 68px 16px 96px; position: relative; text-rendering: optimizeLegibility;
-      background: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.18), transparent 55%), linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.18), transparent 55%),
+        var(--master-bg-image),
+        linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      background-attachment: fixed, fixed, fixed;
     }
     html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn { line-height: 1.75; letter-spacing: 0; }
     html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.48; letter-spacing: 0.01em; }
@@ -46,6 +53,7 @@
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .plat-card { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft); border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px; align-content: start; }
+    .plat-card.master-shared-bg { background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)), var(--master-bg-image), linear-gradient(180deg, #0b0e15, #07090e); background-size: cover, cover, cover; background-position: center, center, center; background-attachment: scroll, fixed, fixed; }
     .plat-card.size-compact { max-width: 480px; width: 100%; justify-self: center; padding: 16px; }
     .plat-card.size-wide { grid-column: 1 / -1; padding: 22px; }
     .plat-card.pos-left { max-width: 680px; width: 100%; justify-self: start; }
@@ -127,8 +135,8 @@
     .drawer-head, .drawer-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .drawer-head { border-bottom: 1px solid rgba(255,255,255,0.09); }
     .drawer-foot { border-top: 1px solid rgba(255,255,255,0.09); }
-    .drawer-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.68em; cursor: pointer; }
+    .drawer-tabs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.65em; cursor: pointer; }
     .tab-btn.active { background: var(--gold); color: #141005; }
     .drawer-body { padding: 14px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
     .tool-section { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: grid; gap: 9px; }
@@ -158,6 +166,7 @@
 </head>
 <body>
   <div class="top-bar" id="topBar">
+    <button class="pill-btn" id="openMasterBtn" type="button">Master UI</button>
     <button class="pill-btn" id="openLanBtn" type="button">LAN / QR</button>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
@@ -194,16 +203,13 @@
         <label class="field-lbl">Port<input class="field-control" id="lanPortInput" value="8080" /></label>
         <label class="field-lbl">File Name<input class="field-control" id="lanFileInput" value="cambo-garage-system.html" /></label>
       </div>
-      <label class="field-lbl">Generated LAN URL
-        <input class="field-control" id="lanUrlOutput" readonly />
-      </label>
+      <label class="field-lbl">Generated LAN URL<input class="field-control" id="lanUrlOutput" readonly /></label>
       <div class="btn-row">
         <button class="btn btn-gold btn-sm" id="copyLanUrlBtn" type="button">Copy URL</button>
         <button class="btn btn-sm" id="openLanUrlBtn" type="button">Open URL</button>
         <button class="btn btn-sm" id="downloadLanSyncBtn" type="button">Export Data JSON (Sync)</button>
       </div>
       <div class="qr-wrap"><canvas id="lanQrCanvas" width="168" height="168"></canvas></div>
-      <div class="save-hint">បើក Server លើ PC (Terminal / CMD):</div>
       <code class="cmd-box">python -m http.server 8080 --bind 0.0.0.0</code>
       <div class="status-msg" id="lanMsg"></div>
     </div>
@@ -261,7 +267,8 @@
       <button class="btn btn-sm" id="closeEditBtn" type="button">✕ បិទ</button>
     </div>
     <div class="drawer-tabs">
-      <button class="tab-btn active" data-tab="tplTab" type="button">Add</button>
+      <button class="tab-btn active" data-tab="masterTab" type="button">Master</button>
+      <button class="tab-btn" data-tab="tplTab" type="button">Add</button>
       <button class="tab-btn" data-tab="formTab" type="button">Forms</button>
       <button class="tab-btn" data-tab="cardDesignTab" type="button">Card UI</button>
       <button class="tab-btn" data-tab="diagTab" type="button">Diagram</button>
@@ -270,7 +277,37 @@
       <button class="tab-btn" data-tab="dataTab" type="button">JSON</button>
     </div>
     <div class="drawer-body">
-      <div id="tplTab" class="tab-panel" style="display:grid;gap:10px;">
+      <div id="masterTab" class="tab-panel" style="display:grid;gap:10px;">
+        <div class="tool-section">
+          <h4>Cambo Effect Master Design (ប៉ះពាល់ Form ទាំងអស់)</h4>
+          <div class="grid-2">
+            <label class="field-lbl">Font Family (Khmer)
+              <select class="field-control" id="mFontFamily">
+                <option value="'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif">Kantumruy Pro</option>
+                <option value="'Noto Sans Khmer', 'Battambang', sans-serif">Noto Sans Khmer</option>
+                <option value="'Battambang', 'Kantumruy Pro', sans-serif">Battambang</option>
+                <option value="'Siemreap', 'Kantumruy Pro', sans-serif">Siemreap</option>
+                <option value="'Moul', 'Noto Serif Khmer', serif">Moul (Display)</option>
+              </select>
+            </label>
+            <label class="field-lbl">Font Size (px)<input class="field-control" type="number" min="11" max="24" id="mFontSize" value="14" /></label>
+            <label class="field-lbl">Accent Color<input class="field-control" type="color" id="mAccent" style="height:38px;padding:3px;" value="#f5b921" /></label>
+            <label class="field-lbl">Text Color<input class="field-control" type="color" id="mText" style="height:38px;padding:3px;" value="#f5f7fb" /></label>
+            <label class="field-lbl">Card Overlay 1<input class="field-control" type="color" id="mBg1" style="height:38px;padding:3px;" value="#121826" /></label>
+            <label class="field-lbl">Card Overlay 2<input class="field-control" type="color" id="mBg2" style="height:38px;padding:3px;" value="#0c111c" /></label>
+          </div>
+          <label class="field-lbl">Overlay Opacity (0.2 – 0.96)<input class="field-control" type="range" min="0.2" max="0.96" step="0.02" id="mOpacity" value="0.88" /></label>
+          <label class="field-lbl">Shared Background Image URL<input class="field-control" id="mBgUrl" placeholder="https://..." /></label>
+          <label class="field-lbl">Upload Shared Background Image<input class="field-control" type="file" accept="image/*" id="mBgFile" /></label>
+          <label class="check-row"><input type="checkbox" id="mShareInCards" checked /> បង្ហាញ Background រួមគ្នានៅខាងក្នុង Form ទាំងអស់</label>
+          <div class="btn-row">
+            <button class="btn btn-sm" type="button" id="mClearBg">Clear BG Image</button>
+            <button class="btn btn-danger btn-sm" type="button" id="mResetAll">Reset Master</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tplTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>1-Click Full Garage System</h4>
           <button class="btn btn-gold btn-sm" id="loadGarageBtn" type="button">Load Full Garage System</button>
@@ -297,7 +334,7 @@
 
       <div id="cardDesignTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>ជ្រើស Form ដើម្បី Design (Menu / Register / Invoice...)</h4>
+          <h4>ជ្រើស Form ដើម្បី Design ដាច់ដោយឡែក</h4>
           <select class="field-control" id="cardTargetSelect"></select>
           <div class="preset-grid">
             <button class="preset-chip" type="button" data-ctheme="gold" style="background:#2a1f05;">Royal Gold</button>
@@ -378,11 +415,16 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_garage_lan_v9', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_master_v10', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
     const todayISO = () => new Date().toISOString().slice(0, 10);
+    const hexToRgba = (hex, alpha) => {
+      const h=(hex||'#121826').replace('#','');
+      const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);
+      return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${alpha})`;
+    };
 
     const cardThemes = {
       gold:{accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c'}, emerald:{accent:'#10b981',text:'#ecfdf5',bg1:'#082922',bg2:'#041613'},
@@ -436,13 +478,46 @@
       return {forms:[fLogin,fMenu,fCust,fInv,fVeh,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
-    const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
-    const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
+    const DEFAULT_MASTER={fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.88,bgImage:'',shareInCards:true};
+    const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},master:structuredClone(DEFAULT_MASTER),layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
+    const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,master:{...structuredClone(DEFAULT_MASTER),...(r.master||{})},garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
 
     let savedState=loadState(),draftState=structuredClone(savedState),isDirty=false;
     let session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
     let activeFormIds=[draftState.flow.firstId||draftState.forms[0]?.id];
     let historyStack=[],selectedSource=null,invSearchQuery='',selectedCustomerName='',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
+
+    function applyMasterTheme(){
+      const m=draftState.master||DEFAULT_MASTER;
+      const root=document.documentElement.style;
+      root.setProperty('--font-km',m.fontFamily||DEFAULT_MASTER.fontFamily);
+      root.setProperty('--font-size',(m.fontSize||14)+'px');
+      root.setProperty('--gold',m.accent||'#f5b921');
+      root.setProperty('--gold-bright',m.accent||'#f5b921');
+      root.setProperty('--text',m.text||'#f5f7fb');
+      const alpha=Number(m.opacity ?? 0.88);
+      root.setProperty('--card-bg',hexToRgba(m.bg1||'#121826',alpha));
+      root.setProperty('--card-bg-2',hexToRgba(m.bg2||'#0c111c',Math.min(0.98,alpha+0.06)));
+      root.setProperty('--master-bg-image',m.bgImage?`url("${m.bgImage}")`:'none');
+      mFontFamily.value=m.fontFamily||DEFAULT_MASTER.fontFamily;
+      mFontSize.value=m.fontSize||14;
+      mAccent.value=m.accent||'#f5b921';
+      mText.value=m.text||'#f5f7fb';
+      mBg1.value=m.bg1||'#121826';
+      mBg2.value=m.bg2||'#0c111c';
+      mOpacity.value=alpha;
+      mBgUrl.value=m.bgImage||'';
+      mShareInCards.checked=m.shareInCards!==false;
+    }
+
+    function openDrawerTab(tabId){
+      if(session){editDrawer.classList.add('open');editBackdrop.classList.add('open');}
+      else {editAuthModal.classList.add('open');return;}
+      document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.tab===tabId));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.style.display=p.id===tabId?'grid':'none');
+      renderDiagram();syncCardDesignerUI();applyMasterTheme();
+    }
+    openMasterBtn.onclick=()=>openDrawerTab('masterTab');
 
     // --- LAN IP & QR Tool ---
     function drawQrMatrix(canvas, text){
@@ -473,10 +548,7 @@
       lanUrlOutput.value=url;
       drawQrMatrix(lanQrCanvas,url);
     }
-    function saveLanCfg(){
-      localStorage.setItem(LAN_KEY,JSON.stringify({ip:lanIpInput.value.trim(),port:lanPortInput.value.trim(),file:lanFileInput.value.trim()}));
-      syncLanTool();
-    }
+    function saveLanCfg(){localStorage.setItem(LAN_KEY,JSON.stringify({ip:lanIpInput.value.trim(),port:lanPortInput.value.trim(),file:lanFileInput.value.trim()}));syncLanTool();}
     openLanBtn.onclick=()=>{syncLanTool();lanMsg.className='status-msg';lanModal.classList.add('open');};
     closeLanBtn.onclick=()=>lanModal.classList.remove('open');
     [lanIpInput,lanPortInput,lanFileInput].forEach(el=>el.addEventListener('input',saveLanCfg));
@@ -542,14 +614,24 @@
       const t=T(); workspaceView.classList.toggle('layout-grid',draftState.layoutMode==='grid'); workspaceView.innerHTML='';
       const visible=draftState.forms.filter(f=>f.visible!==false);
       const list=draftState.flow.mode==='step'?visible.filter(f=>activeFormIds.includes(f.id)):visible;
-      const g=draftState.garage, bal=calcStockBalance();
+      const g=draftState.garage, bal=calcStockBalance(), m=draftState.master||DEFAULT_MASTER;
 
       list.forEach(f=>{
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
-        card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}`;
-        card.style.fontSize=(f.fontSize||14)+'px'; card.style.borderRadius=(f.radius??20)+'px'; card.style.color=f.text||'#f5f7fb'; card.style.borderColor=f.accent||'var(--gold-soft)';
-        card.style.background=f.bgImage?`linear-gradient(180deg,rgba(10,14,22,0.78),rgba(8,11,18,0.88)),url("${f.bgImage}") center/cover no-repeat`:`linear-gradient(180deg,${f.bg1||'#171d2c'},${f.bg2||'#0c111c'})`;
+        const hasCardBg=!!f.bgImage;
+        const shareMasterBg=!hasCardBg && m.shareInCards!==false && !!m.bgImage;
+        card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}${shareMasterBg?' master-shared-bg':''}`;
+        card.style.fontSize=(f.fontSize||m.fontSize||14)+'px';
+        card.style.borderRadius=(f.radius??20)+'px';
+        card.style.color=f.text||m.text||'#f5f7fb';
+        card.style.borderColor=f.accent||m.accent||'var(--gold-soft)';
+        if(hasCardBg){
+          card.style.background=`linear-gradient(180deg,rgba(10,14,22,0.78),rgba(8,11,18,0.88)),url("${f.bgImage}") center/cover no-repeat`;
+        } else if(!shareMasterBg){
+          const alpha=Number(m.opacity ?? 0.88);
+          card.style.background=`linear-gradient(180deg,${hexToRgba(f.bg1||m.bg1||'#171d2c',alpha)},${hexToRgba(f.bg2||m.bg2||'#0c111c',Math.min(0.98,alpha+0.06))})`;
+        }
 
         let body='';
         if(f.type==='login'){
@@ -615,10 +697,19 @@
         const actions=[];
         if(draftState.flow.mode==='step'&&f.type!=='login'){if(historyStack.length)actions.push(`<button class="btn btn-sm" type="button" data-back="1">${t.back}</button>`);const mf=draftState.forms.find(x=>x.type==='menu');if(mf&&f.type!=='menu')actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}">${t.home}</button>`);}
         const logoHtml=f.logo?`<img class="plat-logo" src="${esc(f.logo)}" alt="logo" />`:'';
-        card.innerHTML=`<div class="plat-head"><div class="plat-brand">${logoHtml}<h2 class="plat-title" style="color:${esc(f.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
+        card.innerHTML=`<div class="plat-head"><div class="plat-brand">${logoHtml}<h2 class="plat-title" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
         workspaceView.appendChild(card);
       });
     }
+
+    // Master Design Listeners
+    const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;applyDraft(true);});
+    mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;applyDraft(true);};
+    bindMaster(mFontSize,'fontSize',true);bindMaster(mAccent,'accent');bindMaster(mText,'text');bindMaster(mBg1,'bg1');bindMaster(mBg2,'bg2');bindMaster(mOpacity,'opacity',true);bindMaster(mBgUrl,'bgImage');
+    mShareInCards.onchange=()=>{draftState.master.shareInCards=mShareInCards.checked;applyDraft(true);};
+    mBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{draftState.master.bgImage=String(r.result||'');applyDraft(true);};r.readAsDataURL(file);};
+    mClearBg.onclick=()=>{draftState.master.bgImage='';applyDraft(true);};
+    mResetAll.onclick=()=>{draftState.master=structuredClone(DEFAULT_MASTER);applyDraft(true);};
 
     function syncCardDesignerUI(){
       cardTargetSelect.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
@@ -642,7 +733,7 @@
       brandSub.textContent=t.brandSub;langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
       const map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,vehicles:t.vehTitle,repairs:t.repTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
       draftState.forms.forEach(f=>{if(map[f.type])f.title=map[f.type];});
-      localStorage.setItem(LANG_KEY,currentLang);syncCardDesignerUI();renderWorkspace();
+      localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();syncCardDesignerUI();renderWorkspace();
     }
     langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
 
@@ -660,7 +751,7 @@
       flowEntryMode.value=draftState.flow.mode||'step';workspaceLayoutMode.value=draftState.layoutMode||'stack';
       flowFirstForm.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)}</option>`).join('');flowFirstForm.value=draftState.flow.firstId||'';
       inpJsonData.value=JSON.stringify(draftState,null,2);saveStatus.textContent=isDirty?'Draft':'Saved';
-      updateAccessUI();renderWorkspace();renderManager();renderDiagram();syncCardDesignerUI();
+      applyMasterTheme();updateAccessUI();renderWorkspace();renderManager();renderDiagram();syncCardDesignerUI();
     }
 
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
