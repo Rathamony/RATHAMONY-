@@ -619,10 +619,10 @@
           <button type="button" id="actProducts" class="action-tile t-products">📦 Products</button>
           <button type="button" data-perm="import" id="actImport" class="action-tile t-import" aria-hidden="true">📥 Import</button>
           <button type="button" data-perm="export" id="actExport" class="action-tile t-export" aria-hidden="true">📤 Export</button>
-          <button type="button" data-perm="changePass" id="actChangePass" class="action-tile t-pass">🔑 Change Password</button>
+          <button type="button" data-perm="customer" id="actCustomer" class="action-tile t-customer">👥 Customer</button>
           <button type="button" data-perm="salary" id="actCalculator" class="action-tile t-salary">🧮 Calculator</button>
           <button type="button" id="actPerm" class="action-tile t-perm">⚙️ កំណត់សិទ្ធិ User</button>
-          <button type="button" data-perm="customer" id="actCustomer" class="action-tile t-customer">👥 Customer</button>
+          <button type="button" data-perm="changePass" id="actChangePass" class="action-tile t-pass">🔑 Change Password</button>
         </div>
       </div>
 
@@ -666,9 +666,9 @@
         { id: 'R3', plate: '1G-9021', vin: 'JM3KFBDM5L0774120', customer: 'លី ស្រីនាង', phone: '096 554 321', model: 'CX-5 2020', service: 'ម៉ាស៊ីនត្រជាក់', mechanic: 'ជាង វណ្ណា', status: 'រង់ចាំគ្រឿង', price: 125 }
       ],
       parts: [
-        { name: 'ប្រេងម៉ាស៊ីន 5W-30', price: 35, qty: 25 },
-        { name: 'ក្រណាត់ហ្វ្រាំងមុខ', price: 48, qty: 18 },
-        { name: 'តម្រងខ្យល់', price: 20, qty: 20 }
+        { name: 'ប្រេងម៉ាស៊ីន 5W-30', price: 35, qty: 25, date: '2026-12-20' },
+        { name: 'ក្រណាត់ហ្វ្រាំងមុខ', price: 48, qty: 18, date: '2026-12-21' },
+        { name: 'តម្រងខ្យល់', price: 20, qty: 20, date: '2026-12-22' }
       ],
       exportLogs: [
         { date: '2026-12-23', file: 'cambo-effect-garage.csv', rows: 3 }
@@ -780,9 +780,13 @@
         if (!raw) return cloneDefault();
         const parsed = JSON.parse(raw);
         const base = cloneDefault();
+        const parts = Array.isArray(parsed.parts)
+          ? parsed.parts.map(p => ({ ...p, date: p.date || new Date().toISOString().slice(0, 10) }))
+          : base.parts;
         return {
           ...base,
           ...parsed,
+          parts,
           creds: { ...base.creds, ...(parsed.creds || {}) },
           perms: { ...base.perms, ...(parsed.perms || {}) },
           exportLogs: Array.isArray(parsed.exportLogs) ? parsed.exportLogs : base.exportLogs
@@ -918,7 +922,7 @@
             <button type="button" class="calc-choice" id="openImportBtn">
               <div>
                 <strong>📥 Import</strong>
-                <span>${lang === 'en' ? 'Add stock & view Import List' : 'បញ្ចូលគ្រឿងបន្លាស់ថ្មី និងមើល List'}</span>
+                <span>${lang === 'en' ? 'Add stock with date & view Import List' : 'បញ្ចូលគ្រឿងបន្លាស់ + កាលបរិច្ឆេទ និងមើល List'}</span>
               </div>
               <span class="calc-arrow">→</span>
             </button>
@@ -942,6 +946,7 @@
     }
 
     function openImportView(mode = 'form') {
+      const today = new Date().toISOString().slice(0, 10);
       openModal(lang === 'en' ? '📥 Import' : '📥 Import', `
         <div class="inv-toolbar">
           <button type="button" class="btn-ghost" id="backProdFromImp">← ${lang === 'en' ? 'Products' : 'Products'}</button>
@@ -960,10 +965,11 @@
         body.innerHTML = `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th></tr></thead>
+              <thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Actions' : 'សកម្មភាព'}</th></tr></thead>
               <tbody>${
                 db.parts.map((p, i) => `
                   <tr>
+                    <td>${esc(p.date || today)}</td>
                     <td>${esc(p.name)}</td>
                     <td>$${Number(p.price || 0).toFixed(2)}</td>
                     <td>${Number(p.qty || 0)}</td>
@@ -972,7 +978,7 @@
                       ${hasPerm('delete') ? `<button type="button" class="mini-btn mini-del" data-imp-del="${i}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : '—'}
                     </td>
                   </tr>
-                `).join('') || `<tr><td colspan="4">${lang === 'en' ? 'No items' : 'មិនទាន់មានទិន្នន័យ'}</td></tr>`
+                `).join('') || `<tr><td colspan="5">${lang === 'en' ? 'No items' : 'មិនទាន់មានទិន្នន័យ'}</td></tr>`
               }</tbody>
             </table>
           </div>
@@ -992,6 +998,7 @@
             if (!p) return;
             openModal(lang === 'en' ? 'Edit Part' : 'កែប្រែគ្រឿងបន្លាស់', `
               <form id="editPartForm">
+                <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input name="date" type="date" required value="${esc(p.date || today)}" /></div>
                 <div class="field"><label>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</label><input name="name" required value="${esc(p.name)}" /></div>
                 <div class="two-col">
                   <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" step="0.01" required value="${Number(p.price || 0)}" /></div>
@@ -1003,6 +1010,7 @@
             document.getElementById('editPartForm').onsubmit = (e) => {
               e.preventDefault();
               const fd = new FormData(e.target);
+              p.date = fd.get('date') || today;
               p.name = fd.get('name').trim();
               p.price = Number(fd.get('price') || 0);
               p.qty = Number(fd.get('qty') || 0);
@@ -1017,7 +1025,10 @@
 
       body.innerHTML = `
         <form id="impForm">
-          <div class="field"><label>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</label><input name="name" required placeholder="ប្រេងម៉ាស៊ីន 0W-20" /></div>
+          <div class="two-col">
+            <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input name="date" type="date" required value="${today}" /></div>
+            <div class="field"><label>${lang === 'en' ? 'Part Name' : 'ឈ្មោះគ្រឿងបន្លាស់'}</label><input name="name" required placeholder="ប្រេងម៉ាស៊ីន 0W-20" /></div>
+          </div>
           <div class="two-col">
             <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" step="0.01" required value="30" /></div>
             <div class="field"><label>${lang === 'en' ? 'Qty' : 'ចំនួន'}</label><input name="qty" type="number" required value="10" /></div>
@@ -1028,7 +1039,12 @@
       document.getElementById('impForm').onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        db.parts.push({ name: fd.get('name').trim(), price: Number(fd.get('price')), qty: Number(fd.get('qty')) });
+        db.parts.push({
+          date: fd.get('date') || today,
+          name: fd.get('name').trim(),
+          price: Number(fd.get('price')),
+          qty: Number(fd.get('qty'))
+        });
         saveDb();
         toast(lang === 'en' ? 'Part added' : 'បានបញ្ចូលគ្រឿងបន្លាស់');
         openImportView('list');
@@ -1037,6 +1053,7 @@
 
     function openExportView(mode = 'form') {
       db.exportLogs = db.exportLogs || [];
+      const today = new Date().toISOString().slice(0, 10);
       openModal(lang === 'en' ? '📤 Export' : '📤 Export', `
         <div class="inv-toolbar">
           <button type="button" class="btn-ghost" id="backProdFromExp">← ${lang === 'en' ? 'Products' : 'Products'}</button>
@@ -1089,7 +1106,10 @@
       body.innerHTML = `
         <div class="info-strip">${lang === 'en' ? 'Export garage records & parts stock to CSV.' : 'ទាញយកទិន្នន័យការ៉ាស់ និងគ្រឿងបន្លាស់ជា CSV'}</div>
         <form id="expForm">
-          <div class="field"><label>${lang === 'en' ? 'File Name' : 'ឈ្មោះឯកសារ'}</label><input name="file" required value="cambo-effect-garage.csv" /></div>
+          <div class="two-col">
+            <div class="field"><label>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</label><input name="date" type="date" required value="${today}" /></div>
+            <div class="field"><label>${lang === 'en' ? 'File Name' : 'ឈ្មោះឯកសារ'}</label><input name="file" required value="cambo-effect-garage.csv" /></div>
+          </div>
           <button class="btn-gold" type="submit">📤 ${lang === 'en' ? 'Export CSV & Save to List' : 'Export CSV &amp; កត់ចូល List'}</button>
         </form>
       `;
@@ -1097,12 +1117,13 @@
         e.preventDefault();
         const fd = new FormData(e.target);
         const fname = (fd.get('file') || 'cambo-effect-garage.csv').trim();
-        runExportCsv(fname, true);
+        const expDate = fd.get('date') || today;
+        runExportCsv(fname, true, expDate);
         openExportView('list');
       };
     }
 
-    function runExportCsv(filename = 'cambo-effect-garage.csv', recordLog = true) {
+    function runExportCsv(filename = 'cambo-effect-garage.csv', recordLog = true, logDate = '') {
       const safeName = filename.toLowerCase().endsWith('.csv') ? filename : `${filename}.csv`;
       const csv = ['Plate,VIN,Customer,Phone,Model,Service,Price', ...db.orders.map(o => `${o.plate},"${o.vin || ''}","${o.customer}","${o.phone || ''}","${o.model}","${o.service}",${o.price}`)].join('\n');
       const a = document.createElement('a');
@@ -1111,7 +1132,7 @@
       a.click();
       if (recordLog) {
         db.exportLogs = db.exportLogs || [];
-        db.exportLogs.unshift({ date: new Date().toISOString().slice(0, 10), file: safeName, rows: db.orders.length });
+        db.exportLogs.unshift({ date: logDate || new Date().toISOString().slice(0, 10), file: safeName, rows: db.orders.length });
         saveDb();
       }
       toast(`Exported ${safeName}`);
@@ -1791,7 +1812,7 @@
         db.histories[c] = db.histories[c] || []; db.custOrders[c] = db.custOrders[c] || [];
         const box = document.getElementById('custContent'); const cars = db.orders.filter(o => o.customer === c);
         const latestPhone = (cars.find(r => r.phone) || {}).phone || '—';
-        if (activeTab === 'parts') { box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Stock' : 'ស្តុក'}</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table></div>`; return; }
+        if (activeTab === 'parts') { box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Price' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Stock' : 'ស្តុក'}</th></tr></thead><tbody>${db.parts.map(p => `<tr><td>${esc(p.date || '—')}</td><td>${esc(p.name)}</td><td>$${esc(p.price)}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table></div>`; return; }
         if (activeTab === 'info') {
           box.innerHTML = `
             <div class="info-strip" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
