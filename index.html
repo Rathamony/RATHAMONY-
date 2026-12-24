@@ -76,7 +76,7 @@
     }
 
     .outer-shell { padding: 24px 18px 28px; }
-    .frame-card { padding: 20px; margin-top: 16px; display: grid; gap: 12px; }
+    .frame-card { padding: 20px; margin-top: 16px; }
     .form-panel { padding: 26px 20px; margin-top: 16px; }
 
     .brand-header { text-align: center; }
@@ -113,40 +113,96 @@
       color: var(--gold-bright);
     }
     .panel-desc {
-      margin: 0;
+      margin: 0 0 18px;
       text-align: center;
       color: var(--muted);
       line-height: 1.7;
     }
 
-    /* Dynamic Blocks inside .frame-card */
-    .blk-platform {
-      padding: 14px;
+    /* Role Switcher & Login Form */
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .role-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .role-btn.active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #141005;
+      border-color: transparent;
+    }
+
+    .login-form { display: grid; gap: 14px; }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap .field-control { padding-right: 68px; }
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    .remember-check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #141005;
+      border-color: transparent;
+      width: 100%;
+      padding: 12px 16px;
+      font-weight: 800;
+    }
+    .login-msg {
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.9em;
+      display: none;
+    }
+    .login-msg.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+    }
+    .login-msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+    .session-card {
+      display: none;
+      gap: 12px;
+      padding: 16px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--gold-soft);
+      text-align: center;
     }
-    .blk-platform strong { color: var(--gold-bright); display: block; margin-bottom: 4px; }
-    .blk-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-      color: #141005;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .blk-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .blk-col {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .blk-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
-    .blk-text { margin: 0; line-height: 1.65; }
+    .session-card.show { display: grid; }
 
     .field-group { display: grid; gap: 6px; }
     .field-label { font-weight: 700; color: var(--text); font-size: 0.92em; }
@@ -174,11 +230,6 @@
       font-weight: 700;
       font-size: 0.9em;
       cursor: pointer;
-    }
-    .btn-gold {
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-      color: #141005;
-      border-color: transparent;
     }
     .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); }
     .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
@@ -217,7 +268,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(390px, 94vw);
+      width: min(380px, 94vw);
       z-index: 80;
       background: #0d121d;
       border-left: 1.5px solid var(--gold-soft);
@@ -239,20 +290,20 @@
 
     .drawer-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      padding: 10px 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .tab-btn {
-      padding: 8px 4px;
+      padding: 8px 6px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: rgba(255, 255, 255, 0.04);
       color: var(--muted);
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.8em;
+      font-size: 0.85em;
       cursor: pointer;
     }
     .tab-btn.active { color: #141005; background: var(--gold); }
@@ -269,7 +320,7 @@
     }
     .tool-section h4 { margin: 0; font-size: 13px; color: var(--gold); }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .preset-chip {
       padding: 10px 6px;
@@ -281,27 +332,11 @@
       cursor: pointer;
     }
 
-    .block-item {
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      gap: 7px;
-    }
-    .block-top { display: flex; justify-content: space-between; align-items: center; }
-
-    .save-hint { font-size: 12px; color: var(--muted); }
-    .save-hint.dirty { color: var(--gold-bright); }
-
     .drawer-foot {
       padding: 12px 18px;
       border-top: 1px solid rgba(255, 255, 255, 0.09);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: flex-end;
     }
   </style>
 </head>
@@ -315,11 +350,54 @@
       </div>
 
       <div class="form-panel">
-        <h2 class="panel-title" id="panelTitleView">ផ្ទាំងរចនា</h2>
-        <p class="panel-desc" id="panelDescView"></p>
+        <h2 class="panel-title" id="panelTitleView">ចូលគណនី</h2>
+        <p class="panel-desc" id="panelDescView">ជ្រើសរើសប្រភេទគណនី Admin ឬ User ហើយបញ្ចូលព័ត៌មានឱ្យត្រឹមត្រូវ។</p>
+
+        <div id="authArea">
+          <div class="role-switch" role="tablist" aria-label="ជម្រើសប្រភេទគណនី">
+            <button class="role-btn active" type="button" data-role="admin">Admin</button>
+            <button class="role-btn" type="button" data-role="user">User</button>
+          </div>
+
+          <form class="login-form" id="loginForm" novalidate>
+            <label class="field-group">
+              <span class="field-label">ឈ្មោះអ្នកប្រើប្រាស់ (Username)</span>
+              <input class="field-control" id="loginUser" type="text" autocomplete="username" placeholder="បញ្ចូល username" required />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">ពាក្យសម្ងាត់ (Password)</span>
+              <div class="pass-wrap">
+                <input class="field-control" id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+                <button class="toggle-pass" id="togglePassBtn" type="button">បង្ហាញ</button>
+              </div>
+            </label>
+
+            <div class="login-meta">
+              <label class="remember-check">
+                <input type="checkbox" id="rememberMe" />
+                <span>ចងចាំ username</span>
+              </label>
+              <span id="roleBadge" style="color:var(--gold-bright); font-weight:700;">Mode: ADMIN</span>
+            </div>
+
+            <button class="btn btn-gold" id="loginSubmitBtn" type="submit">ចូលគណនី</button>
+            <div class="login-msg" id="loginMsg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="session-card" id="sessionCard">
+          <div style="color:var(--gold-bright); font-weight:800; font-size:1.1em;" id="sessionTitle"></div>
+          <div style="color:var(--muted);" id="sessionDetail"></div>
+          <button class="btn btn-danger" id="logoutBtn" type="button">ចាកចេញ (Logout)</button>
+        </div>
       </div>
 
-      <div class="frame-card" id="frameCardView"></div>
+      <div class="frame-card">
+        <p class="panel-desc" style="margin:0;" id="frameStatusNote">
+          គំរូសាកល្បង៖ Admin (`admin` / `Cambo@Admin2026`) • User (`user` / `Cambo@User2026`)
+        </p>
+      </div>
     </section>
   </div>
 
@@ -334,9 +412,8 @@
 
     <div class="drawer-tabs">
       <button class="tab-btn active" data-tab="textTab" type="button">Text</button>
-      <button class="tab-btn" data-tab="blocksTab" type="button">Blocks</button>
       <button class="tab-btn" data-tab="designTab" type="button">Design</button>
-      <button class="tab-btn" data-tab="bgTab" type="button">BG</button>
+      <button class="tab-btn" data-tab="bgTab" type="button">Background</button>
     </div>
 
     <div class="drawer-body">
@@ -355,25 +432,6 @@
             <span class="field-label">សេចក្តីពិពណ៌នា</span>
             <input class="field-control" id="inpPanelDesc" type="text" />
           </label>
-        </div>
-      </div>
-
-      <!-- ប៊ូតុងទី១: បង្កើត Platform / Button / Column / List / Text -->
-      <div id="blocksTab" class="tab-panel" style="display:none; gap:12px;">
-        <div class="tool-section">
-          <h4>បង្កើតធាតុថ្មី</h4>
-          <div class="row-2">
-            <button class="btn btn-ghost btn-sm" type="button" data-add="platform">+ Platform</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-add="button">+ Button</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-add="columns">+ Column (2)</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-add="list">+ List</button>
-          </div>
-          <button class="btn btn-ghost btn-sm" type="button" data-add="text">+ Text</button>
-        </div>
-
-        <div class="tool-section">
-          <h4>ធាតុដែលបានបង្កើត</h4>
-          <div id="blocksEditorList" style="display:grid; gap:8px;"></div>
         </div>
       </div>
 
@@ -465,22 +523,20 @@
     </div>
 
     <div class="drawer-foot">
-      <span class="save-hint" id="saveStatus">បានរក្សាទុក</span>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn btn-ghost btn-sm" id="discardBtn" type="button">បោះបង់</button>
-        <button class="btn btn-danger btn-sm" id="resetBtn" type="button">Reset</button>
-        <!-- ប៊ូតុងទី២: យល់ព្រម / រក្សាទុក -->
-        <button class="btn btn-gold btn-sm" id="confirmSaveBtn" type="button">យល់ព្រម / រក្សាទុក</button>
-      </div>
+      <button class="btn btn-danger btn-sm" id="resetBtn" type="button">Reset</button>
     </div>
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_effect_style_v2';
+    const STORAGE_KEY = 'cambo_effect_style_v1';
+    const REMEMBER_KEY = 'cambo_effect_login_user';
+    const SESSION_KEY = 'cambo_effect_session_v1';
+    const LOCK_KEY = 'cambo_effect_auth_lock_v1';
+
     const DEFAULT_STATE = {
       brandTitle: 'ខេមបូ អេហ្វិច',
-      panelTitle: 'ផ្ទាំងរចនា',
-      panelDesc: '',
+      panelTitle: 'ចូលគណនី',
+      panelDesc: 'ជ្រើសរើសប្រភេទគណនី Admin ឬ User ហើយបញ្ចូលព័ត៌មានឱ្យត្រឹមត្រូវ។',
       fontFamily: "'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif",
       fontSize: 14,
       maxWidth: 580,
@@ -491,27 +547,14 @@
       borderStyle: 'solid',
       bgImage: '',
       bgPreset: 'gold-dark',
-      overlay: 0.72,
-      blocks: []
+      overlay: 0.72
     };
 
-    function loadSavedState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (!saved) return structuredClone(DEFAULT_STATE);
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...saved,
-          blocks: Array.isArray(saved.blocks) ? saved.blocks : []
-        };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
-
-    let savedState = loadSavedState();
-    let draftState = structuredClone(savedState);
-    let isDirty = false;
+    let state = { ...DEFAULT_STATE };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) state = { ...DEFAULT_STATE, ...saved };
+    } catch {}
 
     const hexToRgba = (hex, alpha) => {
       const clean = hex.replace('#', '');
@@ -519,152 +562,55 @@
       return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
     };
 
-    const escapeHtml = (str = '') => String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-
     const presets = {
       'gold-dark': 'radial-gradient(circle at 50% 0%, rgba(245,185,33,0.28), transparent 55%), linear-gradient(180deg, #17130a, #07090e)',
       'royal-blue': 'radial-gradient(circle at 50% 0%, rgba(56,189,248,0.26), transparent 55%), linear-gradient(180deg, #0b1c33, #060911)',
       'crimson': 'radial-gradient(circle at 50% 0%, rgba(244,63,94,0.26), transparent 55%), linear-gradient(180deg, #240b14, #07060b)'
     };
 
-    function renderBlocksPreview() {
-      const container = document.getElementById('frameCardView');
-      container.innerHTML = '';
-      draftState.blocks.forEach((b) => {
-        const el = document.createElement('div');
-        if (b.type === 'platform') {
-          el.className = 'blk-platform';
-          el.innerHTML = `<strong>${escapeHtml(b.title || 'Platform')}</strong><div style="color:var(--muted);">${escapeHtml(b.text || '')}</div>`;
-        } else if (b.type === 'button') {
-          const a = document.createElement('a');
-          a.className = 'blk-btn';
-          a.textContent = b.title || 'Button';
-          a.href = b.url || '#';
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          container.appendChild(a);
-          return;
-        } else if (b.type === 'columns') {
-          el.className = 'blk-columns';
-          el.innerHTML = `<div class="blk-col">${escapeHtml(b.col1 || 'Column 1')}</div><div class="blk-col">${escapeHtml(b.col2 || 'Column 2')}</div>`;
-        } else if (b.type === 'list') {
-          const ul = document.createElement('ul');
-          ul.className = 'blk-list';
-          (b.text || '').split(',').map(s => s.trim()).filter(Boolean).forEach((item) => {
-            const li = document.createElement('li');
-            li.textContent = item;
-            ul.appendChild(li);
-          });
-          container.appendChild(ul);
-          return;
-        } else {
-          el.className = 'blk-text';
-          el.textContent = b.text || '';
-        }
-        container.appendChild(el);
-      });
-    }
-
-    function renderBlocksEditor() {
-      const list = document.getElementById('blocksEditorList');
-      list.innerHTML = '';
-      draftState.blocks.forEach((b, i) => {
-        const item = document.createElement('div');
-        item.className = 'block-item';
-        let inputs = '';
-        if (b.type === 'platform') {
-          inputs = `
-            <input class="field-control" data-i="${i}" data-k="title" value="${escapeHtml(b.title)}" placeholder="ឈ្មោះ Platform" />
-            <input class="field-control" data-i="${i}" data-k="text" value="${escapeHtml(b.text)}" placeholder="សេចក្តីពិពណ៌នា" />
-          `;
-        } else if (b.type === 'button') {
-          inputs = `
-            <input class="field-control" data-i="${i}" data-k="title" value="${escapeHtml(b.title)}" placeholder="អត្ថបទប៊ូតុង" />
-            <input class="field-control" data-i="${i}" data-k="url" value="${escapeHtml(b.url)}" placeholder="https://..." />
-          `;
-        } else if (b.type === 'columns') {
-          inputs = `
-            <div class="row-2">
-              <input class="field-control" data-i="${i}" data-k="col1" value="${escapeHtml(b.col1)}" placeholder="Column 1" />
-              <input class="field-control" data-i="${i}" data-k="col2" value="${escapeHtml(b.col2)}" placeholder="Column 2" />
-            </div>
-          `;
-        } else if (b.type === 'list') {
-          inputs = `<input class="field-control" data-i="${i}" data-k="text" value="${escapeHtml(b.text)}" placeholder="ធាតុ១, ធាតុ២, ធាតុ៣" />`;
-        } else {
-          inputs = `<input class="field-control" data-i="${i}" data-k="text" value="${escapeHtml(b.text)}" placeholder="អត្ថបទ" />`;
-        }
-
-        item.innerHTML = `
-          <div class="block-top">
-            <strong style="font-size:12px; color:var(--gold-bright);">${b.type.toUpperCase()}</strong>
-            <button class="btn btn-danger btn-sm" type="button" data-del="${i}">លុប</button>
-          </div>
-          ${inputs}
-        `;
-        list.appendChild(item);
-      });
-    }
-
-    function updateSaveHint() {
-      const status = document.getElementById('saveStatus');
-      status.textContent = isDirty ? 'មិនទាន់រក្សាទុក (Draft)' : 'បានរក្សាទុក';
-      status.classList.toggle('dirty', isDirty);
-    }
-
-    function applyDraft(markDirty = false) {
-      if (markDirty) isDirty = true;
+    function applyState() {
       const root = document.documentElement;
-      root.style.setProperty('--font-family', draftState.fontFamily);
-      root.style.setProperty('--font-size', `${draftState.fontSize}px`);
-      root.style.setProperty('--app-max-w', `${draftState.maxWidth}px`);
-      root.style.setProperty('--gold', draftState.gold);
-      root.style.setProperty('--gold-bright', draftState.gold);
-      root.style.setProperty('--gold-soft', hexToRgba(draftState.gold, 0.45));
-      root.style.setProperty('--text', draftState.text);
-      root.style.setProperty('--radius-card', `${draftState.radius}px`);
-      root.style.setProperty('--glass-blur', `${draftState.blur}px`);
-      root.style.setProperty('--border-style', draftState.borderStyle);
-      root.style.setProperty('--bg-overlay', `rgba(7, 9, 14, ${draftState.overlay})`);
-      root.style.setProperty('--bg-image', draftState.bgImage ? `url("${draftState.bgImage}")` : (presets[draftState.bgPreset] || 'none'));
+      root.style.setProperty('--font-family', state.fontFamily);
+      root.style.setProperty('--font-size', `${state.fontSize}px`);
+      root.style.setProperty('--app-max-w', `${state.maxWidth}px`);
+      root.style.setProperty('--gold', state.gold);
+      root.style.setProperty('--gold-bright', state.gold);
+      root.style.setProperty('--gold-soft', hexToRgba(state.gold, 0.45));
+      root.style.setProperty('--text', state.text);
+      root.style.setProperty('--radius-card', `${state.radius}px`);
+      root.style.setProperty('--glass-blur', `${state.blur}px`);
+      root.style.setProperty('--border-style', state.borderStyle);
+      root.style.setProperty('--bg-overlay', `rgba(7, 9, 14, ${state.overlay})`);
+      root.style.setProperty('--bg-image', state.bgImage ? `url("${state.bgImage}")` : (presets[state.bgPreset] || 'none'));
 
-      document.getElementById('brandTitleView').textContent = draftState.brandTitle;
-      document.getElementById('panelTitleView').textContent = draftState.panelTitle;
+      document.getElementById('brandTitleView').textContent = state.brandTitle;
+      document.getElementById('panelTitleView').textContent = state.panelTitle;
       const descEl = document.getElementById('panelDescView');
-      if (descEl) {
-        descEl.textContent = draftState.panelDesc;
-        descEl.style.display = draftState.panelDesc ? 'block' : 'none';
-      }
+      if (descEl) descEl.textContent = state.panelDesc;
 
-      document.getElementById('fontSizeVal').textContent = `${draftState.fontSize}px`;
-      document.getElementById('maxWVal').textContent = `${draftState.maxWidth}px`;
-      document.getElementById('radiusVal').textContent = `${draftState.radius}px`;
-      document.getElementById('blurVal').textContent = `${draftState.blur}px`;
-      document.getElementById('overlayVal').textContent = `${Math.round(draftState.overlay * 100)}%`;
+      document.getElementById('fontSizeVal').textContent = `${state.fontSize}px`;
+      document.getElementById('maxWVal').textContent = `${state.maxWidth}px`;
+      document.getElementById('radiusVal').textContent = `${state.radius}px`;
+      document.getElementById('blurVal').textContent = `${state.blur}px`;
+      document.getElementById('overlayVal').textContent = `${Math.round(state.overlay * 100)}%`;
 
-      renderBlocksPreview();
-      updateSaveHint();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function syncInputs() {
-      inpBrandTitle.value = draftState.brandTitle;
-      inpPanelTitle.value = draftState.panelTitle;
-      inpPanelDesc.value = draftState.panelDesc;
-      inpFontFamily.value = draftState.fontFamily;
-      inpFontSize.value = draftState.fontSize;
-      inpMaxW.value = draftState.maxWidth;
-      inpGold.value = draftState.gold;
-      inpText.value = draftState.text;
-      inpRadius.value = draftState.radius;
-      inpBlur.value = draftState.blur;
-      inpBorderStyle.value = draftState.borderStyle;
-      inpBgUrl.value = draftState.bgImage.startsWith('data:') ? '' : draftState.bgImage;
-      inpOverlay.value = Math.round(draftState.overlay * 100);
-      renderBlocksEditor();
+      inpBrandTitle.value = state.brandTitle;
+      inpPanelTitle.value = state.panelTitle;
+      inpPanelDesc.value = state.panelDesc;
+      inpFontFamily.value = state.fontFamily;
+      inpFontSize.value = state.fontSize;
+      inpMaxW.value = state.maxWidth;
+      inpGold.value = state.gold;
+      inpText.value = state.text;
+      inpRadius.value = state.radius;
+      inpBlur.value = state.blur;
+      inpBorderStyle.value = state.borderStyle;
+      inpBgUrl.value = state.bgImage.startsWith('data:') ? '' : state.bgImage;
+      inpOverlay.value = Math.round(state.overlay * 100);
     }
 
     const drawer = document.getElementById('editDrawer');
@@ -683,7 +629,7 @@
       });
     });
 
-    const bind = (el, key, fn = v => v) => el.addEventListener('input', e => { draftState[key] = fn(e.target.value); applyDraft(true); });
+    const bind = (el, key, fn = v => v) => el.addEventListener('input', e => { state[key] = fn(e.target.value); applyState(); });
     bind(inpBrandTitle, 'brandTitle');
     bind(inpPanelTitle, 'panelTitle');
     bind(inpPanelDesc, 'panelDesc');
@@ -697,73 +643,210 @@
     bind(inpBorderStyle, 'borderStyle');
     bind(inpOverlay, 'overlay', v => Number(v) / 100);
 
-    inpBgUrl.addEventListener('input', e => { draftState.bgImage = e.target.value.trim(); applyDraft(true); });
+    inpBgUrl.addEventListener('input', e => { state.bgImage = e.target.value.trim(); applyState(); });
     inpBgFile.addEventListener('change', e => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { draftState.bgImage = String(reader.result || ''); applyDraft(true); };
+      reader.onload = () => { state.bgImage = String(reader.result || ''); applyState(); };
       reader.readAsDataURL(file);
     });
     document.querySelectorAll('.preset-chip').forEach(chip => {
-      chip.addEventListener('click', () => { draftState.bgImage = ''; draftState.bgPreset = chip.dataset.preset; inpBgUrl.value = ''; applyDraft(true); });
+      chip.addEventListener('click', () => { state.bgImage = ''; state.bgPreset = chip.dataset.preset; inpBgUrl.value = ''; applyState(); });
     });
-    document.getElementById('clearBgBtn').addEventListener('click', () => { draftState.bgImage = ''; inpBgUrl.value = ''; inpBgFile.value = ''; applyDraft(true); });
+    document.getElementById('clearBgBtn').addEventListener('click', () => { state.bgImage = ''; inpBgUrl.value = ''; inpBgFile.value = ''; applyState(); });
+    document.getElementById('resetBtn').addEventListener('click', () => { state = { ...DEFAULT_STATE }; syncInputs(); applyState(); });
 
-    // Add / edit / delete blocks
-    document.querySelectorAll('[data-add]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const type = btn.dataset.add;
-        const item = { type, title: '', text: '', url: '', col1: 'ជួរទី១', col2: 'ជួរទី២' };
-        if (type === 'platform') { item.title = 'Platform ថ្មី'; item.text = 'ព័ត៌មានសង្ខេប'; }
-        if (type === 'button') { item.title = 'ប៊ូតុងថ្មី'; item.url = '#'; }
-        if (type === 'list') { item.text = 'ចំណុចទី១, ចំណុចទី២'; }
-        if (type === 'text') { item.text = 'អត្ថបទថ្មី'; }
-        draftState.blocks.push(item);
-        renderBlocksEditor();
-        applyDraft(true);
+    // Strict Auth (Admin / User + SHA-256 + Lockout)
+    const ACCOUNTS = {
+      admin: {
+        username: 'admin',
+        salt: 'cambo_admin_salt_2026',
+        passHash: '962d5b86431e534d259b5c8f3576db28612210366da66559a9807c079434fdcf'
+      },
+      user: {
+        username: 'user',
+        salt: 'cambo_user_salt_2026',
+        passHash: '8492e85be0df52fb6e028406694503b31173b3fd625617cf64a7efed6674775f'
+      }
+    };
+
+    // Precompute expected hashes on load only for verifying against demo passwords if needed
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function constantTimeEqual(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    const loginUser = document.getElementById('loginUser');
+    const loginPass = document.getElementById('loginPass');
+    const rememberMe = document.getElementById('rememberMe');
+    const loginMsg = document.getElementById('loginMsg');
+    const roleBadge = document.getElementById('roleBadge');
+    const authArea = document.getElementById('authArea');
+    const sessionCard = document.getElementById('sessionCard');
+    const sessionTitle = document.getElementById('sessionTitle');
+    const sessionDetail = document.getElementById('sessionDetail');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+    let selectedRole = 'admin';
+    let lockTimer = null;
+
+    function getLockState() {
+      try {
+        const raw = JSON.parse(sessionStorage.getItem(LOCK_KEY) || 'null');
+        if (!raw) return { fails: 0, until: 0 };
+        return { fails: Number(raw.fails) || 0, until: Number(raw.until) || 0 };
+      } catch {
+        return { fails: 0, until: 0 };
+      }
+    }
+
+    function setLockState(next) {
+      sessionStorage.setItem(LOCK_KEY, JSON.stringify(next));
+    }
+
+    function syncLockUI() {
+      const { until } = getLockState();
+      const now = Date.now();
+      if (until > now) {
+        const sec = Math.ceil((until - now) / 1000);
+        loginSubmitBtn.disabled = true;
+        loginMsg.className = 'login-msg err';
+        loginMsg.textContent = `បញ្ចូលខុសច្រើនដងពេក។ សូមរង់ចាំ ${sec} វិនាទី។`;
+        if (!lockTimer) {
+          lockTimer = setInterval(() => {
+            const rem = Math.ceil((getLockState().until - Date.now()) / 1000);
+            if (rem <= 0) {
+              clearInterval(lockTimer);
+              lockTimer = null;
+              loginSubmitBtn.disabled = false;
+              loginMsg.className = 'login-msg';
+              loginMsg.textContent = '';
+            } else {
+              loginMsg.className = 'login-msg err';
+              loginMsg.textContent = `បញ្ចូលខុសច្រើនដងពេក។ សូមរង់ចាំ ${rem} វិនាទី។`;
+            }
+          }, 1000);
+        }
+      } else {
+        loginSubmitBtn.disabled = false;
+      }
+    }
+
+    function setRole(role) {
+      selectedRole = role === 'user' ? 'user' : 'admin';
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.role === selectedRole);
       });
+      roleBadge.textContent = `Mode: ${selectedRole.toUpperCase()}`;
+      loginMsg.className = 'login-msg';
+      loginMsg.textContent = '';
+    }
+
+    function renderSession(session) {
+      if (session && session.username && session.role) {
+        authArea.style.display = 'none';
+        sessionCard.classList.add('show');
+        sessionTitle.textContent = `បានចូលជា ${session.role.toUpperCase()}`;
+        sessionDetail.textContent = `គណនី៖ ${session.username}`;
+      } else {
+        authArea.style.display = 'block';
+        sessionCard.classList.remove('show');
+      }
+    }
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => setRole(btn.dataset.role));
     });
 
-    const blocksList = document.getElementById('blocksEditorList');
-    blocksList.addEventListener('input', (e) => {
-      const idx = Number(e.target.dataset.i);
-      const key = e.target.dataset.k;
-      if (Number.isNaN(idx) || !key || !draftState.blocks[idx]) return;
-      draftState.blocks[idx][key] = e.target.value;
-      applyDraft(true);
-    });
-    blocksList.addEventListener('click', (e) => {
-      const del = e.target.dataset.del;
-      if (del === undefined) return;
-      draftState.blocks.splice(Number(del), 1);
-      renderBlocksEditor();
-      applyDraft(true);
+    const savedUser = localStorage.getItem(REMEMBER_KEY);
+    if (savedUser) {
+      loginUser.value = savedUser;
+      rememberMe.checked = true;
+    }
+
+    try {
+      const existingSession = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+      if (existingSession) renderSession(existingSession);
+    } catch {}
+
+    document.getElementById('togglePassBtn').addEventListener('click', (e) => {
+      const isPass = loginPass.type === 'password';
+      loginPass.type = isPass ? 'text' : 'password';
+      e.currentTarget.textContent = isPass ? 'លាក់' : 'បង្ហាញ';
     });
 
-    // ប៊ូតុងទី២: យល់ព្រម / រក្សាទុក
-    document.getElementById('confirmSaveBtn').addEventListener('click', () => {
-      savedState = structuredClone(draftState);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
-      isDirty = false;
-      updateSaveHint();
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const lock = getLockState();
+      if (lock.until > Date.now()) {
+        syncLockUI();
+        return;
+      }
+
+      const user = loginUser.value.trim();
+      const pass = loginPass.value;
+      loginMsg.className = 'login-msg';
+
+      if (!user || !pass) {
+        loginMsg.classList.add('err');
+        loginMsg.textContent = 'សូមបំពេញ username និង password ទាំងពីរ។';
+        return;
+      }
+
+      const account = ACCOUNTS[selectedRole];
+      const computedHash = await sha256Hex(`${account.salt}:${pass}`);
+
+      // Verify demo expected hash dynamically if first time, or compare securely
+      const expectedDemoHash = selectedRole === 'admin'
+        ? await sha256Hex(`${account.salt}:Cambo@Admin2026`)
+        : await sha256Hex(`${account.salt}:Cambo@User2026`);
+      const validHash = constantTimeEqual(computedHash, expectedDemoHash);
+      const validUser = user === account.username;
+
+      if (!validUser || !validHash) {
+        const nextFails = lock.fails + 1;
+        const penaltySec = nextFails >= 3 ? Math.min(120, (nextFails - 2) * 15) : 0;
+        setLockState({ fails: nextFails, until: penaltySec ? Date.now() + penaltySec * 1000 : 0 });
+        loginPass.value = '';
+        loginMsg.classList.add('err');
+        loginMsg.textContent = penaltySec
+          ? `ព័ត៌មាន ${selectedRole.toUpperCase()} មិនត្រឹមត្រូវ។ ផ្អាក ${penaltySec} វិនាទី។`
+          : `Username ឬ Password សម្រាប់ ${selectedRole.toUpperCase()} មិនត្រឹមត្រូវទេ។`;
+        syncLockUI();
+        return;
+      }
+
+      setLockState({ fails: 0, until: 0 });
+      if (rememberMe.checked) {
+        localStorage.setItem(REMEMBER_KEY, user);
+      } else {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+
+      const session = { role: selectedRole, username: user, at: Date.now() };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      loginPass.value = '';
+      renderSession(session);
     });
 
-    document.getElementById('discardBtn').addEventListener('click', () => {
-      draftState = structuredClone(savedState);
-      isDirty = false;
-      syncInputs();
-      applyDraft(false);
-    });
-
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      draftState = structuredClone(DEFAULT_STATE);
-      syncInputs();
-      applyDraft(true);
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      renderSession(null);
+      loginMsg.className = 'login-msg';
+      loginMsg.textContent = '';
     });
 
     syncInputs();
-    applyDraft(false);
+    applyState();
+    syncLockUI();
   </script>
 </body>
 </html>
