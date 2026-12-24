@@ -236,8 +236,9 @@
     /* បិទប្រអប់គណនីគំរូនៅខាងក្រោមគេបង្អស់ */
     .demo-box { display: none !important; }
 
-    /* ដកផ្ទាំងគ្រប់គ្រង Admin / User ចេញតាមសំណើ */
+    /* ដកផ្ទាំងគ្រប់គ្រង Admin / User និង card ប្រវត្តិជួសជុលខាងក្រៅចេញ */
     .role-banner-card { display: none !important; }
+    .history-cta { display: none !important; }
 
     .hidden { display: none !important; }
 
@@ -396,34 +397,6 @@
     .invoice-preview h4 { margin: 0 0 4px; font-family: 'Moul', serif; font-size: 20px; color: #8a5d00; }
     .invoice-preview table { min-width: 0; margin-top: 12px; }
     .invoice-preview th, .invoice-preview td { color: #111827; border-bottom: 1px solid #d1d5db; }
-
-    .history-cta h4 { margin: 0 0 6px; font-family: 'Battambang', 'Kantumruy Pro', serif; font-size: 20px; font-weight: 900; color: var(--gold-bright); }
-    .history-cta p { margin: 0 0 16px; font-size: 13px; color: #c7d0de; line-height: 1.6; }
-
-    .btn-open-history {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 16px;
-      font-weight: 800;
-      color: #161206;
-      background: linear-gradient(180deg, #ffe066 0%, #e5a110 100%);
-      cursor: pointer;
-      margin-bottom: 10px;
-    }
-
-    .btn-open-parts {
-      width: 100%;
-      border: 1px solid rgba(245, 185, 33, 0.35);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #eef3fa;
-      background: #142438;
-      cursor: pointer;
-    }
 
     .modal {
       position: fixed;
@@ -650,13 +623,15 @@
         </div>
       </div>
 
-      <div class="frame-card section-card history-cta">
-        <h4 id="histHeading">ប្រវត្តិជួសជុលតាមអតិថិជន &amp; គ្រឿងបន្លាស់</h4>
-        <p id="histDesc">ចុចប៊ូតុង Customer ដើម្បីជ្រើសរើសអតិថិជន/User ម្នាក់ៗ មើលប្រវត្តិជួសជុល បញ្ជាទិញគ្រឿងបន្លាស់ កែសម្រួល ឬលុបទិន្នន័យ។</p>
-        <button type="button" id="openHistoryBtn" class="btn-open-history">បើក Customer History</button>
-        <button type="button" id="openPartsBtn" class="btn-open-parts">មើលស្តុកគ្រឿងបន្លាស់</button>
-        <button type="button" id="btnLogout" class="btn-logout-bottom">🚪 ចាកចេញ</button>
+      <!-- Hidden compatibility nodes (Customer History outer card merged into Customer button) -->
+      <div class="history-cta hidden" aria-hidden="true">
+        <h4 id="histHeading"></h4>
+        <p id="histDesc"></p>
+        <button type="button" id="openHistoryBtn"></button>
+        <button type="button" id="openPartsBtn"></button>
       </div>
+
+      <button type="button" id="btnLogout" class="btn-logout-bottom">🚪 ចាកចេញ</button>
     </section>
   </div>
 
@@ -1559,7 +1534,7 @@
       let activeTab = initialTab;
       let searchQuery = '';
 
-      openModal(lang === 'en' ? 'Customer • Info & History' : 'Customer • ព័ត៌មានអតិថិជន & ប្រវត្តិជួសជុល', `
+      openModal(lang === 'en' ? 'Customer • History & Parts' : 'Customer • ប្រវត្តិជួសជុល & គ្រឿងបន្លាស់', `
         <div class="field">
           <label>${lang === 'en' ? 'Search Customer / Phone / Plate / VIN' : 'ស្វែងរកអតិថិជន / ទូរស័ព្ទ / ស្លាកលេខ / VIN'}</label>
           <div class="search-bar-row">
@@ -1619,7 +1594,7 @@
         }
         if (activeTab === 'orders') {
           box.innerHTML = `<form id="addCustOrder" style="display:flex;gap:8px;margin-bottom:10px"><select id="partPick">${db.parts.map((p,i)=>`<option value="${i}">${esc(p.name)} ($${p.price})</option>`).join('')}</select><input id="qtyPick" type="number" min="1" value="1" style="width:90px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">${lang === 'en' ? 'Order' : 'កម្ម៉ង់'}</button></form><div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Part' : 'គ្រឿងបន្លាស់'}</th><th>${lang === 'en' ? 'Qty' : 'ចំនួន'}</th><th>${lang === 'en' ? 'Total' : 'សរុប'}</th></tr></thead><tbody>${db.custOrders[c].map(o => `<tr><td>${esc(o.name)}</td><td>${esc(o.qty)}</td><td>$${esc(o.total)}</td></tr>`).join('') || `<tr><td colspan="3">${lang === 'en' ? 'No orders yet' : 'មិនទាន់មានការកម្ម៉ង់'}</td></tr>`}</tbody></table></div>`;
-          document.getElementById('addCustOrder').onsubmit = (e) => { e.preventDefault(); const idx = Number(document.getElementById('partPick').value); const qty = Number(document.getElementById('qtyPick').value || 1); const part = db.parts[idx]; if (!part || part.qty < qty) return toast(lang === 'en' ? 'Insufficient stock' : 'ស្តុកមិនគ្រប់គ្រាន់'); part.qty -= qty; db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty }); saveDb(); renderCust(); toast(lang === 'en' ? 'Part ordered' : 'បានកម្ម៉ង់គ្រឿងបន្លាស់'); };
+          document.getElementById('addCustOrder').onsubmit = (e) => { e.preventDefault(); const idx = Number(document.getElementById('partPick').value); const qty = Number(document.getElementById('qtyPick').value || 1); const part = db.parts[idx]; if (!part || part.qty < qty) return toast(lang === 'en' ? 'Insufficient stock' : 'ស្តុកគ្រឿងបន្លាស់មិនគ្រប់គ្រាន់'); part.qty -= qty; db.custOrders[c].unshift({ name: part.name, qty, total: part.price * qty }); saveDb(); renderCust(); toast(lang === 'en' ? 'Part ordered' : 'បានកម្ម៉ង់គ្រឿងបន្លាស់'); };
           return;
         }
         box.innerHTML = `<form id="addHist" style="display:flex;gap:8px;margin-bottom:10px"><input id="hSrv" placeholder="${lang === 'en' ? 'Service...' : 'សេវាកម្មជួសជុល...'}" required /><input id="hCost" type="number" placeholder="$" required style="width:100px" /><button class="btn-gold" type="submit" style="width:auto;padding:0 14px">+ ${lang === 'en' ? 'Add' : 'បន្ថែម'}</button></form><div class="table-wrap"><table><thead><tr><th>${lang === 'en' ? 'Date' : 'កាលបរិច្ឆេទ'}</th><th>${lang === 'en' ? 'Service' : 'សេវាកម្ម'}</th><th>${lang === 'en' ? 'Cost' : 'តម្លៃ'}</th><th>${lang === 'en' ? 'Delete' : 'លុប'}</th></tr></thead><tbody>${db.histories[c].map((x,i) => `<tr><td>${esc(x.date)}</td><td>${esc(x.service)}</td><td>$${esc(x.cost)}</td><td>${hasPerm('delete') ? `<button class="mini-btn mini-del" data-hi="${i}">${lang === 'en' ? 'Del' : 'លុប'}</button>` : '—'}</td></tr>`).join('') || `<tr><td colspan="4">${lang === 'en' ? 'No history yet' : 'មិនទាន់មានប្រវត្តិ'}</td></tr>`}</tbody></table></div>`;
