@@ -59,7 +59,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       margin-bottom: 14px;
     }
 
@@ -67,13 +67,17 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid var(--gold-line);
       background: rgba(245, 185, 33, 0.08);
       color: var(--gold-bright);
       font-size: 13px;
       font-weight: 700;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .btn-lang {
@@ -85,6 +89,10 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 118px;
+      text-align: center;
     }
 
     .brand-title {
@@ -160,6 +168,17 @@
       outline: none;
     }
     input:focus, select:focus { border-color: var(--gold); }
+
+    .error-msg {
+      margin: 8px 0 4px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 92, 112, 0.14);
+      border: 1px solid rgba(255, 110, 128, 0.55);
+      color: #ff9aa8;
+      font-size: 13px;
+      font-weight: 700;
+    }
 
     .eye-btn {
       position: absolute;
@@ -290,9 +309,9 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1b2538;
-      border: 1px solid var(--gold);
-      color: #fff;
+      background: #2b151c;
+      border: 1px solid #ff7b8e;
+      color: #ffe4e8;
       padding: 10px 18px;
       border-radius: 12px;
       font-size: 13px;
@@ -333,6 +352,7 @@
               <input id="loginPass" type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់" required />
               <button type="button" id="toggleEye" class="eye-btn" aria-label="Show password">👁</button>
             </div>
+            <div id="loginError" class="error-msg hidden" role="alert"></div>
           </div>
 
           <div class="login-role-grid">
@@ -411,7 +431,18 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      toast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function setLoginError(msg) {
+      const el = document.getElementById('loginError');
+      if (!msg) {
+        el.textContent = '';
+        el.classList.add('hidden');
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove('hidden');
     }
 
     function openModal(title, html) {
@@ -465,11 +496,23 @@
       inp.type = inp.type === 'password' ? 'text' : 'password';
     };
 
+    document.getElementById('loginPass').addEventListener('input', () => setLoginError(''));
+
     function loginAs(targetRole) {
       const pass = document.getElementById('loginPass').value.trim();
-      if (pass !== db.creds[targetRole]) {
-        return toast(lang === 'en' ? 'Invalid password' : 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវ');
+      if (!pass) {
+        const msg = lang === 'en' ? 'Please enter your password' : 'សូមបញ្ចូលពាក្យសម្ងាត់';
+        setLoginError(msg);
+        return toast(msg);
       }
+      if (pass !== db.creds[targetRole]) {
+        const msg = lang === 'en'
+          ? `Wrong password for ${targetRole.toUpperCase()}`
+          : `ពាក្យសម្ងាត់ខុស (Wrong password) សម្រាប់ ${targetRole.toUpperCase()}`;
+        setLoginError(msg);
+        return toast(msg);
+      }
+      setLoginError('');
       role = targetRole;
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('dashView').classList.remove('hidden');
@@ -486,6 +529,8 @@
 
     document.getElementById('btnLogout').onclick = () => {
       role = null;
+      document.getElementById('loginPass').value = '';
+      setLoginError('');
       document.getElementById('dashView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     };
