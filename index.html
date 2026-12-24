@@ -9,90 +9,64 @@
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-overlay: rgba(7, 9, 14, 0.72);
-      --bg-image: none;
-      --gold: #f5b921;
-      --gold-bright: #ffe37d;
-      --gold-soft: rgba(245, 185, 33, 0.42);
-      --card-bg: rgba(18, 24, 38, 0.88);
-      --card-bg-2: rgba(12, 17, 28, 0.94);
-      --text: #f5f7fb;
-      --muted: #9ea8b8;
-      --font-family: 'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif;
-      --font-size: 14px;
-      --app-max-w: 760px;
-      --radius-card: 22px;
-      --border-style: solid;
-      --glass-blur: 12px;
-      --block-gap: 14px;
+      --bg-overlay: rgba(7, 9, 14, 0.72); --bg-image: none; --gold: #f5b921; --gold-bright: #ffe37d;
+      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.9); --card-bg-2: rgba(12, 17, 28, 0.95);
+      --text: #f5f7fb; --muted: #9ea8b8; --font-family: 'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif;
+      --font-size: 14px; --app-max-w: 760px; --radius-card: 22px; --border-style: solid; --glass-blur: 12px; --block-gap: 14px;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; font-family: var(--font-family); font-size: var(--font-size);
-      color: var(--text); padding: 64px 16px 96px; position: relative;
+      margin: 0; min-height: 100vh; font-family: var(--font-family); font-size: var(--font-size); color: var(--text);
+      padding: 64px 16px 96px; position: relative;
       background: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.18), transparent 55%), linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -2; background: var(--bg-image) center/cover no-repeat;
-      filter: blur(calc(var(--glass-blur) * 0.35)); transform: scale(1.04);
-    }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: var(--bg-image) center/cover no-repeat; filter: blur(calc(var(--glass-blur) * 0.35)); transform: scale(1.04); }
     body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
-    .lang-toggle {
-      position: fixed; top: 16px; right: 16px; z-index: 50; padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--gold-soft); background: rgba(15, 20, 32, 0.9); color: var(--gold-bright);
-      font-weight: 700; cursor: pointer; backdrop-filter: blur(10px);
-    }
+    .lang-toggle { position: fixed; top: 16px; right: 16px; z-index: 50; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.9); color: var(--gold-bright); font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
     .app-wrap { max-width: var(--app-max-w); margin: 0 auto; }
     .brand-header { max-width: 720px; margin: 0 auto 20px; text-align: center; }
-    .brand-title {
-      margin: 0; font-family: 'Moul', 'Battambang', serif; font-size: clamp(30px, 7.5vw, 44px); font-weight: 400;
-      line-height: 1.45; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .brand-title { margin: 0; font-family: 'Moul', 'Battambang', serif; font-size: clamp(30px, 7.5vw, 44px); font-weight: 400; line-height: 1.45; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: 0.12em; }
     .brand-sub { margin: 4px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(12px, 2.8vw, 15px); font-weight: 800; letter-spacing: 0.36em; color: var(--muted); }
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; }
     .workspace:empty { display: none; }
-    .plat-card {
-      background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft);
-      border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px;
-    }
+    .plat-card { background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft); border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px; }
     .plat-card.size-compact { max-width: 440px; width: 100%; justify-self: center; padding: 14px; }
     .plat-card.size-wide { padding: 24px; }
     .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; }
     .plat-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--gold-bright); }
-    .plat-sub { margin: 0; font-size: 0.88em; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    .tbl th { color: var(--gold-bright); }
+    .total-row { display: flex; justify-content: space-between; font-weight: 800; color: var(--gold-bright); }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .kpi-box { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
     .kpi-val { font-size: 1.3em; font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
     .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-weight: 800; cursor: pointer; }
     .role-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .tbl { width: 100%; border-collapse: collapse; font-size: 0.9em; }
-    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
-    .tbl th { color: var(--gold-bright); }
-    .total-row { display: flex; justify-content: space-between; font-weight: 800; color: var(--gold-bright); }
     .status-msg { padding: 8px 12px; border-radius: 10px; font-size: 0.88em; display: none; }
     .status-msg.ok { display: block; background: rgba(34,197,94,0.16); color: #bbf7d0; }
     .status-msg.err { display: block; background: rgba(239,68,68,0.16); color: #fecaca; }
 
     .field-control { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.14); background: rgba(6,9,15,0.68); color: var(--text); font-family: inherit; }
-    textarea.field-control { min-height: 120px; font-family: ui-monospace, monospace; font-size: 12px; }
+    textarea.field-control { min-height: 110px; font-family: ui-monospace, monospace; font-size: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--gold-soft); font-family: inherit; font-weight: 700; font-size: 0.85em; cursor: pointer; color: var(--text); background: rgba(255,255,255,0.06); }
     .btn-gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
     .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
     .btn-sm { padding: 6px 9px; font-size: 0.78em; }
+    .link-btn { background: none; border: none; color: var(--gold-bright); font-family: inherit; font-size: 0.85em; text-decoration: underline; cursor: pointer; justify-self: start; padding: 0; }
 
     .edit-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--gold-bright); background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #130f04; font-weight: 800; cursor: pointer; }
     .edit-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .edit-backdrop.open { opacity: 1; pointer-events: auto; }
-    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 96vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
+    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(450px, 96vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
     .edit-drawer.open { transform: translateX(0); }
-    .drawer-head, .drawer-foot { padding: 13px 16px; border-color: rgba(255,255,255,0.09); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .drawer-head, .drawer-foot { padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .drawer-head { border-bottom: 1px solid rgba(255,255,255,0.09); }
     .drawer-foot { border-top: 1px solid rgba(255,255,255,0.09); }
     .drawer-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
@@ -101,11 +75,13 @@
     .drawer-body { padding: 14px 16px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
     .tool-section { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: grid; gap: 9px; }
     .tool-section h4 { margin: 0; font-size: 13px; color: var(--gold); }
+    .form-item { padding: 10px; border-radius: 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.1); display: grid; gap: 7px; }
+    .pending-box { padding: 12px; border-radius: 12px; background: rgba(245,185,33,0.08); border: 1px solid var(--gold); display: grid; gap: 8px; }
     .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .preset-chip { padding: 10px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .form-item { padding: 10px; border-radius: 12px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.1); display: grid; gap: 7px; }
     .save-hint { font-size: 12px; color: var(--muted); }
     .save-hint.dirty { color: var(--gold-bright); }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text); cursor: pointer; }
 
     @media print {
       body { background: #fff; color: #111; padding: 0; }
@@ -148,23 +124,36 @@
     <div class="drawer-body">
       <div id="tplTab" class="tab-panel" style="display:grid; gap:10px;">
         <div class="tool-section">
-          <h4>ទម្រង់គំរូ (ចុចដើម្បីបន្ថែម)</h4>
+          <h4>ជ្រើស Form / Platform (ត្រូវចុច «យល់ព្រម»)</h4>
           <div class="grid-2">
-            <button class="btn btn-gold btn-sm" type="button" data-tpl="login">+ Login</button>
-            <button class="btn btn-gold btn-sm" type="button" data-tpl="register">+ Register</button>
-            <button class="btn btn-sm" type="button" data-tpl="report">+ Report</button>
-            <button class="btn btn-sm" type="button" data-tpl="invoice">+ Invoice</button>
-            <button class="btn btn-sm" type="button" data-tpl="list">+ List</button>
-            <button class="btn btn-sm" type="button" data-tpl="kpi">+ KPI</button>
+            <button class="btn btn-gold btn-sm" type="button" data-pick="login">Login</button>
+            <button class="btn btn-gold btn-sm" type="button" data-pick="register">Register</button>
+            <button class="btn btn-sm" type="button" data-pick="report">Report</button>
+            <button class="btn btn-sm" type="button" data-pick="invoice">Invoice</button>
+            <button class="btn btn-sm" type="button" data-pick="list">List</button>
+            <button class="btn btn-sm" type="button" data-pick="kpi">KPI</button>
           </div>
-          <button class="btn btn-sm" type="button" data-tpl="logs">+ Audit Log</button>
-          <div style="font-size:12px; color:var(--muted);">Demo: <strong>admin</strong> / <strong>Cambo@Admin2026</strong> | <strong>user</strong> / <strong>Cambo@User2026</strong></div>
+          <button class="btn btn-sm" type="button" data-pick="logs">Audit Log</button>
+        </div>
+
+        <div id="pendingConfirmBox" class="pending-box" style="display:none;">
+          <div style="font-size:12px; color:var(--gold-bright); font-weight:800;" id="pendingTitle"></div>
+          <div style="font-size:12px; color:var(--muted);" id="pendingFields"></div>
+          <div class="grid-2">
+            <button class="btn btn-gold btn-sm" id="acceptPendingBtn" type="button">យល់ព្រម</button>
+            <button class="btn btn-sm" id="cancelPendingBtn" type="button">បោះបង់</button>
+          </div>
+        </div>
+
+        <div class="tool-section">
+          <h4>គណនីគំរូ Login</h4>
+          <div style="font-size:12px; color:var(--muted);">Admin: <strong>admin</strong> / <strong>Cambo@Admin2026</strong> | User: <strong>user</strong> / <strong>Cambo@User2026</strong></div>
         </div>
       </div>
 
       <div id="formTab" class="tab-panel" style="display:none; gap:10px;">
         <div class="tool-section">
-          <h4>កែទំហំ / ទីតាំង / លុប</h4>
+          <h4>កែ Field / ទំហំ / បង្ហាញប៊ូតុង Edit / លុប</h4>
           <div id="formManagerList" style="display:grid; gap:8px;"></div>
         </div>
       </div>
@@ -227,7 +216,7 @@
     </div>
 
     <div class="drawer-foot">
-      <span class="save-hint" id="saveStatus">បានរក្សាទុក</span>
+      <span class="save-hint" id="saveStatus">Saved</span>
       <div style="display:flex; gap:6px;">
         <button class="btn btn-sm" id="discardBtn" type="button">បោះបង់</button>
         <button class="btn btn-danger btn-sm" id="resetBtn" type="button">Reset</button>
@@ -237,7 +226,7 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_effect_clean_v5', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v5';
+    const STORAGE_KEY = 'cambo_effect_v6', LANG_KEY = 'cambo_effect_lang', LOCK_KEY = 'cambo_effect_lock_v6';
     const DEFAULT_STATE = {
       fontFamily: "'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif",
       fontSize: 14, maxWidth: 760, gold: '#f5b921', text: '#f5f7fb',
@@ -254,21 +243,24 @@
       try { const r = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); return r ? { ...structuredClone(DEFAULT_STATE), ...r, forms: Array.isArray(r.forms) ? r.forms : [] } : structuredClone(DEFAULT_STATE); }
       catch { return structuredClone(DEFAULT_STATE); }
     };
-    let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false;
-    const members = [{ fullname: 'Admin Cambo', role: 'admin' }], logs = ['Ready'];
+    let savedState = loadState(), draftState = structuredClone(savedState), isDirty = false, pendingTpl = null;
+    let members = [{ id: 1, fullname: 'Admin Cambo', role: 'admin', email: 'admin@cambo.local' }];
+    let logs = ['System ready'];
+    let editingMemberId = null;
+
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const rgba = (h, a) => { const c = h.replace('#',''), n = parseInt(c.length===3?c.split('').map(x=>x+x).join(''):c,16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; };
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
 
     const makeForm = type => ({
-      login: { type, size: 'compact', title: 'Login', role: 'admin' },
-      register: { type, size: 'normal', title: 'Register' },
-      report: { type, size: 'wide', title: 'Report', rows: [['Revenue','$4,250'],['Expense','$1,180'],['Profit','$3,070']] },
-      invoice: { type, size: 'normal', title: 'Invoice #INV-001', items: [['UI Design',1,250],['Support',2,75]] },
-      kpi: { type, size: 'normal', title: 'Dashboard KPI', stats: [['Members',String(members.length)],['Invoices','42'],['Revenue','$4,250']] },
-      logs: { type, size: 'normal', title: 'Audit Log' },
-      list: { type, size: 'normal', title: 'Data List' }
+      login: { type, size: 'compact', title: 'Login', role: 'admin', showEditBtn: true, fields: ['username', 'password', 'forget'] },
+      register: { type, size: 'normal', title: 'Register', showEditBtn: true, fields: ['fullname', 'role', 'email'] },
+      report: { type, size: 'wide', title: 'Report', showEditBtn: false, rows: [['Revenue','$4,250'],['Expense','$1,180'],['Profit','$3,070']] },
+      invoice: { type, size: 'normal', title: 'Invoice #INV-001', showEditBtn: false, items: [['UI Design',1,250],['Support',2,75]] },
+      kpi: { type, size: 'normal', title: 'Dashboard KPI', showEditBtn: false, stats: [['Members',String(members.length)],['Invoices','42'],['Revenue','$4,250']] },
+      logs: { type, size: 'normal', title: 'Audit Log', showEditBtn: false },
+      list: { type, size: 'normal', title: 'Data List', showEditBtn: true }
     }[type]);
 
     function renderWorkspace() {
@@ -278,33 +270,87 @@
         const card = document.createElement('section');
         card.className = `plat-card size-${f.size || 'normal'}`;
         let body = '';
-        if (f.type === 'kpi') body = `<div class="kpi-grid">${(f.stats||[]).map(([k,v])=>`<div class="kpi-box"><div class="plat-sub">${esc(k)}</div><div class="kpi-val">${esc(v)}</div></div>`).join('')}</div>`;
-        else if (f.type === 'login') {
+
+        if (f.type === 'kpi') {
+          body = `<div class="kpi-grid">${(f.stats||[]).map(([k,v])=>`<div class="kpi-box"><div style="font-size:0.82em;color:var(--muted);">${esc(k)}</div><div class="kpi-val">${esc(v)}</div></div>`).join('')}</div>`;
+        } else if (f.type === 'login') {
           const r = f.role === 'user' ? 'user' : 'admin';
-          body = `<div class="role-pills"><button class="role-pill ${r==='admin'?'active':''}" data-role="${i}:admin">Admin</button><button class="role-pill ${r==='user'?'active':''}" data-role="${i}:user">User</button></div>
-            <form data-login="${i}" style="display:grid;gap:8px;"><input class="field-control" name="username" placeholder="Username" required /><input class="field-control" type="password" name="password" placeholder="Password" required /><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button><div class="status-msg" data-msg="l-${i}"></div></form>`;
-        } else if (f.type === 'register') body = `<form data-reg="${i}" style="display:grid;gap:8px;"><div class="grid-2"><input class="field-control" name="fullname" placeholder="Name" required /><select class="field-control" name="role"><option value="user">User</option><option value="admin">Admin</option></select></div><button class="btn btn-gold" type="submit">Register</button><div class="status-msg" data-msg="r-${i}"></div></form>`;
-        else if (f.type === 'report') body = `<table class="tbl"><tbody>${(f.rows||[]).map(([k,v])=>`<tr><td>${esc(k)}</td><td style="text-align:right;font-weight:700;">${esc(v)}</td></tr>`).join('')}</tbody></table>`;
-        else if (f.type === 'invoice') {
+          const fields = Array.isArray(f.fields) ? f.fields : ['username', 'password', 'forget'];
+          body = `
+            <div class="role-pills">
+              <button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${i}:admin">Admin</button>
+              <button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${i}:user">User</button>
+            </div>
+            <form data-login="${i}" style="display:grid;gap:8px;">
+              ${fields.includes('username') ? `<input class="field-control" name="username" placeholder="Username (${r})" required />` : ''}
+              ${fields.includes('password') ? `<input class="field-control" type="password" name="password" placeholder="Password" required />` : ''}
+              <button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button>
+              ${fields.includes('forget') ? `<button class="link-btn" type="button" data-forget="${i}">Forget Password?</button>` : ''}
+              <div class="status-msg" data-msg="l-${i}"></div>
+            </form>
+          `;
+        } else if (f.type === 'register') {
+          const fields = Array.isArray(f.fields) ? f.fields : ['fullname', 'role', 'email'];
+          const editing = members.find(m => m.id === editingMemberId);
+          body = `
+            <form data-reg="${i}" style="display:grid;gap:8px;">
+              <div class="grid-2">
+                ${fields.includes('fullname') ? `<input class="field-control" name="fullname" placeholder="Full Name" value="${esc(editing?.fullname||'')}" required />` : ''}
+                ${fields.includes('role') ? `<select class="field-control" name="role"><option value="user" ${editing?.role==='user'?'selected':''}>User</option><option value="admin" ${editing?.role==='admin'?'selected':''}>Admin</option></select>` : ''}
+              </div>
+              ${fields.includes('email') ? `<input class="field-control" type="email" name="email" placeholder="Email" value="${esc(editing?.email||'')}" />` : ''}
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-gold" type="submit">${editing ? 'Save Edit' : 'Register'}</button>
+                ${editing ? `<button class="btn" type="button" data-cancel-edit="1">Cancel</button>` : ''}
+              </div>
+              <div class="status-msg" data-msg="r-${i}"></div>
+            </form>
+          `;
+        } else if (f.type === 'report') {
+          body = `<table class="tbl"><tbody>${(f.rows||[]).map(([k,v])=>`<tr><td>${esc(k)}</td><td style="text-align:right;font-weight:700;">${esc(v)}</td></tr>`).join('')}</tbody></table>`;
+        } else if (f.type === 'invoice') {
           let tot = 0;
           const rows = (f.items||[]).map(([n,q,p])=>{ const s=(+q||0)*(+p||0); tot+=s; return `<tr><td>${esc(n)}</td><td>${q}</td><td>$${p}</td><td style="text-align:right;">$${s}</td></tr>`; }).join('');
           body = `<table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th style="text-align:right;">Total</th></tr></thead><tbody>${rows}</tbody></table><div class="total-row"><span>Total</span><span>$${tot}</span></div>`;
-        } else if (f.type === 'logs') body = `<ul style="margin:0;padding-left:18px;">${logs.slice(-6).reverse().map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-        else body = `<table class="tbl"><thead><tr><th>#</th><th>Name</th><th>Role</th></tr></thead><tbody>${members.map((m,idx)=>`<tr><td>${idx+1}</td><td>${esc(m.fullname)}</td><td>${esc(m.role)}</td></tr>`).join('')}</tbody></table>`;
+        } else if (f.type === 'logs') {
+          body = `<ul style="margin:0;padding-left:18px;">${logs.slice(-6).reverse().map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+        } else {
+          body = `
+            <table class="tbl">
+              <thead><tr><th>#</th><th>Name</th><th>Role</th>${f.showEditBtn ? '<th>Data</th>' : ''}</tr></thead>
+              <tbody>
+                ${members.map((m,idx)=>`<tr><td>${idx+1}</td><td>${esc(m.fullname)}</td><td>${esc(m.role)}</td>${f.showEditBtn ? `<td><button class="btn btn-sm" type="button" data-edit-member="${m.id}">Edit</button></td>` : ''}</tr>`).join('')}
+              </tbody>
+            </table>
+          `;
+        }
 
-        card.innerHTML = `<div class="plat-head"><h2 class="plat-title">${esc(f.title||f.type)}</h2><div class="plat-actions" style="display:flex;gap:6px;"><button class="btn btn-sm" data-print="${i}">Print</button><button class="btn btn-danger btn-sm" data-del="${i}">Delete</button></div></div>${body}`;
+        const printBtn = (f.type === 'report' || f.type === 'invoice' || f.type === 'list') ? `<button class="btn btn-sm" type="button" data-print="${i}">Print</button>` : '';
+        card.innerHTML = `<div class="plat-head"><h2 class="plat-title">${esc(f.title||f.type)}</h2><div class="plat-actions" style="display:flex;gap:6px;">${printBtn}</div></div>${body}`;
         wrap.appendChild(card);
       });
     }
 
     function renderManager() {
-      formManagerList.innerHTML = draftState.forms.length ? '' : '<div class="save-hint">គ្មាន Form ទេ។</div>';
+      formManagerList.innerHTML = draftState.forms.length ? '' : '<div class="save-hint">គ្មាន Form ទេ។ សូមជ្រើសនៅ tab Tpl។</div>';
       draftState.forms.forEach((f, i) => {
+        const fieldChips = Array.isArray(f.fields) ? f.fields.map(k => `<button class="btn btn-sm" type="button" data-rm-field="${i}:${k}">${esc(k)} ✕</button>`).join('') : '';
         const d = document.createElement('div');
         d.className = 'form-item';
-        d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;"><strong style="font-size:12px;color:var(--gold-bright);">#${i+1} ${f.type.toUpperCase()}</strong><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-move="${i}:-1">↑</button><button class="btn btn-sm" data-move="${i}:1">↓</button><button class="btn btn-danger btn-sm" data-del="${i}">លុប</button></div></div>
+        d.innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <strong style="font-size:12px;color:var(--gold-bright);">#${i+1} ${f.type.toUpperCase()}</strong>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm" data-move="${i}:-1">↑</button>
+              <button class="btn btn-sm" data-move="${i}:1">↓</button>
+              <button class="btn btn-danger btn-sm" data-del="${i}">លុប</button>
+            </div>
+          </div>
           <input class="field-control" data-t="${i}" value="${esc(f.title||'')}" />
-          <select class="field-control" data-s="${i}"><option value="compact" ${f.size==='compact'?'selected':''}>Compact</option><option value="normal" ${f.size==='normal'?'selected':''}>Normal</option><option value="wide" ${f.size==='wide'?'selected':''}>Wide</option></select>`;
+          <select class="field-control" data-s="${i}"><option value="compact" ${f.size==='compact'?'selected':''}>Compact</option><option value="normal" ${f.size==='normal'?'selected':''}>Normal</option><option value="wide" ${f.size==='wide'?'selected':''}>Wide</option></select>
+          <label class="check-row"><input type="checkbox" data-show-edit="${i}" ${f.showEditBtn ? 'checked' : ''} /> បង្ហាញប៊ូតុង Edit ទិន្នន័យ</label>
+          ${Array.isArray(f.fields) ? `<div style="display:flex;gap:4px;flex-wrap:wrap;">${fieldChips}<button class="btn btn-gold btn-sm" type="button" data-add-field="${i}">+ Field</button></div>` : ''}
+        `;
         formManagerList.appendChild(d);
       });
     }
@@ -333,10 +379,33 @@
     setLang(localStorage.getItem(LANG_KEY)||'km');
     langToggleBtn.onclick = () => setLang((localStorage.getItem(LANG_KEY)||'km')==='km'?'en':'km');
 
+    // Pending confirm flow when picking a form template
+    document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+      pendingTpl = makeForm(b.dataset.pick);
+      pendingTitle.textContent = `យល់ព្រមបន្ថែម: ${pendingTpl.title} (${pendingTpl.type.toUpperCase()})?`;
+      pendingFields.textContent = pendingTpl.fields ? `Fields: ${pendingTpl.fields.join(', ')}` : 'Platform template';
+      pendingConfirmBox.style.display = 'grid';
+    });
+    acceptPendingBtn.onclick = () => {
+      if (!pendingTpl) return;
+      draftState.forms.push(pendingTpl);
+      logs.push(`Added ${pendingTpl.type}`);
+      pendingTpl = null;
+      pendingConfirmBox.style.display = 'none';
+      applyDraft(true);
+    };
+    cancelPendingBtn.onclick = () => { pendingTpl = null; pendingConfirmBox.style.display = 'none'; };
+
+    // Live data actions (no structure delete outside Edit Studio)
     workspaceView.onclick = e => {
       if (e.target.dataset.role) { const [i,r]=e.target.dataset.role.split(':'); draftState.forms[+i].role=r; applyDraft(true); }
       if (e.target.dataset.print!==undefined) { const cs=[...workspaceView.children]; cs.forEach((c,i)=>c.classList.toggle('print-target',i===+e.target.dataset.print)); window.print(); setTimeout(()=>cs.forEach(c=>c.classList.remove('print-target')),250); }
-      if (e.target.dataset.del!==undefined) { draftState.forms.splice(+e.target.dataset.del,1); applyDraft(true); }
+      if (e.target.dataset.forget!==undefined) {
+        const msg = workspaceView.querySelector(`[data-msg="l-${e.target.dataset.forget}"]`);
+        if (msg) { msg.className='status-msg ok'; msg.textContent='Reset link sent (demo).'; }
+      }
+      if (e.target.dataset.editMember) { editingMemberId = Number(e.target.dataset.editMember); renderWorkspace(); }
+      if (e.target.dataset.cancelEdit) { editingMemberId = null; renderWorkspace(); }
     };
     workspaceView.onsubmit = async e => {
       const f = e.target;
@@ -345,26 +414,54 @@
         const lock=JSON.parse(sessionStorage.getItem(LOCK_KEY)||'{"fails":0,"until":0}');
         if (lock.until>Date.now()) { msg.className='status-msg err'; msg.textContent='Locked'; return; }
         const expU=role==='admin'?'admin':'user', expP=role==='admin'?'Cambo@Admin2026':'Cambo@User2026', salt=`cambo_${role}_salt_2026`;
-        if (f.username.value.trim()!==expU || !eq(await sha256(`${salt}:${f.password.value}`), await sha256(`${salt}:${expP}`))) {
+        if (f.username?.value.trim()!==expU || !eq(await sha256(`${salt}:${f.password?.value||''}`), await sha256(`${salt}:${expP}`))) {
           const fails=(lock.fails||0)+1; sessionStorage.setItem(LOCK_KEY,JSON.stringify({fails,until:fails>=3?Date.now()+(fails-2)*15000:0}));
           msg.className='status-msg err'; msg.textContent='Invalid'; return;
         }
         logs.push(`Login: ${role}`); msg.className='status-msg ok'; msg.textContent=`OK (${role})`;
       }
-      if (f.dataset.reg!==undefined) { e.preventDefault(); members.push({fullname:f.fullname.value.trim(),role:f.role.value}); f.reset(); applyDraft(true); }
+      if (f.dataset.reg!==undefined) {
+        e.preventDefault();
+        const fullname = f.fullname?.value.trim() || 'Member';
+        const role = f.role?.value || 'user';
+        const email = f.email?.value.trim() || '';
+        if (editingMemberId !== null) {
+          members = members.map(m => m.id === editingMemberId ? { ...m, fullname, role, email } : m);
+          logs.push(`Edited member #${editingMemberId}`);
+          editingMemberId = null;
+        } else {
+          members.push({ id: Date.now(), fullname, role, email });
+          logs.push(`Registered: ${fullname}`);
+        }
+        renderWorkspace();
+      }
     };
 
     openEditBtn.onclick = () => { editDrawer.classList.add('open'); editBackdrop.classList.add('open'); };
     const close = () => { editDrawer.classList.remove('open'); editBackdrop.classList.remove('open'); };
     closeEditBtn.onclick = editBackdrop.onclick = close;
     document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none'); document.getElementById(b.dataset.tab).style.display='grid'; });
-    document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{ draftState.forms.push(makeForm(b.dataset.tpl)); applyDraft(true); });
+
     formManagerList.oninput = e => { if (e.target.dataset.t!==undefined) { draftState.forms[+e.target.dataset.t].title=e.target.value; renderWorkspace(); isDirty=true; saveStatus.textContent='Draft'; saveStatus.classList.add('dirty'); } };
-    formManagerList.onchange = e => { if (e.target.dataset.s!==undefined) { draftState.forms[+e.target.dataset.s].size=e.target.value; applyDraft(true); } };
+    formManagerList.onchange = e => {
+      if (e.target.dataset.s!==undefined) { draftState.forms[+e.target.dataset.s].size=e.target.value; applyDraft(true); }
+      if (e.target.dataset.showEdit!==undefined) { draftState.forms[+e.target.dataset.showEdit].showEditBtn=e.target.checked; applyDraft(true); }
+    };
     formManagerList.onclick = e => {
       if (e.target.dataset.del!==undefined) { draftState.forms.splice(+e.target.dataset.del,1); applyDraft(true); }
       if (e.target.dataset.move) { const [i,d]=e.target.dataset.move.split(':').map(Number), t=i+d; if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);applyDraft(true);} }
+      if (e.target.dataset.rmField) {
+        const [i, k] = e.target.dataset.rmField.split(':');
+        const form = draftState.forms[+i];
+        if (form?.fields) { form.fields = form.fields.filter(x => x !== k); applyDraft(true); }
+      }
+      if (e.target.dataset.addField !== undefined) {
+        const form = draftState.forms[+e.target.dataset.addField];
+        const name = prompt('Field name (e.g. phone, note):')?.trim().toLowerCase();
+        if (name && form?.fields && !form.fields.includes(name)) { form.fields.push(name); applyDraft(true); }
+      }
     };
+
     applyJsonBtn.onclick = () => { try { const p=JSON.parse(inpJsonData.value); if(Array.isArray(p.forms)){draftState.forms=p.forms;applyDraft(true);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied';} } catch { jsonMsg.className='status-msg err'; jsonMsg.textContent='Invalid JSON'; } };
     clearAllFormsBtn.onclick = () => { draftState.forms=[]; applyDraft(true); };
 
