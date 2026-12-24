@@ -13,7 +13,6 @@
       --gold: #f5b921;
       --gold-bright: #ffd95a;
       --gold-soft: rgba(245, 185, 33, 0.45);
-      --gold-line: rgba(245, 185, 33, 0.25);
       --input-dark: #161b26;
       --text: #f5f7fb;
       --muted: #9ea8b8;
@@ -56,28 +55,11 @@
 
     .top-bar-row {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       gap: 8px;
       flex-wrap: nowrap;
       margin-bottom: 14px;
-    }
-
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-line);
-      background: rgba(245, 185, 33, 0.08);
-      color: var(--gold-bright);
-      font-size: 13px;
-      font-weight: 700;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .btn-lang {
@@ -327,7 +309,6 @@
     <!-- LOGIN -->
     <section id="loginView" class="outer-shell">
       <div class="top-bar-row">
-        <span class="pill-tag"><span style="color:var(--gold)">●</span> <span id="loginPillText">ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</span></span>
         <button type="button" class="btn-lang" data-lang-toggle>🌐 EN / ខ្មែរ</button>
       </div>
       <div class="brand-header">
@@ -369,9 +350,6 @@
     <section id="dashView" class="hidden">
       <div class="frame-card">
         <div class="top-bar-row">
-          <div class="pill-tag">
-            <span style="color:var(--gold)">●</span> <span id="dashPillText">ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត</span>
-          </div>
           <button type="button" class="btn-lang" data-lang-toggle>🌐 EN / ខ្មែរ</button>
         </div>
         <div class="brand-header" style="margin-bottom:0">
@@ -461,8 +439,6 @@
       document.querySelectorAll('[data-lang-toggle]').forEach(b => {
         b.textContent = en ? '🌐 ខ្មែរ / EN' : '🌐 EN / ខ្មែរ';
       });
-      document.getElementById('loginPillText').textContent = en ? 'Auto Repair Garage Management' : 'ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត';
-      document.getElementById('dashPillText').textContent = en ? 'Auto Repair Garage Management' : 'ការគ្រប់គ្រងការ៉ាស់ជួសជុលរថយន្ត';
       document.getElementById('loginHeading').textContent = en ? 'System Login' : 'ចូលប្រើប្រាស់ប្រព័ន្ធ';
       document.getElementById('loginSub').textContent = en ? 'Step 1 — Sign in as Admin, User, or reset password' : 'ជំហានទី១ — ជ្រើសរើស Admin, User ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ';
       document.getElementById('lblLoginUser').textContent = en ? 'Username' : 'ឈ្មោះគណនី (Username)';
