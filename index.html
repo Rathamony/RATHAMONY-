@@ -11,6 +11,7 @@
     :root {
       --gold: #f5b921;
       --gold-bright: #ffe37d;
+      --gold-soft: rgba(245, 185, 33, 0.35);
       --muted: #9ea8b8;
     }
 
@@ -21,10 +22,39 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 28px 16px 48px;
+      padding: 64px 16px 48px;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.18), transparent 55%),
         linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
+    }
+
+    .lang-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(15, 20, 32, 0.88);
+      color: var(--gold-bright);
+      font-family: 'Battambang', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .lang-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+      background: rgba(245, 185, 33, 0.14);
     }
 
     .brand-header {
@@ -45,9 +75,16 @@
       filter: drop-shadow(0 6px 18px rgba(245, 185, 33, 0.16));
     }
 
+    .brand-title.en-mode {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
     .brand-sub {
       margin: 4px 0 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Battambang', sans-serif;
       font-size: clamp(12px, 2.8vw, 15px);
       font-weight: 800;
       letter-spacing: 0.36em;
@@ -64,10 +101,61 @@
   </style>
 </head>
 <body>
+  <button class="lang-toggle" id="langToggleBtn" type="button" aria-label="Switch language">
+    <span id="langLabel">EN</span>
+  </button>
+
   <header class="brand-header">
-    <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
-    <p class="brand-sub">CAMBO EFFECT</p>
+    <h1 class="brand-title" id="brandTitle">ខេមបូ អេហ្វិច</h1>
+    <p class="brand-sub" id="brandSub">CAMBO EFFECT</p>
     <div class="gold-rule"></div>
   </header>
+
+  <script>
+    const LANG_KEY = 'cambo_effect_lang';
+    const titleEl = document.getElementById('brandTitle');
+    const subEl = document.getElementById('brandSub');
+    const labelEl = document.getElementById('langLabel');
+    const toggleBtn = document.getElementById('langToggleBtn');
+
+    const copy = {
+      km: {
+        htmlLang: 'km',
+        pageTitle: 'ខេមបូ អេហ្វិច — CAMBO EFFECT',
+        title: 'ខេមបូ អេហ្វិច',
+        sub: 'CAMBO EFFECT',
+        btn: 'EN',
+        isEn: false
+      },
+      en: {
+        htmlLang: 'en',
+        pageTitle: 'CAMBO EFFECT',
+        title: 'CAMBO EFFECT',
+        sub: 'ខេមបូ អេហ្វិច',
+        btn: 'ខ្មែរ',
+        isEn: true
+      }
+    };
+
+    function applyLang(lang) {
+      const active = copy[lang] ? lang : 'km';
+      const data = copy[active];
+      document.documentElement.lang = data.htmlLang;
+      document.title = data.pageTitle;
+      titleEl.textContent = data.title;
+      titleEl.classList.toggle('en-mode', data.isEn);
+      subEl.textContent = data.sub;
+      labelEl.textContent = data.btn;
+      localStorage.setItem(LANG_KEY, active);
+    }
+
+    const savedLang = localStorage.getItem(LANG_KEY) || 'km';
+    applyLang(savedLang);
+
+    toggleBtn.addEventListener('click', () => {
+      const current = localStorage.getItem(LANG_KEY) || 'km';
+      applyLang(current === 'km' ? 'en' : 'km');
+    });
+  </script>
 </body>
 </html>
