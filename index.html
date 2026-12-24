@@ -458,6 +458,29 @@
     }
 
     .hidden { display: none !important; }
+
+    #printArea { display: none; }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        padding: 0 !important;
+      }
+      .app-wrap, #modalBackdrop, #toast { display: none !important; }
+      #printArea {
+        display: block !important;
+        padding: 20px;
+        font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+        color: #111;
+      }
+      #printArea h2 { margin: 0 0 4px; font-size: 22px; }
+      #printArea .print-sub { margin: 0 0 14px; color: #555; font-size: 13px; }
+      #printArea .print-meta { margin-bottom: 14px; font-size: 14px; line-height: 1.7; }
+      #printArea table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+      #printArea th, #printArea td { border: 1px solid #ccc; padding: 8px; font-size: 13px; text-align: left; }
+      #printArea .print-total { margin-top: 14px; font-size: 16px; font-weight: 800; text-align: right; }
+    }
   </style>
 </head>
 <body>
@@ -537,6 +560,7 @@
     </div>
   </div>
 
+  <div id="printArea" aria-hidden="true"></div>
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -1041,7 +1065,7 @@
       `).join('');
 
       openModal(en ? 'New Invoice' : 'បង្កើត New Invoice', `
-        <form id="newInvoiceForm">
+        <form id="newInvoiceForm" autocomplete="off">
           <div class="field">
             <label>${en ? 'Customer' : 'ជ្រើសរើសអតិថិជន'}</label>
             <select name="customerId" required>${optionsHtml}</select>
@@ -1064,22 +1088,55 @@
       `);
 
       const rowsContainer = document.getElementById('invoiceItemRows');
-      function addRow(name = '', qty = 1, price = 0) {
+      let rowCounter = 0;
+
+      function addBlankRow() {
+        rowCounter += 1;
         const row = document.createElement('div');
         row.className = 'item-row-grid';
-        row.innerHTML = `
-          <input type="text" class="item-name" placeholder="${en ? 'Service / Part' : 'ឈ្មោះសេវា/គ្រឿងបន្លាស់'}" value="${escapeHtml(name)}" required />
-          <input type="number" class="item-qty" min="1" step="1" value="${Number(qty) || 1}" required />
-          <input type="number" class="item-price" min="0" step="0.01" placeholder="0.00" value="${Number(price) || ''}" required />
-          <button type="button" class="btn-remove-row" title="Remove">✕</button>
-        `;
-        row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', recalcTotal));
-        row.querySelector('.btn-remove-row').onclick = () => {
+        row.dataset.rowId = String(rowCounter);
+
+        const nameInp = document.createElement('input');
+        nameInp.type = 'text';
+        nameInp.className = 'item-name';
+        nameInp.placeholder = en ? 'Service / Part' : 'ឈ្មោះសេវា/គ្រឿងបន្លាស់';
+        nameInp.autocomplete = 'off';
+        nameInp.required = true;
+
+        const qtyInp = document.createElement('input');
+        qtyInp.type = 'number';
+        qtyInp.className = 'item-qty';
+        qtyInp.min = '1';
+        qtyInp.step = '1';
+        qtyInp.value = '1';
+        qtyInp.autocomplete = 'off';
+        qtyInp.required = true;
+
+        const priceInp = document.createElement('input');
+        priceInp.type = 'number';
+        priceInp.className = 'item-price';
+        priceInp.min = '0';
+        priceInp.step = '0.01';
+        priceInp.placeholder = '0.00';
+        priceInp.value = '';
+        priceInp.autocomplete = 'off';
+        priceInp.required = true;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn-remove-row';
+        removeBtn.title = 'Remove';
+        removeBtn.textContent = '✕';
+
+        [nameInp, qtyInp, priceInp].forEach(inp => inp.addEventListener('input', recalcTotal));
+        removeBtn.onclick = () => {
           if (rowsContainer.children.length > 1) {
             row.remove();
             recalcTotal();
           }
         };
+
+        row.append(nameInp, qtyInp, priceInp, removeBtn);
         rowsContainer.appendChild(row);
         recalcTotal();
       }
@@ -1094,8 +1151,8 @@
         document.getElementById('invoiceTotalPreview').textContent = formatMoney(sum);
       }
 
-      addRow();
-      document.getElementById('btnAddInvoiceRow').onclick = () => addRow();
+      addBlankRow();
+      document.getElementById('btnAddInvoiceRow').onclick = () => addBlankRow();
       document.getElementById('btnCancelNewInvoice').onclick = () =>
         preselectedCustomerId ? openCustomerInvoicesModal(preselectedCustomerId) : openInvoiceModal();
 
@@ -1132,6 +1189,80 @@
         toast(en ? 'Invoice saved' : 'បានរក្សាទុក Invoice រួចរាល់');
         openInvoiceDetailModal(inv.id);
       };
+    }
+
+    function buildInvoiceShareText(inv) {
+      const lines = [
+        'ខេមបូ អេហ្វិច — CAMBO EFFECT',
+        `Invoice: ${inv.id}`,
+        `Customer: ${inv.customerName}`,
+        `Phone: ${inv.phone || '-'}`,
+        `Plate: ${inv.plate || '-'}`,
+        `Date: ${inv.date || '-'}`,
+        '--- Items ---',
+        ...(inv.items || []).map(it => `- ${it.name} x${it.qty} (${formatMoney(it.price)}) = ${formatMoney(it.lineTotal)}`),
+        `Grand Total: ${formatMoney(inv.total)}`
+      ];
+      return lines.join('\n');
+    }
+
+    function printInvoice(inv) {
+      const en = lang === 'en';
+      const rowsHtml = (inv.items || []).map(it => `
+        <tr>
+          <td>${escapeHtml(it.name)}</td>
+          <td>${Number(it.qty)}</td>
+          <td>${formatMoney(it.price)}</td>
+          <td>${formatMoney(it.lineTotal)}</td>
+        </tr>
+      `).join('');
+
+      const printArea = document.getElementById('printArea');
+      printArea.innerHTML = `
+        <h2>ខេមបូ អេហ្វិច — CAMBO EFFECT</h2>
+        <p class="print-sub">${en ? 'Repair Invoice' : 'វិក្កយបត្រជួសជុលរថយន្ត'} • ${escapeHtml(inv.id)}</p>
+        <div class="print-meta">
+          <div><strong>${en ? 'Customer' : 'អតិថិជន'}:</strong> ${escapeHtml(inv.customerName)}</div>
+          <div><strong>${en ? 'Phone' : 'ទូរស័ព្ទ'}:</strong> ${escapeHtml(inv.phone || '-')}</div>
+          <div><strong>${en ? 'Plate' : 'ផ្លាកលេខ'}:</strong> ${escapeHtml(inv.plate || '-')}</div>
+          <div><strong>${en ? 'Date' : 'កាលបរិច្ឆេទ'}:</strong> ${escapeHtml(inv.date || '-')}</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>${en ? 'Item' : 'មុខទំនិញ'}</th>
+              <th>${en ? 'Qty' : 'ចំនួន'}</th>
+              <th>${en ? 'Price' : 'តម្លៃ'}</th>
+              <th>${en ? 'Total' : 'សរុប'}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="print-total">${en ? 'Grand Total' : 'សរុបរួម'}: ${formatMoney(inv.total)}</div>
+      `;
+      window.print();
+    }
+
+    async function shareInvoice(inv) {
+      const en = lang === 'en';
+      const text = buildInvoiceShareText(inv);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: inv.id, text });
+          toast(en ? 'Invoice shared' : 'បានចែករំលែក Invoice');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        toast(en ? 'Invoice copied to clipboard' : 'បានចម្លង Invoice ទុកសម្រាប់ Share');
+      } catch {
+        toast(en ? 'Unable to share automatically' : 'មិនអាច Share ដោយស្វ័យប្រវត្តិបាន');
+      }
     }
 
     function openInvoiceDetailModal(invoiceId) {
@@ -1173,6 +1304,11 @@
           <span>${formatMoney(inv.total)}</span>
         </div>
 
+        <div class="action-row">
+          <button type="button" id="btnPrintInvoice" class="btn-gold">🖨️ ${en ? 'Print' : 'បោះពុម្ព (Print)'}</button>
+          <button type="button" id="btnShareInvoice" class="btn-secondary">📤 ${en ? 'Share' : 'ចែករំលែក (Share)'}</button>
+        </div>
+
         <div class="action-row-3">
           <button type="button" id="btnCustHistory" class="btn-secondary">${en ? 'History' : 'ប្រវត្តិ'}</button>
           <button type="button" id="btnBackToInvoices" class="btn-gold">${en ? 'List' : 'បញ្ជី'}</button>
@@ -1180,6 +1316,8 @@
         </div>
       `);
 
+      document.getElementById('btnPrintInvoice').onclick = () => printInvoice(inv);
+      document.getElementById('btnShareInvoice').onclick = () => shareInvoice(inv);
       document.getElementById('btnCustHistory').onclick = () => openCustomerInvoicesModal(inv.customerId);
       document.getElementById('btnBackToInvoices').onclick = () => openInvoiceModal();
       document.getElementById('btnDeleteInvoice').onclick = () => {
