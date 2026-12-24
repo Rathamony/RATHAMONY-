@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Form Design Template</title>
+  <title>ខេមបូ អេហ្វិច</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,18 +16,12 @@
       --gold-soft: rgba(245, 185, 33, 0.45);
       --card-bg: #121826;
       --card-bg-2: #0d121d;
-      --input-dark: #161b26;
       --text: #f5f7fb;
       --muted: #9ea8b8;
       --font-family: 'Kantumruy Pro', 'Battambang', 'Plus Jakarta Sans', sans-serif;
       --font-size: 14px;
-      --btn-pad-y: 15px;
-      --btn-pad-x: 12px;
-      --col-gap: 12px;
-      --input-pad-y: 12px;
       --app-max-w: 580px;
       --radius-card: 22px;
-      --radius-input: 12px;
       --border-style: solid;
       --glass-blur: 10px;
       --shadow-strength: 0.48;
@@ -80,113 +74,54 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, var(--shadow-strength));
     }
 
-    .outer-shell { padding: 20px 16px 24px; }
-    .frame-card { padding: 22px 18px; margin-top: 14px; }
-    .form-panel { padding: 22px 18px; margin-top: 14px; }
-
-    .top-bar-row { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
-    .btn-pill {
-      border: 1px solid var(--gold-soft);
-      background: #172033;
-      color: var(--gold-bright);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .outer-shell { padding: 24px 18px 28px; }
+    .frame-card { padding: 24px 20px; margin-top: 16px; }
+    .form-panel { padding: 26px 20px; margin-top: 16px; }
 
     .brand-header { text-align: center; }
     .brand-title {
       margin: 0;
       font-family: 'Moul', 'Battambang', serif;
-      font-size: clamp(26px, 7vw, 38px);
+      font-size: clamp(28px, 7.2vw, 40px);
       font-weight: 400;
+      line-height: 1.45;
       background: linear-gradient(180deg, #ffe37d, var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand-sub { margin: 4px 0 10px; font-weight: 800; letter-spacing: 0.32em; color: var(--muted); }
-    .gold-rule { width: 200px; height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-
-    .form-heading { margin: 0 0 6px; text-align: center; font-size: 1.35em; color: var(--gold-bright); }
-    .form-sub { margin: 0 0 18px; text-align: center; font-size: 0.9em; color: var(--muted); }
-
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.92em; font-weight: 700; margin-bottom: 6px; }
-    .input-wrap { position: relative; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: var(--input-pad-y) 12px;
-      border-radius: var(--radius-input);
-      border: 1px var(--border-style) rgba(255, 255, 255, 0.16);
-      background: var(--input-dark);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 1em;
-      outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-
-    .eye-btn {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: 0;
-      background: transparent;
+    .brand-sub {
+      margin: 4px 0 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.34em;
       color: var(--muted);
-      cursor: pointer;
-      font-size: 17px;
+    }
+    .gold-rule {
+      width: 210px;
+      height: 1.5px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
-
-    .btn-gold {
-      width: 100%;
-      border: 0;
-      border-radius: var(--radius-input);
-      padding: var(--btn-pad-y) var(--btn-pad-x);
-      font-weight: 800;
-      color: #161206;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      border: 1px solid var(--gold-soft);
-      border-radius: var(--radius-input);
-      padding: var(--btn-pad-y) var(--btn-pad-x);
-      font-weight: 800;
+    .panel-title {
+      margin: 0 0 8px;
+      text-align: center;
+      font-family: 'Moul', 'Battambang', serif;
+      font-size: 22px;
+      font-weight: 400;
       color: var(--gold-bright);
-      background: var(--input-dark);
-      cursor: pointer;
     }
-
-    .link-btn {
-      display: block;
-      width: 100%;
-      margin-top: 14px;
-      border: 0;
-      background: transparent;
-      color: var(--gold-bright);
-      font-size: 0.95em;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 5px;
-      cursor: pointer;
+    .panel-desc {
+      margin: 0;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.7;
     }
   </style>
 </head>
 <body>
   <div class="app-wrap">
     <section class="outer-shell">
-      <div class="top-bar-row">
-        <button type="button" class="btn-pill">🌐 EN / ខ្មែរ</button>
-      </div>
-
       <div class="brand-header">
         <h1 class="brand-title">ខេមបូ អេហ្វិច</h1>
         <p class="brand-sub">CAMBO EFFECT</p>
@@ -194,62 +129,12 @@
       </div>
 
       <div class="form-panel">
-        <h2 class="form-heading">Form Design Template</h2>
-        <p class="form-sub">ទម្រង់ Form Design ទទេ សម្រាប់រក្សារចនាប័ទ្ម</p>
-
-        <form onsubmit="return false;">
-          <div class="field">
-            <label for="fieldUser">Username</label>
-            <input id="fieldUser" type="text" placeholder="Enter username" />
-          </div>
-
-          <div class="field">
-            <label for="fieldPass">Password</label>
-            <div class="input-wrap">
-              <input id="fieldPass" type="password" placeholder="••••••••" />
-              <button type="button" class="eye-btn" aria-label="Toggle password">👁</button>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="fieldCol1">Column 1</label>
-              <input id="fieldCol1" type="text" placeholder="Field A" />
-            </div>
-            <div class="field">
-              <label for="fieldCol2">Column 2</label>
-              <input id="fieldCol2" type="text" placeholder="Field B" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="fieldSelect">Option</label>
-            <select id="fieldSelect">
-              <option value="">Select option</option>
-              <option value="1">Option 1</option>
-              <option value="2">Option 2</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="fieldNote">Note</label>
-            <textarea id="fieldNote" rows="3" placeholder="Write note..."></textarea>
-          </div>
-
-          <div class="grid-2">
-            <button type="submit" class="btn-gold">Primary Action</button>
-            <button type="reset" class="btn-secondary">Secondary Action</button>
-          </div>
-
-          <button type="button" class="link-btn">Secondary Link</button>
-        </form>
+        <h2 class="panel-title">ទម្រង់ផ្ទាំងការងារ</h2>
+        <p class="panel-desc">រក្សាទម្រង់ផ្ទៃ និងអក្សរខ្មែរដដែល ដោយគ្មានប៊ូតុង ឬឧបករណ៍។</p>
       </div>
 
       <div class="frame-card">
-        <div class="grid-2">
-          <button type="button" class="btn-secondary">Menu Slot 1</button>
-          <button type="button" class="btn-secondary">Menu Slot 2</button>
-        </div>
+        <p class="panel-desc">ផ្ទាំងទទេសម្រាប់រៀបចំបន្ត</p>
       </div>
     </section>
   </div>
