@@ -1598,8 +1598,6 @@
           <div class="field"><label>${lang === 'en' ? 'Customer Name' : 'ឈ្មោះអតិថិជន'}</label><input name="customer" required placeholder="សុខ សម្បត្តិ" /></div>
           <div class="field"><label>${lang === 'en' ? 'Phone' : 'លេខទូរស័ព្ទ (Phone)'}</label><input name="phone" type="tel" required placeholder="012 345 678" /></div>
           <div class="field"><label>${lang === 'en' ? 'Model' : 'ម៉ូដែល'}</label><input name="model" required placeholder="Camry 2018" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Service' : 'សេវាកម្ម'}</label><input name="service" required placeholder="ប្តូរប្រេងម៉ាស៊ីន" /></div>
-          <div class="field"><label>${lang === 'en' ? 'Price ($)' : 'តម្លៃ ($)'}</label><input name="price" type="number" required value="100" /></div>
           <button class="btn-gold" type="submit">${lang === 'en' ? 'Save' : 'រក្សាទុក'}</button>
         </form>
       `);
@@ -1616,10 +1614,10 @@
           customer,
           phone,
           model: fd.get('model').trim(),
-          service: fd.get('service').trim(),
+          service: '',
           mechanic: 'ជាង វណ្ណា',
           status: 'កំពុងជួសជុល',
-          price: Number(fd.get('price') || 0)
+          price: 0
         });
         db.orders.forEach(o => { if (o.customer === customer) o.phone = phone; });
         db.histories[customer] = db.histories[customer] || [];
