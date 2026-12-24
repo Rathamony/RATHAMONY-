@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Auto Garage System (Auto-Link)</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System (Register → Invoice)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
@@ -41,9 +41,6 @@
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
     .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.1); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; }
     .session-strip.active { display: flex; }
-
-    .link-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); font-size: 12px; }
-    .link-chip { padding: 3px 9px; border-radius: 999px; background: rgba(245,185,33,0.14); color: var(--gold-bright); border: 1px solid rgba(245,185,33,0.35); font-weight: 700; }
 
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: 1fr; }
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -97,7 +94,7 @@
     .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; white-space: nowrap; }
     .tbl th { color: var(--gold-bright); font-weight: 700; }
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,185,33,0.18); color: var(--gold-bright); }
-    .src-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .page-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.16); color: #7dd3fc; }
     .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
     .role-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
@@ -249,7 +246,7 @@
         <div class="tool-section">
           <h4>បន្ថែម Template</h4>
           <div class="grid-2">
-            <button class="btn btn-sm" type="button" data-add-tpl="customers">+ Customers</button>
+            <button class="btn btn-sm" type="button" data-add-tpl="customers">+ Register</button>
             <button class="btn btn-sm" type="button" data-add-tpl="vehicles">+ Vehicles</button>
             <button class="btn btn-sm" type="button" data-add-tpl="repairs">+ Repairs</button>
             <button class="btn btn-sm" type="button" data-add-tpl="stock">+ Stock</button>
@@ -261,14 +258,14 @@
 
       <div id="formTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>រៀបលំដាប់ (↑/↓) · Show/Hide · Logo</h4>
+          <h4>រៀបលំដាប់ (↑/↓) · Show/Hide</h4>
           <div id="formManagerList" style="display:grid;gap:8px;"></div>
         </div>
       </div>
 
       <div id="cardDesignTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>ជ្រើស Form ដើម្បី Design (Menu / Customers / Invoice...)</h4>
+          <h4>ជ្រើស Form ដើម្បី Design (Menu / Register / Invoice...)</h4>
           <select class="field-control" id="cardTargetSelect"></select>
           <div class="preset-grid">
             <button class="preset-chip" type="button" data-ctheme="gold" style="background:#2a1f05;">Royal Gold</button>
@@ -349,7 +346,7 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_garage_autolink_v5', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_reg_inv_v6', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
@@ -362,17 +359,17 @@
     };
     const i18n = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
-        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'អតិថិជន (Customers)',vehTitle:'រថយន្ត (Vehicles)',
+        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'ចុះឈ្មោះអតិថិជន (Register)',vehTitle:'រថយន្ត (Vehicles)',
         repTitle:'ការជួសជុល (Repairs)',stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
         stockInList:'បញ្ជីស្តុកចូល (Stock IN List)',stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)',stockBalance:'ស្តុកនៅសល់ (Balance)',
         repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
-        searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរស័ព្ទ / ស្លាកលេខ / លេខម៉ាស៊ីន)',openPaper:'ក្រដាស A4'},
+        searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរស័ព្ទ / ផេក / ស្លាកលេខ)',openPaper:'ក្រដាស A4'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
-        loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Customers',vehTitle:'Vehicles',
+        loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles',
         repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
         stockInList:'Stock IN List',stockOutList:'Stock OUT List',stockBalance:'Stock Balance',
         repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
-        searchCust:'Search Customer (Name / Phone / Plate / Engine No)',openPaper:'A4 Sheet'}
+        searchCust:'Search Customer (Name / Phone / Page / Plate)',openPaper:'A4 Sheet'}
     };
     let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
     const T = () => i18n[currentLang]||i18n.km;
@@ -387,12 +384,12 @@
     }
 
     const defaultGarageData = () => ({
-      customers:[{id:1,date:'2026-12-20',name:'សុខ ដារ៉ា',phone:'012 345 678',source:'Customers'}],
-      vehicles:[{id:1,date:'2026-12-20',plate:'2CD-8899',model:'Toyota Camry 2022',engineNo:'2GR-998877',owner:'សុខ ដារ៉ា',source:'Customers'}],
-      repairs:[{id:1,date:'2026-12-25',plate:'2CD-8899',owner:'សុខ ដារ៉ា',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',tech:'ជាង វណ្ណា',status:'In Repair',labor:65,source:'Vehicles'}],
-      stockIn:[{id:1,date:'2026-12-20',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:30,price:28,source:'Manual IN'}],
-      stockOut:[{id:1,date:'2026-12-25',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:5,price:28,source:'INV-001'}],
-      invoices:[{id:1,invNo:'INV-001',date:'2026-12-25',customer:'សុខ ដារ៉ា',phone:'012 345 678',plate:'2CD-8899',engineNo:'2GR-998877',sku:'OIL-5W30',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',qty:5,retailPrice:28,labor:65,status:'Paid',source:'Auto-Linked'}]
+      customers:[{id:1,date:'2026-12-20',name:'សុខ ដារ៉ា',phone:'012 345 678',page:'Facebook Page'}],
+      vehicles:[{id:1,date:'2026-12-20',plate:'2CD-8899',model:'Toyota Camry',engineNo:'2GR-998877',owner:'សុខ ដារ៉ា'}],
+      repairs:[{id:1,date:'2026-12-25',plate:'2CD-8899',owner:'សុខ ដារ៉ា',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',tech:'ជាង វណ្ណា',status:'In Repair',labor:65}],
+      stockIn:[{id:1,date:'2026-12-20',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:30,price:28}],
+      stockOut:[{id:1,date:'2026-12-25',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:5,price:28}],
+      invoices:[{id:1,invNo:'INV-001',date:'2026-12-25',customer:'សុខ ដារ៉ា',phone:'012 345 678',page:'Facebook Page',plate:'2CD-8899',engineNo:'2GR-998877',sku:'OIL-5W30',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',tech:'ជាង វណ្ណា',qty:5,retailPrice:28,labor:65,status:'Paid'}]
     });
 
     const makeForm = (type, customId='') => {
@@ -403,8 +400,8 @@
     };
     const createGarageSystem = () => {
       const fLogin=makeForm('login','g_login'),fMenu=makeForm('menu','g_menu'),fCust=makeForm('customers','g_cust'),fVeh=makeForm('vehicles','g_veh'),fRep=makeForm('repairs','g_rep'),fStk=makeForm('stock','g_stk'),fInv=makeForm('invoice','g_inv'),fRpt=makeForm('report','g_rpt');
-      fMenu.buttons=[{id:'m1',label:'Customers',targets:[fCust.id],kind:'nav'},{id:'m2',label:'Vehicles',targets:[fVeh.id],kind:'nav'},{id:'m3',label:'Repairs',targets:[fRep.id],kind:'nav'},{id:'m4',label:'Stock In/Out',targets:[fStk.id],kind:'nav'},{id:'m5',label:'Invoice A4',targets:[fInv.id],kind:'nav'},{id:'m6',label:'Report',targets:[fRpt.id],kind:'nav'},{id:'m7',label:'Logout',targets:[],kind:'logout'}];
-      return {forms:[fLogin,fMenu,fCust,fVeh,fRep,fStk,fInv,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
+      fMenu.buttons=[{id:'m1',label:'Register',targets:[fCust.id],kind:'nav'},{id:'m2',label:'Invoice A4',targets:[fInv.id],kind:'nav'},{id:'m3',label:'Vehicles',targets:[fVeh.id],kind:'nav'},{id:'m4',label:'Repairs',targets:[fRep.id],kind:'nav'},{id:'m5',label:'Stock In/Out',targets:[fStk.id],kind:'nav'},{id:'m6',label:'Report',targets:[fRpt.id],kind:'nav'},{id:'m7',label:'Logout',targets:[],kind:'logout'}];
+      return {forms:[fLogin,fMenu,fCust,fInv,fVeh,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
     const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
@@ -437,8 +434,8 @@
     function openInvoicePaper(inv){
       const c=draftState.company||DEFAULT_STATE.company,bulk=(+inv.qty||1)*(+inv.retailPrice||0),grand=bulk+(+inv.labor||0);
       paperSheet.innerHTML=`<div class="paper-head"><div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div><div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div></div></div>
-        <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}</div></div>
-        <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>SKU</th><th>Qty</th><th>Retail ($)</th><th>Total ($)</th></tr></thead><tbody><tr><td>1</td><td>${esc(inv.job||'')}</td><td>${esc(inv.sku||'-')}</td><td>${inv.qty||1}</td><td>$${inv.retailPrice||0}</td><td>$${bulk}</td></tr><tr><td>2</td><td>Labor Fee</td><td>-</td><td>1</td><td>$${inv.labor||0}</td><td>$${inv.labor||0}</td></tr></tbody></table>
+        <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Page:</strong> ${esc(inv.page||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div></div>
+        <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Price ($)</th><th>Total ($)</th></tr></thead><tbody><tr><td>1</td><td>${esc(inv.job||'')}</td><td>${inv.qty||1}</td><td>$${inv.retailPrice||0}</td><td>$${bulk}</td></tr><tr><td>2</td><td>Labor Fee</td><td>1</td><td>$${inv.labor||0}</td><td>$${inv.labor||0}</td></tr></tbody></table>
         <div class="paper-total">Grand Total: $${grand}</div>
         <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;" class="no-print"><button class="btn btn-gold" type="button" onclick="window.print()">🖨 Print A4</button><button class="btn" type="button" style="color:#111;border-color:#94a3b8;" onclick="paperModal.classList.remove('open')">Close</button></div>`;
       paperModal.classList.add('open');
@@ -456,14 +453,6 @@
       const list=draftState.flow.mode==='step'?visible.filter(f=>activeFormIds.includes(f.id)):visible;
       const g=draftState.garage, bal=calcStockBalance();
 
-      const linkBar=`<div class="link-bar"><strong>Auto-Link Trace:</strong>
-        <span class="link-chip">Customers: ${g.customers.length}</span>
-        <span class="link-chip">Vehicles: ${g.vehicles.length}</span>
-        <span class="link-chip">Repairs: ${g.repairs.length}</span>
-        <span class="link-chip">Stock IN: ${(g.stockIn||[]).length}</span>
-        <span class="link-chip">Stock OUT: ${(g.stockOut||[]).length}</span>
-        <span class="link-chip">Invoices: ${g.invoices.length}</span></div>`;
-
       list.forEach(f=>{
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
@@ -477,58 +466,51 @@
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl">Username<input class="field-control" name="username" required /></label><label class="field-lbl">Password<input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
-          body=`${linkBar}<div class="menu-grid">${(f.buttons||[]).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
+          body=`<div class="menu-grid">${(f.buttons||[]).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
-          body=`<form data-add-cust="1" class="grid-3"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="name" placeholder="Customer Name" required /><input class="field-control" name="phone" placeholder="Phone" required /><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ Add Customer (Auto-links to Vehicles & Invoice)</button></form>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Source</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td>${esc(c.date||'')}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td><span class="src-tag">${esc(c.source||'Customers')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
-        } else if(f.type==='vehicles'){
-          body=`<form data-add-veh="1" class="grid-2">
-            <input class="field-control" type="date" name="date" value="${todayISO()}" required />
-            <select class="field-control" name="owner" required><option value="">-- Select Customer (From Customers) --</option>${g.customers.map(c=>`<option value="${esc(c.name)}">${esc(c.name)} (${esc(c.phone)})</option>`).join('')}</select>
-            <input class="field-control" name="plate" placeholder="Plate (e.g. 2CD-8899)" required />
-            <input class="field-control" name="engineNo" placeholder="Engine No" required />
-            <input class="field-control" name="model" placeholder="Model" required />
-            <button class="btn btn-gold btn-sm" type="submit">+ Add Vehicle (Auto-links to Repairs & Invoice)</button>
+          const invFormId=draftState.forms.find(x=>x.type==='invoice')?.id||'';
+          body=`<form data-add-cust="1" class="grid-3">
+            <input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន (Name)" required />
+            <input class="field-control" name="phone" placeholder="លេខទូរសព្ទ (Phone)" required />
+            <input class="field-control" name="page" placeholder="ផេក (e.g. Facebook Page)" required />
+            <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ រក្សាទុក & ទៅ Invoice</button>
           </form>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Engine</th><th>Owner</th><th>Source</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.engineNo||'-')}</td><td>${esc(v.owner)}</td><td><span class="src-tag">${esc(v.source||'Customers')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
-        } else if(f.type==='repairs'){
-          body=`<form data-add-rep="1" class="grid-2">
-            <input class="field-control" type="date" name="date" value="${todayISO()}" required />
-            <select class="field-control" name="plate" required><option value="">-- Select Vehicle (From Vehicles) --</option>${g.vehicles.map(v=>`<option value="${esc(v.plate)}">${esc(v.plate)} · ${esc(v.owner)}</option>`).join('')}</select>
-            <input class="field-control" name="job" placeholder="Job Description" required />
-            <input class="field-control" name="tech" placeholder="Mechanic" required />
-            <input class="field-control" type="number" name="labor" placeholder="Labor ($)" required />
-            <button class="btn btn-gold btn-sm" type="submit">+ Add Repair (Auto-links Owner & Plate)</button>
-          </form>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Owner</th><th>Job</th><th>Labor</th><th>Source</th><th>Status</th></tr></thead><tbody>${g.repairs.map((r,i)=>`<tr><td>${esc(r.date||'')}</td><td><strong>${esc(r.plate)}</strong></td><td>${esc(r.owner||'-')}</td><td>${esc(r.job)}</td><td>$${r.labor}</td><td><span class="src-tag">${esc(r.source||'Vehicles')}</span></td><td><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></td></tr>`).join('')}</tbody></table></div>`;
-        } else if(f.type==='stock'){
-          body=`<div class="grid-2">
-            <div class="sub-panel in"><strong>${t.stockInList}</strong><form data-add-stock="IN" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="sku" placeholder="SKU" required /><input class="field-control" name="name" placeholder="Part Name" required /><div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Stock IN</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th>Source</th><th></th></tr></thead><tbody>${(g.stockIn||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>+${x.qty}</strong></td><td><span class="src-tag">${esc(x.source||'IN')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
-            <div class="sub-panel out"><strong>${t.stockOutList}</strong><form data-add-stock="OUT" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><select class="field-control" name="sku" required><option value="">-- Select Stock SKU --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (Bal: ${b.qty})</option>`).join('')}</select><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /><button class="btn btn-danger btn-sm" type="submit" style="grid-column:span 2;">- Stock OUT</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th>Source</th><th></th></tr></thead><tbody>${(g.stockOut||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>-${x.qty}</strong></td><td><span class="src-tag">${esc(x.source||'OUT')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
-          </div>
-          <div class="sub-panel"><strong>${t.stockBalance}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th>Part</th><th>Balance</th><th>Price</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div></div>`;
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Page</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td><span class="page-tag">${esc(c.page||'-')}</span></td><td style="display:flex;gap:4px;">${invFormId?`<button class="btn btn-gold btn-sm" data-go-inv="${esc(c.name)}">Invoice</button>`:''}<button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='invoice'){
           const q=invSearchQuery.trim().toLowerCase();
-          const matched=q?g.customers.filter(c=>c.name.toLowerCase().includes(q)||c.phone.toLowerCase().includes(q)||g.invoices.some(iv=>iv.customer===c.name&&(iv.plate.toLowerCase().includes(q)||(iv.engineNo||'').toLowerCase().includes(q)))):g.customers;
+          const matched=q?g.customers.filter(c=>c.name.toLowerCase().includes(q)||c.phone.toLowerCase().includes(q)||(c.page||'').toLowerCase().includes(q)||g.invoices.some(iv=>iv.customer===c.name&&iv.plate.toLowerCase().includes(q))):g.customers;
           body=`<label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" /></label>
-            <div class="search-results">${matched.map(c=>{const cnt=g.invoices.filter(iv=>iv.customer===c.name).length;return `<button class="cust-hit" type="button" data-hist-cust="${esc(c.name)}"><span><strong>${esc(c.name)}</strong> · ${esc(c.phone)}</span><span class="badge">${cnt}</span></button>`;}).join('')}</div>
+            <div class="search-results">${matched.map(c=>{const cnt=g.invoices.filter(iv=>iv.customer===c.name).length;return `<button class="cust-hit" type="button" data-hist-cust="${esc(c.name)}"><span><strong>${esc(c.name)}</strong> · ${esc(c.phone)} · <span class="page-tag">${esc(c.page||'-')}</span></span><span class="badge">${cnt}</span></button>`;}).join('')}</div>
             <form data-add-inv="1" class="grid-3">
-              <input class="field-control" type="date" name="date" value="${todayISO()}" required />
-              <select class="field-control" name="plate" required><option value="">-- Auto-Link Vehicle & Customer --</option>${g.vehicles.map(v=>`<option value="${esc(v.plate)}">${esc(v.plate)} · ${esc(v.owner)}</option>`).join('')}</select>
-              <select class="field-control" name="sku"><option value="">-- Auto-Deduct Stock SKU --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (${b.name} · Bal:${b.qty})</option>`).join('')}</select>
-              <input class="field-control" name="job" placeholder="Description / Repair Job" required />
-              <input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required />
-              <input class="field-control" type="number" name="retailPrice" placeholder="Retail ($)" min="0" required />
-              <input class="field-control" type="number" name="labor" placeholder="Labor ($)" min="0" required />
-              <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Create Invoice A4 (Auto Stock OUT)</button>
+              <label class="field-lbl">ឈ្មោះ (ពី Register)<select class="field-control" name="customer" required><option value="">-- ជ្រើសឈ្មោះ --</option>${g.customers.map(c=>`<option value="${esc(c.name)}">${esc(c.name)} (${esc(c.page||'')})</option>`).join('')}</select></label>
+              <label class="field-lbl">កាលបរិច្ឆេទ (Date)<input class="field-control" type="date" name="date" value="${todayISO()}" required /></label>
+              <label class="field-lbl">ស្លាកលេខ (Plate)<input class="field-control" name="plate" placeholder="2CD-8899" required /></label>
+              <label class="field-lbl">លេខម៉ាស៊ីន (Engine No)<input class="field-control" name="engineNo" placeholder="2GR-998877" /></label>
+              <label class="field-lbl">ព័ត៌មានជួសជុល (Job)<input class="field-control" name="job" placeholder="ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង" required /></label>
+              <label class="field-lbl">ឈ្មោះជាង (Mechanic)<input class="field-control" name="tech" placeholder="ជាង វណ្ណា" required /></label>
+              <label class="field-lbl">ចំនួន (Qty)<input class="field-control" type="number" name="qty" placeholder="1" min="1" value="1" required /></label>
+              <label class="field-lbl">តម្លៃ ($)<input class="field-control" type="number" name="retailPrice" placeholder="0" min="0" required /></label>
+              <label class="field-lbl">ថ្លៃឈ្នួល ($)<input class="field-control" type="number" name="labor" placeholder="0" min="0" required /></label>
+              <label class="field-lbl" style="grid-column:span 3;">កាត់ស្តុក SKU (Optional)<select class="field-control" name="sku"><option value="">-- មិនកាត់ស្តុក --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (${b.name} · Bal:${b.qty})</option>`).join('')}</select></label>
+              <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ បង្កើត Invoice A4 (បញ្ជូនទៅ Vehicles, Repairs & Report អូតូ)</button>
             </form>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Customer</th><th>Plate</th><th>SKU</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td>${esc(v.plate)}</td><td><span class="src-tag">${esc(v.sku||'-')}</span></td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td><td><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Name</th><th>Page</th><th>Plate</th><th>Job</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td><span class="page-tag">${esc(v.page||'-')}</span></td><td>${esc(v.plate)}</td><td>${esc(v.job)}</td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td><td><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
+        } else if(f.type==='vehicles'){
+          body=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Engine No</th><th>Owner</th><th>Page</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.engineNo||'-')}</td><td>${esc(v.owner)}</td><td><span class="page-tag">${esc(c?.page||'-')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`;}).join('')}</tbody></table></div>`;
+        } else if(f.type==='repairs'){
+          body=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Owner</th><th>Job</th><th>Mechanic</th><th>Labor</th><th>Status</th></tr></thead><tbody>${g.repairs.map((r,i)=>`<tr><td>${esc(r.date||'')}</td><td><strong>${esc(r.plate)}</strong></td><td>${esc(r.owner||'-')}</td><td>${esc(r.job)}</td><td>${esc(r.tech||'-')}</td><td>$${r.labor}</td><td><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></td></tr>`).join('')}</tbody></table></div>`;
+        } else if(f.type==='stock'){
+          body=`<div class="grid-2">
+            <div class="sub-panel in"><strong>${t.stockInList}</strong><form data-add-stock="IN" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="sku" placeholder="SKU" required /><input class="field-control" name="name" placeholder="Part Name" required /><div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Stock IN</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th></th></tr></thead><tbody>${(g.stockIn||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>+${x.qty}</strong></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
+            <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th></th></tr></thead><tbody>${(g.stockOut||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>-${x.qty}</strong></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
+          </div>
+          <div class="sub-panel"><strong>${t.stockBalance}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th>Part</th><th>Balance</th><th>Price</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div></div>`;
         } else {
           const fInv=g.invoices.filter(v=>inPeriod(v.date,reportPeriod,reportRefDate)),fIn=(g.stockIn||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate)),fOut=(g.stockOut||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
           const rev=fInv.reduce((a,b)=>a+((+b.qty||1)*(+b.retailPrice||0))+(+b.labor||0),0),outCost=fOut.reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
           body=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='weekly'?'active':''}" data-rperiod="weekly">${t.repWeekly}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button><button class="filter-pill ${reportPeriod==='yearly'?'active':''}" data-rperiod="yearly">${t.repYearly}</button><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button></div><input class="field-control" style="max-width:170px;" type="date" id="reportRefDateInput" value="${esc(reportRefDate)}" /></div>
             <div class="kpi-grid"><div class="kpi-box"><small style="color:var(--muted);">Invoices</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small style="color:var(--muted);">Revenue</small><div class="kpi-val">$${rev}</div></div><div class="kpi-box"><small style="color:var(--muted);">Stock IN / OUT</small><div class="kpi-val">${fIn.length} / ${fOut.length}</div></div><div class="kpi-box"><small style="color:var(--muted);">Net</small><div class="kpi-val">$${rev-outCost}</div></div></div>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Customer</th><th>Plate</th><th>Source</th><th>Total</th></tr></thead><tbody>${fInv.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td>${esc(v.customer||'')}</td><td>${esc(v.plate)}</td><td><span class="src-tag">${esc(v.source||'Auto-Linked')}</span></td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td></tr>`).join('')}</tbody></table></div>`;
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Name</th><th>Page</th><th>Plate</th><th>Total</th></tr></thead><tbody>${fInv.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td>${esc(v.customer||'')}</td><td><span class="page-tag">${esc(v.page||'-')}</span></td><td>${esc(v.plate)}</td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td></tr>`).join('')}</tbody></table></div>`;
         }
 
         const actions=[];
@@ -591,6 +573,7 @@
       if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;renderWorkspace();}return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){doLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
+      if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');if(invForm){navigateTo(invForm.id);setTimeout(()=>{const sel=workspaceView.querySelector('select[name="customer"]');if(sel)sel.value=e.target.dataset.goInv;},30);}}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;applyDraft(true);}
       if(e.target.dataset.delArr){const[k,i]=e.target.dataset.delArr.split(':');draftState.garage[k].splice(+i,1);applyDraft(true);}
       if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];applyDraft(true);}
@@ -600,30 +583,32 @@
     workspaceView.onsubmit=async e=>{
       const f=e.target,g=draftState.garage;
       if(f.dataset.login!==undefined){e.preventDefault();const i=+f.dataset.login,role=draftState.forms[i]?.role==='user'?'user':'admin',msg=f.querySelector(`[data-msg="l-${i}"]`);const creds=await getCreds(),acc=creds[role];if(f.username?.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${f.password?.value||''}`),acc.hash)){msg.className='status-msg err';msg.textContent='Invalid credentials';return;}session={role,user:acc.user};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);}
-      if(f.dataset.addCust){e.preventDefault();g.customers.push({id:Date.now(),date:f.date.value,name:f.name.value.trim(),phone:f.phone.value.trim(),source:'Customers'});applyDraft(true);}
-      if(f.dataset.addVeh){e.preventDefault();g.vehicles.push({id:Date.now(),date:f.date.value,owner:f.owner.value,plate:f.plate.value.trim(),engineNo:f.engineNo.value.trim(),model:f.model.value.trim(),source:'Customers'});applyDraft(true);}
-      if(f.dataset.addRep){
-        e.preventDefault();const veh=g.vehicles.find(v=>v.plate===f.plate.value);
-        g.repairs.push({id:Date.now(),date:f.date.value,plate:f.plate.value,owner:veh?.owner||'-',job:f.job.value.trim(),tech:f.tech.value.trim(),labor:+f.labor.value||0,status:'Pending',source:'Vehicles'});
+      if(f.dataset.addCust){
+        e.preventDefault();
+        const name=f.name.value.trim();
+        g.customers.push({id:Date.now(),date:todayISO(),name,phone:f.phone.value.trim(),page:f.page.value.trim()});
         applyDraft(true);
+        const invForm=draftState.forms.find(x=>x.type==='invoice');
+        if(invForm&&draftState.flow.mode==='step'){navigateTo(invForm.id);setTimeout(()=>{const sel=workspaceView.querySelector('select[name="customer"]');if(sel)sel.value=name;},30);}
       }
       if(f.dataset.addStock){
-        e.preventDefault();const k=f.dataset.addStock==='IN'?'stockIn':'stockOut';g[k]=g[k]||[];
-        const balItem=calcStockBalance().find(b=>b.sku===f.sku?.value);
-        const sku=(f.sku?.value||'').trim().toUpperCase(), name=(f.name?.value||balItem?.name||sku).trim();
-        g[k].push({id:Date.now(),date:f.date.value,sku,name,qty:+f.qty.value||1,price:+f.price.value||balItem?.price||0,source:k==='stockIn'?'Manual IN':'Manual OUT'});
+        e.preventDefault();g.stockIn=g.stockIn||[];
+        g.stockIn.push({id:Date.now(),date:f.date.value,sku:f.sku.value.trim().toUpperCase(),name:f.name.value.trim(),qty:+f.qty.value||1,price:+f.price.value||0});
         applyDraft(true);
       }
       if(f.dataset.addInv){
         e.preventDefault();
-        const veh=g.vehicles.find(v=>v.plate===f.plate.value)||{};
-        const cust=g.customers.find(c=>c.name===veh.owner)||{};
-        const sku=(f.sku?.value||'').trim().toUpperCase();
-        const balItem=calcStockBalance().find(b=>b.sku===sku);
-        const qty=+f.qty.value||1, invNo='INV-'+String(g.invoices.length+1).padStart(3,'0');
-        const inv={id:Date.now(),invNo,date:f.date.value,customer:veh.owner||'-',phone:cust.phone||'',plate:f.plate.value,engineNo:veh.engineNo||'',sku,job:f.job.value.trim(),qty,retailPrice:+f.retailPrice.value||0,labor:+f.labor.value||0,status:'Paid',source:'Vehicles+Stock'};
+        const name=f.customer.value.trim(), cust=g.customers.find(c=>c.name===name)||{};
+        const date=f.date.value, plate=f.plate.value.trim(), engineNo=f.engineNo?.value.trim()||'';
+        const job=f.job.value.trim(), tech=f.tech.value.trim();
+        const qty=+f.qty.value||1, retailPrice=+f.retailPrice.value||0, labor=+f.labor.value||0;
+        const sku=(f.sku?.value||'').trim().toUpperCase(), balItem=calcStockBalance().find(b=>b.sku===sku);
+        const invNo='INV-'+String(g.invoices.length+1).padStart(3,'0');
+        const inv={id:Date.now(),invNo,date,customer:name,phone:cust.phone||'',page:cust.page||'',plate,engineNo,sku,job,tech,qty,retailPrice,labor,status:'Paid'};
         g.invoices.push(inv);
-        if(sku){g.stockOut=g.stockOut||[];g.stockOut.push({id:Date.now()+1,date:f.date.value,sku,name:balItem?.name||sku,qty,price:+f.retailPrice.value||balItem?.price||0,source:invNo});}
+        if(!g.vehicles.some(v=>v.plate===plate))g.vehicles.push({id:Date.now()+1,date,plate,engineNo,owner:name});
+        g.repairs.push({id:Date.now()+2,date,plate,owner:name,job,tech,labor,status:'In Repair'});
+        if(sku){g.stockOut=g.stockOut||[];g.stockOut.push({id:Date.now()+3,date,sku,name:balItem?.name||sku,qty,price:retailPrice||balItem?.price||0});}
         applyDraft(true);openInvoicePaper(inv);
       }
     };
