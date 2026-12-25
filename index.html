@@ -39,8 +39,8 @@
     }
     body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
-    html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn { line-height: 1.75; letter-spacing: 0; }
-    html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.48; letter-spacing: 0.01em; }
+    html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn { line-height: 1.65; letter-spacing: 0; }
+    html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.45; letter-spacing: 0.01em; }
 
     .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.88); color: var(--gold-bright); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
@@ -77,7 +77,7 @@
     .plat-card > * { position: relative; z-index: 1; }
 
     .plat-card.size-compact { max-width: 480px; width: 100%; justify-self: center; padding: 16px; }
-    .plat-card.size-wide { grid-column: 1 / -1; padding: 22px; }
+    .plat-card.size-wide { grid-column: 1 / -1; padding: 20px; }
     .plat-card.pos-left { max-width: 680px; width: 100%; justify-self: start; }
     .plat-card.pos-center { max-width: 680px; width: 100%; justify-self: center; }
     .plat-card.pos-right { max-width: 680px; width: 100%; justify-self: end; }
@@ -87,9 +87,10 @@
     .plat-brand { display: flex; align-items: center; gap: 10px; }
     .plat-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); }
     .plat-title { margin: 0; font-size: 1.15em; font-weight: 700; color: var(--gold-bright); }
-    .field-lbl { display: grid; gap: 4px; font-size: 0.85em; color: var(--muted); }
+    .field-lbl { display: grid; gap: 3px; font-size: 0.78em; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .kpi-box { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); }
     .kpi-val { font-size: 1.25em; font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
@@ -106,17 +107,27 @@
     .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
-    .search-results { display: grid; gap: 6px; max-height: 200px; overflow-y: auto; }
-    .cust-row { padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(245,185,33,0.32); background: rgba(12,18,30,0.52); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+    .search-results { display: grid; gap: 6px; max-height: 170px; overflow-y: auto; }
+    .cust-row { padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(245,185,33,0.32); background: rgba(12,18,30,0.52); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
     .cust-row.active { border-color: var(--gold-bright); background: rgba(245,185,33,0.22); }
     .cust-pick { flex: 1; text-align: left; background: none; border: none; color: var(--text); font-family: inherit; cursor: pointer; padding: 0; }
-    .selected-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); font-size: 12px; }
+    .selected-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 12px; border-radius: 12px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); font-size: 12px; }
 
-    .items-box { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.56); border: 1px solid var(--gold-soft); display: grid; gap: 8px; }
+    .items-box { padding: 10px; border-radius: 14px; background: rgba(10,15,26,0.58); border: 1px solid var(--gold-soft); display: grid; gap: 6px; }
     .items-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .item-row { display: grid; grid-template-columns: 1.4fr 2.2fr 0.85fr 0.85fr 1fr 0.9fr auto; gap: 6px; align-items: end; padding: 8px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
-    .item-sub { font-size: 12px; font-weight: 800; color: var(--gold-bright); text-align: right; padding-bottom: 8px; }
-    .items-summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .item-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1.85fr 0.85fr 0.65fr 0.75fr 0.72fr auto;
+      gap: 5px;
+      align-items: center;
+      padding: 6px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .item-row .field-control { padding: 6px 8px; font-size: 12px; border-radius: 8px; }
+    .item-sub { font-size: 11.5px; font-weight: 800; color: var(--gold-bright); text-align: right; white-space: nowrap; padding: 0 2px; }
+    .items-summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.12); }
 
     .paper-sheet { background: #fff; color: #111827; padding: 28px; border-radius: 10px; width: min(860px, 96vw); max-height: 90vh; overflow-y: auto; font-family: var(--font-km), 'Inter', sans-serif; }
     .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 16px; }
@@ -145,7 +156,7 @@
     .status-msg.ok { display: block; background: rgba(34,197,94,0.2); color: #bbf7d0; }
     .status-msg.err { display: block; background: rgba(239,68,68,0.2); color: #fecaca; }
 
-    .field-control { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.2); background: rgba(6,9,15,0.62); color: var(--text); font-family: inherit; }
+    .field-control { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(6,9,15,0.62); color: var(--text); font-family: inherit; font-size: 13px; }
     textarea.field-control { min-height: 100px; font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace; font-size: 12px; }
     code.cmd-box { display: block; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fde68a; overflow-x: auto; }
     .qr-wrap { display: flex; justify-content: center; padding: 10px; border-radius: 12px; background: #fff; width: fit-content; margin: 0 auto; }
@@ -190,7 +201,12 @@
     .diag-node small { display: block; color: var(--muted); font-weight: 400; font-size: 10px; }
     .diagram-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-    @media (max-width: 820px) { .item-row { grid-template-columns: 1fr 1fr; } .item-sub { text-align: left; padding-bottom: 0; } }
+    @media (max-width: 820px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .item-row { grid-template-columns: 1fr 1fr 0.85fr auto; }
+      .item-row .item-name-col { grid-column: 1 / -1; }
+      .item-sub { text-align: left; }
+    }
     @media (max-width: 720px) { .workspace.layout-grid, .grid-3, .paper-meta, .perm-grid { grid-template-columns: 1fr; } .drawer-tabs { grid-template-columns: repeat(5, 1fr); } }
     @media print {
       body { background: #fff !important; padding: 0 !important; }
@@ -490,6 +506,20 @@
       return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${alpha})`;
     };
 
+    const UNIT_OPTIONS = [
+      { value: 'L', label: 'លីត្រ (L)' },
+      { value: 'pcs', label: 'ដុំ (pcs)' },
+      { value: 'pc', label: 'ដើម (pc)' },
+      { value: 'ea', label: 'គ្រាប់ (ea)' },
+      { value: 'set', label: 'ឈុត (set)' },
+      { value: 'can', label: 'កំប៉ុង (can)' },
+      { value: 'btl', label: 'ដប (btl)' },
+      { value: 'kg', label: 'គីឡូ (kg)' },
+      { value: 'pack', label: 'កញ្ចប់ (pack)' },
+      { value: 'box', label: 'ប្រអប់ (box)' },
+      { value: 'm', label: 'ម៉ែត្រ (m)' }
+    ];
+
     function compressImageFile(file, maxW = 1280, quality = 0.75) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -530,21 +560,21 @@
     };
     const i18n = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
-        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'ចុះឈ្មោះអតិថិជន (Register)',vehTitle:'រថយន្ត (Vehicles)',
+        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'ចុះឈ្មោះអតិថិជន (Register)',vehTitle:'ព័ត៌មានរថយន្ត (Vehicles — Form 2)',
         repTitle:'ការជួសជុល (Repairs)',stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
         stockInList:'បញ្ជីស្តុកចូល (Stock IN List)',stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)',stockBalance:'ស្តុកនៅសល់ (Balance)',
         repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
         searchCust:'ស្វែងរកអតិថិជន (ចុចលើឈ្មោះដើម្បីទាញចូល Invoice ថ្មីអូតូ)',openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',male:'ប្រុស',female:'ស្រី',
         editInv:'កែ Invoice',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
-        addItem:'បន្ថែមមុខទំនិញ / សេវាកម្ម',itemsTitle:'បញ្ជីមុខទំនិញ & ការជួសជុល (Line Items)'},
+        addItem:'បន្ថែមជួរ',itemsTitle:'មុខទំនិញ & សេវាកម្ម (Line Items)',nextInvoice:'បន្តទៅ Invoice →'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
-        loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles',
+        loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles (Form 2)',
         repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
         stockInList:'Stock IN List',stockOutList:'Stock OUT List',stockBalance:'Stock Balance',
         repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
         searchCust:'Search Customer (Click name to auto-fill new Invoice)',openPaper:'A4 Sheet',historyBtn:'Past Invoices',male:'Male',female:'Female',
         editInv:'Edit Invoice',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
-        addItem:'Add Item / Service',itemsTitle:'Parts & Services (Line Items)'}
+        addItem:'Add Row',itemsTitle:'Parts & Services (Line Items)',nextInvoice:'Continue to Invoice →'}
     };
     let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
     const T = () => i18n[currentLang]||i18n.km;
@@ -563,7 +593,7 @@
         return inv.items.map(it=>({
           sku:(it.sku||'').toUpperCase(),
           name:it.name||inv.job||'',
-          unit:it.unit||'pcs',
+          unit:it.unit||'L',
           qty:Math.max(0.01,+it.qty||1),
           price:Math.max(0,+it.price||0)
         }));
@@ -571,7 +601,7 @@
       return [{
         sku:(inv.sku||'').toUpperCase(),
         name:inv.job||'សេវាកម្មជួសជុល',
-        unit:'pcs',
+        unit:'L',
         qty:Math.max(0.01,+inv.qty||1),
         price:Math.max(0,+inv.retailPrice||0)
       }];
@@ -600,7 +630,7 @@
     const createGarageSystem = () => {
       const fLogin=makeForm('login','g_login'),fMenu=makeForm('menu','g_menu'),fCust=makeForm('customers','g_cust'),fVeh=makeForm('vehicles','g_veh'),fRep=makeForm('repairs','g_rep'),fStk=makeForm('stock','g_stk'),fInv=makeForm('invoice','g_inv'),fRpt=makeForm('report','g_rpt');
       fMenu.buttons=[{id:'m1',label:'Register',targets:[fCust.id],kind:'nav'},{id:'m2',label:'Invoice A4',targets:[fInv.id],kind:'nav'},{id:'m3',label:'Vehicles',targets:[fVeh.id],kind:'nav'},{id:'m4',label:'Repairs',targets:[fRep.id],kind:'nav'},{id:'m5',label:'Stock In/Out',targets:[fStk.id],kind:'nav'},{id:'m6',label:'Report',targets:[fRpt.id],kind:'nav'},{id:'m7',label:'Logout',targets:[],kind:'logout'}];
-      return {forms:[fLogin,fMenu,fCust,fInv,fVeh,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
+      return {forms:[fLogin,fMenu,fCust,fVeh,fInv,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
     const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.58,cardBgDim:0.34,bgImage:''};
@@ -781,20 +811,25 @@
       return Math.abs(ref-d)/86400000<=7&&d.getFullYear()===ref.getFullYear();
     }
 
+    function renderUnitSelectHtml(selectedUnit){
+      const cur=selectedUnit||'L';
+      const hasCur=UNIT_OPTIONS.some(u=>u.value===cur);
+      const extra=hasCur?'':`<option value="${esc(cur)}" selected>${esc(cur)}</option>`;
+      return `<select class="field-control" data-item-field="unit" title="ខ្នាត">${extra}${UNIT_OPTIONS.map(u=>`<option value="${u.value}" ${u.value===cur?'selected':''}>${u.label}</option>`).join('')}</select>`;
+    }
+
     function renderItemRowsHtml(items, bal, prefix){
       return items.map((it,idx)=>{
         const sub=(+it.qty||0)*(+it.price||0);
         return `<div class="item-row" data-item-idx="${idx}">
-          <label class="field-lbl">SKU (Optional)
-            <select class="field-control" data-item-field="sku">
-              <option value="">-- មិនកាត់ស្តុក --</option>
-              ${bal.map(b=>`<option value="${esc(b.sku)}" ${it.sku===b.sku?'selected':''}>${esc(b.sku)} (${b.name} · Bal:${b.qty})</option>`).join('')}
-            </select>
-          </label>
-          <label class="field-lbl">មុខទំនិញ / សេវាកម្ម<input class="field-control" data-item-field="name" value="${esc(it.name||'')}" placeholder="ឧ. ប្រេងម៉ាស៊ីន 5W-30 / តម្រងប្រេង" required /></label>
-          <label class="field-lbl">ខ្នាត<input class="field-control" data-item-field="unit" value="${esc(it.unit||'L')}" placeholder="L / pcs" /></label>
-          <label class="field-lbl">ចំនួន (Qty)<input class="field-control" type="number" step="0.01" min="0.01" data-item-field="qty" value="${it.qty??1}" required /></label>
-          <label class="field-lbl">តម្លៃរាយ ($)<input class="field-control" type="number" step="0.01" min="0" data-item-field="price" value="${it.price??0}" required /></label>
+          <select class="field-control" data-item-field="sku" title="SKU">
+            <option value="">-- SKU --</option>
+            ${bal.map(b=>`<option value="${esc(b.sku)}" ${it.sku===b.sku?'selected':''}>${esc(b.sku)} (${b.qty})</option>`).join('')}
+          </select>
+          <input class="field-control item-name-col" data-item-field="name" value="${esc(it.name||'')}" placeholder="មុខទំនិញ / សេវាកម្ម" required />
+          ${renderUnitSelectHtml(it.unit)}
+          <input class="field-control" type="number" step="0.01" min="0.01" data-item-field="qty" value="${it.qty??1}" placeholder="Qty" required />
+          <input class="field-control" type="number" step="0.01" min="0" data-item-field="price" value="${it.price??0}" placeholder="តម្លៃ $" required />
           <div class="item-sub" data-item-sub>$${sub.toFixed(2)}</div>
           <button class="btn btn-danger btn-sm" type="button" data-rm-item="${prefix}:${idx}" ${items.length<=1?'disabled':''}>✕</button>
         </div>`;
@@ -809,7 +844,7 @@
       rows.forEach(row=>{
         const sku=(row.querySelector('[data-item-field="sku"]')?.value||'').trim().toUpperCase();
         const name=(row.querySelector('[data-item-field="name"]')?.value||'').trim();
-        const unit=(row.querySelector('[data-item-field="unit"]')?.value||'pcs').trim();
+        const unit=(row.querySelector('[data-item-field="unit"]')?.value||'L').trim();
         const qty=Math.max(0.01,+row.querySelector('[data-item-field="qty"]')?.value||1);
         const price=Math.max(0,+row.querySelector('[data-item-field="price"]')?.value||0);
         targetArr.push({sku,name,unit,qty,price});
@@ -882,7 +917,7 @@
         <table class="paper-tbl">
           <thead><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th>Unit Price ($)</th><th>Total ($)</th></tr></thead>
           <tbody>
-            ${items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${esc(it.unit||'pcs')}</td><td>${it.qty}</td><td>$${(+it.price||0).toFixed(2)}</td><td>$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}
+            ${items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${esc(it.unit||'L')}</td><td>${it.qty}</td><td>$${(+it.price||0).toFixed(2)}</td><td>$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}
             <tr><td>${items.length+1}</td><td>Labor Fee</td><td>job</td><td>1</td><td>$${labor.toFixed(2)}</td><td>$${labor.toFixed(2)}</td></tr>
           </tbody>
         </table>
@@ -1030,14 +1065,28 @@
         } else if(f.type==='menu'){
           body=`<div class="menu-grid">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
+          const vehFormId=draftState.forms.find(x=>x.type==='vehicles')?.id||'';
           const invFormId=draftState.forms.find(x=>x.type==='invoice')?.id||'';
           body=`<form data-add-cust="1" class="grid-3">
             <label class="field-lbl">ឈ្មោះ (Name)<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
             <label class="field-lbl">លេខទូរសព្ទ (Phone)<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
             <label class="field-lbl">ភេទ (Gender)<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
-            <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ រក្សាទុក & ទៅ Invoice</button>
+            <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ រក្សាទុក & ទៅ Form ទី ២ (រថយន្ត)</button>
           </form>
-          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Gender</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td><span class="gender-tag">${esc(c.gender||'-')}</span></td><td style="display:flex;gap:4px;">${invFormId?`<button class="btn btn-gold btn-sm" data-go-inv="${esc(c.name)}">Invoice</button>`:''}<button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Gender</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td><span class="gender-tag">${esc(c.gender||'-')}</span></td><td style="display:flex;gap:4px;">${vehFormId?`<button class="btn btn-sm" data-go-veh="${esc(c.name)}">រថយន្ត</button>`:''}${invFormId?`<button class="btn btn-gold btn-sm" data-go-inv="${esc(c.name)}">Invoice</button>`:''}<button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
+        } else if(f.type==='vehicles'){
+          const ownerDefault = selectedCustomerName || g.customers[0]?.name || '';
+          body=`<form data-add-veh="1" class="grid-4">
+            <label class="field-lbl">កាលបរិច្ឆេទ (Date)<input class="field-control" type="date" name="date" value="${todayISO()}" required /></label>
+            <label class="field-lbl">ស្លាកលេខ (Plate)<input class="field-control" name="plate" placeholder="2CD-8899" required /></label>
+            <label class="field-lbl">លេខម៉ាស៊ីន (Engine No)<input class="field-control" name="engineNo" placeholder="2GR-998877" /></label>
+            <label class="field-lbl">ម្ចាស់រថយន្ត (Owner)<select class="field-control" name="owner" required>${g.customers.map(c=>`<option value="${esc(c.name)}" ${c.name===ownerDefault?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+            <div class="btn-row" style="grid-column:span 4;justify-content:flex-end;">
+              <button class="btn btn-sm" type="submit">+ រក្សាទុករថយន្ត</button>
+              <button class="btn btn-gold btn-sm" type="button" data-veh-next-inv="1">${t.nextInvoice}</button>
+            </div>
+          </form>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Engine No</th><th>Owner</th><th>Gender</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.engineNo||'-')}</td><td>${esc(v.owner)}</td><td><span class="gender-tag">${esc(c?.gender||'-')}</span></td><td style="display:flex;gap:4px;"><button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`;}).join('')}</tbody></table></div>`;
         } else if(f.type==='invoice'){
           const q=invSearchQuery.trim().toLowerCase();
           const matched=q?g.customers.filter(c=>c.name.toLowerCase().includes(q)||c.phone.toLowerCase().includes(q)||(c.gender||'').toLowerCase().includes(q)||g.invoices.some(iv=>iv.customer===c.name&&iv.plate.toLowerCase().includes(q))):g.customers;
@@ -1052,13 +1101,13 @@
             <div class="search-results">${matched.map(c=>{const cnt=g.invoices.filter(iv=>iv.customer===c.name).length;return `<div class="cust-row ${activeCust?.name===c.name?'active':''}"><button class="cust-pick" type="button" data-fill-cust="${esc(c.name)}"><strong>${esc(c.name)}</strong> · ${esc(c.phone)} · <span class="gender-tag">${esc(c.gender||'-')}</span></button><button class="btn btn-sm" type="button" data-hist-cust="${esc(c.name)}">${t.historyBtn} (${cnt})</button></div>`;}).join('')}</div>
             <div class="selected-banner" id="selectedCustBanner"><span>${activeCust?`<strong>${esc(activeCust.name)}</strong> · ${esc(activeCust.phone)} · <span class="gender-tag">${esc(activeCust.gender||'')}</span>`:'ជ្រើសអតិថិជន'}</span>${activeCust?`<button class="btn btn-gold btn-sm" type="button" data-hist-cust="${esc(activeCust.name)}">${t.historyBtn} (${activeCnt})</button>`:''}</div>
             <form data-add-inv="1" style="display:grid;gap:10px;">
-              <div class="grid-3">
-                <label class="field-lbl">ឈ្មោះ (Select / Auto-Fill)<select class="field-control" name="customer" id="invCustSelect" required><option value="">-- ជ្រើសឈ្មោះ --</option>${g.customers.map(c=>`<option value="${esc(c.name)}" ${activeCust?.name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}</select></label>
+              <div class="grid-4">
+                <label class="field-lbl">ឈ្មោះ (Auto-Fill)<select class="field-control" name="customer" id="invCustSelect" required><option value="">-- ជ្រើសឈ្មោះ --</option>${g.customers.map(c=>`<option value="${esc(c.name)}" ${activeCust?.name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}</select></label>
                 <label class="field-lbl">លេខទូរសព្ទ (Phone)<input class="field-control" name="phone" value="${esc(activeCust?.phone||'')}" required /></label>
                 <label class="field-lbl">ភេទ (Gender)<select class="field-control" name="gender"><option value="ប្រុស" ${(activeCust?.gender||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option><option value="ស្រី" ${activeCust?.gender==='ស្រី'?'selected':''}>${t.female}</option></select></label>
                 <label class="field-lbl">កាលបរិច្ឆេទ (Date)<input class="field-control" type="date" name="date" value="${todayISO()}" required /></label>
-                <label class="field-lbl">ស្លាកលេខ (Plate)<input class="field-control" name="plate" value="${esc(lastInv?.plate||lastVeh?.plate||'')}" placeholder="2CD-8899" required /></label>
-                <label class="field-lbl">លេខម៉ាស៊ីន (Engine No)<input class="field-control" name="engineNo" value="${esc(lastInv?.engineNo||lastVeh?.engineNo||'')}" placeholder="2GR-998877" /></label>
+                <label class="field-lbl">ស្លាកលេខ (Plate)<input class="field-control" name="plate" value="${esc(lastVeh?.plate||lastInv?.plate||'')}" placeholder="2CD-8899" required /></label>
+                <label class="field-lbl">លេខម៉ាស៊ីន (Engine No)<input class="field-control" name="engineNo" value="${esc(lastVeh?.engineNo||lastInv?.engineNo||'')}" placeholder="2GR-998877" /></label>
                 <label class="field-lbl">ឈ្មោះជាង (Mechanic)<input class="field-control" name="tech" value="${esc(lastInv?.tech||'')}" placeholder="ជាង វណ្ណា" required /></label>
                 <label class="field-lbl">ថ្លៃឈ្នួល (Labor $)<input class="field-control" type="number" step="0.01" name="labor" id="invLaborInput" placeholder="0" min="0" value="0" required /></label>
               </div>
@@ -1067,17 +1116,15 @@
                   <strong>${t.itemsTitle}</strong>
                   <button class="btn btn-gold btn-sm" type="button" id="invAddItemBtn">+ ${t.addItem}</button>
                 </div>
-                <div id="invItemsList" style="display:grid;gap:6px;">${renderItemRowsHtml(draftInvItems, bal, 'inv')}</div>
+                <div id="invItemsList" style="display:grid;gap:5px;">${renderItemRowsHtml(draftInvItems, bal, 'inv')}</div>
                 <div class="items-summary">
-                  <span>Items Subtotal: <strong id="invItemsSubtotal">$${itemsSum.toFixed(2)}</strong></span>
-                  <span>Estimated Total: <strong id="invGrandPreview" style="color:var(--gold-bright);">$${itemsSum.toFixed(2)}</strong></span>
+                  <span>Items: <strong id="invItemsSubtotal">$${itemsSum.toFixed(2)}</strong></span>
+                  <span>Total: <strong id="invGrandPreview" style="color:var(--gold-bright);">$${itemsSum.toFixed(2)}</strong></span>
                 </div>
               </div>
               <button class="btn btn-gold btn-sm" type="submit">+ បង្កើត Invoice A4 (បញ្ជូនទៅ Vehicles, Repairs & Report អូតូ)</button>
             </form>
             <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Name</th><th>Gender</th><th>Plate</th><th>Job</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td><span class="gender-tag">${esc(v.gender||'-')}</span></td><td>${esc(v.plate)}</td><td>${esc(v.job)}</td><td><strong>$${calcInvoiceTotal(v).toFixed(2)}</strong></td><td style="display:flex;gap:4px;"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button><button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎</button></td></tr>`).join('')}</tbody></table></div>`;
-        } else if(f.type==='vehicles'){
-          body=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Engine No</th><th>Owner</th><th>Gender</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.engineNo||'-')}</td><td>${esc(v.owner)}</td><td><span class="gender-tag">${esc(c?.gender||'-')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`;}).join('')}</tbody></table></div>`;
         } else if(f.type==='repairs'){
           body=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Owner</th><th>Job</th><th>Mechanic</th><th>Labor</th><th>Status</th></tr></thead><tbody>${g.repairs.map((r,i)=>`<tr><td>${esc(r.date||'')}</td><td><strong>${esc(r.plate)}</strong></td><td>${esc(r.owner||'-')}</td><td>${esc(r.job)}</td><td>${esc(r.tech||'-')}</td><td>$${r.labor}</td><td><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='stock'){
@@ -1216,6 +1263,8 @@
       if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;renderWorkspace();}return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){doLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
+      if(e.target.dataset.goVeh){const vehForm=draftState.forms.find(x=>x.type==='vehicles');selectedCustomerName=e.target.dataset.goVeh;if(vehForm)navigateTo(vehForm.id);}
+      if(e.target.dataset.vehNextInv){const invForm=draftState.forms.find(x=>x.type==='invoice');if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.fillCust){fillInvoiceFormWithCustomer(e.target.dataset.fillCust);renderWorkspace();}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft(false);}
@@ -1232,8 +1281,25 @@
         e.preventDefault();const name=f.name.value.trim();
         g.customers.push({id:Date.now(),date:todayISO(),name,phone:f.phone.value.trim(),gender:f.gender.value});
         selectedCustomerName=name;savePersistent('Auto-Saved');applyDraft(false);
+        const vehForm=draftState.forms.find(x=>x.type==='vehicles');
         const invForm=draftState.forms.find(x=>x.type==='invoice');
-        if(invForm&&draftState.flow.mode==='step'){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(name),30);}
+        if(draftState.flow.mode==='step'){
+          if(vehForm)navigateTo(vehForm.id);
+          else if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(name),30);}
+        }
+      }
+      if(f.dataset.addVeh){
+        e.preventDefault();
+        const owner=f.owner.value.trim()||selectedCustomerName;
+        const plate=f.plate.value.trim();
+        const engineNo=f.engineNo.value.trim();
+        const date=f.date.value||todayISO();
+        const existing=g.vehicles.find(v=>v.plate===plate);
+        if(existing){existing.owner=owner;existing.engineNo=engineNo;existing.date=date;}
+        else g.vehicles.push({id:Date.now(),date,plate,engineNo,owner});
+        selectedCustomerName=owner;savePersistent('Auto-Saved');applyDraft(false);
+        const invForm=draftState.forms.find(x=>x.type==='invoice');
+        if(invForm&&draftState.flow.mode==='step'){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(owner),30);}
       }
       if(f.dataset.addStock){
         e.preventDefault();g.stockIn=g.stockIn||[];
