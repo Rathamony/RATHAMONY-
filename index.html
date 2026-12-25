@@ -110,7 +110,6 @@
     .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
-    /* Compact single-line search result & scrollable list containers */
     .search-single-line {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px 12px; border-radius: 12px;
@@ -194,7 +193,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    #confirmDeleteModal { z-index: 120; }
+    #confirmDeleteModal, #confirmLogoutModal { z-index: 120; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
     .confirm-card { border-color: rgba(239,68,68,0.8); box-shadow: 0 20px 48px rgba(0,0,0,0.65); }
     .confirm-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(239,68,68,0.2); color: #fca5a5; font-size: 11px; font-weight: 800; width: fit-content; }
@@ -301,6 +300,19 @@
       <div class="btn-row" style="justify-content:flex-end;margin-top:4px;">
         <button class="btn btn-sm" type="button" id="cancelDeleteBtn">បោះបង់ (Cancel)</button>
         <button class="btn btn-danger btn-sm" type="button" id="acceptDeleteBtn">យល់ព្រមលុប (Confirm Delete)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmLogoutModal" role="dialog" aria-modal="true" aria-labelledby="confirmLogoutTitle">
+    <div class="modal-card confirm-card">
+      <span class="confirm-badge">⚠ LOGOUT CONFIRMATION</span>
+      <strong style="color:#fecaca;font-size:16px;" id="confirmLogoutTitle">បញ្ជាក់ការចាកចេញ (Logout)</strong>
+      <div id="confirmLogoutMessage" style="font-size:13.5px;color:#e2e8f0;line-height:1.6;">តើអ្នកពិតជាចង់ចាកចេញពីប្រព័ន្ធមែនទេ?</div>
+      <div id="confirmLogoutDetail" class="save-hint" style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.1);">Session និងទីតាំង Form បច្ចុប្បន្ននឹងត្រូវបិទ រហូតដល់អ្នក Login ម្តងទៀត។</div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:4px;">
+        <button class="btn btn-sm" type="button" id="cancelLogoutBtn">បោះបង់ (Cancel)</button>
+        <button class="btn btn-danger btn-sm" type="button" id="acceptLogoutBtn">ចាកចេញ (Confirm Logout)</button>
       </div>
     </div>
   </div>
@@ -526,7 +538,7 @@
 
   <script id="embeddedStateSeed" type="application/json">null</script>
   <script>
-    const STORAGE_KEY = 'cambo_garage_seethrough_v16', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_seethrough_v16', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12', ROUTE_KEY = 'cambo_effect_route_v1';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
@@ -552,21 +564,10 @@
     ];
 
     const DEFAULT_LABELS = {
-      custName: 'ឈ្មោះ (Name)',
-      custPhone: 'លេខទូរសព្ទ (Phone)',
-      custGender: 'ភេទ (Gender)',
-      vehDate: 'កាលបរិច្ឆេទ (Date)',
-      vehPlate: 'ស្លាកលេខ (Plate)',
-      vehEngine: 'លេខម៉ាស៊ីន (Engine No)',
-      vehOwner: 'ម្ចាស់រថយន្ត (Owner)',
-      invCustomer: 'ឈ្មោះ (Auto-Fill)',
-      invPhone: 'លេខទូរសព្ទ (Phone)',
-      invGender: 'ភេទ (Gender)',
-      invDate: 'កាលបរិច្ឆេទ (Date)',
-      invPlate: 'ស្លាកលេខ (Plate)',
-      invEngine: 'លេខម៉ាស៊ីន (Engine No)',
-      invTech: 'ឈ្មោះជាង (Mechanic)',
-      invLabor: 'ថ្លៃឈ្នួល (Labor $)'
+      custName: 'ឈ្មោះ (Name)', custPhone: 'លេខទូរសព្ទ (Phone)', custGender: 'ភេទ (Gender)',
+      vehDate: 'កាលបរិច្ឆេទ (Date)', vehPlate: 'ស្លាកលេខ (Plate)', vehEngine: 'លេខម៉ាស៊ីន (Engine No)', vehOwner: 'ម្ចាស់រថយន្ត (Owner)',
+      invCustomer: 'ឈ្មោះ (Auto-Fill)', invPhone: 'លេខទូរសព្ទ (Phone)', invGender: 'ភេទ (Gender)', invDate: 'កាលបរិច្ឆេទ (Date)',
+      invPlate: 'ស្លាកលេខ (Plate)', invEngine: 'លេខម៉ាស៊ីន (Engine No)', invTech: 'ឈ្មោះជាង (Mechanic)', invLabor: 'ថ្លៃឈ្នួល (Labor $)'
     };
 
     const DEFAULT_COLUMNS = {
@@ -753,15 +754,51 @@
       return structuredClone(DEFAULT_STATE);
     };
 
+    function loadPersistedSession(){
+      try{
+        const ls=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+        if(ls?.role && ls?.user)return ls;
+        const ss=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
+        if(ss?.role && ss?.user){ localStorage.setItem(SESSION_KEY,JSON.stringify(ss)); return ss; }
+      }catch{}
+      return null;
+    }
+    function persistSession(sess){
+      session = sess;
+      try{
+        if(sess){
+          localStorage.setItem(SESSION_KEY,JSON.stringify(sess));
+          sessionStorage.setItem(SESSION_KEY,JSON.stringify(sess));
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(ROUTE_KEY);
+        }
+      }catch{}
+    }
+    function persistRoute(){
+      try{
+        if(session){
+          localStorage.setItem(ROUTE_KEY,JSON.stringify({ activeFormIds, historyStack, selectedCustomerName }));
+        }
+      }catch{}
+    }
+
     let savedState=loadState(),draftState=structuredClone(savedState),isDirty=false;
-    let session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
-    let activeFormIds=[draftState.flow.firstId||draftState.forms[0]?.id];
-    let historyStack=[],selectedSource=null,invSearchQuery='',selectedCustomerName='',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
+    let session=loadPersistedSession();
+    let savedRoute=(()=>{
+      try{ return session ? JSON.parse(localStorage.getItem(ROUTE_KEY)||'null') : null; }catch{ return null; }
+    })();
+    let activeFormIds = Array.isArray(savedRoute?.activeFormIds) && savedRoute.activeFormIds.length
+      ? savedRoute.activeFormIds
+      : (session ? [draftState.forms.find(f=>f.type==='menu')?.id || draftState.flow.firstId] : [draftState.flow.firstId||draftState.forms[0]?.id]);
+    let historyStack = Array.isArray(savedRoute?.historyStack) ? savedRoute.historyStack : [];
+    let selectedSource=null,invSearchQuery='',selectedCustomerName=savedRoute?.selectedCustomerName||'',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
     let activePaperInvId=null, paperEditMode=false, paperToastText='';
     let draftInvItems=[];
     let draftInvDiscountPct=0, draftInvVatPct=0;
     let paperDraftItems=[];
-    let editDrawerUnlockedByAdmin=false;
+    let editDrawerUnlockedByAdmin=session?.role==='admin';
     let pendingDeleteCallback=null;
 
     function openConfirmDelete({ title, message, detail, onConfirm }){
@@ -774,6 +811,25 @@
     function closeConfirmDelete(){ pendingDeleteCallback = null; confirmDeleteModal.classList.remove('open'); }
     cancelDeleteBtn.onclick = closeConfirmDelete;
     acceptDeleteBtn.onclick = () => { const cb = pendingDeleteCallback; closeConfirmDelete(); if(typeof cb === 'function') cb(); };
+
+    function requestLogout(){
+      if(!session){ doLogout(); return; }
+      const isEn = currentLang === 'en';
+      confirmLogoutTitle.textContent = isEn ? 'Confirm Logout' : 'បញ្ជាក់ការចាកចេញ (Logout)';
+      confirmLogoutMessage.textContent = isEn
+        ? `Are you sure you want to log out of ${session.user} (${session.role.toUpperCase()})?`
+        : `តើអ្នកពិតជាចង់ចាកចេញពីគណនី ${session.user} (${session.role.toUpperCase()}) មែនទេ?`;
+      confirmLogoutDetail.textContent = isEn
+        ? 'Your session and current form route will be cleared until you sign in again.'
+        : 'Session និងទីតាំង Form បច្ចុប្បន្ននឹងត្រូវបិទ រហូតដល់អ្នក Login ម្តងទៀត។';
+      cancelLogoutBtn.textContent = isEn ? 'Cancel' : 'បោះបង់ (Cancel)';
+      acceptLogoutBtn.textContent = isEn ? 'Confirm Logout' : 'ចាកចេញ (Confirm Logout)';
+      confirmLogoutModal.classList.add('open');
+    }
+    function closeConfirmLogout(){ confirmLogoutModal.classList.remove('open'); }
+    cancelLogoutBtn.onclick = closeConfirmLogout;
+    confirmLogoutModal.onclick = e => { if(e.target === confirmLogoutModal) closeConfirmLogout(); };
+    acceptLogoutBtn.onclick = () => { closeConfirmLogout(); doLogout(); };
 
     function isAdminSession(){ return !!session && session.role==='admin'; }
     function isOnLoginForm(){
@@ -971,13 +1027,15 @@
       if(!allowed.length)return;
       if(pushHist)historyStack.push([...activeFormIds]);
       activeFormIds=allowed;
+      persistRoute();
       renderWorkspace();
       applyPermissionsUI();
       window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
       lockViewportFit();
     };
     const doLogout=()=>{
-      session=null;editDrawerUnlockedByAdmin=false;historyStack=[];sessionStorage.removeItem(SESSION_KEY);
+      editDrawerUnlockedByAdmin=false;historyStack=[];
+      persistSession(null);
       editDrawer.classList.remove('open');editBackdrop.classList.remove('open');credsModal.classList.remove('open');
       const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];
       updateAccessUI();renderWorkspace();
@@ -1213,6 +1271,7 @@
     }
     function fillInvoiceFormWithCustomer(name){
       selectedCustomerName=name;
+      persistRoute();
       const g=draftState.garage, cust=g.customers.find(c=>c.name===name);
       const lastInv=[...g.invoices].reverse().find(i=>i.customer===name);
       const lastVeh=[...g.vehicles].reverse().find(v=>v.owner===name);
@@ -1227,7 +1286,7 @@
       const banner=document.getElementById('selectedCustBanner');
       if(banner){
         const cnt=g.invoices.filter(i=>i.customer===name).length;
-        banner.innerHTML=`<span><strong>${esc(name)}</strong> · ${esc(cust?.phone||'')} · <span class="gender-tag">${esc(cust?.gender||'')}</span></span><button class="btn btn-gold btn-sm" type="button" data-hist-cust="${esc(name)}">${t.historyBtn} (${cnt})</button>`;
+        banner.innerHTML=`<button class="search-single-main" type="button" data-fill-cust="${esc(name)}"><strong>${esc(name)}</strong> · ${esc(cust?.phone||'')} · <span class="gender-tag">${esc(cust?.gender||'')}</span></button><button class="btn btn-gold btn-sm" type="button" data-hist-cust="${esc(name)}">${T().historyBtn} (${cnt})</button>`;
       }
     }
 
@@ -1583,12 +1642,12 @@
     workspaceView.onclick=e=>{
       if(e.target.dataset.exportStock){exportStockCsv();return;}
       if(e.target.dataset.rperiod){reportPeriod=e.target.dataset.rperiod;renderWorkspace();return;}
-      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;renderWorkspace();applyPermissionsUI();window.scrollTo({left:0,top:0,behavior:'instant'});lockViewportFit();}return;}
-      const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){doLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
+      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;persistRoute();renderWorkspace();applyPermissionsUI();window.scrollTo({left:0,top:0,behavior:'instant'});lockViewportFit();}return;}
+      const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){requestLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
-      if(e.target.dataset.goVeh){const vehForm=draftState.forms.find(x=>x.type==='vehicles');selectedCustomerName=e.target.dataset.goVeh;if(vehForm)navigateTo(vehForm.id);}
+      if(e.target.dataset.goVeh){const vehForm=draftState.forms.find(x=>x.type==='vehicles');selectedCustomerName=e.target.dataset.goVeh;persistRoute();if(vehForm)navigateTo(vehForm.id);}
       if(e.target.dataset.vehNextInv){const invForm=draftState.forms.find(x=>x.type==='invoice');if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
-      if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
+      if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;persistRoute();if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.fillCust){fillInvoiceFormWithCustomer(e.target.dataset.fillCust);renderWorkspace();}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft(false);}
       if(e.target.dataset.delArr){
@@ -1615,14 +1674,14 @@
         e.preventDefault();const i=+f.dataset.login,role=draftState.forms[i]?.role==='user'?'user':'admin',msg=f.querySelector(`[data-msg="l-${i}"]`);
         const creds=await getCreds(),acc=creds[role];
         if(f.username?.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${f.password?.value||''}`),acc.hash)){msg.className='status-msg err';msg.textContent='Invalid credentials';return;}
-        session={role,user:acc.user};editDrawerUnlockedByAdmin=(role==='admin');
-        sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));
+        persistSession({role,user:acc.user});
+        editDrawerUnlockedByAdmin=(role==='admin');
         updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);
       }
       if(f.dataset.addCust){
         e.preventDefault();const name=f.name.value.trim();
         g.customers.push({id:Date.now(),date:todayISO(),name,phone:f.phone.value.trim(),gender:f.gender.value});
-        selectedCustomerName=name;savePersistent('Auto-Saved');applyDraft(false);
+        selectedCustomerName=name;persistRoute();savePersistent('Auto-Saved');applyDraft(false);
         const vehForm=draftState.forms.find(x=>x.type==='vehicles'),invForm=draftState.forms.find(x=>x.type==='invoice');
         if(draftState.flow.mode==='step'){if(vehForm)navigateTo(vehForm.id);else if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(name),30);}}
       }
@@ -1632,7 +1691,7 @@
         const existing=g.vehicles.find(v=>v.plate===plate);
         if(existing){existing.owner=owner;existing.engineNo=engineNo;existing.date=date;}
         else g.vehicles.push({id:Date.now(),date,plate,engineNo,owner});
-        selectedCustomerName=owner;savePersistent('Auto-Saved');applyDraft(false);
+        selectedCustomerName=owner;persistRoute();savePersistent('Auto-Saved');applyDraft(false);
         const invForm=draftState.forms.find(x=>x.type==='invoice');
         if(invForm&&draftState.flow.mode==='step'){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(owner),30);}
       }
@@ -1670,7 +1729,7 @@
         });
         draftInvItems=[];
         draftInvDiscountPct=0;draftInvVatPct=0;
-        selectedCustomerName=name;savePersistent('Auto-Saved');applyDraft(false);openInvoicePaper(inv,false,T().savedToast);
+        selectedCustomerName=name;persistRoute();savePersistent('Auto-Saved');applyDraft(false);openInvoicePaper(inv,false,T().savedToast);
       }
     };
 
@@ -1687,9 +1746,8 @@
         editAuthMsg.textContent='Admin Username ឬ Password មិនត្រឹមត្រូវទេ។';
         return;
       }
-      session={role:'admin',user:acc.user};
+      persistSession({role:'admin',user:acc.user});
       editDrawerUnlockedByAdmin=true;
-      sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));
       editAuthModal.classList.remove('open');
       updateAccessUI();
       editDrawer.classList.add('open');editBackdrop.classList.add('open');
@@ -1708,7 +1766,7 @@
       if(tabId==='permTab')renderPermEditor();
     });
     homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
-    logoutBtn.onclick=doLogout;
+    logoutBtn.onclick=requestLogout;
     menuButtonsEditor.oninput=e=>{if(e.target.dataset.mbtn!==undefined){const mf=draftState.forms.find(f=>f.type==='menu');if(mf?.buttons?.[+e.target.dataset.mbtn]){mf.buttons[+e.target.dataset.mbtn].label=e.target.value;savePersistent('Auto-Saved');renderWorkspace();renderDiagram();}}};
     inpCompanyName.oninput=e=>{draftState.company.name=e.target.value;savePersistent('Auto-Saved');};
     inpCompanyPhone.oninput=e=>{draftState.company.phone=e.target.value;savePersistent('Auto-Saved');};
@@ -1744,15 +1802,16 @@
       const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_${Date.now()}`;
       c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};
       localStorage.setItem(CREDS_KEY,JSON.stringify(c));credsCache=c;
-      if(session.role===role)session.user=c[role].user,sessionStorage.setItem(SESSION_KEY,JSON.stringify(session)),updateAccessUI();
+      if(session.role===role){persistSession({role:session.role,user:c[role].user});updateAccessUI();}
       credsMsg.className='status-msg ok';credsMsg.textContent=`បានប្តូរគណនី ${role.toUpperCase()} រួចរាល់`;
     };
 
-    window.addEventListener('beforeunload',()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(draftState));}catch{}});
+    window.addEventListener('beforeunload',()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(draftState));persistRoute();}catch{}});
     window.addEventListener('focusout',()=>setTimeout(lockViewportFit,60));
     window.addEventListener('orientationchange',()=>setTimeout(lockViewportFit,120));
 
     if(session?.role==='admin')editDrawerUnlockedByAdmin=true;
+    persistRoute();
     applyDraft(false);
     applyLangUI();
 
