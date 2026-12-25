@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Auto Garage System (Master & QR inside EDIT)</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System (Full-Screen BG & User Permissions)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-overlay: rgba(7, 9, 14, 0.74); --gold: #f5b921; --gold-bright: #ffe37d;
-      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.86); --card-bg-2: rgba(12, 17, 28, 0.92);
+      --bg-overlay: rgba(7, 9, 14, 0.58); --gold: #f5b921; --gold-bright: #ffe37d;
+      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.78); --card-bg-2: rgba(12, 17, 28, 0.86);
       --text: #f5f7fb; --muted: #9ea8b8;
       --font-km: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
       --font-en: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -24,36 +24,38 @@
     body {
       margin: 0; min-height: 100vh; font-family: var(--font-active); font-size: var(--font-size); color: var(--text);
       padding: 68px 16px 96px; position: relative; text-rendering: optimizeLegibility;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.18), transparent 55%),
-        var(--master-bg-image),
-        linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
-      background-size: cover, cover, cover;
-      background-position: center, center, center;
-      background-attachment: fixed, fixed, fixed;
+      background: linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
+    /* Full-Screen Fixed Master Background behind entire UI */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.16), transparent 55%), var(--master-bg-image);
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat, no-repeat;
+    }
+    body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
+
     html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn { line-height: 1.75; letter-spacing: 0; }
     html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.48; letter-spacing: 0.01em; }
-    body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
     .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.92); color: var(--gold-bright); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
     .pill-btn.gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
-    .app-wrap { max-width: var(--app-max-w); margin: 0 auto; }
+    .app-wrap { max-width: var(--app-max-w); margin: 0 auto; position: relative; z-index: 1; }
     .brand-header { max-width: 760px; margin: 0 auto 18px; text-align: center; }
     .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(26px, 6.5vw, 40px); font-weight: 400; line-height: 1.55; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
     .brand-sub { margin: 6px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(12px, 2.8vw, 15px); font-weight: 800; letter-spacing: 0.34em; color: var(--muted); }
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.1); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; }
+    .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.12); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; backdrop-filter: blur(8px); }
     .session-strip.active { display: flex; }
 
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: 1fr; }
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .plat-card { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft); border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px; align-content: start; }
-    .plat-card.master-shared-bg { background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)), var(--master-bg-image), linear-gradient(180deg, #0b0e15, #07090e); background-size: cover, cover, cover; background-position: center, center, center; background-attachment: scroll, fixed, fixed; }
     .plat-card.size-compact { max-width: 480px; width: 100%; justify-self: center; padding: 16px; }
     .plat-card.size-wide { grid-column: 1 / -1; padding: 22px; }
     .plat-card.pos-left { max-width: 680px; width: 100%; justify-self: start; }
@@ -125,18 +127,20 @@
     .modal-backdrop.open { display: flex; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
     .perm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 12px; }
+    .perm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 
     .edit-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--gold-bright); background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #130f04; font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif; font-weight: 800; cursor: pointer; }
     .edit-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .edit-backdrop.open { opacity: 1; pointer-events: auto; }
-    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 97vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
+    .edit-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(580px, 97vw); z-index: 80; background: #0d121d; border-left: 1.5px solid var(--gold-soft); transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column; }
     .edit-drawer.open { transform: translateX(0); }
     .drawer-head, .drawer-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .drawer-head { border-bottom: 1px solid rgba(255,255,255,0.09); }
     .drawer-foot { border-top: 1px solid rgba(255,255,255,0.09); }
-    .drawer-tabs { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.62em; cursor: pointer; }
+    .drawer-tabs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.6em; cursor: pointer; }
     .tab-btn.active { background: var(--gold); color: #141005; }
+    .tab-btn.hidden-perm { display: none; }
     .drawer-body { padding: 14px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
     .tool-section { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: grid; gap: 9px; }
     .tool-section h4 { margin: 0; font-size: 13px; color: var(--gold); font-weight: 700; }
@@ -154,10 +158,10 @@
     .diag-node small { display: block; color: var(--muted); font-weight: 400; font-size: 10px; }
     .diagram-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-    @media (max-width: 720px) { .workspace.layout-grid, .grid-3, .paper-meta { grid-template-columns: 1fr; } .drawer-tabs { grid-template-columns: repeat(5, 1fr); } }
+    @media (max-width: 720px) { .workspace.layout-grid, .grid-3, .paper-meta, .perm-grid { grid-template-columns: 1fr; } .drawer-tabs { grid-template-columns: repeat(5, 1fr); } }
     @media print {
       body { background: #fff !important; padding: 0 !important; }
-      body::after, .top-bar, .brand-header, .workspace, .edit-fab, .edit-backdrop, .edit-drawer, .no-print { display: none !important; }
+      body::before, body::after, .top-bar, .brand-header, .workspace, .edit-fab, .edit-backdrop, .edit-drawer, .no-print { display: none !important; }
       #paperModal { display: flex !important; position: static !important; background: #fff !important; padding: 0 !important; }
       .paper-sheet { width: 100% !important; max-height: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
@@ -248,6 +252,7 @@
       <button class="tab-btn" data-tab="flowTab" type="button">Flow</button>
       <button class="tab-btn" data-tab="designTab" type="button">Company</button>
       <button class="tab-btn" data-tab="lanTab" type="button">LAN/QR</button>
+      <button class="tab-btn" data-tab="permTab" type="button">Access</button>
       <button class="tab-btn" data-tab="dataTab" type="button">JSON</button>
     </div>
     <div class="drawer-body">
@@ -259,7 +264,7 @@
           <label class="field-lbl">Brand Subtitle<input class="field-control" id="mBrandSub" placeholder="AUTO GARAGE SYSTEM" /></label>
         </div>
         <div class="tool-section">
-          <h4>Cambo Effect Master Design (ប៉ះពាល់ Form ទាំងអស់)</h4>
+          <h4>Full-Screen Background & Master UI (ពេញអេក្រង់ខាងក្រោយ Master UI)</h4>
           <div class="grid-2">
             <label class="field-lbl">Font Family (Khmer)
               <select class="field-control" id="mFontFamily">
@@ -276,10 +281,9 @@
             <label class="field-lbl">Card Overlay 1<input class="field-control" type="color" id="mBg1" style="height:38px;padding:3px;" value="#121826" /></label>
             <label class="field-lbl">Card Overlay 2<input class="field-control" type="color" id="mBg2" style="height:38px;padding:3px;" value="#0c111c" /></label>
           </div>
-          <label class="field-lbl">Overlay Opacity (0.2 – 0.96)<input class="field-control" type="range" min="0.2" max="0.96" step="0.02" id="mOpacity" value="0.88" /></label>
-          <label class="field-lbl">Shared Background Image URL<input class="field-control" id="mBgUrl" placeholder="https://..." /></label>
-          <label class="field-lbl">Upload Shared Background Image<input class="field-control" type="file" accept="image/*" id="mBgFile" /></label>
-          <label class="check-row"><input type="checkbox" id="mShareInCards" checked /> បង្ហាញ Background រួមគ្នានៅខាងក្នុង Form ទាំងអស់</label>
+          <label class="field-lbl">Card Transparency / Opacity (0.2 – 0.96)<input class="field-control" type="range" min="0.2" max="0.96" step="0.02" id="mOpacity" value="0.78" /></label>
+          <label class="field-lbl">Full-Screen BG Image URL<input class="field-control" id="mBgUrl" placeholder="https://..." /></label>
+          <label class="field-lbl">Upload Full-Screen BG Image<input class="field-control" type="file" accept="image/*" id="mBgFile" /></label>
           <div class="btn-row">
             <button class="btn btn-sm" type="button" id="mClearBg">Clear BG Image</button>
             <button class="btn btn-danger btn-sm" type="button" id="mResetAll">Reset Master</button>
@@ -401,6 +405,25 @@
         </div>
       </div>
 
+      <div id="permTab" class="tab-panel" style="display:none;gap:10px;">
+        <div class="tool-section">
+          <h4>កំណត់សិទ្ធិ User (User Permissions)</h4>
+          <div class="save-hint">Admin អាចកំណត់ថា User អាចចូលប្រើ **Tool ណាខ្លះ** និង **Form ណាខ្លះ** (Default: បើកឱ្យប្រើបានគ្រប់យ៉ាងទាំងអស់)។</div>
+          <div class="btn-row">
+            <button class="btn btn-gold btn-sm" type="button" id="permAllowAllBtn">✓ Allow All (គ្រប់យ៉ាង)</button>
+            <button class="btn btn-sm" type="button" id="permBasicOnlyBtn">Basic (Forms Only)</button>
+          </div>
+        </div>
+        <div class="tool-section">
+          <h4>សិទ្ធិប្រើ Edit Studio Tools</h4>
+          <div class="perm-grid" id="permToolsList"></div>
+        </div>
+        <div class="tool-section">
+          <h4>សិទ្ធិចូលប្រើ Forms</h4>
+          <div class="perm-grid" id="permFormsList"></div>
+        </div>
+      </div>
+
       <div id="dataTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>JSON Backup / Restore & Export HTML</h4>
@@ -421,7 +444,7 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_garage_rename_v12', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_perm_v13', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
@@ -431,6 +454,17 @@
       const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);
       return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${alpha})`;
     };
+
+    const ALL_TOOL_TABS = [
+      { id:'masterTab', label:'Master UI' }, { id:'tplTab', label:'Add Template' }, { id:'formTab', label:'Forms Manager' },
+      { id:'cardDesignTab', label:'Card UI' }, { id:'diagTab', label:'Diagram' }, { id:'flowTab', label:'Flow & Layout' },
+      { id:'designTab', label:'Company Info' }, { id:'lanTab', label:'LAN / QR' }, { id:'permTab', label:'Access (Perms)' },
+      { id:'dataTab', label:'JSON & Export' }
+    ];
+    const defaultUserPerms = () => ({
+      tools: ALL_TOOL_TABS.reduce((o, t) => (o[t.id] = true, o), {}),
+      forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true }
+    });
 
     const cardThemes = {
       gold:{accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c'}, emerald:{accent:'#10b981',text:'#ecfdf5',bg1:'#082922',bg2:'#041613'},
@@ -484,14 +518,40 @@
       return {forms:[fLogin,fMenu,fCust,fInv,fVeh,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
-    const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.88,bgImage:'',shareInCards:true};
-    const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},master:structuredClone(DEFAULT_MASTER),layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
-    const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,master:{...structuredClone(DEFAULT_MASTER),...(r.master||{})},garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
+    const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.78,bgImage:''};
+    const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},master:structuredClone(DEFAULT_MASTER),userPerms:defaultUserPerms(),layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
+    const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,master:{...structuredClone(DEFAULT_MASTER),...(r.master||{})},userPerms:{tools:{...defaultUserPerms().tools,...(r.userPerms?.tools||{})},forms:{...defaultUserPerms().forms,...(r.userPerms?.forms||{})}},garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
 
     let savedState=loadState(),draftState=structuredClone(savedState),isDirty=false;
     let session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
     let activeFormIds=[draftState.flow.firstId||draftState.forms[0]?.id];
     let historyStack=[],selectedSource=null,invSearchQuery='',selectedCustomerName='',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
+
+    const canUserAccessTool = tabId => !session || session.role==='admin' || (draftState.userPerms?.tools?.[tabId] !== false);
+    const canUserAccessForm = type => !session || session.role==='admin' || type==='login' || type==='menu' || (draftState.userPerms?.forms?.[type] !== false);
+
+    function applyPermissionsUI(){
+      document.querySelectorAll('.tab-btn').forEach(btn=>{
+        const allowed=canUserAccessTool(btn.dataset.tab);
+        btn.classList.toggle('hidden-perm', !allowed);
+      });
+      const activeBtn=document.querySelector('.tab-btn.active');
+      if(activeBtn?.classList.contains('hidden-perm')){
+        const firstAllowed=[...document.querySelectorAll('.tab-btn')].find(b=>!b.classList.contains('hidden-perm'));
+        if(firstAllowed)openDrawerTab(firstAllowed.dataset.tab);
+      }
+      renderPermEditor();
+    }
+    function renderPermEditor(){
+      const p=draftState.userPerms||defaultUserPerms();
+      permToolsList.innerHTML=ALL_TOOL_TABS.map(t=>`<label class="check-row"><input type="checkbox" data-ptool="${t.id}" ${p.tools[t.id]!==false?'checked':''}/> ${esc(t.label)}</label>`).join('');
+      const fTypes=['customers','invoice','vehicles','repairs','stock','report'];
+      permFormsList.innerHTML=fTypes.map(ft=>`<label class="check-row"><input type="checkbox" data-pform="${ft}" ${p.forms[ft]!==false?'checked':''}/> ${ft.toUpperCase()}</label>`).join('');
+    }
+    permToolsList.onchange=e=>{if(e.target.dataset.ptool){draftState.userPerms.tools[e.target.dataset.ptool]=e.target.checked;applyDraft(true);}};
+    permFormsList.onchange=e=>{if(e.target.dataset.pform){draftState.userPerms.forms[e.target.dataset.pform]=e.target.checked;applyDraft(true);}};
+    permAllowAllBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();applyDraft(true);};
+    permBasicOnlyBtn.onclick=()=>{const p=defaultUserPerms();Object.keys(p.tools).forEach(k=>p.tools[k]=false);draftState.userPerms=p;applyDraft(true);};
 
     function applyMasterTheme(){
       const m=draftState.master||DEFAULT_MASTER;
@@ -501,9 +561,9 @@
       root.setProperty('--gold',m.accent||'#f5b921');
       root.setProperty('--gold-bright',m.accent||'#f5b921');
       root.setProperty('--text',m.text||'#f5f7fb');
-      const alpha=Number(m.opacity ?? 0.88);
+      const alpha=Number(m.opacity ?? 0.78);
       root.setProperty('--card-bg',hexToRgba(m.bg1||'#121826',alpha));
-      root.setProperty('--card-bg-2',hexToRgba(m.bg2||'#0c111c',Math.min(0.98,alpha+0.06)));
+      root.setProperty('--card-bg-2',hexToRgba(m.bg2||'#0c111c',Math.min(0.95,alpha+0.08)));
       root.setProperty('--master-bg-image',m.bgImage?`url("${m.bgImage}")`:'none');
       mBrandTitleKm.value=m.brandTitleKm ?? DEFAULT_MASTER.brandTitleKm;
       mBrandTitleEn.value=m.brandTitleEn ?? DEFAULT_MASTER.brandTitleEn;
@@ -516,23 +576,24 @@
       mBg2.value=m.bg2||'#0c111c';
       mOpacity.value=alpha;
       mBgUrl.value=m.bgImage||'';
-      mShareInCards.checked=m.shareInCards!==false;
       brandTitle.textContent=currentLang==='en'?(m.brandTitleEn||DEFAULT_MASTER.brandTitleEn):(m.brandTitleKm||DEFAULT_MASTER.brandTitleKm);
       brandSub.textContent=m.brandSub||DEFAULT_MASTER.brandSub;
     }
 
     function openDrawerTab(tabId){
-      if(session){editDrawer.classList.add('open');editBackdrop.classList.add('open');}
-      else {editAuthModal.classList.add('open');return;}
+      if(!session){editAuthModal.classList.add('open');return;}
+      if(!canUserAccessTool(tabId))return;
+      editDrawer.classList.add('open');editBackdrop.classList.add('open');
       document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.tab===tabId));
       document.querySelectorAll('.tab-panel').forEach(p=>p.style.display=p.id===tabId?'grid':'none');
       if(tabId==='diagTab')renderDiagram();
       if(tabId==='cardDesignTab')syncCardDesignerUI();
       if(tabId==='masterTab')applyMasterTheme();
       if(tabId==='lanTab')syncLanTool();
+      if(tabId==='permTab')renderPermEditor();
     }
 
-    // --- LAN IP & QR Tool (Inside EDIT Drawer) ---
+    // --- LAN IP & QR Tool ---
     function drawQrMatrix(canvas, text){
       const ctx=canvas.getContext('2d'),size=21,cell=Math.floor(canvas.width/size),pad=Math.floor((canvas.width-size*cell)/2);
       ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -567,9 +628,16 @@
     openLanUrlBtn.onclick=()=>window.open(lanUrlOutput.value,'_blank','noopener');
     downloadLanSyncBtn.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-sync.json';a.click();};
 
-    const navigateTo=(targetIds,pushHist=true)=>{const arr=(Array.isArray(targetIds)?targetIds:[targetIds]).filter(Boolean);if(!arr.length)return;if(pushHist)historyStack.push([...activeFormIds]);activeFormIds=arr;renderWorkspace();};
+    const navigateTo=(targetIds,pushHist=true)=>{
+      const arr=(Array.isArray(targetIds)?targetIds:[targetIds]).filter(Boolean);
+      const allowed=arr.filter(id=>{const f=draftState.forms.find(x=>x.id===id);return f && canUserAccessForm(f.type);});
+      if(!allowed.length)return;
+      if(pushHist)historyStack.push([...activeFormIds]);
+      activeFormIds=allowed;
+      renderWorkspace();
+    };
     const doLogout=()=>{session=null;historyStack=[];sessionStorage.removeItem(SESSION_KEY);const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];updateAccessUI();renderWorkspace();};
-    const updateAccessUI=()=>{sessionStrip.classList.toggle('active',!!session);if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;};
+    const updateAccessUI=()=>{sessionStrip.classList.toggle('active',!!session);if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;applyPermissionsUI();};
 
     function calcStockBalance(){
       const map=new Map();
@@ -623,25 +691,23 @@
 
     function renderWorkspace(){
       const t=T(); workspaceView.classList.toggle('layout-grid',draftState.layoutMode==='grid'); workspaceView.innerHTML='';
-      const visible=draftState.forms.filter(f=>f.visible!==false);
+      const visible=draftState.forms.filter(f=>f.visible!==false && canUserAccessForm(f.type));
       const list=draftState.flow.mode==='step'?visible.filter(f=>activeFormIds.includes(f.id)):visible;
       const g=draftState.garage, bal=calcStockBalance(), m=draftState.master||DEFAULT_MASTER;
 
       list.forEach(f=>{
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
-        const hasCardBg=!!f.bgImage;
-        const shareMasterBg=!hasCardBg && m.shareInCards!==false && !!m.bgImage;
-        card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}${shareMasterBg?' master-shared-bg':''}`;
+        card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}`;
         card.style.fontSize=(f.fontSize||m.fontSize||14)+'px';
         card.style.borderRadius=(f.radius??20)+'px';
         card.style.color=f.text||m.text||'#f5f7fb';
         card.style.borderColor=f.accent||m.accent||'var(--gold-soft)';
-        if(hasCardBg){
-          card.style.background=`linear-gradient(180deg,rgba(10,14,22,0.78),rgba(8,11,18,0.88)),url("${f.bgImage}") center/cover no-repeat`;
-        } else if(!shareMasterBg){
-          const alpha=Number(m.opacity ?? 0.88);
-          card.style.background=`linear-gradient(180deg,${hexToRgba(f.bg1||m.bg1||'#171d2c',alpha)},${hexToRgba(f.bg2||m.bg2||'#0c111c',Math.min(0.98,alpha+0.06))})`;
+        if(f.bgImage){
+          card.style.background=`linear-gradient(180deg,rgba(10,14,22,0.75),rgba(8,11,18,0.85)),url("${f.bgImage}") center/cover no-repeat`;
+        } else {
+          const alpha=Number(m.opacity ?? 0.78);
+          card.style.background=`linear-gradient(180deg,${hexToRgba(f.bg1||m.bg1||'#171d2c',alpha)},${hexToRgba(f.bg2||m.bg2||'#0c111c',Math.min(0.95,alpha+0.08))})`;
         }
 
         let body='';
@@ -650,7 +716,7 @@
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl">Username<input class="field-control" name="username" required /></label><label class="field-lbl">Password<input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
-          body=`<div class="menu-grid">${(f.buttons||[]).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
+          body=`<div class="menu-grid">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
           const invFormId=draftState.forms.find(x=>x.type==='invoice')?.id||'';
           body=`<form data-add-cust="1" class="grid-3">
@@ -713,12 +779,10 @@
       });
     }
 
-    // Master Design Listeners
     const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;applyDraft(true);});
     bindMaster(mBrandTitleKm,'brandTitleKm');bindMaster(mBrandTitleEn,'brandTitleEn');bindMaster(mBrandSub,'brandSub');
     mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;applyDraft(true);};
     bindMaster(mFontSize,'fontSize',true);bindMaster(mAccent,'accent');bindMaster(mText,'text');bindMaster(mBg1,'bg1');bindMaster(mBg2,'bg2');bindMaster(mOpacity,'opacity',true);bindMaster(mBgUrl,'bgImage');
-    mShareInCards.onchange=()=>{draftState.master.shareInCards=mShareInCards.checked;applyDraft(true);};
     mBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{draftState.master.bgImage=String(r.result||'');applyDraft(true);};r.readAsDataURL(file);};
     mClearBg.onclick=()=>{draftState.master.bgImage='';applyDraft(true);};
     mResetAll.onclick=()=>{draftState.master=structuredClone(DEFAULT_MASTER);applyDraft(true);};
@@ -826,7 +890,7 @@
 
     historyBody.onclick=e=>{if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv);}}};
     closeHistoryBtn.onclick=()=>historyModal.classList.remove('open');
-    openEditBtn.onclick=()=>{if(session){editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();}else editAuthModal.classList.add('open');};
+    openEditBtn.onclick=()=>{if(session){applyPermissionsUI();editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();}else editAuthModal.classList.add('open');};
     closeEditBtn.onclick=editBackdrop.onclick=()=>{editDrawer.classList.remove('open');editBackdrop.classList.remove('open');};
     closeEditAuthBtn.onclick=()=>editAuthModal.classList.remove('open');
     editAuthForm.onsubmit=async e=>{e.preventDefault();const role=editAuthRole.value,creds=await getCreds(),acc=creds[role];if(editAuthUser.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${editAuthPass.value}`),acc.hash)){editAuthMsg.className='status-msg err';editAuthMsg.textContent='Invalid credentials';return;}session={role,user:acc.user};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));editAuthModal.classList.remove('open');updateAccessUI();editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();};
