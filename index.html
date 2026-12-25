@@ -127,16 +127,20 @@
     }
     .item-row .field-control { padding: 6px 8px; font-size: 12px; border-radius: 8px; }
     .item-sub { font-size: 11.5px; font-weight: 800; color: var(--gold-bright); text-align: right; white-space: nowrap; padding: 0 2px; }
-    .items-summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .items-summary { display: grid; gap: 6px; font-size: 12.5px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .calc-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .calc-totals { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 
     .paper-sheet { background: #fff; color: #111827; padding: 28px; border-radius: 10px; width: min(860px, 96vw); max-height: 90vh; overflow-y: auto; font-family: var(--font-km), 'Inter', sans-serif; }
     .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 16px; }
     .paper-company { font-size: 22px; font-weight: 800; color: #0f172a; margin: 0; }
     .paper-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 13px; border: 1px solid #e2e8f0; }
-    .paper-tbl { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+    .paper-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13px; }
     .paper-tbl th, .paper-tbl td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
     .paper-tbl th { background: #0f172a; color: #fff; }
-    .paper-total { text-align: right; font-size: 16px; font-weight: 800; color: #0f172a; }
+    .paper-summary { margin-left: auto; width: min(320px, 100%); display: grid; gap: 6px; font-size: 13.5px; }
+    .paper-sum-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #cbd5e1; }
+    .paper-total { text-align: right; font-size: 17px; font-weight: 800; color: #0f172a; padding-top: 6px; }
     .paper-edit-panel { margin-top: 14px; padding: 14px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; display: grid; gap: 10px; color: #0f172a; }
     .paper-edit-panel .field-lbl { color: #334155; font-weight: 600; }
     .paper-edit-panel .field-control { background: #fff; color: #0f172a; border-color: #94a3b8; }
@@ -256,16 +260,15 @@
   <div class="modal-backdrop" id="editAuthModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:var(--gold-bright);">ផ្ទៀងផ្ទាត់សិទ្ធិចូល Edit Studio</strong>
+        <strong style="color:var(--gold-bright);">Admin Password Required (Edit Studio)</strong>
         <button class="btn btn-sm" id="closeEditAuthBtn" type="button">✕</button>
       </div>
-      <div class="save-hint">Admin: <code>admin</code> / <code>Cambo@Admin2026</code> | User: <code>user</code> / <code>Cambo@User2026</code></div>
+      <div class="save-hint">ត្រូវតែមាន Admin Username &amp; Password តែមួយគត់ (User មិនអាចចូលប្រើ Tool Edit បានទេ)។</div>
       <form id="editAuthForm" style="display:grid;gap:9px;">
-        <select class="field-control" id="editAuthRole"><option value="admin">Admin</option><option value="user">User</option></select>
-        <input class="field-control" id="editAuthUser" placeholder="Username" required />
-        <input class="field-control" id="editAuthPass" type="password" placeholder="Password" required />
+        <input class="field-control" id="editAuthUser" placeholder="Admin Username" required />
+        <input class="field-control" id="editAuthPass" type="password" placeholder="Admin Password" required />
         <div class="status-msg" id="editAuthMsg"></div>
-        <button class="btn btn-gold" type="submit">បើក EDIT Studio</button>
+        <button class="btn btn-gold" type="submit">បញ្ជាក់ Admin &amp; បើក EDIT Studio</button>
       </form>
     </div>
   </div>
@@ -273,7 +276,7 @@
   <div class="modal-backdrop" id="credsModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:var(--gold-bright);">ប្តូរ Username & Password (SHA-256)</strong>
+        <strong style="color:var(--gold-bright);">ប្តូរ Username &amp; Password (Admin តែមួយគត់)</strong>
         <button class="btn btn-sm" id="closeCredsBtn" type="button">✕</button>
       </div>
       <form id="credsForm" style="display:grid;gap:9px;">
@@ -289,7 +292,7 @@
 
   <aside class="edit-drawer" id="editDrawer">
     <div class="drawer-head">
-      <strong style="color:var(--gold-bright);">GARAGE EDIT STUDIO</strong>
+      <strong style="color:var(--gold-bright);">GARAGE EDIT STUDIO (ADMIN)</strong>
       <button class="btn btn-sm" id="closeEditBtn" type="button">✕ បិទ</button>
     </div>
     <div class="drawer-tabs">
@@ -313,7 +316,7 @@
           <label class="field-lbl">Brand Subtitle<input class="field-control" id="mBrandSub" placeholder="AUTO GARAGE SYSTEM" /></label>
         </div>
         <div class="tool-section">
-          <h4>Full-Screen Background & Card See-Through Effect</h4>
+          <h4>Full-Screen Background &amp; Card See-Through Effect</h4>
           <div class="grid-2">
             <label class="field-lbl">Font Family (Khmer)
               <select class="field-control" id="mFontFamily">
@@ -372,7 +375,7 @@
 
       <div id="cardDesignTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>ជ្រើស Form ដើម្បីកែឈ្មោះ & Design</h4>
+          <h4>ជ្រើស Form ដើម្បីកែឈ្មោះ &amp; Design</h4>
           <select class="field-control" id="cardTargetSelect"></select>
           <label class="field-lbl">Form Title<input class="field-control" id="cTitle" placeholder="ឈ្មោះ Form" /></label>
           <div class="preset-grid">
@@ -417,7 +420,7 @@
 
       <div id="flowTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>Flow & Layout</h4>
+          <h4>Flow &amp; Layout</h4>
           <select class="field-control" id="flowEntryMode"><option value="step">Step / Flow</option><option value="all">All</option></select>
           <select class="field-control" id="workspaceLayoutMode"><option value="stack">Stack (1 Column)</option><option value="grid">2-Col Grid</option></select>
           <label class="save-hint">First Form</label>
@@ -436,7 +439,7 @@
 
       <div id="lanTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>LAN IP Link & QR Tool</h4>
+          <h4>LAN IP Link &amp; QR Tool</h4>
           <div class="save-hint">បញ្ចូល IPv4 របស់កុំព្យូទ័រ (ឧ. <code>192.168.1.50</code>) និង Port ដើម្បីបង្កើត Link សម្រាប់បើកលើទូរសព្ទ/PC ផ្សេងក្នុង Wi-Fi តែមួយ។</div>
           <div class="grid-3">
             <label class="field-lbl">IPv4<input class="field-control" id="lanIpInput" placeholder="192.168.1.50" /></label>
@@ -458,25 +461,21 @@
       <div id="permTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>កំណត់សិទ្ធិ User (User Permissions)</h4>
-          <div class="save-hint">Admin អាចកំណត់ថា User អាចចូលប្រើ Tool ណាខ្លះ និង Form ណាខ្លះ (Default: បើកឱ្យប្រើបានគ្រប់យ៉ាងទាំងអស់)។</div>
+          <div class="save-hint">Edit Studio និងការប្តូរ Username/Password ត្រូវបានចាក់សោសម្រាប់ Admin តែមួយគត់។ សម្រាប់ User ក្នុង Form Stock ត្រូវបានកំណត់ឱ្យមើល និង Export តែប៉ុណ្ណោះ (មិនអាច Import Stock IN បានទេ)។</div>
           <div class="btn-row">
-            <button class="btn btn-gold btn-sm" type="button" id="permAllowAllBtn">✓ Allow All (គ្រប់យ៉ាង)</button>
-            <button class="btn btn-sm" type="button" id="permBasicOnlyBtn">Basic (Forms Only)</button>
+            <button class="btn btn-gold btn-sm" type="button" id="permAllowAllBtn">✓ Allow All Forms</button>
+            <button class="btn btn-sm" type="button" id="permBasicOnlyBtn">Stock View/Export Only</button>
           </div>
         </div>
         <div class="tool-section">
-          <h4>សិទ្ធិប្រើ Edit Studio Tools</h4>
-          <div class="perm-grid" id="permToolsList"></div>
-        </div>
-        <div class="tool-section">
-          <h4>សិទ្ធិចូលប្រើ Forms</h4>
+          <h4>សិទ្ធិចូលប្រើ Forms (សម្រាប់ User)</h4>
           <div class="perm-grid" id="permFormsList"></div>
         </div>
       </div>
 
       <div id="dataTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>JSON Backup / Restore & Export HTML</h4>
+          <h4>JSON Backup / Restore &amp; Export HTML</h4>
           <textarea class="field-control" id="inpJsonData"></textarea>
           <div class="grid-3">
             <button class="btn btn-gold btn-sm" id="applyJsonBtn" type="button">អនុវត្ត</button>
@@ -549,7 +548,7 @@
       { id:'dataTab', label:'JSON & Export' }
     ];
     const defaultUserPerms = () => ({
-      tools: ALL_TOOL_TABS.reduce((o, t) => (o[t.id] = true, o), {}),
+      tools: ALL_TOOL_TABS.reduce((o, t) => (o[t.id] = false, o), {}),
       forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true }
     });
 
@@ -566,7 +565,8 @@
         repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
         searchCust:'ស្វែងរកអតិថិជន (ចុចលើឈ្មោះដើម្បីទាញចូល Invoice ថ្មីអូតូ)',openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',male:'ប្រុស',female:'ស្រី',
         editInv:'កែ Invoice',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
-        addItem:'បន្ថែមជួរ',itemsTitle:'មុខទំនិញ & សេវាកម្ម (Line Items)',nextInvoice:'បន្តទៅ Invoice →'},
+        addItem:'បន្ថែមជួរ',itemsTitle:'មុខទំនិញ & សេវាកម្ម (Line Items)',nextInvoice:'បន្តទៅ Invoice →',
+        exportStock:'Export Stock CSV'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
         loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles (Form 2)',
         repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
@@ -574,7 +574,8 @@
         repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
         searchCust:'Search Customer (Click name to auto-fill new Invoice)',openPaper:'A4 Sheet',historyBtn:'Past Invoices',male:'Male',female:'Female',
         editInv:'Edit Invoice',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
-        addItem:'Add Row',itemsTitle:'Parts & Services (Line Items)',nextInvoice:'Continue to Invoice →'}
+        addItem:'Add Row',itemsTitle:'Parts & Services (Line Items)',nextInvoice:'Continue to Invoice →',
+        exportStock:'Export Stock CSV'}
     };
     let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
     const T = () => i18n[currentLang]||i18n.km;
@@ -606,7 +607,19 @@
         price:Math.max(0,+inv.retailPrice||0)
       }];
     }
-    const calcInvoiceTotal = inv => normalizeInvoiceItems(inv).reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0) + (+inv.labor||0);
+    function calcInvoiceBreakdown(inv){
+      const itemsSum=normalizeInvoiceItems(inv).reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0);
+      const labor=Math.max(0,+inv.labor||0);
+      const subtotal=itemsSum+labor;
+      const discountPct=Math.max(0,Math.min(100,+inv.discountPct||0));
+      const discountAmt=subtotal*(discountPct/100);
+      const afterDiscount=subtotal-discountAmt;
+      const vatPct=Math.max(0,Math.min(100,+inv.vatPct||0));
+      const vatAmt=afterDiscount*(vatPct/100);
+      const total=afterDiscount+vatAmt;
+      return {itemsSum,labor,subtotal,discountPct,discountAmt,afterDiscount,vatPct,vatAmt,total};
+    }
+    const calcInvoiceTotal = inv => calcInvoiceBreakdown(inv).total;
 
     const defaultGarageData = () => ({
       customers:[{id:1,date:'2026-12-20',name:'សុខ ដារ៉ា',phone:'012 345 678',gender:'ប្រុស'}],
@@ -616,7 +629,7 @@
       stockOut:[{id:1,date:'2026-12-25',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:5,price:28}],
       invoices:[{
         id:1,invNo:'INV-001',date:'2026-12-25',customer:'សុខ ដារ៉ា',phone:'012 345 678',gender:'ប្រុស',
-        plate:'2CD-8899',engineNo:'2GR-998877',tech:'ជាង វណ្ណា',labor:65,status:'Paid',
+        plate:'2CD-8899',engineNo:'2GR-998877',tech:'ជាង វណ្ណា',labor:65,discountPct:0,vatPct:0,status:'Paid',
         items:[{sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',unit:'L',qty:5,price:28}]
       }]
     });
@@ -643,7 +656,7 @@
         ...raw,
         company:{...DEFAULT_STATE.company,...(raw.company||{})},
         master:{...structuredClone(DEFAULT_MASTER),...(raw.master||{})},
-        userPerms:{tools:{...defaultUserPerms().tools,...(raw.userPerms?.tools||{})},forms:{...defaultUserPerms().forms,...(raw.userPerms?.forms||{})}},
+        userPerms:{tools:defaultUserPerms().tools,forms:{...defaultUserPerms().forms,...(raw.userPerms?.forms||{})}},
         flow:{...starter.flow,...(raw.flow||{})},
         garage:{...defaultGarageData(),...(raw.garage||{})}
       };
@@ -664,7 +677,16 @@
     let historyStack=[],selectedSource=null,invSearchQuery='',selectedCustomerName='',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
     let activePaperInvId=null, paperEditMode=false, paperToastText='';
     let draftInvItems=[{sku:'',name:'',unit:'L',qty:1,price:0}];
+    let draftInvDiscountPct=0, draftInvVatPct=0;
     let paperDraftItems=[];
+    let editDrawerUnlockedByAdmin=false;
+
+    function isAdminSession(){ return !!session && session.role==='admin'; }
+    function isOnLoginForm(){
+      const visible=draftState.forms.filter(f=>f.visible!==false && canUserAccessForm(f.type));
+      const list=draftState.flow.mode==='step'?visible.filter(f=>activeFormIds.includes(f.id)):visible;
+      return !session && list.some(f=>f.type==='login');
+    }
 
     function savePersistent(label='Auto-Saved'){
       try{
@@ -681,31 +703,26 @@
       }
     }
 
-    const canUserAccessTool = tabId => !session || session.role==='admin' || (draftState.userPerms?.tools?.[tabId] !== false);
+    const canUserAccessTool = tabId => isAdminSession() && editDrawerUnlockedByAdmin;
     const canUserAccessForm = type => !session || session.role==='admin' || type==='login' || type==='menu' || (draftState.userPerms?.forms?.[type] !== false);
 
     function applyPermissionsUI(){
+      const allowedEditor = isAdminSession() && editDrawerUnlockedByAdmin;
+      openEditBtn.style.display = isOnLoginForm() ? 'none' : '';
+      openCredsBtn.style.display = isAdminSession() ? '' : 'none';
       document.querySelectorAll('.tab-btn').forEach(btn=>{
-        const allowed=canUserAccessTool(btn.dataset.tab);
-        btn.classList.toggle('hidden-perm', !allowed);
+        btn.classList.toggle('hidden-perm', !allowedEditor);
       });
-      const activeBtn=document.querySelector('.tab-btn.active');
-      if(activeBtn?.classList.contains('hidden-perm')){
-        const firstAllowed=[...document.querySelectorAll('.tab-btn')].find(b=>!b.classList.contains('hidden-perm'));
-        if(firstAllowed)openDrawerTab(firstAllowed.dataset.tab);
-      }
       renderPermEditor();
     }
     function renderPermEditor(){
       const p=draftState.userPerms||defaultUserPerms();
-      permToolsList.innerHTML=ALL_TOOL_TABS.map(t=>`<label class="check-row"><input type="checkbox" data-ptool="${t.id}" ${p.tools[t.id]!==false?'checked':''}/> ${esc(t.label)}</label>`).join('');
       const fTypes=['customers','invoice','vehicles','repairs','stock','report'];
       permFormsList.innerHTML=fTypes.map(ft=>`<label class="check-row"><input type="checkbox" data-pform="${ft}" ${p.forms[ft]!==false?'checked':''}/> ${ft.toUpperCase()}</label>`).join('');
     }
-    permToolsList.onchange=e=>{if(e.target.dataset.ptool){draftState.userPerms.tools[e.target.dataset.ptool]=e.target.checked;savePersistent('Auto-Saved');applyDraft(false);}};
     permFormsList.onchange=e=>{if(e.target.dataset.pform){draftState.userPerms.forms[e.target.dataset.pform]=e.target.checked;savePersistent('Auto-Saved');applyDraft(false);}};
-    permAllowAllBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();savePersistent('Auto-Saved');applyDraft(false);};
-    permBasicOnlyBtn.onclick=()=>{const p=defaultUserPerms();Object.keys(p.tools).forEach(k=>p.tools[k]=false);draftState.userPerms=p;savePersistent('Auto-Saved');applyDraft(false);};
+    permAllowAllBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();draftState.userPerms.forms={login:true,menu:true,customers:true,vehicles:true,repairs:true,stock:true,invoice:true,report:true};savePersistent('Auto-Saved');applyDraft(false);};
+    permBasicOnlyBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();draftState.userPerms.forms={login:true,menu:true,customers:false,vehicles:false,repairs:false,stock:true,invoice:false,report:false};savePersistent('Auto-Saved');applyDraft(false);};
 
     function applyMasterTheme(){
       const m=draftState.master||DEFAULT_MASTER;
@@ -737,9 +754,27 @@
       brandSub.textContent=m.brandSub||DEFAULT_MASTER.brandSub;
     }
 
+    function openEditStudioWithAdminCheck(){
+      if(isOnLoginForm()){
+        editAuthMsg.className='status-msg err';
+        editAuthMsg.textContent='មិនអាចចូលប្រើ Tool Edit ពីផ្ទាំង Login បានទេ។ សូម Login ជា Admin ឬបញ្ចូល Admin Password ជាមុន។';
+        editAuthModal.classList.add('open');
+        return;
+      }
+      if(isAdminSession() && editDrawerUnlockedByAdmin){
+        applyPermissionsUI();
+        editDrawer.classList.add('open');
+        editBackdrop.classList.add('open');
+        renderDiagram();syncCardDesignerUI();syncLanTool();
+      } else {
+        editAuthMsg.className='status-msg err';
+        editAuthMsg.textContent='ទាមទារ Admin Username & Password តែមួយគត់ដើម្បីប្រើ Tool Edit។';
+        editAuthModal.classList.add('open');
+      }
+    }
+
     function openDrawerTab(tabId){
-      if(!session){editAuthModal.classList.add('open');return;}
-      if(!canUserAccessTool(tabId))return;
+      if(!isAdminSession() || !editDrawerUnlockedByAdmin){openEditStudioWithAdminCheck();return;}
       editDrawer.classList.add('open');editBackdrop.classList.add('open');
       document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.tab===tabId));
       document.querySelectorAll('.tab-panel').forEach(p=>p.style.display=p.id===tabId?'grid':'none');
@@ -791,8 +826,14 @@
       if(pushHist)historyStack.push([...activeFormIds]);
       activeFormIds=allowed;
       renderWorkspace();
+      applyPermissionsUI();
     };
-    const doLogout=()=>{session=null;historyStack=[];sessionStorage.removeItem(SESSION_KEY);const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];updateAccessUI();renderWorkspace();};
+    const doLogout=()=>{
+      session=null;editDrawerUnlockedByAdmin=false;historyStack=[];sessionStorage.removeItem(SESSION_KEY);
+      editDrawer.classList.remove('open');editBackdrop.classList.remove('open');credsModal.classList.remove('open');
+      const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];
+      updateAccessUI();renderWorkspace();
+    };
     const updateAccessUI=()=>{sessionStrip.classList.toggle('active',!!session);if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;applyPermissionsUI();};
 
     function calcStockBalance(){
@@ -800,6 +841,15 @@
       (draftState.garage.stockIn||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty+=(+tx.qty||0);c.price=+tx.price||c.price;map.set(tx.sku,c);});
       (draftState.garage.stockOut||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty-=(+tx.qty||0);map.set(tx.sku,c);});
       return [...map.values()];
+    }
+    function exportStockCsv(){
+      const bal=calcStockBalance();
+      const rows=[['SKU','Name','Balance','Price'],...bal.map(b=>[b.sku,b.name,b.qty,b.price])];
+      const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));
+      a.download=`cambo-stock-${todayISO()}.csv`;
+      a.click();
     }
     function inPeriod(dateStr,period,refStr){
       if(period==='all'||!dateStr)return true;
@@ -862,9 +912,7 @@
 
       const c=draftState.company||DEFAULT_STATE.company;
       const items=normalizeInvoiceItems(inv);
-      const itemsSum=items.reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0);
-      const labor=+inv.labor||0;
-      const grand=itemsSum+labor;
+      const bk=calcInvoiceBreakdown(inv);
       const bal=calcStockBalance();
 
       const editFormHtml = paperEditMode ? `
@@ -894,6 +942,8 @@
               </select>
             </label>
             <label class="field-lbl">Labor Fee ($)<input class="field-control" type="number" step="0.01" min="0" name="labor" value="${inv.labor||0}" required /></label>
+            <label class="field-lbl">Discount (%)<input class="field-control" type="number" step="0.1" min="0" max="100" name="discountPct" value="${inv.discountPct||0}" /></label>
+            <label class="field-lbl">VAT (%)<input class="field-control" type="number" step="0.1" min="0" max="100" name="vatPct" value="${inv.vatPct||0}" /></label>
           </div>
           <div class="items-head">
             <strong>${t.itemsTitle}</strong>
@@ -918,10 +968,15 @@
           <thead><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th>Unit Price ($)</th><th>Total ($)</th></tr></thead>
           <tbody>
             ${items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${esc(it.unit||'L')}</td><td>${it.qty}</td><td>$${(+it.price||0).toFixed(2)}</td><td>$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}
-            <tr><td>${items.length+1}</td><td>Labor Fee</td><td>job</td><td>1</td><td>$${labor.toFixed(2)}</td><td>$${labor.toFixed(2)}</td></tr>
+            <tr><td>${items.length+1}</td><td>Labor Fee</td><td>job</td><td>1</td><td>$${bk.labor.toFixed(2)}</td><td>$${bk.labor.toFixed(2)}</td></tr>
           </tbody>
         </table>
-        <div class="paper-total">Grand Total: $${grand.toFixed(2)}</div>
+        <div class="paper-summary">
+          <div class="paper-sum-row"><span>Subtotal</span><strong>$${bk.subtotal.toFixed(2)}</strong></div>
+          <div class="paper-sum-row"><span>Discount (${bk.discountPct}%)</span><strong>-$${bk.discountAmt.toFixed(2)}</strong></div>
+          <div class="paper-sum-row"><span>VAT (${bk.vatPct}%)</span><strong>+$${bk.vatAmt.toFixed(2)}</strong></div>
+          <div class="paper-total">Grand Total: $${bk.total.toFixed(2)}</div>
+        </div>
         ${editFormHtml}
         <div style="margin-top:20px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;" class="no-print">
           <span class="paper-toast" id="paperToast">${paperToastText ? '✓ ' + esc(paperToastText) : ''}</span>
@@ -935,17 +990,11 @@
 
       paperModal.classList.add('open');
 
-      document.getElementById('paperEditBtn').onclick = () => {
-        openInvoicePaper(inv, !paperEditMode, '');
-      };
+      document.getElementById('paperEditBtn').onclick = () => openInvoicePaper(inv, !paperEditMode, '');
       document.getElementById('paperSaveBtn').onclick = () => {
         const form = document.getElementById('paperEditForm');
-        if (form) {
-          applyPaperFormToInvoice(inv, form);
-        } else {
-          savePersistent(t.savedToast);
-          openInvoicePaper(inv, false, t.savedToast);
-        }
+        if (form) applyPaperFormToInvoice(inv, form);
+        else { savePersistent(t.savedToast); openInvoicePaper(inv, false, t.savedToast); }
       };
       const cancelBtn = document.getElementById('cancelPaperEditBtn');
       if (cancelBtn) cancelBtn.onclick = () => openInvoicePaper(inv, false, '');
@@ -954,12 +1003,6 @@
       if (editForm) {
         const itemsContainer = document.getElementById('paperItemsList');
         const addBtn = document.getElementById('paperAddItemBtn');
-        addBtn.onclick = () => {
-          syncDraftItemsFromDom(itemsContainer, paperDraftItems);
-          paperDraftItems.push({sku:'',name:'',unit:'pcs',qty:1,price:0});
-          itemsContainer.innerHTML = renderItemRowsHtml(paperDraftItems, bal, 'paper');
-          bindPaperItemEvents();
-        };
         const bindPaperItemEvents = () => {
           itemsContainer.oninput = () => syncDraftItemsFromDom(itemsContainer, paperDraftItems);
           itemsContainer.onclick = (ev) => {
@@ -972,11 +1015,14 @@
             bindPaperItemEvents();
           };
         };
-        bindPaperItemEvents();
-        editForm.onsubmit = (e) => {
-          e.preventDefault();
-          applyPaperFormToInvoice(inv, editForm);
+        addBtn.onclick = () => {
+          syncDraftItemsFromDom(itemsContainer, paperDraftItems);
+          paperDraftItems.push({sku:'',name:'',unit:'pcs',qty:1,price:0});
+          itemsContainer.innerHTML = renderItemRowsHtml(paperDraftItems, bal, 'paper');
+          bindPaperItemEvents();
         };
+        bindPaperItemEvents();
+        editForm.onsubmit = (e) => { e.preventDefault(); applyPaperFormToInvoice(inv, editForm); };
       }
     }
 
@@ -994,6 +1040,8 @@
       inv.tech = form.tech.value.trim();
       inv.status = form.status.value;
       inv.labor = Math.max(0, +form.labor.value || 0);
+      inv.discountPct = Math.max(0, Math.min(100, +form.discountPct?.value || 0));
+      inv.vatPct = Math.max(0, Math.min(100, +form.vatPct?.value || 0));
       inv.items = paperDraftItems.map(x=>({...x}));
       inv.job = inv.items.map(x=>x.name).filter(Boolean).join(' + ') || 'សេវាកម្មជួសជុល';
       inv.qty = inv.items.reduce((s,x)=>s+(+x.qty||0),0) || 1;
@@ -1025,8 +1073,8 @@
       if(form.customer)form.customer.value=name;
       if(form.phone)form.phone.value=cust?.phone||lastInv?.phone||'';
       if(form.gender)form.gender.value=cust?.gender||lastInv?.gender||'ប្រុស';
-      if(form.plate)form.plate.value=lastInv?.plate||lastVeh?.plate||'';
-      if(form.engineNo)form.engineNo.value=lastInv?.engineNo||lastVeh?.engineNo||'';
+      if(form.plate)form.plate.value=lastVeh?.plate||lastInv?.plate||'';
+      if(form.engineNo)form.engineNo.value=lastVeh?.engineNo||lastInv?.engineNo||'';
       if(form.tech)form.tech.value=lastInv?.tech||'';
       const banner=document.getElementById('selectedCustBanner');
       if(banner){
@@ -1071,7 +1119,7 @@
             <label class="field-lbl">ឈ្មោះ (Name)<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
             <label class="field-lbl">លេខទូរសព្ទ (Phone)<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
             <label class="field-lbl">ភេទ (Gender)<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
-            <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ រក្សាទុក & ទៅ Form ទី ២ (រថយន្ត)</button>
+            <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ រក្សាទុក &amp; ទៅ Form ទី ២ (រថយន្ត)</button>
           </form>
           <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Gender</th><th></th></tr></thead><tbody>${g.customers.map((c,i)=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone)}</td><td><span class="gender-tag">${esc(c.gender||'-')}</span></td><td style="display:flex;gap:4px;">${vehFormId?`<button class="btn btn-sm" data-go-veh="${esc(c.name)}">រថយន្ត</button>`:''}${invFormId?`<button class="btn btn-gold btn-sm" data-go-inv="${esc(c.name)}">Invoice</button>`:''}<button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='vehicles'){
@@ -1114,25 +1162,62 @@
               <div class="items-box">
                 <div class="items-head">
                   <strong>${t.itemsTitle}</strong>
-                  <button class="btn btn-gold btn-sm" type="button" id="invAddItemBtn">+ ${t.addItem}</button>
+                  <div class="btn-row">
+                    <button class="btn btn-sm" type="button" data-quick-disc="5">Discount 5%</button>
+                    <button class="btn btn-sm" type="button" data-quick-disc="10">Discount 10%</button>
+                    <button class="btn btn-sm" type="button" data-quick-vat="10">VAT 10%</button>
+                    <button class="btn btn-gold btn-sm" type="button" id="invAddItemBtn">+ ${t.addItem}</button>
+                  </div>
                 </div>
                 <div id="invItemsList" style="display:grid;gap:5px;">${renderItemRowsHtml(draftInvItems, bal, 'inv')}</div>
                 <div class="items-summary">
-                  <span>Items: <strong id="invItemsSubtotal">$${itemsSum.toFixed(2)}</strong></span>
-                  <span>Total: <strong id="invGrandPreview" style="color:var(--gold-bright);">$${itemsSum.toFixed(2)}</strong></span>
+                  <div class="calc-bar">
+                    <div class="btn-row">
+                      <label class="field-lbl" style="grid-template-columns:auto 76px;align-items:center;">Discount %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" id="invDiscountInput" value="${draftInvDiscountPct}" /></label>
+                      <label class="field-lbl" style="grid-template-columns:auto 76px;align-items:center;">VAT %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" id="invVatInput" value="${draftInvVatPct}" /></label>
+                    </div>
+                    <div class="calc-totals">
+                      <span>Subtotal: <strong id="invSubtotalPreview">$${itemsSum.toFixed(2)}</strong></span>
+                      <span>Disc: <strong id="invDiscPreview">$0.00</strong></span>
+                      <span>VAT: <strong id="invVatPreview">$0.00</strong></span>
+                      <span>Total: <strong id="invGrandPreview" style="color:var(--gold-bright);">$${itemsSum.toFixed(2)}</strong></span>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <button class="btn btn-gold btn-sm" type="submit">+ បង្កើត Invoice A4 (បញ្ជូនទៅ Vehicles, Repairs & Report អូតូ)</button>
+              <button class="btn btn-gold btn-sm" type="submit">+ បង្កើត Invoice A4 (បញ្ជូនទៅ Vehicles, Repairs &amp; Report អូតូ)</button>
             </form>
             <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Name</th><th>Gender</th><th>Plate</th><th>Job</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td><span class="gender-tag">${esc(v.gender||'-')}</span></td><td>${esc(v.plate)}</td><td>${esc(v.job)}</td><td><strong>$${calcInvoiceTotal(v).toFixed(2)}</strong></td><td style="display:flex;gap:4px;"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button><button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='repairs'){
           body=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Owner</th><th>Job</th><th>Mechanic</th><th>Labor</th><th>Status</th></tr></thead><tbody>${g.repairs.map((r,i)=>`<tr><td>${esc(r.date||'')}</td><td><strong>${esc(r.plate)}</strong></td><td>${esc(r.owner||'-')}</td><td>${esc(r.job)}</td><td>${esc(r.tech||'-')}</td><td>$${r.labor}</td><td><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='stock'){
-          body=`<div class="grid-2">
-            <div class="sub-panel in"><strong>${t.stockInList}</strong><form data-add-stock="IN" class="grid-2"><input class="field-control" type="date" name="date" value="${todayISO()}" required /><input class="field-control" name="sku" placeholder="SKU" required /><input class="field-control" name="name" placeholder="Part Name" required /><div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div><button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Stock IN</button></form><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th></th></tr></thead><tbody>${(g.stockIn||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>+${x.qty}</strong></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
-            <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th></th></tr></thead><tbody>${(g.stockOut||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>-${x.qty}</strong></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button></td></tr>`).join('')}</tbody></table></div></div>
-          </div>
-          <div class="sub-panel"><strong>${t.stockBalance}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th>Part</th><th>Balance</th><th>Price</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div></div>`;
+          const canImportStock = isAdminSession();
+          const stockInPanel = canImportStock ? `
+            <div class="sub-panel in">
+              <strong>${t.stockInList} (Import — Admin Only)</strong>
+              <form data-add-stock="IN" class="grid-2">
+                <input class="field-control" type="date" name="date" value="${todayISO()}" required />
+                <input class="field-control" name="sku" placeholder="SKU" required />
+                <input class="field-control" name="name" placeholder="Part Name" required />
+                <div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div>
+                <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 2;">+ Import Stock IN</button>
+              </form>
+              <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th></th></tr></thead><tbody>${(g.stockIn||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>+${x.qty}</strong></td><td><button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
+            </div>` : `
+            <div class="sub-panel in">
+              <strong>${t.stockInList} (View Only — Admin Required to Import)</strong>
+              <div class="save-hint">គណនី User មានសិទ្ធិមើល និង Export ស្តុកតែប៉ុណ្ណោះ។</div>
+              <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th></tr></thead><tbody>${(g.stockIn||[]).map(x=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>+${x.qty}</strong></td></tr>`).join('')}</tbody></table></div>
+            </div>`;
+          body=`<div class="btn-row" style="justify-content:space-between;">
+              <span class="save-hint">${canImportStock ? 'Role: ADMIN (Import & Export)' : 'Role: USER (Export Only)'}</span>
+              <button class="btn btn-gold btn-sm" type="button" data-export-stock="1">⬇ ${t.exportStock}</button>
+            </div>
+            <div class="grid-2">
+              ${stockInPanel}
+              <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>SKU</th><th>Qty</th><th></th></tr></thead><tbody>${(g.stockOut||[]).map((x,i)=>`<tr><td>${esc(x.date||'')}</td><td>${esc(x.sku)}</td><td><strong>-${x.qty}</strong></td><td>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>
+            </div>
+            <div class="sub-panel"><strong>${t.stockBalance}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>SKU</th><th>Part</th><th>Balance</th><th>Price</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div></div>`;
         } else {
           const fInv=g.invoices.filter(v=>inPeriod(v.date,reportPeriod,reportRefDate)),fIn=(g.stockIn||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate)),fOut=(g.stockOut||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
           const rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0),outCost=fOut.reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
@@ -1151,14 +1236,26 @@
           const listEl=card.querySelector('#invItemsList');
           const addBtn=card.querySelector('#invAddItemBtn');
           const laborEl=card.querySelector('#invLaborInput');
+          const discEl=card.querySelector('#invDiscountInput');
+          const vatEl=card.querySelector('#invVatInput');
           const updateTotals=()=>{
             syncDraftItemsFromDom(listEl, draftInvItems);
-            const sum=draftInvItems.reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0);
-            const lab=+(laborEl?.value||0);
-            const subEl=card.querySelector('#invItemsSubtotal');
-            const totEl=card.querySelector('#invGrandPreview');
-            if(subEl)subEl.textContent=`$${sum.toFixed(2)}`;
-            if(totEl)totEl.textContent=`$${(sum+lab).toFixed(2)}`;
+            draftInvDiscountPct=Math.max(0,Math.min(100,+(discEl?.value||0)));
+            draftInvVatPct=Math.max(0,Math.min(100,+(vatEl?.value||0)));
+            const itemsSum=draftInvItems.reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0);
+            const lab=Math.max(0,+(laborEl?.value||0));
+            const subtotal=itemsSum+lab;
+            const discAmt=subtotal*(draftInvDiscountPct/100);
+            const vatAmt=(subtotal-discAmt)*(draftInvVatPct/100);
+            const total=subtotal-discAmt+vatAmt;
+            const sEl=card.querySelector('#invSubtotalPreview');
+            const dEl=card.querySelector('#invDiscPreview');
+            const vEl=card.querySelector('#invVatPreview');
+            const tEl=card.querySelector('#invGrandPreview');
+            if(sEl)sEl.textContent=`$${subtotal.toFixed(2)}`;
+            if(dEl)dEl.textContent=`-$${discAmt.toFixed(2)}`;
+            if(vEl)vEl.textContent=`+$${vatAmt.toFixed(2)}`;
+            if(tEl)tEl.textContent=`$${total.toFixed(2)}`;
           };
           addBtn.onclick=()=>{
             syncDraftItemsFromDom(listEl, draftInvItems);
@@ -1166,6 +1263,22 @@
             listEl.innerHTML=renderItemRowsHtml(draftInvItems, bal, 'inv');
             updateTotals();
           };
+          card.querySelectorAll('[data-quick-disc]').forEach(b=>{
+            b.onclick=()=>{
+              const val=+b.dataset.quickDisc;
+              draftInvDiscountPct = draftInvDiscountPct===val ? 0 : val;
+              if(discEl)discEl.value=draftInvDiscountPct;
+              updateTotals();
+            };
+          });
+          card.querySelectorAll('[data-quick-vat]').forEach(b=>{
+            b.onclick=()=>{
+              const val=+b.dataset.quickVat;
+              draftInvVatPct = draftInvVatPct===val ? 0 : val;
+              if(vatEl)vatEl.value=draftInvVatPct;
+              updateTotals();
+            };
+          });
           listEl.oninput=updateTotals;
           listEl.onchange=e=>{
             const sel=e.target.closest('select[data-item-field="sku"]');
@@ -1191,6 +1304,9 @@
             updateTotals();
           };
           if(laborEl)laborEl.oninput=updateTotals;
+          if(discEl)discEl.oninput=updateTotals;
+          if(vatEl)vatEl.oninput=updateTotals;
+          updateTotals();
         }
       });
     }
@@ -1228,7 +1344,7 @@
       brandTitle.classList.toggle('en-mode',currentLang==='en');
       brandSub.textContent=m.brandSub||t.brandSub;
       langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
-      localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();syncCardDesignerUI();renderWorkspace();
+      localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();syncCardDesignerUI();renderWorkspace();applyPermissionsUI();
     }
     langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
 
@@ -1259,8 +1375,9 @@
     workspaceView.oninput=e=>{if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();const inp=document.getElementById('invSearchInput');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}};
     workspaceView.onchange=e=>{if(e.target.id==='invCustSelect'&&e.target.value)fillInvoiceFormWithCustomer(e.target.value);};
     workspaceView.onclick=e=>{
+      if(e.target.dataset.exportStock){exportStockCsv();return;}
       if(e.target.dataset.rperiod){reportPeriod=e.target.dataset.rperiod;renderWorkspace();return;}
-      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;renderWorkspace();}return;}
+      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;renderWorkspace();applyPermissionsUI();}return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){doLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
       if(e.target.dataset.goVeh){const vehForm=draftState.forms.find(x=>x.type==='vehicles');selectedCustomerName=e.target.dataset.goVeh;if(vehForm)navigateTo(vehForm.id);}
@@ -1268,7 +1385,7 @@
       if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.fillCust){fillInvoiceFormWithCustomer(e.target.dataset.fillCust);renderWorkspace();}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft(false);}
-      if(e.target.dataset.delArr){const[k,i]=e.target.dataset.delArr.split(':');draftState.garage[k].splice(+i,1);savePersistent('Auto-Saved');applyDraft(false);}
+      if(e.target.dataset.delArr){if(!isAdminSession()){alert('Admin តែមួយគត់ដែលអាចលុបទិន្នន័យបាន។');return;}const[k,i]=e.target.dataset.delArr.split(':');draftState.garage[k].splice(+i,1);savePersistent('Auto-Saved');applyDraft(false);}
       if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];savePersistent('Auto-Saved');applyDraft(false);}
       if(e.target.dataset.histCust)openCustomerHistory(e.target.dataset.histCust);
       if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv)openInvoicePaper(inv,false,'');}
@@ -1276,24 +1393,24 @@
     };
     workspaceView.onsubmit=async e=>{
       const f=e.target,g=draftState.garage;
-      if(f.dataset.login!==undefined){e.preventDefault();const i=+f.dataset.login,role=draftState.forms[i]?.role==='user'?'user':'admin',msg=f.querySelector(`[data-msg="l-${i}"]`);const creds=await getCreds(),acc=creds[role];if(f.username?.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${f.password?.value||''}`),acc.hash)){msg.className='status-msg err';msg.textContent='Invalid credentials';return;}session={role,user:acc.user};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);}
+      if(f.dataset.login!==undefined){
+        e.preventDefault();const i=+f.dataset.login,role=draftState.forms[i]?.role==='user'?'user':'admin',msg=f.querySelector(`[data-msg="l-${i}"]`);
+        const creds=await getCreds(),acc=creds[role];
+        if(f.username?.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${f.password?.value||''}`),acc.hash)){msg.className='status-msg err';msg.textContent='Invalid credentials';return;}
+        session={role,user:acc.user};editDrawerUnlockedByAdmin=(role==='admin');
+        sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));
+        updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);
+      }
       if(f.dataset.addCust){
         e.preventDefault();const name=f.name.value.trim();
         g.customers.push({id:Date.now(),date:todayISO(),name,phone:f.phone.value.trim(),gender:f.gender.value});
         selectedCustomerName=name;savePersistent('Auto-Saved');applyDraft(false);
-        const vehForm=draftState.forms.find(x=>x.type==='vehicles');
-        const invForm=draftState.forms.find(x=>x.type==='invoice');
-        if(draftState.flow.mode==='step'){
-          if(vehForm)navigateTo(vehForm.id);
-          else if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(name),30);}
-        }
+        const vehForm=draftState.forms.find(x=>x.type==='vehicles'),invForm=draftState.forms.find(x=>x.type==='invoice');
+        if(draftState.flow.mode==='step'){if(vehForm)navigateTo(vehForm.id);else if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(name),30);}}
       }
       if(f.dataset.addVeh){
         e.preventDefault();
-        const owner=f.owner.value.trim()||selectedCustomerName;
-        const plate=f.plate.value.trim();
-        const engineNo=f.engineNo.value.trim();
-        const date=f.date.value||todayISO();
+        const owner=f.owner.value.trim()||selectedCustomerName,plate=f.plate.value.trim(),engineNo=f.engineNo.value.trim(),date=f.date.value||todayISO();
         const existing=g.vehicles.find(v=>v.plate===plate);
         if(existing){existing.owner=owner;existing.engineNo=engineNo;existing.date=date;}
         else g.vehicles.push({id:Date.now(),date,plate,engineNo,owner});
@@ -1302,7 +1419,9 @@
         if(invForm&&draftState.flow.mode==='step'){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(owner),30);}
       }
       if(f.dataset.addStock){
-        e.preventDefault();g.stockIn=g.stockIn||[];
+        e.preventDefault();
+        if(!isAdminSession()){alert('Admin តែមួយគត់ដែលអាច Import អីវ៉ាន់ចូល Stock បាន។');return;}
+        g.stockIn=g.stockIn||[];
         g.stockIn.push({id:Date.now(),date:f.date.value,sku:f.sku.value.trim().toUpperCase(),name:f.name.value.trim(),qty:+f.qty.value||1,price:+f.price.value||0});
         savePersistent('Auto-Saved');applyDraft(false);
       }
@@ -1313,12 +1432,14 @@
         const name=f.customer.value.trim(),phone=f.phone?.value.trim()||'',gender=f.gender?.value||'ប្រុស';
         const date=f.date.value,plate=f.plate.value.trim(),engineNo=f.engineNo?.value.trim()||'';
         const tech=f.tech.value.trim(),labor=Math.max(0,+f.labor?.value||0);
+        const discountPct=Math.max(0,Math.min(100,+f.querySelector('#invDiscountInput')?.value||draftInvDiscountPct||0));
+        const vatPct=Math.max(0,Math.min(100,+f.querySelector('#invVatInput')?.value||draftInvVatPct||0));
         const items=draftInvItems.map(x=>({...x}));
         const job=items.map(x=>x.name).filter(Boolean).join(' + ')||'សេវាកម្មជួសជុល';
         const qty=items.reduce((s,x)=>s+(+x.qty||0),0)||1;
         const retailPrice=items[0]?.price??0;
         const invNo='INV-'+String(g.invoices.length+1).padStart(3,'0');
-        const inv={id:Date.now(),invNo,date,customer:name,phone,gender,plate,engineNo,job,tech,qty,retailPrice,labor,items,status:'Paid'};
+        const inv={id:Date.now(),invNo,date,customer:name,phone,gender,plate,engineNo,job,tech,qty,retailPrice,labor,discountPct,vatPct,items,status:'Paid'};
         g.invoices.push(inv);
         const cust=g.customers.find(c=>c.name===name);if(cust){cust.phone=phone;cust.gender=gender;}
         if(!g.vehicles.some(v=>v.plate===plate))g.vehicles.push({id:Date.now()+1,date,plate,engineNo,owner:name});
@@ -1332,16 +1453,32 @@
           }
         });
         draftInvItems=[{sku:'',name:'',unit:'L',qty:1,price:0}];
+        draftInvDiscountPct=0;draftInvVatPct=0;
         selectedCustomerName=name;savePersistent('Auto-Saved');applyDraft(false);openInvoicePaper(inv,false,T().savedToast);
       }
     };
 
     historyBody.onclick=e=>{if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv,false,'');}}};
     closeHistoryBtn.onclick=()=>historyModal.classList.remove('open');
-    openEditBtn.onclick=()=>{if(session){applyPermissionsUI();editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();}else editAuthModal.classList.add('open');};
+    openEditBtn.onclick=openEditStudioWithAdminCheck;
     closeEditBtn.onclick=editBackdrop.onclick=()=>{editDrawer.classList.remove('open');editBackdrop.classList.remove('open');};
     closeEditAuthBtn.onclick=()=>editAuthModal.classList.remove('open');
-    editAuthForm.onsubmit=async e=>{e.preventDefault();const role=editAuthRole.value,creds=await getCreds(),acc=creds[role];if(editAuthUser.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${editAuthPass.value}`),acc.hash)){editAuthMsg.className='status-msg err';editAuthMsg.textContent='Invalid credentials';return;}session={role,user:acc.user};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));editAuthModal.classList.remove('open');updateAccessUI();editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();};
+    editAuthForm.onsubmit=async e=>{
+      e.preventDefault();
+      const creds=await getCreds(),acc=creds.admin;
+      if(editAuthUser.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${editAuthPass.value}`),acc.hash)){
+        editAuthMsg.className='status-msg err';
+        editAuthMsg.textContent='Admin Username ឬ Password មិនត្រឹមត្រូវទេ។';
+        return;
+      }
+      session={role:'admin',user:acc.user};
+      editDrawerUnlockedByAdmin=true;
+      sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));
+      editAuthModal.classList.remove('open');
+      updateAccessUI();
+      editDrawer.classList.add('open');editBackdrop.classList.add('open');
+      renderDiagram();syncCardDesignerUI();syncLanTool();
+    };
     document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>openDrawerTab(b.dataset.tab));
     homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
     logoutBtn.onclick=doLogout;
@@ -1369,12 +1506,29 @@
       a.download='cambo-garage-system.html';a.click();
     };
     applyJsonBtn.onclick=()=>{try{draftState=normalizeState(JSON.parse(inpJsonData.value));savePersistent('Auto-Saved');applyDraft(false);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied & Saved';}catch{jsonMsg.className='status-msg err';jsonMsg.textContent='Invalid JSON';}};
-    openCredsBtn.onclick=async()=>{const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsModal.classList.add('open');};
+    openCredsBtn.onclick=async()=>{
+      if(!isAdminSession()){openEditStudioWithAdminCheck();return;}
+      const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsMsg.className='status-msg';credsMsg.textContent='';credsModal.classList.add('open');
+    };
+    credTargetRole.onchange=async()=>{
+      if(!isAdminSession())return;
+      const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;
+    };
     closeCredsBtn.onclick=()=>credsModal.classList.remove('open');
-    credsForm.onsubmit=async e=>{e.preventDefault();if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='8+ chars & match';return;}const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_${Date.now()}`;c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};localStorage.setItem(CREDS_KEY,JSON.stringify(c));credsCache=c;credsMsg.className='status-msg ok';credsMsg.textContent='Updated';};
+    credsForm.onsubmit=async e=>{
+      e.preventDefault();
+      if(!isAdminSession()){credsMsg.className='status-msg err';credsMsg.textContent='Admin តែមួយគត់ដែលអាចប្តូរ Username/Password បាន។';return;}
+      if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='Password ត្រូវមានយ៉ាងតិច ៨ តួ និងត្រូវគ្នា';return;}
+      const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_${Date.now()}`;
+      c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};
+      localStorage.setItem(CREDS_KEY,JSON.stringify(c));credsCache=c;
+      if(session.role===role)session.user=c[role].user,sessionStorage.setItem(SESSION_KEY,JSON.stringify(session)),updateAccessUI();
+      credsMsg.className='status-msg ok';credsMsg.textContent=`បានប្តូរគណនី ${role.toUpperCase()} រួចរាល់`;
+    };
 
     window.addEventListener('beforeunload',()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(draftState));}catch{}});
 
+    if(session?.role==='admin')editDrawerUnlockedByAdmin=true;
     applyDraft(false);
     applyLangUI();
   </script>
