@@ -1531,6 +1531,49 @@
     if(session?.role==='admin')editDrawerUnlockedByAdmin=true;
     applyDraft(false);
     applyLangUI();
+
+    const DRIVE_SYNC_CFG = {
+  enabled: true,
+  url: 'https://script.google.com/macros/s/AKfycbw3oPJfWfXU7swdTZh8TUaTtzBAztqBJSQpBarMF3k3opd5A67BELTJcEkoRYLh9Kk/exec',
+  apiKey: 'CAMBO_SECRET_202Cambo@Adin20266',
+  deviceId: navigator.userAgent.slice(0, 40) || 'client'
+};
+
+async function pullFromDrive() {
+  if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
+  const res = await fetch(`${DRIVE_SYNC_CFG.url}?key=${encodeURIComponent(DRIVE_SYNC_CFG.apiKey)}`);
+  const json = await res.json();
+  if (!json.ok || !json.data || !json.data.state) return null;
+  return json.data.state;
+}
+
+async function pushToDrive(stateObj, mode = 'merge') {
+  if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
+  const res = await fetch(DRIVE_SYNC_CFG.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      key: DRIVE_SYNC_CFG.apiKey,
+      device: DRIVE_SYNC_CFG.deviceId,
+      mode,
+      state: stateObj
+    })
+  });
+  return res.json();
+}
+
+window.addEventListener('load', async () => {
+  try {
+    const remoteState = await pullFromDrive();
+    if (remoteState && typeof applyDraft === 'function') {
+      // បើអ្នកមាន state variable/function ផ្ទាល់ខ្លួន អាចភ្ជាប់បន្ថែមនៅទីនេះ
+      console.log('Pulled state from Drive:', remoteState);
+    }
+  } catch (e) {
+    console.warn('Drive pull skipped:', e);
+  }
+});
+    
   </script>
 </body>
 </html>
