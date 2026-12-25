@@ -308,7 +308,7 @@
           <label class="field-lbl">Card Tint Opacity (0.2 – 0.92)<input class="field-control" type="range" min="0.2" max="0.92" step="0.02" id="mOpacity" value="0.58" /></label>
           <label class="field-lbl">Card BG Visibility / Dim (0.05 – 0.75)<input class="field-control" type="range" min="0.05" max="0.75" step="0.02" id="mCardBgDim" value="0.34" /></label>
           <label class="field-lbl">Full-Screen BG Image URL<input class="field-control" id="mBgUrl" placeholder="https://..." /></label>
-          <label class="field-lbl">Upload Full-Screen BG Image<input class="field-control" type="file" accept="image/*" id="mBgFile" /></label>
+          <label class="field-lbl">Upload Full-Screen BG Image (Auto-Compress)<input class="field-control" type="file" accept="image/*" id="mBgFile" /></label>
           <div class="btn-row">
             <button class="btn btn-sm" type="button" id="mClearBg">Clear BG Image</button>
             <button class="btn btn-danger btn-sm" type="button" id="mResetAll">Reset Master</button>
@@ -369,7 +369,7 @@
             <label class="field-lbl">BG Color 2<input class="field-control" type="color" id="cBg2" style="height:38px;padding:3px;" /></label>
           </div>
           <label class="field-lbl">Card BG Image URL<input class="field-control" id="cBgUrl" placeholder="https://..." /></label>
-          <label class="field-lbl">Upload BG Image<input class="field-control" type="file" accept="image/*" id="cBgFile" /></label>
+          <label class="field-lbl">Upload BG Image (Auto-Compress)<input class="field-control" type="file" accept="image/*" id="cBgFile" /></label>
           <div class="btn-row">
             <button class="btn btn-sm" type="button" id="cClearBg">Clear BG Image</button>
             <button class="btn btn-danger btn-sm" type="button" id="cResetStyle">Reset Card Style</button>
@@ -433,7 +433,7 @@
       <div id="permTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>កំណត់សិទ្ធិ User (User Permissions)</h4>
-          <div class="save-hint">Admin អាចកំណត់ថា User អាចចូលប្រើ **Tool ណាខ្លះ** និង **Form ណាខ្លះ** (Default: បើកឱ្យប្រើបានគ្រប់យ៉ាងទាំងអស់)។</div>
+          <div class="save-hint">Admin អាចកំណត់ថា User អាចចូលប្រើ Tool ណាខ្លះ និង Form ណាខ្លះ (Default: បើកឱ្យប្រើបានគ្រប់យ៉ាងទាំងអស់)។</div>
           <div class="btn-row">
             <button class="btn btn-gold btn-sm" type="button" id="permAllowAllBtn">✓ Allow All (គ្រប់យ៉ាង)</button>
             <button class="btn btn-sm" type="button" id="permBasicOnlyBtn">Basic (Forms Only)</button>
@@ -480,6 +480,28 @@
       const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);
       return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${alpha})`;
     };
+
+    function compressImageFile(file, maxW = 1280, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxW / (img.width || maxW));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
     const ALL_TOOL_TABS = [
       { id:'masterTab', label:'Master UI' }, { id:'tplTab', label:'Add Template' }, { id:'formTab', label:'Forms Manager' },
@@ -577,15 +599,18 @@
     let historyStack=[],selectedSource=null,invSearchQuery='',selectedCustomerName='',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
     let activePaperInvId=null, paperEditMode=false, paperToastText='';
 
-    function persistDraft(label='Auto-Saved'){
+    function savePersistent(label='Auto-Saved'){
       try{
         savedState=structuredClone(draftState);
         localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState));
         isDirty=false;
         if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent=label;
+        return true;
       }catch(err){
-        if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent='Storage full';
+        if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent='Storage Full!';
+        alert('មិនអាច Save ក្នុង Browser បានទេ (ទិន្នន័យ/រូបភាពធំពេក)។ សូម Export JSON ឬប្តូររូបភាពតូចជាងមុន។');
         console.warn('Persist failed:',err);
+        return false;
       }
     }
 
@@ -610,10 +635,10 @@
       const fTypes=['customers','invoice','vehicles','repairs','stock','report'];
       permFormsList.innerHTML=fTypes.map(ft=>`<label class="check-row"><input type="checkbox" data-pform="${ft}" ${p.forms[ft]!==false?'checked':''}/> ${ft.toUpperCase()}</label>`).join('');
     }
-    permToolsList.onchange=e=>{if(e.target.dataset.ptool){draftState.userPerms.tools[e.target.dataset.ptool]=e.target.checked;persistDraft('Auto-Saved');applyDraft(false);}};
-    permFormsList.onchange=e=>{if(e.target.dataset.pform){draftState.userPerms.forms[e.target.dataset.pform]=e.target.checked;persistDraft('Auto-Saved');applyDraft(false);}};
-    permAllowAllBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();persistDraft('Auto-Saved');applyDraft(false);};
-    permBasicOnlyBtn.onclick=()=>{const p=defaultUserPerms();Object.keys(p.tools).forEach(k=>p.tools[k]=false);draftState.userPerms=p;persistDraft('Auto-Saved');applyDraft(false);};
+    permToolsList.onchange=e=>{if(e.target.dataset.ptool){draftState.userPerms.tools[e.target.dataset.ptool]=e.target.checked;savePersistent('Auto-Saved');applyDraft(false);}};
+    permFormsList.onchange=e=>{if(e.target.dataset.pform){draftState.userPerms.forms[e.target.dataset.pform]=e.target.checked;savePersistent('Auto-Saved');applyDraft(false);}};
+    permAllowAllBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();savePersistent('Auto-Saved');applyDraft(false);};
+    permBasicOnlyBtn.onclick=()=>{const p=defaultUserPerms();Object.keys(p.tools).forEach(k=>p.tools[k]=false);draftState.userPerms=p;savePersistent('Auto-Saved');applyDraft(false);};
 
     function applyMasterTheme(){
       const m=draftState.master||DEFAULT_MASTER;
@@ -690,7 +715,7 @@
     [lanIpInput,lanPortInput,lanFileInput].forEach(el=>el.addEventListener('input',saveLanCfg));
     copyLanUrlBtn.onclick=async()=>{try{await navigator.clipboard.writeText(lanUrlOutput.value);lanMsg.className='status-msg ok';lanMsg.textContent='Copied LAN URL';}catch{lanMsg.className='status-msg err';lanMsg.textContent='Copy failed';}};
     openLanUrlBtn.onclick=()=>window.open(lanUrlOutput.value,'_blank','noopener');
-    downloadLanSyncBtn.onclick=()=>{persistDraft('Auto-Saved');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-sync.json';a.click();};
+    downloadLanSyncBtn.onclick=()=>{savePersistent('Auto-Saved');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-sync.json';a.click();};
 
     const navigateTo=(targetIds,pushHist=true)=>{
       const arr=(Array.isArray(targetIds)?targetIds:[targetIds]).filter(Boolean);
@@ -800,7 +825,7 @@
         if (form) {
           applyPaperFormToInvoice(inv, form);
         } else {
-          persistDraft(t.savedToast);
+          savePersistent(t.savedToast);
           openInvoicePaper(inv, false, t.savedToast);
         }
       };
@@ -836,7 +861,7 @@
       const veh = g.vehicles.find(v=>v.plate===inv.plate);
       if(veh){ veh.owner=inv.customer; veh.engineNo=inv.engineNo; }
 
-      persistDraft(t.savedToast);
+      savePersistent(t.savedToast);
       applyDraft(false);
       openInvoicePaper(inv, false, t.savedToast);
     }
@@ -958,13 +983,13 @@
       });
     }
 
-    const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;persistDraft('Auto-Saved');applyDraft(false);});
+    const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;savePersistent('Auto-Saved');applyDraft(false);});
     bindMaster(mBrandTitleKm,'brandTitleKm');bindMaster(mBrandTitleEn,'brandTitleEn');bindMaster(mBrandSub,'brandSub');
-    mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;persistDraft('Auto-Saved');applyDraft(false);};
+    mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;savePersistent('Auto-Saved');applyDraft(false);};
     bindMaster(mFontSize,'fontSize',true);bindMaster(mAccent,'accent');bindMaster(mText,'text');bindMaster(mBg1,'bg1');bindMaster(mBg2,'bg2');bindMaster(mOpacity,'opacity',true);bindMaster(mCardBgDim,'cardBgDim',true);bindMaster(mBgUrl,'bgImage');
-    mBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{draftState.master.bgImage=String(r.result||'');persistDraft('Auto-Saved');applyDraft(false);};r.readAsDataURL(file);};
-    mClearBg.onclick=()=>{draftState.master.bgImage='';persistDraft('Auto-Saved');applyDraft(false);};
-    mResetAll.onclick=()=>{draftState.master=structuredClone(DEFAULT_MASTER);persistDraft('Auto-Saved');applyDraft(false);};
+    mBgFile.onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{draftState.master.bgImage=await compressImageFile(file);savePersistent('Auto-Saved');applyDraft(false);}catch{alert('មិនអាចបង្រួមរូបភាពបានទេ');}};
+    mClearBg.onclick=()=>{draftState.master.bgImage='';savePersistent('Auto-Saved');applyDraft(false);};
+    mResetAll.onclick=()=>{draftState.master=structuredClone(DEFAULT_MASTER);savePersistent('Auto-Saved');applyDraft(false);};
 
     function syncCardDesignerUI(){
       cardTargetSelect.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
@@ -974,15 +999,15 @@
       cTitle.value=f.title||'';cFontSize.value=f.fontSize||14;cRadius.value=f.radius??20;cSize.value=f.size||'normal';cPos.value=f.pos||'auto';cAccent.value=f.accent||'#f5b921';cText.value=f.text||'#f5f7fb';cBg1.value=f.bg1||'#171d2c';cBg2.value=f.bg2||'#0c111c';cBgUrl.value=f.bgImage||'';
     }
     cardTargetSelect.onchange=()=>{selectedCardId=cardTargetSelect.value;syncCardDesignerUI();};
-    cTitle.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f.title=cTitle.value;persistDraft('Auto-Saved');renderWorkspace();renderManager();renderDiagram();});
-    document.querySelectorAll('[data-ctheme]').forEach(b=>b.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId),th=cardThemes[b.dataset.ctheme];if(!f||!th)return;f.accent=th.accent;f.text=th.text;f.bg1=th.bg1;f.bg2=th.bg2;syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);});
-    const bindCard=(el,key,num=false)=>el.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f[key]=num?Number(el.value):el.value;persistDraft('Auto-Saved');applyDraft(false);});
+    cTitle.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f.title=cTitle.value;savePersistent('Auto-Saved');renderWorkspace();renderManager();renderDiagram();});
+    document.querySelectorAll('[data-ctheme]').forEach(b=>b.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId),th=cardThemes[b.dataset.ctheme];if(!f||!th)return;f.accent=th.accent;f.text=th.text;f.bg1=th.bg1;f.bg2=th.bg2;syncCardDesignerUI();savePersistent('Auto-Saved');applyDraft(false);});
+    const bindCard=(el,key,num=false)=>el.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f[key]=num?Number(el.value):el.value;savePersistent('Auto-Saved');applyDraft(false);});
     bindCard(cFontSize,'fontSize',true);bindCard(cRadius,'radius',true);bindCard(cAccent,'accent');bindCard(cText,'text');bindCard(cBg1,'bg1');bindCard(cBg2,'bg2');bindCard(cBgUrl,'bgImage');
-    cSize.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.size=cSize.value;persistDraft('Auto-Saved');applyDraft(false);}};
-    cPos.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.pos=cPos.value;persistDraft('Auto-Saved');applyDraft(false);}};
-    cBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage=String(r.result||'');syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);}};r.readAsDataURL(file);};
-    cClearBg.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage='';syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);}};
-    cResetStyle.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;Object.assign(f,{size:'normal',pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:''});syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);};
+    cSize.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.size=cSize.value;savePersistent('Auto-Saved');applyDraft(false);}};
+    cPos.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.pos=cPos.value;savePersistent('Auto-Saved');applyDraft(false);}};
+    cBgFile.onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage=await compressImageFile(file);syncCardDesignerUI();savePersistent('Auto-Saved');applyDraft(false);}}catch{alert('មិនអាចបង្រួមរូបភាពបានទេ');}};
+    cClearBg.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage='';syncCardDesignerUI();savePersistent('Auto-Saved');applyDraft(false);}};
+    cResetStyle.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;Object.assign(f,{size:'normal',pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:''});syncCardDesignerUI();savePersistent('Auto-Saved');applyDraft(false);};
 
     function applyLangUI(){
       const t=T(),m=draftState.master||DEFAULT_MASTER;
@@ -1017,7 +1042,7 @@
     }
 
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
-    diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}persistDraft('Auto-Saved');applyDraft(false);};
+    diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}savePersistent('Auto-Saved');applyDraft(false);};
 
     workspaceView.oninput=e=>{if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();const inp=document.getElementById('invSearchInput');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}};
     workspaceView.onchange=e=>{if(e.target.id==='invCustSelect'&&e.target.value)fillInvoiceFormWithCustomer(e.target.value);};
@@ -1028,9 +1053,9 @@
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
       if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.fillCust){fillInvoiceFormWithCustomer(e.target.dataset.fillCust);renderWorkspace();}
-      if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;persistDraft('Auto-Saved');applyDraft(false);}
-      if(e.target.dataset.delArr){const[k,i]=e.target.dataset.delArr.split(':');draftState.garage[k].splice(+i,1);persistDraft('Auto-Saved');applyDraft(false);}
-      if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];persistDraft('Auto-Saved');applyDraft(false);}
+      if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft(false);}
+      if(e.target.dataset.delArr){const[k,i]=e.target.dataset.delArr.split(':');draftState.garage[k].splice(+i,1);savePersistent('Auto-Saved');applyDraft(false);}
+      if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];savePersistent('Auto-Saved');applyDraft(false);}
       if(e.target.dataset.histCust)openCustomerHistory(e.target.dataset.histCust);
       if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv)openInvoicePaper(inv,false,'');}
       if(e.target.dataset.editPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.editPaper);if(inv)openInvoicePaper(inv,true,'');}
@@ -1041,14 +1066,14 @@
       if(f.dataset.addCust){
         e.preventDefault();const name=f.name.value.trim();
         g.customers.push({id:Date.now(),date:todayISO(),name,phone:f.phone.value.trim(),gender:f.gender.value});
-        selectedCustomerName=name;persistDraft('Auto-Saved');applyDraft(false);
+        selectedCustomerName=name;savePersistent('Auto-Saved');applyDraft(false);
         const invForm=draftState.forms.find(x=>x.type==='invoice');
         if(invForm&&draftState.flow.mode==='step'){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(name),30);}
       }
       if(f.dataset.addStock){
         e.preventDefault();g.stockIn=g.stockIn||[];
         g.stockIn.push({id:Date.now(),date:f.date.value,sku:f.sku.value.trim().toUpperCase(),name:f.name.value.trim(),qty:+f.qty.value||1,price:+f.price.value||0});
-        persistDraft('Auto-Saved');applyDraft(false);
+        savePersistent('Auto-Saved');applyDraft(false);
       }
       if(f.dataset.addInv){
         e.preventDefault();
@@ -1064,7 +1089,7 @@
         if(!g.vehicles.some(v=>v.plate===plate))g.vehicles.push({id:Date.now()+1,date,plate,engineNo,owner:name});
         g.repairs.push({id:Date.now()+2,date,plate,owner:name,job,tech,labor,status:'In Repair'});
         if(sku){g.stockOut=g.stockOut||[];g.stockOut.push({id:Date.now()+3,date,sku,name:balItem?.name||sku,qty,price:retailPrice||balItem?.price||0});}
-        selectedCustomerName=name;persistDraft('Auto-Saved');applyDraft(false);openInvoicePaper(inv,false,T().savedToast);
+        selectedCustomerName=name;savePersistent('Auto-Saved');applyDraft(false);openInvoicePaper(inv,false,T().savedToast);
       }
     };
 
@@ -1077,22 +1102,22 @@
     document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>openDrawerTab(b.dataset.tab));
     homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
     logoutBtn.onclick=doLogout;
-    loadGarageBtn.onclick=()=>{const st=createGarageSystem();draftState.forms=st.forms;draftState.flow=st.flow;activeFormIds=[st.flow.firstId];persistDraft('Auto-Saved');applyDraft(false);applyLangUI();};
-    document.querySelectorAll('[data-add-tpl]').forEach(b=>b.onclick=()=>{const nf=makeForm(b.dataset.addTpl);draftState.forms.push(nf);persistDraft('Auto-Saved');applyDraft(false);});
-    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;persistDraft('Auto-Saved');renderWorkspace();renderDiagram();syncCardDesignerUI();}};
-    formManagerList.onchange=e=>{if(e.target.dataset.vis!==undefined){draftState.forms[+e.target.dataset.vis].visible=e.target.checked;persistDraft('Auto-Saved');applyDraft(false);}};
-    formManagerList.onclick=e=>{if(e.target.dataset.move){const[i,d]=e.target.dataset.move.split(':').map(Number),t=i+d;if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);persistDraft('Auto-Saved');applyDraft(false);}}};
-    menuButtonsEditor.oninput=e=>{if(e.target.dataset.mbtn!==undefined){const mf=draftState.forms.find(f=>f.type==='menu');if(mf?.buttons?.[+e.target.dataset.mbtn]){mf.buttons[+e.target.dataset.mbtn].label=e.target.value;persistDraft('Auto-Saved');renderWorkspace();renderDiagram();}}};
-    inpCompanyName.oninput=e=>{draftState.company.name=e.target.value;persistDraft('Auto-Saved');};
-    inpCompanyPhone.oninput=e=>{draftState.company.phone=e.target.value;persistDraft('Auto-Saved');};
-    inpCompanyAddr.oninput=e=>{draftState.company.address=e.target.value;persistDraft('Auto-Saved');};
-    flowEntryMode.onchange=()=>{draftState.flow.mode=flowEntryMode.value;persistDraft('Auto-Saved');applyDraft(false);};
-    workspaceLayoutMode.onchange=()=>{draftState.layoutMode=workspaceLayoutMode.value;persistDraft('Auto-Saved');applyDraft(false);};
-    flowFirstForm.onchange=()=>{draftState.flow.firstId=flowFirstForm.value;persistDraft('Auto-Saved');applyDraft(false);};
-    confirmSaveBtn.onclick=()=>{persistDraft('Saved');applyDraft(false);};
-    exportJsonBtn.onclick=()=>{persistDraft('Auto-Saved');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-backup.json';a.click();};
+    loadGarageBtn.onclick=()=>{const st=createGarageSystem();draftState.forms=st.forms;draftState.flow=st.flow;activeFormIds=[st.flow.firstId];savePersistent('Auto-Saved');applyDraft(false);applyLangUI();};
+    document.querySelectorAll('[data-add-tpl]').forEach(b=>b.onclick=()=>{const nf=makeForm(b.dataset.addTpl);draftState.forms.push(nf);savePersistent('Auto-Saved');applyDraft(false);});
+    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;savePersistent('Auto-Saved');renderWorkspace();renderDiagram();syncCardDesignerUI();}};
+    formManagerList.onchange=e=>{if(e.target.dataset.vis!==undefined){draftState.forms[+e.target.dataset.vis].visible=e.target.checked;savePersistent('Auto-Saved');applyDraft(false);}};
+    formManagerList.onclick=e=>{if(e.target.dataset.move){const[i,d]=e.target.dataset.move.split(':').map(Number),t=i+d;if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);savePersistent('Auto-Saved');applyDraft(false);}}};
+    menuButtonsEditor.oninput=e=>{if(e.target.dataset.mbtn!==undefined){const mf=draftState.forms.find(f=>f.type==='menu');if(mf?.buttons?.[+e.target.dataset.mbtn]){mf.buttons[+e.target.dataset.mbtn].label=e.target.value;savePersistent('Auto-Saved');renderWorkspace();renderDiagram();}}};
+    inpCompanyName.oninput=e=>{draftState.company.name=e.target.value;savePersistent('Auto-Saved');};
+    inpCompanyPhone.oninput=e=>{draftState.company.phone=e.target.value;savePersistent('Auto-Saved');};
+    inpCompanyAddr.oninput=e=>{draftState.company.address=e.target.value;savePersistent('Auto-Saved');};
+    flowEntryMode.onchange=()=>{draftState.flow.mode=flowEntryMode.value;savePersistent('Auto-Saved');applyDraft(false);};
+    workspaceLayoutMode.onchange=()=>{draftState.layoutMode=workspaceLayoutMode.value;savePersistent('Auto-Saved');applyDraft(false);};
+    flowFirstForm.onchange=()=>{draftState.flow.firstId=flowFirstForm.value;savePersistent('Auto-Saved');applyDraft(false);};
+    confirmSaveBtn.onclick=()=>{savePersistent('Saved');applyDraft(false);};
+    exportJsonBtn.onclick=()=>{savePersistent('Auto-Saved');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-backup.json';a.click();};
     exportHtmlBtn.onclick=()=>{
-      persistDraft('Auto-Saved');
+      savePersistent('Auto-Saved');
       const clone=document.documentElement.cloneNode(true);
       const seed=clone.querySelector('#embeddedStateSeed');
       if(seed)seed.textContent=JSON.stringify(savedState);
@@ -1100,12 +1125,12 @@
       a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'}));
       a.download='cambo-garage-system.html';a.click();
     };
-    applyJsonBtn.onclick=()=>{try{draftState=normalizeState(JSON.parse(inpJsonData.value));persistDraft('Auto-Saved');applyDraft(false);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied & Saved';}catch{jsonMsg.className='status-msg err';jsonMsg.textContent='Invalid JSON';}};
+    applyJsonBtn.onclick=()=>{try{draftState=normalizeState(JSON.parse(inpJsonData.value));savePersistent('Auto-Saved');applyDraft(false);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied & Saved';}catch{jsonMsg.className='status-msg err';jsonMsg.textContent='Invalid JSON';}};
     openCredsBtn.onclick=async()=>{const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsModal.classList.add('open');};
     closeCredsBtn.onclick=()=>credsModal.classList.remove('open');
     credsForm.onsubmit=async e=>{e.preventDefault();if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='8+ chars & match';return;}const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_${Date.now()}`;c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};localStorage.setItem(CREDS_KEY,JSON.stringify(c));credsCache=c;credsMsg.className='status-msg ok';credsMsg.textContent='Updated';};
 
-    window.addEventListener('beforeunload',()=>{persistDraft('Auto-Saved');});
+    window.addEventListener('beforeunload',()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(draftState));}catch{}});
 
     applyDraft(false);
     applyLangUI();
