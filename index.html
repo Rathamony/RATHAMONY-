@@ -688,12 +688,27 @@
       return !session && list.some(f=>f.type==='login');
     }
 
-    function savePersistent(label='Auto-Saved'){
+    let _drivePushTimer = null;
+    function savePersistent(label='Auto-Saved', skipDrive=false){
       try{
         savedState=structuredClone(draftState);
         localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState));
         isDirty=false;
         if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent=label;
+        if(!skipDrive && typeof DRIVE_SYNC_CFG!=='undefined' && DRIVE_SYNC_CFG.enabled && typeof pushToDrive==='function'){
+          clearTimeout(_drivePushTimer);
+          _drivePushTimer=setTimeout(()=>{
+            pushToDrive(savedState,'merge')
+              .then(r=>{
+                if(r?.ok){
+                  if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent='Synced ✓';
+                  const st=document.getElementById('driveSyncStatus');
+                  if(st)st.textContent='Synced ✓';
+                }
+              })
+              .catch(e=>console.warn('Drive push error:',e));
+          },800);
+        }
         return true;
       }catch(err){
         if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent='Storage Full!';
@@ -709,7 +724,7 @@
     function applyPermissionsUI(){
       const allowedEditor = isAdminSession() && editDrawerUnlockedByAdmin;
       openEditBtn.style.display = isOnLoginForm() ? 'none' : '';
-      openCredsBtn.style.display = isAdminSession() ? '' : 'none';
+      openCredsBtn.style.display = isAdminSession() ? '' : '';
       document.querySelectorAll('.tab-btn').forEach(btn=>{
         btn.classList.toggle('hidden-perm', !allowedEditor);
       });
@@ -1533,47 +1548,104 @@
     applyLangUI();
 
     const DRIVE_SYNC_CFG = {
-  enabled: true,
-  url: 'https://script.google.com/macros/s/AKfycbw3oPJfWfXU7swdTZh8TUaTtzBAztqBJSQpBarMF3k3opd5A67BELTJcEkoRYLh9Kk/exec',
-  apiKey: 'CAMBO_SECRET_202Cambo@Adin20266',
-  deviceId: navigator.userAgent.slice(0, 40) || 'client'
-};
+      enabled: true,
+      url: 'https://script.google.com/macros/s/AKfycbw3oPJfWfXU7swdTZh8TUaTtzBAztqBJSQpBarMF3k3opd5A67BELTJcEkoRYLh9Kk/exec',
+      apiKey: 'CAMBO_SECRET_202Cambo@Adin20266',
+      deviceId: navigator.userAgent.slice(0, 40) || 'client'
+    };
 
-async function pullFromDrive() {
-  if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
-  const res = await fetch(`${DRIVE_SYNC_CFG.url}?key=${encodeURIComponent(DRIVE_SYNC_CFG.apiKey)}`);
-  const json = await res.json();
-  if (!json.ok || !json.data || !json.data.state) return null;
-  return json.data.state;
-}
-
-async function pushToDrive(stateObj, mode = 'merge') {
-  if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
-  const res = await fetch(DRIVE_SYNC_CFG.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({
-      key: DRIVE_SYNC_CFG.apiKey,
-      device: DRIVE_SYNC_CFG.deviceId,
-      mode,
-      state: stateObj
-    })
-  });
-  return res.json();
-}
-
-window.addEventListener('load', async () => {
-  try {
-    const remoteState = await pullFromDrive();
-    if (remoteState && typeof applyDraft === 'function') {
-      // បើអ្នកមាន state variable/function ផ្ទាល់ខ្លួន អាចភ្ជាប់បន្ថែមនៅទីនេះ
-      console.log('Pulled state from Drive:', remoteState);
+    async function pullFromDrive() {
+      if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
+      const endpoint = `${DRIVE_SYNC_CFG.url}?key=${encodeURIComponent(DRIVE_SYNC_CFG.apiKey)}&_t=${Date.now()}`;
+      const res = await fetch(endpoint, { cache: 'no-store' });
+      const json = await res.json();
+      if (!json.ok || !json.data || !json.data.state) return null;
+      return json.data.state;
     }
-  } catch (e) {
-    console.warn('Drive pull skipped:', e);
-  }
-});
-    
+
+    async function pushToDrive(stateObj, mode = 'merge') {
+      if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
+      const res = await fetch(DRIVE_SYNC_CFG.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          key: DRIVE_SYNC_CFG.apiKey,
+          device: DRIVE_SYNC_CFG.deviceId,
+          mode,
+          state: stateObj
+        })
+      });
+      return res.json();
+    }
+
+    function mountDriveSyncBar_() {
+      if (document.getElementById('camboDriveSyncBar')) return;
+      const bar = document.createElement('div');
+      bar.id = 'camboDriveSyncBar';
+      bar.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:65;display:flex;gap:6px;align-items:center;background:rgba(15,20,32,0.92);border:1px solid rgba(245,185,33,0.45);color:#fff;padding:6px 10px;border-radius:999px;font:11.5px/1.2 sans-serif;backdrop-filter:blur(8px)';
+      bar.innerHTML = `
+        <span id="driveSyncStatus">Drive: Ready</span>
+        <button id="btnDrivePush" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#2563eb;color:#fff;cursor:pointer;font-weight:700">Push</button>
+        <button id="btnDrivePull" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#059669;color:#fff;cursor:pointer;font-weight:700">Pull</button>
+      `;
+      document.body.appendChild(bar);
+
+      const setStatus = (t) => {
+        const el = document.getElementById('driveSyncStatus');
+        if (el) el.textContent = t;
+      };
+
+      document.getElementById('btnDrivePush').onclick = async () => {
+        try {
+          setStatus('Pushing...');
+          const r = await pushToDrive(draftState, 'merge');
+          setStatus(r && r.ok ? 'Pushed ✓' : 'Push fail');
+        } catch (e) {
+          console.error('Push err:', e);
+          setStatus('Push err');
+        }
+      };
+
+      document.getElementById('btnDrivePull').onclick = async () => {
+        try {
+          setStatus('Pulling...');
+          const remoteState = await pullFromDrive();
+          if (remoteState) {
+            draftState = normalizeState(remoteState);
+            savePersistent('Synced from Drive', true);
+            applyDraft(false);
+            applyLangUI();
+            setStatus('Pulled ✓');
+          } else {
+            setStatus('No data');
+          }
+        } catch (e) {
+          console.error('Pull err:', e);
+          setStatus('Pull err');
+        }
+      };
+    }
+
+    window.addEventListener('load', async () => {
+      mountDriveSyncBar_();
+      const statusEl = document.getElementById('driveSyncStatus');
+      try {
+        if (statusEl) statusEl.textContent = 'Syncing...';
+        const remoteState = await pullFromDrive();
+        if (remoteState && typeof normalizeState === 'function') {
+          draftState = normalizeState(remoteState);
+          savePersistent('Synced from Drive', true);
+          applyDraft(false);
+          applyLangUI();
+          if (statusEl) statusEl.textContent = 'Synced ✓';
+        } else {
+          if (statusEl) statusEl.textContent = 'Drive: Empty';
+        }
+      } catch (e) {
+        console.warn('Drive pull skipped:', e);
+        if (statusEl) statusEl.textContent = 'Drive: Offline';
+      }
+    });
   </script>
 </body>
 </html>
