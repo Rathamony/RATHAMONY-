@@ -30,7 +30,6 @@
       padding: 68px 16px 96px; position: relative; text-rendering: optimizeLegibility;
       background: linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
-    /* Full-Screen Fixed Master Background behind entire UI */
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background-image: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.16), transparent 55%), var(--master-bg-image);
@@ -68,7 +67,6 @@
       padding: 18px; display: grid; gap: 12px; align-content: start;
       box-shadow: 0 14px 36px rgba(0,0,0,0.35);
     }
-    /* Shared dim Master BG layer inside every form card */
     .plat-card.has-master-bg::before {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background-image: var(--master-bg-image);
@@ -114,7 +112,7 @@
     .cust-pick { flex: 1; text-align: left; background: none; border: none; color: var(--text); font-family: inherit; cursor: pointer; padding: 0; }
     .selected-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); font-size: 12px; }
 
-    .paper-sheet { background: #fff; color: #111827; padding: 28px; border-radius: 10px; width: min(820px, 96vw); max-height: 90vh; overflow-y: auto; font-family: var(--font-km), 'Inter', sans-serif; }
+    .paper-sheet { background: #fff; color: #111827; padding: 28px; border-radius: 10px; width: min(840px, 96vw); max-height: 90vh; overflow-y: auto; font-family: var(--font-km), 'Inter', sans-serif; }
     .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 16px; }
     .paper-company { font-size: 22px; font-weight: 800; color: #0f172a; margin: 0; }
     .paper-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 13px; border: 1px solid #e2e8f0; }
@@ -122,6 +120,10 @@
     .paper-tbl th, .paper-tbl td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
     .paper-tbl th { background: #0f172a; color: #fff; }
     .paper-total { text-align: right; font-size: 16px; font-weight: 800; color: #0f172a; }
+    .paper-edit-panel { margin-top: 14px; padding: 14px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; display: grid; gap: 10px; color: #0f172a; }
+    .paper-edit-panel .field-lbl { color: #334155; font-weight: 600; }
+    .paper-edit-panel .field-control { background: #fff; color: #0f172a; border-color: #94a3b8; }
+    .paper-toast { font-size: 12px; font-weight: 700; color: #15803d; }
 
     .tbl-wrap { overflow-x: auto; }
     .tbl { width: 100%; border-collapse: collapse; font-size: 0.88em; }
@@ -139,7 +141,7 @@
     textarea.field-control { min-height: 100px; font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace; font-size: 12px; }
     code.cmd-box { display: block; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fde68a; overflow-x: auto; }
     .qr-wrap { display: flex; justify-content: center; padding: 10px; border-radius: 12px; background: #fff; width: fit-content; margin: 0 auto; }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--gold-soft); font-family: inherit; font-weight: 700; font-size: 0.85em; cursor: pointer; color: var(--text); background: rgba(15,23,42,0.55); }
     .btn-gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
     .btn-danger { background: rgba(239,68,68,0.22); color: #fecaca; border-color: rgba(239,68,68,0.45); }
@@ -461,11 +463,12 @@
       </div>
     </div>
     <div class="drawer-foot">
-      <span class="save-hint" id="saveStatus">Saved</span>
+      <span class="save-hint" id="saveStatus">Auto-Saved</span>
       <button class="btn btn-gold btn-sm" id="confirmSaveBtn" type="button">រក្សាទុក</button>
     </div>
   </aside>
 
+  <script id="embeddedStateSeed" type="application/json">null</script>
   <script>
     const STORAGE_KEY = 'cambo_garage_seethrough_v14', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -500,13 +503,15 @@
         repTitle:'ការជួសជុល (Repairs)',stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
         stockInList:'បញ្ជីស្តុកចូល (Stock IN List)',stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)',stockBalance:'ស្តុកនៅសល់ (Balance)',
         repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
-        searchCust:'ស្វែងរកអតិថិជន (ចុចលើឈ្មោះដើម្បីទាញចូល Invoice ថ្មីអូតូ)',openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',male:'ប្រុស',female:'ស្រី'},
+        searchCust:'ស្វែងរកអតិថិជន (ចុចលើឈ្មោះដើម្បីទាញចូល Invoice ថ្មីអូតូ)',openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',male:'ប្រុស',female:'ស្រី',
+        editInv:'កែ Invoice',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
         loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles',
         repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
         stockInList:'Stock IN List',stockOutList:'Stock OUT List',stockBalance:'Stock Balance',
         repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
-        searchCust:'Search Customer (Click name to auto-fill new Invoice)',openPaper:'A4 Sheet',historyBtn:'Past Invoices',male:'Male',female:'Female'}
+        searchCust:'Search Customer (Click name to auto-fill new Invoice)',openPaper:'A4 Sheet',historyBtn:'Past Invoices',male:'Male',female:'Female',
+        editInv:'Edit Invoice',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser'}
     };
     let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
     const T = () => i18n[currentLang]||i18n.km;
@@ -543,12 +548,46 @@
     const starter=createGarageSystem();
     const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.58,cardBgDim:0.34,bgImage:''};
     const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},master:structuredClone(DEFAULT_MASTER),userPerms:defaultUserPerms(),layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
-    const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,master:{...structuredClone(DEFAULT_MASTER),...(r.master||{})},userPerms:{tools:{...defaultUserPerms().tools,...(r.userPerms?.tools||{})},forms:{...defaultUserPerms().forms,...(r.userPerms?.forms||{})}},garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
+
+    function normalizeState(raw){
+      if(!raw?.forms?.length)return structuredClone(DEFAULT_STATE);
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...raw,
+        company:{...DEFAULT_STATE.company,...(raw.company||{})},
+        master:{...structuredClone(DEFAULT_MASTER),...(raw.master||{})},
+        userPerms:{tools:{...defaultUserPerms().tools,...(raw.userPerms?.tools||{})},forms:{...defaultUserPerms().forms,...(raw.userPerms?.forms||{})}},
+        flow:{...starter.flow,...(raw.flow||{})},
+        garage:{...defaultGarageData(),...(raw.garage||{})}
+      };
+    }
+    const loadState=()=>{
+      try{
+        const ls=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+        if(ls?.forms?.length)return normalizeState(ls);
+        const seed=JSON.parse(document.getElementById('embeddedStateSeed')?.textContent||'null');
+        if(seed?.forms?.length)return normalizeState(seed);
+      }catch{}
+      return structuredClone(DEFAULT_STATE);
+    };
 
     let savedState=loadState(),draftState=structuredClone(savedState),isDirty=false;
     let session=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
     let activeFormIds=[draftState.flow.firstId||draftState.forms[0]?.id];
     let historyStack=[],selectedSource=null,invSearchQuery='',selectedCustomerName='',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
+    let activePaperInvId=null, paperEditMode=false, paperToastText='';
+
+    function persistDraft(label='Auto-Saved'){
+      try{
+        savedState=structuredClone(draftState);
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState));
+        isDirty=false;
+        if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent=label;
+      }catch(err){
+        if(typeof saveStatus!=='undefined'&&saveStatus)saveStatus.textContent='Storage full';
+        console.warn('Persist failed:',err);
+      }
+    }
 
     const canUserAccessTool = tabId => !session || session.role==='admin' || (draftState.userPerms?.tools?.[tabId] !== false);
     const canUserAccessForm = type => !session || session.role==='admin' || type==='login' || type==='menu' || (draftState.userPerms?.forms?.[type] !== false);
@@ -571,10 +610,10 @@
       const fTypes=['customers','invoice','vehicles','repairs','stock','report'];
       permFormsList.innerHTML=fTypes.map(ft=>`<label class="check-row"><input type="checkbox" data-pform="${ft}" ${p.forms[ft]!==false?'checked':''}/> ${ft.toUpperCase()}</label>`).join('');
     }
-    permToolsList.onchange=e=>{if(e.target.dataset.ptool){draftState.userPerms.tools[e.target.dataset.ptool]=e.target.checked;applyDraft(true);}};
-    permFormsList.onchange=e=>{if(e.target.dataset.pform){draftState.userPerms.forms[e.target.dataset.pform]=e.target.checked;applyDraft(true);}};
-    permAllowAllBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();applyDraft(true);};
-    permBasicOnlyBtn.onclick=()=>{const p=defaultUserPerms();Object.keys(p.tools).forEach(k=>p.tools[k]=false);draftState.userPerms=p;applyDraft(true);};
+    permToolsList.onchange=e=>{if(e.target.dataset.ptool){draftState.userPerms.tools[e.target.dataset.ptool]=e.target.checked;persistDraft('Auto-Saved');applyDraft(false);}};
+    permFormsList.onchange=e=>{if(e.target.dataset.pform){draftState.userPerms.forms[e.target.dataset.pform]=e.target.checked;persistDraft('Auto-Saved');applyDraft(false);}};
+    permAllowAllBtn.onclick=()=>{draftState.userPerms=defaultUserPerms();persistDraft('Auto-Saved');applyDraft(false);};
+    permBasicOnlyBtn.onclick=()=>{const p=defaultUserPerms();Object.keys(p.tools).forEach(k=>p.tools[k]=false);draftState.userPerms=p;persistDraft('Auto-Saved');applyDraft(false);};
 
     function applyMasterTheme(){
       const m=draftState.master||DEFAULT_MASTER;
@@ -619,7 +658,6 @@
       if(tabId==='permTab')renderPermEditor();
     }
 
-    // --- LAN IP & QR Tool ---
     function drawQrMatrix(canvas, text){
       const ctx=canvas.getContext('2d'),size=21,cell=Math.floor(canvas.width/size),pad=Math.floor((canvas.width-size*cell)/2);
       ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -652,7 +690,7 @@
     [lanIpInput,lanPortInput,lanFileInput].forEach(el=>el.addEventListener('input',saveLanCfg));
     copyLanUrlBtn.onclick=async()=>{try{await navigator.clipboard.writeText(lanUrlOutput.value);lanMsg.className='status-msg ok';lanMsg.textContent='Copied LAN URL';}catch{lanMsg.className='status-msg err';lanMsg.textContent='Copy failed';}};
     openLanUrlBtn.onclick=()=>window.open(lanUrlOutput.value,'_blank','noopener');
-    downloadLanSyncBtn.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-sync.json';a.click();};
+    downloadLanSyncBtn.onclick=()=>{persistDraft('Auto-Saved');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-sync.json';a.click();};
 
     const navigateTo=(targetIds,pushHist=true)=>{
       const arr=(Array.isArray(targetIds)?targetIds:[targetIds]).filter(Boolean);
@@ -680,15 +718,129 @@
       if(period==='yearly')return d.getFullYear()===ref.getFullYear();
       return Math.abs(ref-d)/86400000<=7&&d.getFullYear()===ref.getFullYear();
     }
-    function openInvoicePaper(inv){
+
+    function openInvoicePaper(inv, editMode=false, toast=''){
+      const t=T();
+      activePaperInvId=inv.id;
+      paperEditMode=editMode;
+      paperToastText=toast;
       const c=draftState.company||DEFAULT_STATE.company,bulk=(+inv.qty||1)*(+inv.retailPrice||0),grand=bulk+(+inv.labor||0);
-      paperSheet.innerHTML=`<div class="paper-head"><div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div><div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div></div></div>
-        <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div></div>
-        <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Price ($)</th><th>Total ($)</th></tr></thead><tbody><tr><td>1</td><td>${esc(inv.job||'')}</td><td>${inv.qty||1}</td><td>$${inv.retailPrice||0}</td><td>$${bulk}</td></tr><tr><td>2</td><td>Labor Fee</td><td>1</td><td>$${inv.labor||0}</td><td>$${inv.labor||0}</td></tr></tbody></table>
+
+      const editFormHtml = paperEditMode ? `
+        <form id="paperEditForm" class="paper-edit-panel no-print">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${t.editInv} — ${esc(inv.invNo)}</strong>
+            <button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" id="cancelPaperEditBtn">✕</button>
+          </div>
+          <div class="grid-3">
+            <label class="field-lbl">Customer<input class="field-control" name="customer" value="${esc(inv.customer||'')}" required /></label>
+            <label class="field-lbl">Phone<input class="field-control" name="phone" value="${esc(inv.phone||'')}" required /></label>
+            <label class="field-lbl">Gender
+              <select class="field-control" name="gender">
+                <option value="ប្រុស" ${(inv.gender||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option>
+                <option value="ស្រី" ${inv.gender==='ស្រី'?'selected':''}>${t.female}</option>
+              </select>
+            </label>
+            <label class="field-lbl">Date<input class="field-control" type="date" name="date" value="${esc(inv.date||todayISO())}" required /></label>
+            <label class="field-lbl">Plate<input class="field-control" name="plate" value="${esc(inv.plate||'')}" required /></label>
+            <label class="field-lbl">Engine No<input class="field-control" name="engineNo" value="${esc(inv.engineNo||'')}" /></label>
+            <label class="field-lbl">Job Description<input class="field-control" name="job" value="${esc(inv.job||'')}" required /></label>
+            <label class="field-lbl">Mechanic<input class="field-control" name="tech" value="${esc(inv.tech||'')}" required /></label>
+            <label class="field-lbl">Status
+              <select class="field-control" name="status">
+                <option value="Paid" ${inv.status==='Paid'?'selected':''}>Paid</option>
+                <option value="Unpaid" ${inv.status==='Unpaid'?'selected':''}>Unpaid</option>
+                <option value="Partial" ${inv.status==='Partial'?'selected':''}>Partial</option>
+              </select>
+            </label>
+            <label class="field-lbl">Qty<input class="field-control" type="number" min="1" name="qty" value="${inv.qty||1}" required /></label>
+            <label class="field-lbl">Price ($)<input class="field-control" type="number" min="0" name="retailPrice" value="${inv.retailPrice||0}" required /></label>
+            <label class="field-lbl">Labor Fee ($)<input class="field-control" type="number" min="0" name="labor" value="${inv.labor||0}" required /></label>
+          </div>
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button class="btn btn-gold btn-sm" type="submit">✓ ${t.saveInv}</button>
+          </div>
+        </form>` : '';
+
+      paperSheet.innerHTML=`
+        <div class="paper-head">
+          <div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div>
+          <div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div><div>Status: <strong>${esc(inv.status||'Paid')}</strong></div></div>
+        </div>
+        <div class="paper-meta">
+          <div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div>
+          <div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div>
+        </div>
+        <table class="paper-tbl">
+          <thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Price ($)</th><th>Total ($)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>${esc(inv.job||'')}</td><td>${inv.qty||1}</td><td>$${inv.retailPrice||0}</td><td>$${bulk}</td></tr>
+            <tr><td>2</td><td>Labor Fee</td><td>1</td><td>$${inv.labor||0}</td><td>$${inv.labor||0}</td></tr>
+          </tbody>
+        </table>
         <div class="paper-total">Grand Total: $${grand}</div>
-        <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;" class="no-print"><button class="btn btn-gold" type="button" onclick="window.print()">🖨 Print A4</button><button class="btn" type="button" style="color:#111;border-color:#94a3b8;" onclick="paperModal.classList.remove('open')">Close</button></div>`;
+        ${editFormHtml}
+        <div style="margin-top:20px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;" class="no-print">
+          <span class="paper-toast" id="paperToast">${paperToastText ? '✓ ' + esc(paperToastText) : ''}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" type="button" style="color:#111;border-color:#64748b;background:#f8fafc;" id="paperEditBtn">✎ Edit</button>
+            <button class="btn btn-gold btn-sm" type="button" id="paperSaveBtn">💾 Save</button>
+            <button class="btn btn-gold btn-sm" type="button" onclick="window.print()">🖨 Print A4</button>
+            <button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" onclick="paperModal.classList.remove('open')">Close</button>
+          </div>
+        </div>`;
+
       paperModal.classList.add('open');
+
+      document.getElementById('paperEditBtn').onclick = () => {
+        openInvoicePaper(inv, !paperEditMode, '');
+      };
+      document.getElementById('paperSaveBtn').onclick = () => {
+        const form = document.getElementById('paperEditForm');
+        if (form) {
+          applyPaperFormToInvoice(inv, form);
+        } else {
+          persistDraft(t.savedToast);
+          openInvoicePaper(inv, false, t.savedToast);
+        }
+      };
+      const cancelBtn = document.getElementById('cancelPaperEditBtn');
+      if (cancelBtn) cancelBtn.onclick = () => openInvoicePaper(inv, false, '');
+
+      const editForm = document.getElementById('paperEditForm');
+      if (editForm) {
+        editForm.onsubmit = (e) => {
+          e.preventDefault();
+          applyPaperFormToInvoice(inv, editForm);
+        };
+      }
     }
+
+    function applyPaperFormToInvoice(inv, form){
+      const t=T(), g=draftState.garage;
+      inv.customer = form.customer.value.trim();
+      inv.phone = form.phone.value.trim();
+      inv.gender = form.gender.value;
+      inv.date = form.date.value;
+      inv.plate = form.plate.value.trim();
+      inv.engineNo = form.engineNo.value.trim();
+      inv.job = form.job.value.trim();
+      inv.tech = form.tech.value.trim();
+      inv.status = form.status.value;
+      inv.qty = Math.max(1, +form.qty.value || 1);
+      inv.retailPrice = Math.max(0, +form.retailPrice.value || 0);
+      inv.labor = Math.max(0, +form.labor.value || 0);
+
+      const cust = g.customers.find(c=>c.name===inv.customer);
+      if(cust){ cust.phone=inv.phone; cust.gender=inv.gender; }
+      const veh = g.vehicles.find(v=>v.plate===inv.plate);
+      if(veh){ veh.owner=inv.customer; veh.engineNo=inv.engineNo; }
+
+      persistDraft(t.savedToast);
+      applyDraft(false);
+      openInvoicePaper(inv, false, t.savedToast);
+    }
+
     function openCustomerHistory(customerName){
       const invs=draftState.garage.invoices.filter(i=>(i.customer||'').toLowerCase()===customerName.toLowerCase());
       historyTitle.textContent=`${customerName} — ${T().historyBtn} (${invs.length})`;
@@ -779,7 +931,7 @@
               <label class="field-lbl">កាត់ស្តុក SKU (Optional)<select class="field-control" name="sku"><option value="">-- មិនកាត់ស្តុក --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (${b.name} · Bal:${b.qty})</option>`).join('')}</select></label>
               <button class="btn btn-gold btn-sm" type="submit" style="grid-column:span 3;">+ បង្កើត Invoice A4 (បញ្ជូនទៅ Vehicles, Repairs & Report អូតូ)</button>
             </form>
-            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Name</th><th>Gender</th><th>Plate</th><th>Job</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td><span class="gender-tag">${esc(v.gender||'-')}</span></td><td>${esc(v.plate)}</td><td>${esc(v.job)}</td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td><td><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>#</th><th>Name</th><th>Gender</th><th>Plate</th><th>Job</th><th>Total</th><th></th></tr></thead><tbody>${g.invoices.map(v=>`<tr><td>${esc(v.date||'')}</td><td>${esc(v.invNo)}</td><td><strong>${esc(v.customer||'')}</strong></td><td><span class="gender-tag">${esc(v.gender||'-')}</span></td><td>${esc(v.plate)}</td><td>${esc(v.job)}</td><td><strong>$${(+v.qty||1)*(+v.retailPrice||0)+(+v.labor||0)}</strong></td><td style="display:flex;gap:4px;"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button><button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎</button></td></tr>`).join('')}</tbody></table></div>`;
         } else if(f.type==='vehicles'){
           body=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Plate</th><th>Engine No</th><th>Owner</th><th>Gender</th><th></th></tr></thead><tbody>${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.plate)}</strong></td><td>${esc(v.engineNo||'-')}</td><td>${esc(v.owner)}</td><td><span class="gender-tag">${esc(c?.gender||'-')}</span></td><td><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></td></tr>`;}).join('')}</tbody></table></div>`;
         } else if(f.type==='repairs'){
@@ -806,13 +958,13 @@
       });
     }
 
-    const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;applyDraft(true);});
+    const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;persistDraft('Auto-Saved');applyDraft(false);});
     bindMaster(mBrandTitleKm,'brandTitleKm');bindMaster(mBrandTitleEn,'brandTitleEn');bindMaster(mBrandSub,'brandSub');
-    mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;applyDraft(true);};
+    mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;persistDraft('Auto-Saved');applyDraft(false);};
     bindMaster(mFontSize,'fontSize',true);bindMaster(mAccent,'accent');bindMaster(mText,'text');bindMaster(mBg1,'bg1');bindMaster(mBg2,'bg2');bindMaster(mOpacity,'opacity',true);bindMaster(mCardBgDim,'cardBgDim',true);bindMaster(mBgUrl,'bgImage');
-    mBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{draftState.master.bgImage=String(r.result||'');applyDraft(true);};r.readAsDataURL(file);};
-    mClearBg.onclick=()=>{draftState.master.bgImage='';applyDraft(true);};
-    mResetAll.onclick=()=>{draftState.master=structuredClone(DEFAULT_MASTER);applyDraft(true);};
+    mBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{draftState.master.bgImage=String(r.result||'');persistDraft('Auto-Saved');applyDraft(false);};r.readAsDataURL(file);};
+    mClearBg.onclick=()=>{draftState.master.bgImage='';persistDraft('Auto-Saved');applyDraft(false);};
+    mResetAll.onclick=()=>{draftState.master=structuredClone(DEFAULT_MASTER);persistDraft('Auto-Saved');applyDraft(false);};
 
     function syncCardDesignerUI(){
       cardTargetSelect.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)} (${f.type})</option>`).join('');
@@ -822,15 +974,15 @@
       cTitle.value=f.title||'';cFontSize.value=f.fontSize||14;cRadius.value=f.radius??20;cSize.value=f.size||'normal';cPos.value=f.pos||'auto';cAccent.value=f.accent||'#f5b921';cText.value=f.text||'#f5f7fb';cBg1.value=f.bg1||'#171d2c';cBg2.value=f.bg2||'#0c111c';cBgUrl.value=f.bgImage||'';
     }
     cardTargetSelect.onchange=()=>{selectedCardId=cardTargetSelect.value;syncCardDesignerUI();};
-    cTitle.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f.title=cTitle.value;renderWorkspace();renderManager();renderDiagram();isDirty=true;});
-    document.querySelectorAll('[data-ctheme]').forEach(b=>b.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId),th=cardThemes[b.dataset.ctheme];if(!f||!th)return;f.accent=th.accent;f.text=th.text;f.bg1=th.bg1;f.bg2=th.bg2;syncCardDesignerUI();applyDraft(true);});
-    const bindCard=(el,key,num=false)=>el.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f[key]=num?Number(el.value):el.value;applyDraft(true);});
+    cTitle.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f.title=cTitle.value;persistDraft('Auto-Saved');renderWorkspace();renderManager();renderDiagram();});
+    document.querySelectorAll('[data-ctheme]').forEach(b=>b.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId),th=cardThemes[b.dataset.ctheme];if(!f||!th)return;f.accent=th.accent;f.text=th.text;f.bg1=th.bg1;f.bg2=th.bg2;syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);});
+    const bindCard=(el,key,num=false)=>el.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f[key]=num?Number(el.value):el.value;persistDraft('Auto-Saved');applyDraft(false);});
     bindCard(cFontSize,'fontSize',true);bindCard(cRadius,'radius',true);bindCard(cAccent,'accent');bindCard(cText,'text');bindCard(cBg1,'bg1');bindCard(cBg2,'bg2');bindCard(cBgUrl,'bgImage');
-    cSize.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.size=cSize.value;applyDraft(true);}};
-    cPos.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.pos=cPos.value;applyDraft(true);}};
-    cBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage=String(r.result||'');syncCardDesignerUI();applyDraft(true);}};r.readAsDataURL(file);};
-    cClearBg.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage='';syncCardDesignerUI();applyDraft(true);}};
-    cResetStyle.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;Object.assign(f,{size:'normal',pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:''});syncCardDesignerUI();applyDraft(true);};
+    cSize.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.size=cSize.value;persistDraft('Auto-Saved');applyDraft(false);}};
+    cPos.onchange=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.pos=cPos.value;persistDraft('Auto-Saved');applyDraft(false);}};
+    cBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage=String(r.result||'');syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);}};r.readAsDataURL(file);};
+    cClearBg.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(f){f.bgImage='';syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);}};
+    cResetStyle.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;Object.assign(f,{size:'normal',pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:''});syncCardDesignerUI();persistDraft('Auto-Saved');applyDraft(false);};
 
     function applyLangUI(){
       const t=T(),m=draftState.master||DEFAULT_MASTER;
@@ -860,12 +1012,12 @@
       if(dirty)isDirty=true;inpCompanyName.value=draftState.company?.name||'';inpCompanyPhone.value=draftState.company?.phone||'';inpCompanyAddr.value=draftState.company?.address||'';
       flowEntryMode.value=draftState.flow.mode||'step';workspaceLayoutMode.value=draftState.layoutMode||'stack';
       flowFirstForm.innerHTML=draftState.forms.map(f=>`<option value="${f.id}">${esc(f.title)}</option>`).join('');flowFirstForm.value=draftState.flow.firstId||'';
-      inpJsonData.value=JSON.stringify(draftState,null,2);saveStatus.textContent=isDirty?'Draft':'Saved';
+      inpJsonData.value=JSON.stringify(draftState,null,2);saveStatus.textContent=isDirty?'Draft':'Auto-Saved';
       applyMasterTheme();updateAccessUI();renderWorkspace();renderManager();renderDiagram();syncCardDesignerUI();
     }
 
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
-    diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}applyDraft(true);};
+    diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}persistDraft('Auto-Saved');applyDraft(false);};
 
     workspaceView.oninput=e=>{if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();const inp=document.getElementById('invSearchInput');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}};
     workspaceView.onchange=e=>{if(e.target.id==='invCustSelect'&&e.target.value)fillInvoiceFormWithCustomer(e.target.value);};
@@ -876,11 +1028,12 @@
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
       if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.fillCust){fillInvoiceFormWithCustomer(e.target.dataset.fillCust);renderWorkspace();}
-      if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;applyDraft(true);}
-      if(e.target.dataset.delArr){const[k,i]=e.target.dataset.delArr.split(':');draftState.garage[k].splice(+i,1);applyDraft(true);}
-      if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];applyDraft(true);}
+      if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;persistDraft('Auto-Saved');applyDraft(false);}
+      if(e.target.dataset.delArr){const[k,i]=e.target.dataset.delArr.split(':');draftState.garage[k].splice(+i,1);persistDraft('Auto-Saved');applyDraft(false);}
+      if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];persistDraft('Auto-Saved');applyDraft(false);}
       if(e.target.dataset.histCust)openCustomerHistory(e.target.dataset.histCust);
-      if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv)openInvoicePaper(inv);}
+      if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv)openInvoicePaper(inv,false,'');}
+      if(e.target.dataset.editPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.editPaper);if(inv)openInvoicePaper(inv,true,'');}
     };
     workspaceView.onsubmit=async e=>{
       const f=e.target,g=draftState.garage;
@@ -888,14 +1041,14 @@
       if(f.dataset.addCust){
         e.preventDefault();const name=f.name.value.trim();
         g.customers.push({id:Date.now(),date:todayISO(),name,phone:f.phone.value.trim(),gender:f.gender.value});
-        selectedCustomerName=name;applyDraft(true);
+        selectedCustomerName=name;persistDraft('Auto-Saved');applyDraft(false);
         const invForm=draftState.forms.find(x=>x.type==='invoice');
         if(invForm&&draftState.flow.mode==='step'){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(name),30);}
       }
       if(f.dataset.addStock){
         e.preventDefault();g.stockIn=g.stockIn||[];
         g.stockIn.push({id:Date.now(),date:f.date.value,sku:f.sku.value.trim().toUpperCase(),name:f.name.value.trim(),qty:+f.qty.value||1,price:+f.price.value||0});
-        applyDraft(true);
+        persistDraft('Auto-Saved');applyDraft(false);
       }
       if(f.dataset.addInv){
         e.preventDefault();
@@ -911,11 +1064,11 @@
         if(!g.vehicles.some(v=>v.plate===plate))g.vehicles.push({id:Date.now()+1,date,plate,engineNo,owner:name});
         g.repairs.push({id:Date.now()+2,date,plate,owner:name,job,tech,labor,status:'In Repair'});
         if(sku){g.stockOut=g.stockOut||[];g.stockOut.push({id:Date.now()+3,date,sku,name:balItem?.name||sku,qty,price:retailPrice||balItem?.price||0});}
-        selectedCustomerName=name;applyDraft(true);openInvoicePaper(inv);
+        selectedCustomerName=name;persistDraft('Auto-Saved');applyDraft(false);openInvoicePaper(inv,false,T().savedToast);
       }
     };
 
-    historyBody.onclick=e=>{if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv);}}};
+    historyBody.onclick=e=>{if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv,false,'');}}};
     closeHistoryBtn.onclick=()=>historyModal.classList.remove('open');
     openEditBtn.onclick=()=>{if(session){applyPermissionsUI();editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();}else editAuthModal.classList.add('open');};
     closeEditBtn.onclick=editBackdrop.onclick=()=>{editDrawer.classList.remove('open');editBackdrop.classList.remove('open');};
@@ -924,24 +1077,35 @@
     document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>openDrawerTab(b.dataset.tab));
     homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
     logoutBtn.onclick=doLogout;
-    loadGarageBtn.onclick=()=>{const st=createGarageSystem();draftState.forms=st.forms;draftState.flow=st.flow;activeFormIds=[st.flow.firstId];applyDraft(true);applyLangUI();};
-    document.querySelectorAll('[data-add-tpl]').forEach(b=>b.onclick=()=>{const nf=makeForm(b.dataset.addTpl);draftState.forms.push(nf);applyDraft(true);});
-    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;renderWorkspace();renderDiagram();syncCardDesignerUI();isDirty=true;}};
-    formManagerList.onchange=e=>{if(e.target.dataset.vis!==undefined){draftState.forms[+e.target.dataset.vis].visible=e.target.checked;applyDraft(true);}};
-    formManagerList.onclick=e=>{if(e.target.dataset.move){const[i,d]=e.target.dataset.move.split(':').map(Number),t=i+d;if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);applyDraft(true);}}};
-    menuButtonsEditor.oninput=e=>{if(e.target.dataset.mbtn!==undefined){const mf=draftState.forms.find(f=>f.type==='menu');if(mf?.buttons?.[+e.target.dataset.mbtn]){mf.buttons[+e.target.dataset.mbtn].label=e.target.value;renderWorkspace();renderDiagram();isDirty=true;}}};
-    inpCompanyName.oninput=e=>{draftState.company.name=e.target.value;isDirty=true;};
-    inpCompanyPhone.oninput=e=>{draftState.company.phone=e.target.value;isDirty=true;};
-    inpCompanyAddr.oninput=e=>{draftState.company.address=e.target.value;isDirty=true;};
-    flowEntryMode.onchange=()=>{draftState.flow.mode=flowEntryMode.value;applyDraft(true);};
-    workspaceLayoutMode.onchange=()=>{draftState.layoutMode=workspaceLayoutMode.value;applyDraft(true);};
-    confirmSaveBtn.onclick=()=>{savedState=structuredClone(draftState);localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState));isDirty=false;applyDraft(false);};
-    exportJsonBtn.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([inpJsonData.value],{type:'application/json'}));a.download='cambo-garage-backup.json';a.click();};
-    exportHtmlBtn.onclick=()=>{const clone=document.documentElement.cloneNode(true),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'}));a.download='cambo-garage-system.html';a.click();};
-    applyJsonBtn.onclick=()=>{try{draftState=JSON.parse(inpJsonData.value);applyDraft(true);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied';}catch{jsonMsg.className='status-msg err';jsonMsg.textContent='Invalid JSON';}};
+    loadGarageBtn.onclick=()=>{const st=createGarageSystem();draftState.forms=st.forms;draftState.flow=st.flow;activeFormIds=[st.flow.firstId];persistDraft('Auto-Saved');applyDraft(false);applyLangUI();};
+    document.querySelectorAll('[data-add-tpl]').forEach(b=>b.onclick=()=>{const nf=makeForm(b.dataset.addTpl);draftState.forms.push(nf);persistDraft('Auto-Saved');applyDraft(false);});
+    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;persistDraft('Auto-Saved');renderWorkspace();renderDiagram();syncCardDesignerUI();}};
+    formManagerList.onchange=e=>{if(e.target.dataset.vis!==undefined){draftState.forms[+e.target.dataset.vis].visible=e.target.checked;persistDraft('Auto-Saved');applyDraft(false);}};
+    formManagerList.onclick=e=>{if(e.target.dataset.move){const[i,d]=e.target.dataset.move.split(':').map(Number),t=i+d;if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);persistDraft('Auto-Saved');applyDraft(false);}}};
+    menuButtonsEditor.oninput=e=>{if(e.target.dataset.mbtn!==undefined){const mf=draftState.forms.find(f=>f.type==='menu');if(mf?.buttons?.[+e.target.dataset.mbtn]){mf.buttons[+e.target.dataset.mbtn].label=e.target.value;persistDraft('Auto-Saved');renderWorkspace();renderDiagram();}}};
+    inpCompanyName.oninput=e=>{draftState.company.name=e.target.value;persistDraft('Auto-Saved');};
+    inpCompanyPhone.oninput=e=>{draftState.company.phone=e.target.value;persistDraft('Auto-Saved');};
+    inpCompanyAddr.oninput=e=>{draftState.company.address=e.target.value;persistDraft('Auto-Saved');};
+    flowEntryMode.onchange=()=>{draftState.flow.mode=flowEntryMode.value;persistDraft('Auto-Saved');applyDraft(false);};
+    workspaceLayoutMode.onchange=()=>{draftState.layoutMode=workspaceLayoutMode.value;persistDraft('Auto-Saved');applyDraft(false);};
+    flowFirstForm.onchange=()=>{draftState.flow.firstId=flowFirstForm.value;persistDraft('Auto-Saved');applyDraft(false);};
+    confirmSaveBtn.onclick=()=>{persistDraft('Saved');applyDraft(false);};
+    exportJsonBtn.onclick=()=>{persistDraft('Auto-Saved');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draftState,null,2)],{type:'application/json'}));a.download='cambo-garage-backup.json';a.click();};
+    exportHtmlBtn.onclick=()=>{
+      persistDraft('Auto-Saved');
+      const clone=document.documentElement.cloneNode(true);
+      const seed=clone.querySelector('#embeddedStateSeed');
+      if(seed)seed.textContent=JSON.stringify(savedState);
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'}));
+      a.download='cambo-garage-system.html';a.click();
+    };
+    applyJsonBtn.onclick=()=>{try{draftState=normalizeState(JSON.parse(inpJsonData.value));persistDraft('Auto-Saved');applyDraft(false);jsonMsg.className='status-msg ok';jsonMsg.textContent='Applied & Saved';}catch{jsonMsg.className='status-msg err';jsonMsg.textContent='Invalid JSON';}};
     openCredsBtn.onclick=async()=>{const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsModal.classList.add('open');};
     closeCredsBtn.onclick=()=>credsModal.classList.remove('open');
     credsForm.onsubmit=async e=>{e.preventDefault();if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='8+ chars & match';return;}const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_${Date.now()}`;c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};localStorage.setItem(CREDS_KEY,JSON.stringify(c));credsCache=c;credsMsg.className='status-msg ok';credsMsg.textContent='Updated';};
+
+    window.addEventListener('beforeunload',()=>{persistDraft('Auto-Saved');});
 
     applyDraft(false);
     applyLangUI();
