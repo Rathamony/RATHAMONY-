@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Auto Garage System (Master & Form Rename)</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System (Master & QR inside EDIT)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
@@ -134,8 +134,8 @@
     .drawer-head, .drawer-foot { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .drawer-head { border-bottom: 1px solid rgba(255,255,255,0.09); }
     .drawer-foot { border-top: 1px solid rgba(255,255,255,0.09); }
-    .drawer-tabs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.65em; cursor: pointer; }
+    .drawer-tabs { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tab-btn { padding: 7px 2px; border-radius: 9px; border: none; background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.62em; cursor: pointer; }
     .tab-btn.active { background: var(--gold); color: #141005; }
     .drawer-body { padding: 14px; overflow-y: auto; flex: 1; display: grid; gap: 12px; }
     .tool-section { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: grid; gap: 9px; }
@@ -154,7 +154,7 @@
     .diag-node small { display: block; color: var(--muted); font-weight: 400; font-size: 10px; }
     .diagram-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
-    @media (max-width: 720px) { .workspace.layout-grid, .grid-3, .paper-meta { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .workspace.layout-grid, .grid-3, .paper-meta { grid-template-columns: 1fr; } .drawer-tabs { grid-template-columns: repeat(5, 1fr); } }
     @media print {
       body { background: #fff !important; padding: 0 !important; }
       body::after, .top-bar, .brand-header, .workspace, .edit-fab, .edit-backdrop, .edit-drawer, .no-print { display: none !important; }
@@ -165,8 +165,6 @@
 </head>
 <body>
   <div class="top-bar" id="topBar">
-    <button class="pill-btn" id="openMasterBtn" type="button">Master UI</button>
-    <button class="pill-btn" id="openLanBtn" type="button">LAN / QR</button>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
   </div>
@@ -189,30 +187,6 @@
 
   <button class="edit-fab" id="openEditBtn" type="button">✎ EDIT</button>
   <div class="edit-backdrop" id="editBackdrop"></div>
-
-  <div class="modal-backdrop" id="lanModal">
-    <div class="modal-card" style="width:min(540px,96vw);">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:var(--gold-bright);">LAN IP Link & QR Tool</strong>
-        <button class="btn btn-sm" id="closeLanBtn" type="button">✕</button>
-      </div>
-      <div class="save-hint">បញ្ចូល IPv4 របស់កុំព្យូទ័រ (ឧ. <code>192.168.1.50</code>) និង Port ដើម្បីបង្កើត Link សម្រាប់បើកលើទូរសព្ទ/PC ផ្សេងក្នុង Wi-Fi តែមួយ។</div>
-      <div class="grid-3">
-        <label class="field-lbl">IPv4<input class="field-control" id="lanIpInput" placeholder="192.168.1.50" /></label>
-        <label class="field-lbl">Port<input class="field-control" id="lanPortInput" value="8080" /></label>
-        <label class="field-lbl">File Name<input class="field-control" id="lanFileInput" value="cambo-garage-system.html" /></label>
-      </div>
-      <label class="field-lbl">Generated LAN URL<input class="field-control" id="lanUrlOutput" readonly /></label>
-      <div class="btn-row">
-        <button class="btn btn-gold btn-sm" id="copyLanUrlBtn" type="button">Copy URL</button>
-        <button class="btn btn-sm" id="openLanUrlBtn" type="button">Open URL</button>
-        <button class="btn btn-sm" id="downloadLanSyncBtn" type="button">Export Data JSON (Sync)</button>
-      </div>
-      <div class="qr-wrap"><canvas id="lanQrCanvas" width="168" height="168"></canvas></div>
-      <code class="cmd-box">python -m http.server 8080 --bind 0.0.0.0</code>
-      <div class="status-msg" id="lanMsg"></div>
-    </div>
-  </div>
 
   <div class="modal-backdrop" id="paperModal"><div class="paper-sheet" id="paperSheet"></div></div>
 
@@ -273,6 +247,7 @@
       <button class="tab-btn" data-tab="diagTab" type="button">Diagram</button>
       <button class="tab-btn" data-tab="flowTab" type="button">Flow</button>
       <button class="tab-btn" data-tab="designTab" type="button">Company</button>
+      <button class="tab-btn" data-tab="lanTab" type="button">LAN/QR</button>
       <button class="tab-btn" data-tab="dataTab" type="button">JSON</button>
     </div>
     <div class="drawer-body">
@@ -405,6 +380,27 @@
         </div>
       </div>
 
+      <div id="lanTab" class="tab-panel" style="display:none;gap:10px;">
+        <div class="tool-section">
+          <h4>LAN IP Link & QR Tool</h4>
+          <div class="save-hint">បញ្ចូល IPv4 របស់កុំព្យូទ័រ (ឧ. <code>192.168.1.50</code>) និង Port ដើម្បីបង្កើត Link សម្រាប់បើកលើទូរសព្ទ/PC ផ្សេងក្នុង Wi-Fi តែមួយ។</div>
+          <div class="grid-3">
+            <label class="field-lbl">IPv4<input class="field-control" id="lanIpInput" placeholder="192.168.1.50" /></label>
+            <label class="field-lbl">Port<input class="field-control" id="lanPortInput" value="8080" /></label>
+            <label class="field-lbl">File Name<input class="field-control" id="lanFileInput" value="cambo-garage-system.html" /></label>
+          </div>
+          <label class="field-lbl">Generated LAN URL<input class="field-control" id="lanUrlOutput" readonly /></label>
+          <div class="btn-row">
+            <button class="btn btn-gold btn-sm" id="copyLanUrlBtn" type="button">Copy URL</button>
+            <button class="btn btn-sm" id="openLanUrlBtn" type="button">Open URL</button>
+            <button class="btn btn-sm" id="downloadLanSyncBtn" type="button">Export Data JSON</button>
+          </div>
+          <div class="qr-wrap"><canvas id="lanQrCanvas" width="168" height="168"></canvas></div>
+          <code class="cmd-box">python -m http.server 8080 --bind 0.0.0.0</code>
+          <div class="status-msg" id="lanMsg"></div>
+        </div>
+      </div>
+
       <div id="dataTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
           <h4>JSON Backup / Restore & Export HTML</h4>
@@ -425,7 +421,7 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_garage_rename_v11', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_rename_v12', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
@@ -530,11 +526,13 @@
       else {editAuthModal.classList.add('open');return;}
       document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.tab===tabId));
       document.querySelectorAll('.tab-panel').forEach(p=>p.style.display=p.id===tabId?'grid':'none');
-      renderDiagram();syncCardDesignerUI();applyMasterTheme();
+      if(tabId==='diagTab')renderDiagram();
+      if(tabId==='cardDesignTab')syncCardDesignerUI();
+      if(tabId==='masterTab')applyMasterTheme();
+      if(tabId==='lanTab')syncLanTool();
     }
-    openMasterBtn.onclick=()=>openDrawerTab('masterTab');
 
-    // --- LAN IP & QR Tool ---
+    // --- LAN IP & QR Tool (Inside EDIT Drawer) ---
     function drawQrMatrix(canvas, text){
       const ctx=canvas.getContext('2d'),size=21,cell=Math.floor(canvas.width/size),pad=Math.floor((canvas.width-size*cell)/2);
       ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -564,8 +562,6 @@
       drawQrMatrix(lanQrCanvas,url);
     }
     function saveLanCfg(){localStorage.setItem(LAN_KEY,JSON.stringify({ip:lanIpInput.value.trim(),port:lanPortInput.value.trim(),file:lanFileInput.value.trim()}));syncLanTool();}
-    openLanBtn.onclick=()=>{syncLanTool();lanMsg.className='status-msg';lanModal.classList.add('open');};
-    closeLanBtn.onclick=()=>lanModal.classList.remove('open');
     [lanIpInput,lanPortInput,lanFileInput].forEach(el=>el.addEventListener('input',saveLanCfg));
     copyLanUrlBtn.onclick=async()=>{try{await navigator.clipboard.writeText(lanUrlOutput.value);lanMsg.className='status-msg ok';lanMsg.textContent='Copied LAN URL';}catch{lanMsg.className='status-msg err';lanMsg.textContent='Copy failed';}};
     openLanUrlBtn.onclick=()=>window.open(lanUrlOutput.value,'_blank','noopener');
@@ -830,11 +826,11 @@
 
     historyBody.onclick=e=>{if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv);}}};
     closeHistoryBtn.onclick=()=>historyModal.classList.remove('open');
-    openEditBtn.onclick=()=>{if(session){editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();}else editAuthModal.classList.add('open');};
+    openEditBtn.onclick=()=>{if(session){editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();}else editAuthModal.classList.add('open');};
     closeEditBtn.onclick=editBackdrop.onclick=()=>{editDrawer.classList.remove('open');editBackdrop.classList.remove('open');};
     closeEditAuthBtn.onclick=()=>editAuthModal.classList.remove('open');
-    editAuthForm.onsubmit=async e=>{e.preventDefault();const role=editAuthRole.value,creds=await getCreds(),acc=creds[role];if(editAuthUser.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${editAuthPass.value}`),acc.hash)){editAuthMsg.className='status-msg err';editAuthMsg.textContent='Invalid credentials';return;}session={role,user:acc.user};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));editAuthModal.classList.remove('open');updateAccessUI();editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();};
-    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none');document.getElementById(b.dataset.tab).style.display='grid';if(b.dataset.tab==='diagTab')renderDiagram();if(b.dataset.tab==='cardDesignTab')syncCardDesignerUI();});
+    editAuthForm.onsubmit=async e=>{e.preventDefault();const role=editAuthRole.value,creds=await getCreds(),acc=creds[role];if(editAuthUser.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${editAuthPass.value}`),acc.hash)){editAuthMsg.className='status-msg err';editAuthMsg.textContent='Invalid credentials';return;}session={role,user:acc.user};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));editAuthModal.classList.remove('open');updateAccessUI();editDrawer.classList.add('open');editBackdrop.classList.add('open');renderDiagram();syncCardDesignerUI();syncLanTool();};
+    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>openDrawerTab(b.dataset.tab));
     homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
     logoutBtn.onclick=doLogout;
     loadGarageBtn.onclick=()=>{const st=createGarageSystem();draftState.forms=st.forms;draftState.flow=st.flow;activeFormIds=[st.flow.firstId];applyDraft(true);applyLangUI();};
