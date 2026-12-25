@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Auto Garage System (Master Design Tool)</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System (Master & Form Rename)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
@@ -103,7 +103,6 @@
     .tbl { width: 100%; border-collapse: collapse; font-size: 0.88em; }
     .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; white-space: nowrap; }
     .tbl th { color: var(--gold-bright); font-weight: 700; }
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,185,33,0.18); color: var(--gold-bright); }
     .gender-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.16); color: #7dd3fc; }
     .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
@@ -279,6 +278,12 @@
     <div class="drawer-body">
       <div id="masterTab" class="tab-panel" style="display:grid;gap:10px;">
         <div class="tool-section">
+          <h4>កែឈ្មោះ Master Header (Form ធំ)</h4>
+          <label class="field-lbl">Brand Title (KM)<input class="field-control" id="mBrandTitleKm" placeholder="ខេមបូ អេហ្វិច" /></label>
+          <label class="field-lbl">Brand Title (EN)<input class="field-control" id="mBrandTitleEn" placeholder="CAMBO EFFECT" /></label>
+          <label class="field-lbl">Brand Subtitle<input class="field-control" id="mBrandSub" placeholder="AUTO GARAGE SYSTEM" /></label>
+        </div>
+        <div class="tool-section">
           <h4>Cambo Effect Master Design (ប៉ះពាល់ Form ទាំងអស់)</h4>
           <div class="grid-2">
             <label class="field-lbl">Font Family (Khmer)
@@ -327,15 +332,20 @@
 
       <div id="formTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>រៀបលំដាប់ (↑/↓) · Show/Hide</h4>
+          <h4>កែឈ្មោះ Form · រៀបលំដាប់ (↑/↓) · Show/Hide</h4>
           <div id="formManagerList" style="display:grid;gap:8px;"></div>
+        </div>
+        <div class="tool-section">
+          <h4>កែឈ្មោះប៊ូតុង Menu</h4>
+          <div id="menuButtonsEditor" style="display:grid;gap:6px;"></div>
         </div>
       </div>
 
       <div id="cardDesignTab" class="tab-panel" style="display:none;gap:10px;">
         <div class="tool-section">
-          <h4>ជ្រើស Form ដើម្បី Design ដាច់ដោយឡែក</h4>
+          <h4>ជ្រើស Form ដើម្បីកែឈ្មោះ & Design</h4>
           <select class="field-control" id="cardTargetSelect"></select>
+          <label class="field-lbl">Form Title<input class="field-control" id="cTitle" placeholder="ឈ្មោះ Form" /></label>
           <div class="preset-grid">
             <button class="preset-chip" type="button" data-ctheme="gold" style="background:#2a1f05;">Royal Gold</button>
             <button class="preset-chip" type="button" data-ctheme="emerald" style="background:#06291e;">Emerald Pro</button>
@@ -415,7 +425,7 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_garage_master_v10', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_rename_v11', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
@@ -478,7 +488,7 @@
       return {forms:[fLogin,fMenu,fCust,fInv,fVeh,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
-    const DEFAULT_MASTER={fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.88,bgImage:'',shareInCards:true};
+    const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.88,bgImage:'',shareInCards:true};
     const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},master:structuredClone(DEFAULT_MASTER),layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
     const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,master:{...structuredClone(DEFAULT_MASTER),...(r.master||{})},garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
 
@@ -499,6 +509,9 @@
       root.setProperty('--card-bg',hexToRgba(m.bg1||'#121826',alpha));
       root.setProperty('--card-bg-2',hexToRgba(m.bg2||'#0c111c',Math.min(0.98,alpha+0.06)));
       root.setProperty('--master-bg-image',m.bgImage?`url("${m.bgImage}")`:'none');
+      mBrandTitleKm.value=m.brandTitleKm ?? DEFAULT_MASTER.brandTitleKm;
+      mBrandTitleEn.value=m.brandTitleEn ?? DEFAULT_MASTER.brandTitleEn;
+      mBrandSub.value=m.brandSub ?? DEFAULT_MASTER.brandSub;
       mFontFamily.value=m.fontFamily||DEFAULT_MASTER.fontFamily;
       mFontSize.value=m.fontSize||14;
       mAccent.value=m.accent||'#f5b921';
@@ -508,6 +521,8 @@
       mOpacity.value=alpha;
       mBgUrl.value=m.bgImage||'';
       mShareInCards.checked=m.shareInCards!==false;
+      brandTitle.textContent=currentLang==='en'?(m.brandTitleEn||DEFAULT_MASTER.brandTitleEn):(m.brandTitleKm||DEFAULT_MASTER.brandTitleKm);
+      brandSub.textContent=m.brandSub||DEFAULT_MASTER.brandSub;
     }
 
     function openDrawerTab(tabId){
@@ -704,6 +719,7 @@
 
     // Master Design Listeners
     const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;applyDraft(true);});
+    bindMaster(mBrandTitleKm,'brandTitleKm');bindMaster(mBrandTitleEn,'brandTitleEn');bindMaster(mBrandSub,'brandSub');
     mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;applyDraft(true);};
     bindMaster(mFontSize,'fontSize',true);bindMaster(mAccent,'accent');bindMaster(mText,'text');bindMaster(mBg1,'bg1');bindMaster(mBg2,'bg2');bindMaster(mOpacity,'opacity',true);bindMaster(mBgUrl,'bgImage');
     mShareInCards.onchange=()=>{draftState.master.shareInCards=mShareInCards.checked;applyDraft(true);};
@@ -716,9 +732,10 @@
       if(!draftState.forms.some(f=>f.id===selectedCardId))selectedCardId=draftState.forms[0]?.id||'';
       cardTargetSelect.value=selectedCardId;
       const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;
-      cFontSize.value=f.fontSize||14;cRadius.value=f.radius??20;cSize.value=f.size||'normal';cPos.value=f.pos||'auto';cAccent.value=f.accent||'#f5b921';cText.value=f.text||'#f5f7fb';cBg1.value=f.bg1||'#171d2c';cBg2.value=f.bg2||'#0c111c';cBgUrl.value=f.bgImage||'';
+      cTitle.value=f.title||'';cFontSize.value=f.fontSize||14;cRadius.value=f.radius??20;cSize.value=f.size||'normal';cPos.value=f.pos||'auto';cAccent.value=f.accent||'#f5b921';cText.value=f.text||'#f5f7fb';cBg1.value=f.bg1||'#171d2c';cBg2.value=f.bg2||'#0c111c';cBgUrl.value=f.bgImage||'';
     }
     cardTargetSelect.onchange=()=>{selectedCardId=cardTargetSelect.value;syncCardDesignerUI();};
+    cTitle.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f.title=cTitle.value;renderWorkspace();renderManager();renderDiagram();isDirty=true;});
     document.querySelectorAll('[data-ctheme]').forEach(b=>b.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId),th=cardThemes[b.dataset.ctheme];if(!f||!th)return;f.accent=th.accent;f.text=th.text;f.bg1=th.bg1;f.bg2=th.bg2;syncCardDesignerUI();applyDraft(true);});
     const bindCard=(el,key,num=false)=>el.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f[key]=num?Number(el.value):el.value;applyDraft(true);});
     bindCard(cFontSize,'fontSize',true);bindCard(cRadius,'radius',true);bindCard(cAccent,'accent');bindCard(cText,'text');bindCard(cBg1,'bg1');bindCard(cBg2,'bg2');bindCard(cBgUrl,'bgImage');
@@ -729,10 +746,12 @@
     cResetStyle.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;Object.assign(f,{size:'normal',pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:''});syncCardDesignerUI();applyDraft(true);};
 
     function applyLangUI(){
-      const t=T();document.documentElement.lang=currentLang;brandTitle.textContent=t.brandTitle;brandTitle.classList.toggle('en-mode',currentLang==='en');
-      brandSub.textContent=t.brandSub;langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
-      const map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,vehicles:t.vehTitle,repairs:t.repTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
-      draftState.forms.forEach(f=>{if(map[f.type])f.title=map[f.type];});
+      const t=T(),m=draftState.master||DEFAULT_MASTER;
+      document.documentElement.lang=currentLang;
+      brandTitle.textContent=currentLang==='en'?(m.brandTitleEn||t.brandTitle):(m.brandTitleKm||t.brandTitle);
+      brandTitle.classList.toggle('en-mode',currentLang==='en');
+      brandSub.textContent=m.brandSub||t.brandSub;
+      langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
       localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();syncCardDesignerUI();renderWorkspace();
     }
     langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
@@ -745,7 +764,11 @@
       diagTargets.innerHTML=targets.map(t=>`<button type="button" class="diag-node" data-dtgt="${esc(t.id)}"><span>${esc(t.label)}</span><small>${esc(t.sub)}</small></button>`).join('');
       requestAnimationFrame(()=>{const sr=diagramStage.getBoundingClientRect();let paths='';const draw=(sEl,tEl,col)=>{if(!sEl||!tEl)return;const r1=sEl.getBoundingClientRect(),r2=tEl.getBoundingClientRect(),x1=r1.right-sr.left,y1=r1.top+r1.height/2-sr.top,x2=r2.left-sr.left,y2=r2.top+r2.height/2-sr.top,cx=(x1+x2)/2;paths+=`<path d="M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="2.2" />`;};if(lf)(draftState.flow.afterLoginTargets||[]).forEach(tid=>draw(diagSources.querySelector('[data-dsrc="login_after"]'),diagTargets.querySelector(`[data-dtgt="${tid}"]`),'#38bdf8'));(mf?.buttons||[]).forEach((b,bi)=>(b.targets||[]).forEach(tid=>draw(diagSources.querySelector(`[data-dsrc="btn:${bi}"]`),diagTargets.querySelector(`[data-dtgt="${tid}"]`),'#f5b921')));diagramSvg.innerHTML=paths;});
     }
-    function renderManager(){formManagerList.innerHTML=draftState.forms.map((f,i)=>`<div class="form-item"><div style="display:flex;justify-content:space-between;"><strong>#${i+1} ${f.type.toUpperCase()}</strong><div><button class="btn btn-sm" data-move="${i}:-1">↑</button> <button class="btn btn-sm" data-move="${i}:1">↓</button></div></div><label class="check-row"><input type="checkbox" data-vis="${i}" ${f.visible!==false?'checked':''}/> Show / Hide</label><input class="field-control" data-t="${i}" value="${esc(f.title)}" /></div>`).join('');}
+    function renderManager(){
+      formManagerList.innerHTML=draftState.forms.map((f,i)=>`<div class="form-item"><div style="display:flex;justify-content:space-between;"><strong>#${i+1} ${f.type.toUpperCase()}</strong><div><button class="btn btn-sm" data-move="${i}:-1">↑</button> <button class="btn btn-sm" data-move="${i}:1">↓</button></div></div><label class="check-row"><input type="checkbox" data-vis="${i}" ${f.visible!==false?'checked':''}/> Show / Hide</label><input class="field-control" data-t="${i}" value="${esc(f.title)}" /></div>`).join('');
+      const mf=draftState.forms.find(f=>f.type==='menu');
+      menuButtonsEditor.innerHTML=(mf?.buttons||[]).map((b,bi)=>`<input class="field-control" data-mbtn="${bi}" value="${esc(b.label)}" placeholder="Button label" />`).join('')||'<div class="save-hint">No menu buttons</div>';
+    }
     function applyDraft(dirty=false){
       if(dirty)isDirty=true;inpCompanyName.value=draftState.company?.name||'';inpCompanyPhone.value=draftState.company?.phone||'';inpCompanyAddr.value=draftState.company?.address||'';
       flowEntryMode.value=draftState.flow.mode||'step';workspaceLayoutMode.value=draftState.layoutMode||'stack';
@@ -816,9 +839,10 @@
     logoutBtn.onclick=doLogout;
     loadGarageBtn.onclick=()=>{const st=createGarageSystem();draftState.forms=st.forms;draftState.flow=st.flow;activeFormIds=[st.flow.firstId];applyDraft(true);applyLangUI();};
     document.querySelectorAll('[data-add-tpl]').forEach(b=>b.onclick=()=>{const nf=makeForm(b.dataset.addTpl);draftState.forms.push(nf);applyDraft(true);});
-    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;renderWorkspace();renderDiagram();isDirty=true;}};
+    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;renderWorkspace();renderDiagram();syncCardDesignerUI();isDirty=true;}};
     formManagerList.onchange=e=>{if(e.target.dataset.vis!==undefined){draftState.forms[+e.target.dataset.vis].visible=e.target.checked;applyDraft(true);}};
     formManagerList.onclick=e=>{if(e.target.dataset.move){const[i,d]=e.target.dataset.move.split(':').map(Number),t=i+d;if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);applyDraft(true);}}};
+    menuButtonsEditor.oninput=e=>{if(e.target.dataset.mbtn!==undefined){const mf=draftState.forms.find(f=>f.type==='menu');if(mf?.buttons?.[+e.target.dataset.mbtn]){mf.buttons[+e.target.dataset.mbtn].label=e.target.value;renderWorkspace();renderDiagram();isDirty=true;}}};
     inpCompanyName.oninput=e=>{draftState.company.name=e.target.value;isDirty=true;};
     inpCompanyPhone.oninput=e=>{draftState.company.phone=e.target.value;isDirty=true;};
     inpCompanyAddr.oninput=e=>{draftState.company.address=e.target.value;isDirty=true;};
