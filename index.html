@@ -2,7 +2,7 @@
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>ខេមបូ អេហ្វិច — Auto Garage System (Card See-Through Master BG)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,10 +23,12 @@
       --master-bg-image: none;
     }
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
     html:lang(km) { --font-active: var(--font-km); }
     html:lang(en) { --font-active: var(--font-en); }
     body {
-      margin: 0; min-height: 100vh; font-family: var(--font-active); font-size: var(--font-size); color: var(--text);
+      margin: 0; min-height: 100dvh; width: 100%; overflow-x: hidden;
+      font-family: var(--font-active); font-size: var(--font-size); color: var(--text);
       padding: 68px 16px 96px; position: relative; text-rendering: optimizeLegibility;
       background: linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
@@ -42,11 +44,18 @@
     html:lang(km) body, html:lang(km) .field-control, html:lang(km) .btn, html:lang(km) .pill-btn { line-height: 1.65; letter-spacing: 0; }
     html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.45; letter-spacing: 0.01em; }
 
-    .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: calc(100vw - 28px); }
     .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.88); color: var(--gold-bright); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
     .pill-btn.gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
-    .app-wrap { max-width: var(--app-max-w); margin: 0 auto; position: relative; z-index: 1; }
+    .master-picker-wrap { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.92); backdrop-filter: blur(10px); overflow: hidden; }
+    .master-picker-select {
+      border: 0; background: transparent; color: var(--gold-bright); font-family: inherit;
+      font-size: 12px; font-weight: 700; padding: 7px 10px; max-width: 220px; cursor: pointer; outline: none;
+    }
+    .master-picker-select option, .master-picker-select optgroup { background: #0f1522; color: #f5f7fb; }
+
+    .app-wrap { max-width: var(--app-max-w); width: 100%; margin: 0 auto; position: relative; z-index: 1; }
     .brand-header { max-width: 760px; margin: 0 auto 18px; text-align: center; }
     .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(26px, 6.5vw, 40px); font-weight: 400; line-height: 1.55; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.65)); }
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
@@ -55,11 +64,11 @@
     .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; backdrop-filter: blur(8px); }
     .session-strip.active { display: flex; }
 
-    .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: 1fr; }
+    .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: minmax(0, 1fr); width: 100%; }
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .plat-card {
-      position: relative; overflow: hidden;
+      position: relative; overflow: hidden; width: 100%; min-width: 0;
       background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2));
       border: 1.5px var(--border-style) var(--gold-soft);
       border-radius: var(--radius-card);
@@ -87,10 +96,10 @@
     .plat-brand { display: flex; align-items: center; gap: 10px; }
     .plat-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); }
     .plat-title { margin: 0; font-size: 1.15em; font-weight: 700; color: var(--gold-bright); }
-    .field-lbl { display: grid; gap: 3px; font-size: 0.78em; color: var(--muted); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .field-lbl { display: grid; gap: 3px; font-size: 0.78em; color: var(--muted); min-width: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .kpi-box { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); }
     .kpi-val { font-size: 1.25em; font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
@@ -100,7 +109,7 @@
     .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.22); color: #fecaca; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
 
-    .sub-panel { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; }
+    .sub-panel { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; min-width: 0; }
     .sub-panel.in { border-color: rgba(34,197,94,0.38); }
     .sub-panel.out { border-color: rgba(239,68,68,0.38); }
     .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -148,7 +157,7 @@
     .paper-edit-panel .item-sub { color: #0f172a; }
     .paper-toast { font-size: 12px; font-weight: 700; color: #15803d; }
 
-    .tbl-wrap { overflow-x: auto; }
+    .tbl-wrap { overflow-x: auto; max-width: 100%; }
     .tbl { width: 100%; border-collapse: collapse; font-size: 0.88em; }
     .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left; white-space: nowrap; }
     .tbl th { color: var(--gold-bright); font-weight: 700; }
@@ -160,7 +169,7 @@
     .status-msg.ok { display: block; background: rgba(34,197,94,0.2); color: #bbf7d0; }
     .status-msg.err { display: block; background: rgba(239,68,68,0.2); color: #fecaca; }
 
-    .field-control { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(6,9,15,0.62); color: var(--text); font-family: inherit; font-size: 13px; }
+    .field-control { width: 100%; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(6,9,15,0.62); color: var(--text); font-family: inherit; font-size: 13px; }
     textarea.field-control { min-height: 100px; font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace; font-size: 12px; }
     code.cmd-box { display: block; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fde68a; overflow-x: auto; }
     .qr-wrap { display: flex; justify-content: center; padding: 10px; border-radius: 12px; background: #fff; width: fit-content; margin: 0 auto; }
@@ -206,12 +215,20 @@
     .diagram-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
     @media (max-width: 820px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      input.field-control, select.field-control, textarea.field-control, .master-picker-select {
+        font-size: 16px !important;
+      }
+      .master-picker-select { font-size: 13px !important; max-width: 150px; padding: 6px 8px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .item-row { grid-template-columns: 1fr 1fr 0.85fr auto; }
       .item-row .item-name-col { grid-column: 1 / -1; }
       .item-sub { text-align: left; }
     }
-    @media (max-width: 720px) { .workspace.layout-grid, .grid-3, .paper-meta, .perm-grid { grid-template-columns: 1fr; } .drawer-tabs { grid-template-columns: repeat(5, 1fr); } }
+    @media (max-width: 720px) {
+      .workspace.layout-grid, .grid-2, .grid-3, .paper-meta, .perm-grid { grid-template-columns: minmax(0, 1fr); }
+      .drawer-tabs { grid-template-columns: repeat(5, 1fr); }
+      .plat-card { padding: 14px; border-radius: 16px; }
+    }
     @media print {
       body { background: #fff !important; padding: 0 !important; }
       body::before, body::after, .top-bar, .brand-header, .workspace, .edit-fab, .edit-backdrop, .edit-drawer, .no-print { display: none !important; }
@@ -222,6 +239,12 @@
 </head>
 <body>
   <div class="top-bar" id="topBar">
+    <div class="master-picker-wrap" id="masterPickerWrap" title="ជ្រើស Tools និង Forms">
+      <button class="pill-btn gold" id="masterBtn" type="button" style="border-radius:999px 0 0 999px;">Master</button>
+      <select class="master-picker-select" id="masterQuickSelect" aria-label="Select Tool or Form">
+        <option value="">▾ Tools &amp; Forms</option>
+      </select>
+    </div>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
   </div>
@@ -519,6 +542,15 @@
       { value: 'm', label: 'ម៉ែត្រ (m)' }
     ];
 
+    function lockViewportFit() {
+      try {
+        if (window.visualViewport && window.visualViewport.scale > 1.01) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        window.scrollTo({ left: 0, top: window.scrollY, behavior: 'instant' });
+      } catch {}
+    }
+
     function compressImageFile(file, maxW = 1280, quality = 0.75) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -718,16 +750,26 @@
       }
     }
 
-    const canUserAccessTool = tabId => isAdminSession() && editDrawerUnlockedByAdmin;
     const canUserAccessForm = type => !session || session.role==='admin' || type==='login' || type==='menu' || (draftState.userPerms?.forms?.[type] !== false);
+
+    function syncMasterQuickDropdown(){
+      const toolsHtml = ALL_TOOL_TABS.map(t=>`<option value="tool:${t.id}">Tool: ${esc(t.label)}</option>`).join('');
+      const formsHtml = draftState.forms
+        .filter(f=>canUserAccessForm(f.type))
+        .map(f=>`<option value="form:${f.id}">${f.visible===false?'[Hidden] ':''}Form: ${esc(f.title)}</option>`).join('');
+      masterQuickSelect.innerHTML = `<option value="">▾ Tools &amp; Forms</option><optgroup label="Tools">${toolsHtml}</optgroup><optgroup label="Forms">${formsHtml}</optgroup>`;
+    }
 
     function applyPermissionsUI(){
       const allowedEditor = isAdminSession() && editDrawerUnlockedByAdmin;
-      openEditBtn.style.display = isOnLoginForm() ? 'none' : '';
+      const onLogin = isOnLoginForm();
+      openEditBtn.style.display = onLogin ? 'none' : '';
+      masterPickerWrap.style.display = onLogin ? 'none' : '';
       openCredsBtn.style.display = isAdminSession() ? '' : '';
       document.querySelectorAll('.tab-btn').forEach(btn=>{
         btn.classList.toggle('hidden-perm', !allowedEditor);
       });
+      syncMasterQuickDropdown();
       renderPermEditor();
     }
     function renderPermEditor(){
@@ -800,6 +842,36 @@
       if(tabId==='permTab')renderPermEditor();
     }
 
+    masterBtn.onclick = () => openDrawerTab('masterTab');
+    masterQuickSelect.onchange = () => {
+      const val = masterQuickSelect.value;
+      masterQuickSelect.value = '';
+      if(!val) return;
+      if(val.startsWith('tool:')){
+        openDrawerTab(val.slice(5));
+      } else if(val.startsWith('form:')){
+        const fid = val.slice(5);
+        const f = draftState.forms.find(x=>x.id===fid);
+        if(!f) return;
+        if(f.visible===false){
+          if(!isAdminSession() || !editDrawerUnlockedByAdmin){
+            openEditStudioWithAdminCheck();
+            return;
+          }
+          selectedCardId = fid;
+          openDrawerTab('formTab');
+          return;
+        }
+        selectedCardId = fid;
+        if(draftState.flow.mode==='step') navigateTo(fid);
+        else {
+          renderWorkspace();
+          const el = workspaceView.querySelector(`[data-form-id="${fid}"]`);
+          if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+        }
+      }
+    };
+
     function drawQrMatrix(canvas, text){
       const ctx=canvas.getContext('2d'),size=21,cell=Math.floor(canvas.width/size),pad=Math.floor((canvas.width-size*cell)/2);
       ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -842,6 +914,8 @@
       activeFormIds=allowed;
       renderWorkspace();
       applyPermissionsUI();
+      window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+      lockViewportFit();
     };
     const doLogout=()=>{
       session=null;editDrawerUnlockedByAdmin=false;historyStack=[];sessionStorage.removeItem(SESSION_KEY);
@@ -1107,6 +1181,7 @@
       list.forEach(f=>{
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
+        card.dataset.formId = f.id;
         const hasMasterBg = !f.bgImage && !!m.bgImage;
         card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}${hasMasterBg?' has-master-bg':''}`;
         card.style.fontSize=(f.fontSize||m.fontSize||14)+'px';
@@ -1342,7 +1417,7 @@
       cTitle.value=f.title||'';cFontSize.value=f.fontSize||14;cRadius.value=f.radius??20;cSize.value=f.size||'normal';cPos.value=f.pos||'auto';cAccent.value=f.accent||'#f5b921';cText.value=f.text||'#f5f7fb';cBg1.value=f.bg1||'#171d2c';cBg2.value=f.bg2||'#0c111c';cBgUrl.value=f.bgImage||'';
     }
     cardTargetSelect.onchange=()=>{selectedCardId=cardTargetSelect.value;syncCardDesignerUI();};
-    cTitle.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f.title=cTitle.value;savePersistent('Auto-Saved');renderWorkspace();renderManager();renderDiagram();});
+    cTitle.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f.title=cTitle.value;savePersistent('Auto-Saved');renderWorkspace();renderManager();renderDiagram();syncMasterQuickDropdown();});
     document.querySelectorAll('[data-ctheme]').forEach(b=>b.onclick=()=>{const f=draftState.forms.find(x=>x.id===selectedCardId),th=cardThemes[b.dataset.ctheme];if(!f||!th)return;f.accent=th.accent;f.text=th.text;f.bg1=th.bg1;f.bg2=th.bg2;syncCardDesignerUI();savePersistent('Auto-Saved');applyDraft(false);});
     const bindCard=(el,key,num=false)=>el.addEventListener('input',()=>{const f=draftState.forms.find(x=>x.id===selectedCardId);if(!f)return;f[key]=num?Number(el.value):el.value;savePersistent('Auto-Saved');applyDraft(false);});
     bindCard(cFontSize,'fontSize',true);bindCard(cRadius,'radius',true);bindCard(cAccent,'accent');bindCard(cText,'text');bindCard(cBg1,'bg1');bindCard(cBg2,'bg2');bindCard(cBgUrl,'bgImage');
@@ -1387,12 +1462,12 @@
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
     diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}savePersistent('Auto-Saved');applyDraft(false);};
 
-    workspaceView.oninput=e=>{if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();const inp=document.getElementById('invSearchInput');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}}if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}};
+    workspaceView.oninput=e=>{if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();const inp=document.getElementById('invSearchInput');if(inp){inp.focus({preventScroll:true});inp.setSelectionRange(inp.value.length,inp.value.length);}}if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}};
     workspaceView.onchange=e=>{if(e.target.id==='invCustSelect'&&e.target.value)fillInvoiceFormWithCustomer(e.target.value);};
     workspaceView.onclick=e=>{
       if(e.target.dataset.exportStock){exportStockCsv();return;}
       if(e.target.dataset.rperiod){reportPeriod=e.target.dataset.rperiod;renderWorkspace();return;}
-      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;renderWorkspace();applyPermissionsUI();}return;}
+      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;renderWorkspace();applyPermissionsUI();lockViewportFit();}return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){doLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
       if(e.target.dataset.goVeh){const vehForm=draftState.forms.find(x=>x.type==='vehicles');selectedCustomerName=e.target.dataset.goVeh;if(vehForm)navigateTo(vehForm.id);}
@@ -1499,7 +1574,7 @@
     logoutBtn.onclick=doLogout;
     loadGarageBtn.onclick=()=>{const st=createGarageSystem();draftState.forms=st.forms;draftState.flow=st.flow;activeFormIds=[st.flow.firstId];savePersistent('Auto-Saved');applyDraft(false);applyLangUI();};
     document.querySelectorAll('[data-add-tpl]').forEach(b=>b.onclick=()=>{const nf=makeForm(b.dataset.addTpl);draftState.forms.push(nf);savePersistent('Auto-Saved');applyDraft(false);});
-    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;savePersistent('Auto-Saved');renderWorkspace();renderDiagram();syncCardDesignerUI();}};
+    formManagerList.oninput=e=>{if(e.target.dataset.t!==undefined){draftState.forms[+e.target.dataset.t].title=e.target.value;savePersistent('Auto-Saved');renderWorkspace();renderDiagram();syncCardDesignerUI();syncMasterQuickDropdown();}};
     formManagerList.onchange=e=>{if(e.target.dataset.vis!==undefined){draftState.forms[+e.target.dataset.vis].visible=e.target.checked;savePersistent('Auto-Saved');applyDraft(false);}};
     formManagerList.onclick=e=>{if(e.target.dataset.move){const[i,d]=e.target.dataset.move.split(':').map(Number),t=i+d;if(t>=0&&t<draftState.forms.length){const[p]=draftState.forms.splice(i,1);draftState.forms.splice(t,0,p);savePersistent('Auto-Saved');applyDraft(false);}}};
     menuButtonsEditor.oninput=e=>{if(e.target.dataset.mbtn!==undefined){const mf=draftState.forms.find(f=>f.type==='menu');if(mf?.buttons?.[+e.target.dataset.mbtn]){mf.buttons[+e.target.dataset.mbtn].label=e.target.value;savePersistent('Auto-Saved');renderWorkspace();renderDiagram();}}};
@@ -1542,6 +1617,7 @@
     };
 
     window.addEventListener('beforeunload',()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(draftState));}catch{}});
+    window.addEventListener('focusout',()=>setTimeout(lockViewportFit,60));
 
     if(session?.role==='admin')editDrawerUnlockedByAdmin=true;
     applyDraft(false);
