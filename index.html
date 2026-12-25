@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ខេមបូ អេហ្វិច — Auto Garage System (Full-Screen BG & User Permissions)</title>
+  <title>ខេមបូ អេហ្វិច — Auto Garage System (Card See-Through Master BG)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-overlay: rgba(7, 9, 14, 0.58); --gold: #f5b921; --gold-bright: #ffe37d;
-      --gold-soft: rgba(245, 185, 33, 0.42); --card-bg: rgba(18, 24, 38, 0.78); --card-bg-2: rgba(12, 17, 28, 0.86);
-      --text: #f5f7fb; --muted: #9ea8b8;
+      --bg-overlay: rgba(7, 9, 14, 0.44);
+      --gold: #f5b921; --gold-bright: #ffe37d;
+      --gold-soft: rgba(245, 185, 33, 0.45);
+      --card-bg: rgba(18, 24, 38, 0.56); --card-bg-2: rgba(12, 17, 28, 0.66);
+      --card-bg-alpha: 0.58;
+      --card-master-bg-opacity: 0.34;
+      --text: #f5f7fb; --muted: #cbd5e1;
       --font-km: 'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif;
       --font-en: 'Plus Jakarta Sans', 'Inter', sans-serif;
       --font-active: var(--font-km);
-      --font-size: 14px; --app-max-w: 1040px; --radius-card: 20px; --border-style: solid; --glass-blur: 12px; --block-gap: 14px;
+      --font-size: 14px; --app-max-w: 1040px; --radius-card: 20px; --border-style: solid; --glass-blur: 10px; --block-gap: 14px;
       --master-bg-image: none;
     }
     * { box-sizing: border-box; }
@@ -40,22 +44,40 @@
     html:lang(en) body, html:lang(en) .field-control, html:lang(en) .btn, html:lang(en) .pill-btn { line-height: 1.48; letter-spacing: 0.01em; }
 
     .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.92); color: var(--gold-bright); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
+    .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.88); color: var(--gold-bright); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
     .pill-btn.gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
     .app-wrap { max-width: var(--app-max-w); margin: 0 auto; position: relative; z-index: 1; }
     .brand-header { max-width: 760px; margin: 0 auto 18px; text-align: center; }
-    .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(26px, 6.5vw, 40px); font-weight: 400; line-height: 1.55; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-title { margin: 0; font-family: 'Moul', 'Noto Serif Khmer', 'Battambang', serif; font-size: clamp(26px, 6.5vw, 40px); font-weight: 400; line-height: 1.55; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.65)); }
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
-    .brand-sub { margin: 6px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(12px, 2.8vw, 15px); font-weight: 800; letter-spacing: 0.34em; color: var(--muted); }
+    .brand-sub { margin: 6px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(12px, 2.8vw, 15px); font-weight: 800; letter-spacing: 0.34em; color: var(--muted); text-shadow: 0 2px 8px rgba(0,0,0,0.75); }
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.12); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; backdrop-filter: blur(8px); }
+    .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; backdrop-filter: blur(8px); }
     .session-strip.active { display: flex; }
 
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: 1fr; }
     .workspace.layout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-    .plat-card { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2)); border: 1.5px var(--border-style) var(--gold-soft); border-radius: var(--radius-card); backdrop-filter: blur(var(--glass-blur)); padding: 18px; display: grid; gap: 12px; align-content: start; }
+    .plat-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--card-bg), var(--card-bg-2));
+      border: 1.5px var(--border-style) var(--gold-soft);
+      border-radius: var(--radius-card);
+      backdrop-filter: blur(var(--glass-blur));
+      padding: 18px; display: grid; gap: 12px; align-content: start;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    }
+    /* Shared dim Master BG layer inside every form card */
+    .plat-card.has-master-bg::before {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image: var(--master-bg-image);
+      background-size: cover; background-position: center;
+      opacity: var(--card-master-bg-opacity);
+      filter: blur(2px) saturate(0.85);
+    }
+    .plat-card > * { position: relative; z-index: 1; }
+
     .plat-card.size-compact { max-width: 480px; width: 100%; justify-self: center; padding: 16px; }
     .plat-card.size-wide { grid-column: 1 / -1; padding: 22px; }
     .plat-card.pos-left { max-width: 680px; width: 100%; justify-self: start; }
@@ -63,7 +85,7 @@
     .plat-card.pos-right { max-width: 680px; width: 100%; justify-self: end; }
     .plat-card.pos-full { grid-column: 1 / -1; max-width: none; }
 
-    .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+    .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 10px; }
     .plat-brand { display: flex; align-items: center; gap: 10px; }
     .plat-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); }
     .plat-title { margin: 0; font-size: 1.15em; font-weight: 700; color: var(--gold-bright); }
@@ -71,26 +93,26 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .kpi-box { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .kpi-box { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); }
     .kpi-val { font-size: 1.25em; font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
-    .menu-tile { padding: 14px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.06); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; text-align: left; display: grid; gap: 4px; }
-    .menu-tile:hover { border-color: var(--gold-bright); background: rgba(245,185,33,0.16); }
-    .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.14); color: #fecaca; }
+    .menu-tile { padding: 14px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; text-align: left; display: grid; gap: 4px; }
+    .menu-tile:hover { border-color: var(--gold-bright); background: rgba(245,185,33,0.22); }
+    .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.22); color: #fecaca; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
 
-    .sub-panel { padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: grid; gap: 8px; }
-    .sub-panel.in { border-color: rgba(34,197,94,0.35); }
-    .sub-panel.out { border-color: rgba(239,68,68,0.35); }
+    .sub-panel { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; }
+    .sub-panel.in { border-color: rgba(34,197,94,0.38); }
+    .sub-panel.out { border-color: rgba(239,68,68,0.38); }
     .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
     .search-results { display: grid; gap: 6px; max-height: 200px; overflow-y: auto; }
-    .cust-row { padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(245,185,33,0.3); background: rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
-    .cust-row.active { border-color: var(--gold-bright); background: rgba(245,185,33,0.18); }
+    .cust-row { padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(245,185,33,0.32); background: rgba(12,18,30,0.52); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+    .cust-row.active { border-color: var(--gold-bright); background: rgba(245,185,33,0.22); }
     .cust-pick { flex: 1; text-align: left; background: none; border: none; color: var(--text); font-family: inherit; cursor: pointer; padding: 0; }
-    .selected-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: rgba(245,185,33,0.12); border: 1px solid var(--gold-soft); font-size: 12px; }
+    .selected-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); font-size: 12px; }
 
     .paper-sheet { background: #fff; color: #111827; padding: 28px; border-radius: 10px; width: min(820px, 96vw); max-height: 90vh; overflow-y: auto; font-family: var(--font-km), 'Inter', sans-serif; }
     .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 16px; }
@@ -103,24 +125,24 @@
 
     .tbl-wrap { overflow-x: auto; }
     .tbl { width: 100%; border-collapse: collapse; font-size: 0.88em; }
-    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; white-space: nowrap; }
+    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left; white-space: nowrap; }
     .tbl th { color: var(--gold-bright); font-weight: 700; }
-    .gender-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .gender-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.2); color: #bae6fd; }
     .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.04); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
+    .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
     .role-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
     .status-msg { padding: 8px 12px; border-radius: 10px; font-size: 0.86em; display: none; }
-    .status-msg.ok { display: block; background: rgba(34,197,94,0.16); color: #bbf7d0; }
-    .status-msg.err { display: block; background: rgba(239,68,68,0.16); color: #fecaca; }
+    .status-msg.ok { display: block; background: rgba(34,197,94,0.2); color: #bbf7d0; }
+    .status-msg.err { display: block; background: rgba(239,68,68,0.2); color: #fecaca; }
 
-    .field-control { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.16); background: rgba(6,9,15,0.72); color: var(--text); font-family: inherit; }
+    .field-control { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.2); background: rgba(6,9,15,0.62); color: var(--text); font-family: inherit; }
     textarea.field-control { min-height: 100px; font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace; font-size: 12px; }
     code.cmd-box { display: block; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #fde68a; overflow-x: auto; }
     .qr-wrap { display: flex; justify-content: center; padding: 10px; border-radius: 12px; background: #fff; width: fit-content; margin: 0 auto; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--gold-soft); font-family: inherit; font-weight: 700; font-size: 0.85em; cursor: pointer; color: var(--text); background: rgba(255,255,255,0.08); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--gold-soft); font-family: inherit; font-weight: 700; font-size: 0.85em; cursor: pointer; color: var(--text); background: rgba(15,23,42,0.55); }
     .btn-gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
-    .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+    .btn-danger { background: rgba(239,68,68,0.22); color: #fecaca; border-color: rgba(239,68,68,0.45); }
     .btn-sm { padding: 5px 8px; font-size: 0.76em; }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -264,7 +286,7 @@
           <label class="field-lbl">Brand Subtitle<input class="field-control" id="mBrandSub" placeholder="AUTO GARAGE SYSTEM" /></label>
         </div>
         <div class="tool-section">
-          <h4>Full-Screen Background & Master UI (ពេញអេក្រង់ខាងក្រោយ Master UI)</h4>
+          <h4>Full-Screen Background & Card See-Through Effect</h4>
           <div class="grid-2">
             <label class="field-lbl">Font Family (Khmer)
               <select class="field-control" id="mFontFamily">
@@ -281,7 +303,8 @@
             <label class="field-lbl">Card Overlay 1<input class="field-control" type="color" id="mBg1" style="height:38px;padding:3px;" value="#121826" /></label>
             <label class="field-lbl">Card Overlay 2<input class="field-control" type="color" id="mBg2" style="height:38px;padding:3px;" value="#0c111c" /></label>
           </div>
-          <label class="field-lbl">Card Transparency / Opacity (0.2 – 0.96)<input class="field-control" type="range" min="0.2" max="0.96" step="0.02" id="mOpacity" value="0.78" /></label>
+          <label class="field-lbl">Card Tint Opacity (0.2 – 0.92)<input class="field-control" type="range" min="0.2" max="0.92" step="0.02" id="mOpacity" value="0.58" /></label>
+          <label class="field-lbl">Card BG Visibility / Dim (0.05 – 0.75)<input class="field-control" type="range" min="0.05" max="0.75" step="0.02" id="mCardBgDim" value="0.34" /></label>
           <label class="field-lbl">Full-Screen BG Image URL<input class="field-control" id="mBgUrl" placeholder="https://..." /></label>
           <label class="field-lbl">Upload Full-Screen BG Image<input class="field-control" type="file" accept="image/*" id="mBgFile" /></label>
           <div class="btn-row">
@@ -444,7 +467,7 @@
   </aside>
 
   <script>
-    const STORAGE_KEY = 'cambo_garage_perm_v13', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
+    const STORAGE_KEY = 'cambo_garage_seethrough_v14', LAN_KEY = 'cambo_garage_lan_cfg_v1', LANG_KEY = 'cambo_effect_lang', CREDS_KEY = 'cambo_effect_creds_v12', SESSION_KEY = 'cambo_effect_session_v12';
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b=>b.toString(16).padStart(2,'0')).join('');
     const eq = (a, b) => a.length === b.length && [...a].reduce((d, ch, i) => d | (ch.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
@@ -518,7 +541,7 @@
       return {forms:[fLogin,fMenu,fCust,fInv,fVeh,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
-    const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.78,bgImage:''};
+    const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.58,cardBgDim:0.34,bgImage:''};
     const DEFAULT_STATE={company:{name:'ខេមបូ អូតូ ការ៉ាស់ (CAMBO AUTO GARAGE)',phone:'012 888 999',address:'ផ្លូវ ២៧១ ភ្នំពេញ'},master:structuredClone(DEFAULT_MASTER),userPerms:defaultUserPerms(),layoutMode:'stack',forms:starter.forms,flow:starter.flow,garage:defaultGarageData()};
     const loadState=()=>{try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return r?.forms?.length?{...structuredClone(DEFAULT_STATE),...r,master:{...structuredClone(DEFAULT_MASTER),...(r.master||{})},userPerms:{tools:{...defaultUserPerms().tools,...(r.userPerms?.tools||{})},forms:{...defaultUserPerms().forms,...(r.userPerms?.forms||{})}},garage:{...defaultGarageData(),...(r.garage||{})}}:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}};
 
@@ -561,9 +584,11 @@
       root.setProperty('--gold',m.accent||'#f5b921');
       root.setProperty('--gold-bright',m.accent||'#f5b921');
       root.setProperty('--text',m.text||'#f5f7fb');
-      const alpha=Number(m.opacity ?? 0.78);
+      const alpha=Number(m.opacity ?? 0.58);
+      const cardDim=Number(m.cardBgDim ?? 0.34);
       root.setProperty('--card-bg',hexToRgba(m.bg1||'#121826',alpha));
-      root.setProperty('--card-bg-2',hexToRgba(m.bg2||'#0c111c',Math.min(0.95,alpha+0.08)));
+      root.setProperty('--card-bg-2',hexToRgba(m.bg2||'#0c111c',Math.min(0.92,alpha+0.1)));
+      root.setProperty('--card-master-bg-opacity',String(cardDim));
       root.setProperty('--master-bg-image',m.bgImage?`url("${m.bgImage}")`:'none');
       mBrandTitleKm.value=m.brandTitleKm ?? DEFAULT_MASTER.brandTitleKm;
       mBrandTitleEn.value=m.brandTitleEn ?? DEFAULT_MASTER.brandTitleEn;
@@ -575,6 +600,7 @@
       mBg1.value=m.bg1||'#121826';
       mBg2.value=m.bg2||'#0c111c';
       mOpacity.value=alpha;
+      mCardBgDim.value=cardDim;
       mBgUrl.value=m.bgImage||'';
       brandTitle.textContent=currentLang==='en'?(m.brandTitleEn||DEFAULT_MASTER.brandTitleEn):(m.brandTitleKm||DEFAULT_MASTER.brandTitleKm);
       brandSub.textContent=m.brandSub||DEFAULT_MASTER.brandSub;
@@ -698,16 +724,17 @@
       list.forEach(f=>{
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
-        card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}`;
+        const hasMasterBg = !f.bgImage && !!m.bgImage;
+        card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}${hasMasterBg?' has-master-bg':''}`;
         card.style.fontSize=(f.fontSize||m.fontSize||14)+'px';
         card.style.borderRadius=(f.radius??20)+'px';
         card.style.color=f.text||m.text||'#f5f7fb';
         card.style.borderColor=f.accent||m.accent||'var(--gold-soft)';
         if(f.bgImage){
-          card.style.background=`linear-gradient(180deg,rgba(10,14,22,0.75),rgba(8,11,18,0.85)),url("${f.bgImage}") center/cover no-repeat`;
+          card.style.background=`linear-gradient(180deg,rgba(10,14,22,0.58),rgba(8,11,18,0.72)),url("${f.bgImage}") center/cover no-repeat`;
         } else {
-          const alpha=Number(m.opacity ?? 0.78);
-          card.style.background=`linear-gradient(180deg,${hexToRgba(f.bg1||m.bg1||'#171d2c',alpha)},${hexToRgba(f.bg2||m.bg2||'#0c111c',Math.min(0.95,alpha+0.08))})`;
+          const alpha=Number(m.opacity ?? 0.58);
+          card.style.background=`linear-gradient(180deg,${hexToRgba(f.bg1||m.bg1||'#171d2c',alpha)},${hexToRgba(f.bg2||m.bg2||'#0c111c',Math.min(0.92,alpha+0.1))})`;
         }
 
         let body='';
@@ -782,7 +809,7 @@
     const bindMaster=(el,key,num=false)=>el.addEventListener('input',()=>{draftState.master[key]=num?Number(el.value):el.value;applyDraft(true);});
     bindMaster(mBrandTitleKm,'brandTitleKm');bindMaster(mBrandTitleEn,'brandTitleEn');bindMaster(mBrandSub,'brandSub');
     mFontFamily.onchange=()=>{draftState.master.fontFamily=mFontFamily.value;applyDraft(true);};
-    bindMaster(mFontSize,'fontSize',true);bindMaster(mAccent,'accent');bindMaster(mText,'text');bindMaster(mBg1,'bg1');bindMaster(mBg2,'bg2');bindMaster(mOpacity,'opacity',true);bindMaster(mBgUrl,'bgImage');
+    bindMaster(mFontSize,'fontSize',true);bindMaster(mAccent,'accent');bindMaster(mText,'text');bindMaster(mBg1,'bg1');bindMaster(mBg2,'bg2');bindMaster(mOpacity,'opacity',true);bindMaster(mCardBgDim,'cardBgDim',true);bindMaster(mBgUrl,'bgImage');
     mBgFile.onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{draftState.master.bgImage=String(r.result||'');applyDraft(true);};r.readAsDataURL(file);};
     mClearBg.onclick=()=>{draftState.master.bgImage='';applyDraft(true);};
     mResetAll.onclick=()=>{draftState.master=structuredClone(DEFAULT_MASTER);applyDraft(true);};
