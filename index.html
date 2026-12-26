@@ -292,7 +292,6 @@
 </head>
 <body class="screen-locked">
   <div class="top-bar" id="topBar">
-    <button class="pill-btn" id="lockScreenBtn" type="button" title="Lock / Unlock Form Scroll">🔒 Locked</button>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
   </div>
@@ -462,15 +461,6 @@
       stkBalSku: 'SKU', stkBalName: 'Part', stkBalQty: 'Balance', stkBalPrice: 'Price',
       rptDate: 'Date', rptNo: '#', rptName: 'Name', rptGender: 'Gender', rptPlate: 'Plate', rptTotal: 'Total'
     };
-
-    let isScreenLocked = true;
-    function syncScreenLockUI(){
-      const modalOpen = invoiceFormModal.classList.contains('open');
-      document.body.classList.toggle('screen-locked', isScreenLocked && !modalOpen);
-      document.body.classList.toggle('modal-locked', modalOpen);
-      lockScreenBtn.textContent = isScreenLocked ? '🔒 Locked' : '🔓 Unlocked';
-    }
-    lockScreenBtn.onclick = () => { isScreenLocked = !isScreenLocked; syncScreenLockUI(); };
 
     function lockViewportFit() {
       try { window.scrollTo({ left: 0, top: 0, behavior: 'instant' }); } catch {}
@@ -976,7 +966,7 @@
       }).join('');
     }
 
-    function closeInvoiceFormModal(){ invoiceFormModal.classList.remove('open'); syncScreenLockUI(); }
+    function closeInvoiceFormModal(){ invoiceFormModal.classList.remove('open'); document.body.classList.remove('modal-locked'); }
 
     function openInvoiceFormModal(mode='add', customerName='', editingInvId=null){
       const t=T(), g=draftState.garage, bal=calcStockBalance();
@@ -1202,7 +1192,7 @@
       };
 
       invoiceFormModal.classList.add('open');
-      syncScreenLockUI();
+      document.body.classList.add('modal-locked');
     }
 
     function openInvoicePaper(inv, toast=''){
@@ -1491,7 +1481,7 @@
       brandTitle.classList.toggle('en-mode',currentLang==='en');
       brandSub.textContent=m.brandSub||t.brandSub;
       langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
-      localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();renderWorkspace();syncScreenLockUI();
+      localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();renderWorkspace();
     }
     langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
 
