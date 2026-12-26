@@ -110,6 +110,14 @@
     .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
+    .report-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .report-search-wrap { flex: 1 1 240px; min-width: 180px; }
+    .report-tbl-wrap { max-height: 360px; overflow: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,12,22,0.58); }
+    .report-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .report-tbl th, .report-tbl td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.11); text-align: left; white-space: nowrap; }
+    .report-tbl th { position: sticky; top: 0; z-index: 2; background: #101726; color: var(--gold-bright); font-weight: 800; }
+    .report-tbl tfoot td { position: sticky; bottom: 0; z-index: 2; background: #131a2b; color: var(--gold-bright); font-weight: 800; border-top: 1.5px solid var(--gold-soft); }
+
     .search-single-line {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px 12px; border-radius: 12px;
@@ -247,8 +255,21 @@
       .brand-title { font-size: clamp(20px, 4.5vw, 30px); }
     }
     @media print {
-      body { background: #fff !important; padding: 0 !important; }
-      body::before, body::after, .top-bar, .brand-header, .workspace, .edit-fab, .edit-backdrop, .edit-drawer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111827 !important; padding: 0 !important; }
+      body::before, body::after, .top-bar, .edit-fab, .edit-backdrop, .edit-drawer, #camboDriveSyncBar, .no-print { display: none !important; }
+      .app-wrap { max-width: 100% !important; }
+      .brand-header .session-strip { display: none !important; }
+      .brand-title { -webkit-text-fill-color: #111827 !important; background: none !important; filter: none !important; }
+      .brand-sub { color: #334155 !important; text-shadow: none !important; }
+      .plat-card { background: #fff !important; color: #111827 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
+      .plat-title { color: #111827 !important; }
+      .kpi-box { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+      .kpi-val, .item-sub { color: #0f172a !important; }
+      .report-tbl-wrap { max-height: none !important; overflow: visible !important; border-color: #cbd5e1 !important; background: #fff !important; }
+      .report-tbl th { position: static !important; background: #0f172a !important; color: #fff !important; }
+      .report-tbl td { color: #111827 !important; border-color: #cbd5e1 !important; }
+      .report-tbl tfoot td { position: static !important; background: #f1f5f9 !important; color: #0f172a !important; }
+      .gender-tag { background: #e2e8f0 !important; color: #0f172a !important; }
       #paperModal { display: flex !important; position: static !important; background: #fff !important; padding: 0 !important; }
       .paper-sheet { width: 100% !important; max-height: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
@@ -634,6 +655,9 @@
         repTitle:'ការជួសជុល (Repairs)',stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
         stockInList:'បញ្ជីស្តុកចូល (Stock IN List)',stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)',stockBalance:'ស្តុកនៅសល់ (Balance)',
         repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
+        repSearchPlaceholder:'ស្វែងរកតាម INV #, ឈ្មោះ, ទូរសព្ទ, ស្លាកលេខ, សេវាកម្ម...',
+        repPrintBtn:'🖨 Print Report',
+        repExportCsv:'⬇ Export CSV',
         searchCust:'ស្វែងរកឈ្មោះ ឬលេខទូរសព្ទ (បង្ហាញតែ ១ បន្ទាត់)',openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',male:'ប្រុស',female:'ស្រី',
         editInv:'កែ Invoice',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
         addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List)',nextInvoice:'បន្តទៅ Invoice →',
@@ -643,6 +667,9 @@
         repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
         stockInList:'Stock IN List',stockOutList:'Stock OUT List',stockBalance:'Stock Balance',
         repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
+        repSearchPlaceholder:'Search by INV #, customer, phone, plate, job...',
+        repPrintBtn:'🖨 Print Report',
+        repExportCsv:'⬇ Export CSV',
         searchCust:'Search Name or Phone (Single-Line Match)',openPaper:'A4 Sheet',historyBtn:'Past Invoices',male:'Male',female:'Female',
         editInv:'Edit Invoice',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
         addItem:'Add to List',itemsTitle:'Repair Parts & Services (List)',nextInvoice:'Continue to Invoice →',
@@ -793,7 +820,7 @@
       ? savedRoute.activeFormIds
       : (session ? [draftState.forms.find(f=>f.type==='menu')?.id || draftState.flow.firstId] : [draftState.flow.firstId||draftState.forms[0]?.id]);
     let historyStack = Array.isArray(savedRoute?.historyStack) ? savedRoute.historyStack : [];
-    let selectedSource=null,invSearchQuery='',selectedCustomerName=savedRoute?.selectedCustomerName||'',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
+    let selectedSource=null,invSearchQuery='',reportSearchQuery='',selectedCustomerName=savedRoute?.selectedCustomerName||'',reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
     let activePaperInvId=null, paperEditMode=false, paperToastText='';
     let draftInvItems=[];
     let draftInvDiscountPct=0, draftInvVatPct=0;
@@ -1055,6 +1082,31 @@
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));
       a.download=`cambo-stock-${todayISO()}.csv`;
+      a.click();
+    }
+    function getFilteredReportInvoices(){
+      const rq = reportSearchQuery.trim().toLowerCase();
+      return (draftState.garage.invoices || []).filter(v=>{
+        if(!inPeriod(v.date,reportPeriod,reportRefDate))return false;
+        if(!rq)return true;
+        const hay = `${v.invNo||''} ${v.customer||''} ${v.phone||''} ${v.gender||''} ${v.plate||''} ${v.job||''} ${v.status||''}`.toLowerCase();
+        return hay.includes(rq);
+      });
+    }
+    function exportReportCsv(){
+      const fInv = getFilteredReportInvoices().slice().reverse();
+      const rev = fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
+      const rows = [
+        [C('rptDate'), C('rptNo'), C('rptName'), C('rptGender'), C('rptPlate'), C('invJob'), 'Status', C('rptTotal')],
+        ...fInv.map(v=>[
+          v.date||'', v.invNo||'', v.customer||'-', v.gender||'-', v.plate||'-', v.job||'-', v.status||'Paid', calcInvoiceTotal(v).toFixed(2)
+        ]),
+        ['Total', `${fInv.length} Invoices`, '', '', '', '', '', rev.toFixed(2)]
+      ];
+      const csv = rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));
+      a.download = `cambo-report-${reportPeriod}-${reportRefDate||todayISO()}.csv`;
       a.click();
     }
     function inPeriod(dateStr,period,refStr){
@@ -1475,11 +1527,72 @@
             </div>
             <div class="sub-panel"><strong>${t.stockBalance}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${esc(C('stkBalSku'))}</th><th>${esc(C('stkBalName'))}</th><th>${esc(C('stkBalQty'))}</th><th>${esc(C('stkBalPrice'))}</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div></div>`;
         } else {
-          const fInv=g.invoices.filter(v=>inPeriod(v.date,reportPeriod,reportRefDate)),fIn=(g.stockIn||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate)),fOut=(g.stockOut||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
-          const rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0),outCost=fOut.reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
-          body=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='weekly'?'active':''}" data-rperiod="weekly">${t.repWeekly}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button><button class="filter-pill ${reportPeriod==='yearly'?'active':''}" data-rperiod="yearly">${t.repYearly}</button><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button></div><input class="field-control" style="max-width:170px;" type="date" id="reportRefDateInput" value="${esc(reportRefDate)}" /></div>
-            <div class="kpi-grid"><div class="kpi-box"><small style="color:var(--muted);">Invoices</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small style="color:var(--muted);">Revenue</small><div class="kpi-val">$${rev.toFixed(2)}</div></div><div class="kpi-box"><small style="color:var(--muted);">Stock IN / OUT</small><div class="kpi-val">${fIn.length} / ${fOut.length}</div></div><div class="kpi-box"><small style="color:var(--muted);">Net</small><div class="kpi-val">$${(rev-outCost).toFixed(2)}</div></div></div>
-            <div class="list-scroll">${fInv.map(v=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(v.invNo)} · ${esc(v.customer||'')} <span class="gender-tag">${esc(v.plate)}</span></span><span class="list-sub">${esc(v.date||'')} · ${esc(v.gender||'-')}</span></div><strong class="item-sub">$${calcInvoiceTotal(v).toFixed(2)}</strong></div>`).join('')}</div>`;
+          const fInv = getFilteredReportInvoices();
+          const fIn=(g.stockIn||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
+          const fOut=(g.stockOut||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
+          const rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
+          const outCost=fOut.reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
+
+          body=`<div class="report-toolbar">
+              <div class="filter-pills no-print">
+                <button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button>
+                <button class="filter-pill ${reportPeriod==='weekly'?'active':''}" data-rperiod="weekly">${t.repWeekly}</button>
+                <button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button>
+                <button class="filter-pill ${reportPeriod==='yearly'?'active':''}" data-rperiod="yearly">${t.repYearly}</button>
+                <button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button>
+              </div>
+              <div class="btn-row no-print">
+                <input class="field-control" style="max-width:165px;" type="date" id="reportRefDateInput" value="${esc(reportRefDate)}" />
+                <button class="btn btn-sm" type="button" id="exportReportCsvBtn">${t.repExportCsv}</button>
+                <button class="btn btn-gold btn-sm" type="button" id="printReportBtn">${t.repPrintBtn}</button>
+              </div>
+            </div>
+            <div class="report-search-wrap no-print">
+              <input class="field-control" id="reportSearchInput" value="${esc(reportSearchQuery)}" placeholder="${esc(t.repSearchPlaceholder)}" />
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-box"><small style="color:var(--muted);">Invoices</small><div class="kpi-val">${fInv.length}</div></div>
+              <div class="kpi-box"><small style="color:var(--muted);">Revenue</small><div class="kpi-val">$${rev.toFixed(2)}</div></div>
+              <div class="kpi-box"><small style="color:var(--muted);">Stock IN / OUT</small><div class="kpi-val">${fIn.length} / ${fOut.length}</div></div>
+              <div class="kpi-box"><small style="color:var(--muted);">Net</small><div class="kpi-val">$${(rev-outCost).toFixed(2)}</div></div>
+            </div>
+            <div class="report-tbl-wrap">
+              <table class="report-tbl">
+                <thead>
+                  <tr>
+                    <th>${esc(C('rptDate'))}</th>
+                    <th>${esc(C('rptNo'))}</th>
+                    <th>${esc(C('rptName'))}</th>
+                    <th>${esc(C('rptGender'))}</th>
+                    <th>${esc(C('rptPlate'))}</th>
+                    <th>${esc(C('invJob'))}</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">${esc(C('rptTotal'))}</th>
+                    <th class="no-print">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${fInv.length ? fInv.slice().reverse().map(v=>`<tr>
+                    <td>${esc(v.date||'')}</td>
+                    <td><strong>${esc(v.invNo||'')}</strong></td>
+                    <td>${esc(v.customer||'-')}</td>
+                    <td><span class="gender-tag">${esc(v.gender||'-')}</span></td>
+                    <td>${esc(v.plate||'-')}</td>
+                    <td>${esc(v.job||'-')}</td>
+                    <td>${esc(v.status||'Paid')}</td>
+                    <td style="text-align:right;"><strong class="item-sub">$${calcInvoiceTotal(v).toFixed(2)}</strong></td>
+                    <td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td>
+                  </tr>`).join('') : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">មិនមានទិន្នន័យរបាយការណ៍ត្រូវនឹងការស្វែងរកទេ</td></tr>`}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="7">Total (${fInv.length} Invoices)</td>
+                    <td style="text-align:right;">$${rev.toFixed(2)}</td>
+                    <td class="no-print"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>`;
         }
 
         const actions=[];
@@ -1637,9 +1750,23 @@
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
     diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}savePersistent('Auto-Saved');applyDraft(false);};
 
-    workspaceView.oninput=e=>{if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();const inp=document.getElementById('invSearchInput');if(inp){inp.focus({preventScroll:true});inp.setSelectionRange(inp.value.length,inp.value.length);}}if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}};
+    workspaceView.oninput=e=>{
+      if(e.target.id==='invSearchInput'){
+        invSearchQuery=e.target.value;renderWorkspace();
+        const inp=document.getElementById('invSearchInput');
+        if(inp){inp.focus({preventScroll:true});inp.setSelectionRange(inp.value.length,inp.value.length);}
+      }
+      if(e.target.id==='reportSearchInput'){
+        reportSearchQuery=e.target.value;renderWorkspace();
+        const inp=document.getElementById('reportSearchInput');
+        if(inp){inp.focus({preventScroll:true});inp.setSelectionRange(inp.value.length,inp.value.length);}
+      }
+      if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}
+    };
     workspaceView.onchange=e=>{if(e.target.id==='invCustSelect'&&e.target.value)fillInvoiceFormWithCustomer(e.target.value);};
     workspaceView.onclick=e=>{
+      if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
+      if(e.target.closest('#printReportBtn')){window.print();return;}
       if(e.target.dataset.exportStock){exportStockCsv();return;}
       if(e.target.dataset.rperiod){reportPeriod=e.target.dataset.rperiod;renderWorkspace();return;}
       if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;persistRoute();renderWorkspace();applyPermissionsUI();window.scrollTo({left:0,top:0,behavior:'instant'});lockViewportFit();}return;}
