@@ -6,7 +6,7 @@
   <title>ខេមបូ អេហ្វិច — Auto Garage System (Card See-Through Master BG)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-overlay: rgba(7, 9, 14, 0.44);
@@ -118,7 +118,20 @@
     .menu-tile { padding: 14px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; text-align: left; display: grid; gap: 4px; min-width: 0; }
     .menu-tile:hover { border-color: var(--gold-bright); background: rgba(245,185,33,0.22); }
     .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.22); color: #fecaca; }
+    .menu-tile.perm-tile { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.14); color: #bae6fd; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
+
+    /* Admin inline-editable visual cue */
+    body.admin-inline-ready [data-inline-edit] { cursor: pointer; }
+    body.admin-inline-ready [data-inline-edit]:hover { outline: 1px dashed rgba(255, 227, 125, 0.75); outline-offset: 2px; border-radius: 4px; }
+
+    .inline-popover {
+      position: fixed; z-index: 140; display: none; width: min(360px, 92vw);
+      background: #0f1522; border: 1.5px solid var(--gold); border-radius: 14px;
+      padding: 12px; box-shadow: 0 18px 44px rgba(0,0,0,0.72); gap: 8px;
+    }
+    .inline-popover.open { display: grid; }
+    .inline-popover-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--gold-bright); font-weight: 800; }
 
     .sub-panel { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; min-width: 0; }
     .sub-panel.in { border-color: rgba(34,197,94,0.38); }
@@ -185,7 +198,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
     .modal-backdrop.open { display: flex; }
-    #invoiceFormModal, #customerEditModal, #textEditorModal { z-index: 105; }
+    #invoiceFormModal, #customerEditModal, #textEditorModal, #permissionsModal { z-index: 105; }
     #confirmDeleteModal, #confirmLogoutModal { z-index: 120; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; overscroll-behavior: contain; }
     .modal-card.wide-modal { width: min(780px, 96vw); }
@@ -201,6 +214,10 @@
     .text-editor-row { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(220px, 1.4fr); gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
     @media (max-width: 640px) { .text-editor-row { grid-template-columns: minmax(0, 1fr); } }
 
+    .perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; max-height: 56dvh; overflow-y: auto; padding-right: 4px; }
+    .perm-toggle { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); font-size: 12.5px; cursor: pointer; }
+    .perm-toggle input { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; }
+
     .confirm-card { border-color: rgba(239,68,68,0.8); box-shadow: 0 20px 48px rgba(0,0,0,0.65); }
     .confirm-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(239,68,68,0.2); color: #fca5a5; font-size: 11px; font-weight: 800; width: fit-content; }
     .perm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 12px; }
@@ -215,7 +232,7 @@
     }
     @media print {
       body { position: static !important; overflow: visible !important; height: auto !important; background: #fff !important; color: #111827 !important; padding: 0 !important; }
-      body::before, body::after, .top-bar, #camboDriveSyncBar, .no-print { display: none !important; }
+      body::before, body::after, .top-bar, #camboDriveSyncBar, .inline-popover, .no-print { display: none !important; }
       .app-wrap { max-width: 100% !important; }
       .brand-header .session-strip { display: none !important; }
       .brand-title { -webkit-text-fill-color: #111827 !important; background: none !important; filter: none !important; }
@@ -228,19 +245,19 @@
 </head>
 <body>
   <div class="top-bar" id="topBar">
-    <button class="pill-btn" id="openTextEditorBtn" type="button">✎ អក្សរ</button>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
   </div>
 
   <div class="app-wrap">
     <header class="brand-header">
-      <h1 class="brand-title" id="brandTitle">ខេមបូ អេហ្វិច</h1>
-      <p class="brand-sub" id="brandSub">AUTO GARAGE SYSTEM</p>
+      <h1 class="brand-title" id="brandTitle" data-inline-edit="brandTitle">ខេមបូ អេហ្វិច</h1>
+      <p class="brand-sub" id="brandSub" data-inline-edit="brandSub">AUTO GARAGE SYSTEM</p>
       <div class="gold-rule"></div>
       <div class="session-strip" id="sessionStrip">
         <span id="sessionInfo"></span>
-        <div style="display:flex;gap:6px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="openPermsStripBtn" type="button">🛡 សិទ្ធិ User</button>
           <button class="btn btn-sm" id="homeMenuBtn" type="button">⌂ ម៉ឺនុយដើម</button>
           <button class="btn btn-sm btn-danger" id="logoutBtn" type="button">ចាកចេញ</button>
         </div>
@@ -249,9 +266,49 @@
     <main class="workspace" id="workspaceView"></main>
   </div>
 
+  <!-- Inline Edit Popover (Direct edit on any form/menu/label/column text) -->
+  <div class="inline-popover" id="inlinePopover" role="dialog" aria-label="Inline Text Edit">
+    <div class="inline-popover-head">
+      <span id="inlinePopoverTitle">កែអក្សរផ្ទាល់</span>
+      <button class="btn btn-sm" type="button" id="inlinePopoverClose">✕</button>
+    </div>
+    <input class="field-control" id="inlinePopoverInput" />
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn btn-sm" type="button" id="inlinePopoverClear">ទទេ (Default)</button>
+      <button class="btn btn-gold btn-sm" type="button" id="inlinePopoverSave">✓ Save</button>
+    </div>
+  </div>
+
+  <!-- Admin Permissions Manager Modal (Reusable from Menu, Strip, or openPermissionsModal()) -->
+  <div class="modal-backdrop" id="permissionsModal" role="dialog" aria-modal="true" aria-labelledby="permissionsTitle">
+    <div class="modal-card wide-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--gold-bright);" id="permissionsTitle">🛡 កំណត់ Permissions ឱ្យ User</strong>
+        <div class="btn-row">
+          <button class="btn btn-sm" type="button" id="permAllowAllBtn">✓ អនុញ្ញាតទាំងអស់</button>
+          <button class="btn btn-danger btn-sm" type="button" id="permDenyAllBtn">✕ បិទទាំងអស់</button>
+          <button class="btn btn-sm" type="button" id="closePermissionsBtn">✕</button>
+        </div>
+      </div>
+      <div class="save-hint">Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា និងការកែអក្សរណាដែល User មើលបាន ឬធ្វើបាន។</div>
+      <div class="text-tabs" id="permTabs">
+        <button class="filter-pill active" type="button" data-ptab="forms">Forms (មើល/ចូល)</button>
+        <button class="filter-pill" type="button" data-ptab="actions">Actions (ធ្វើ/លុប/ព្រីន)</button>
+        <button class="filter-pill" type="button" data-ptab="edits">Edit &amp; Settings</button>
+      </div>
+      <div id="permTab_forms" class="perm-grid"></div>
+      <div id="permTab_actions" class="perm-grid" style="display:none;"></div>
+      <div id="permTab_edits" class="perm-grid" style="display:none;"></div>
+      <div class="status-msg" id="permissionsMsg"></div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-gold btn-sm" type="button" id="savePermissionsBtn">✓ រក្សាទុក Permissions</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="paperModal"><div class="paper-sheet" id="paperSheet"></div></div>
 
-  <!-- All-Text Editor Modal (Brand, Forms, Menu Buttons, Labels, Columns, UI) -->
+  <!-- All-Text Editor Modal (Internal/Programmatic access; no top-bar button) -->
   <div class="modal-backdrop" id="textEditorModal" role="dialog" aria-modal="true" aria-labelledby="textEditorTitle">
     <div class="modal-card wide-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -424,7 +481,17 @@
       window.visualViewport.addEventListener('resize', () => { if (window.visualViewport.scale <= 1.01) lockViewportFit(); });
     }
 
-    const defaultUserPerms = () => ({ forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true } });
+    const defaultUserPerms = () => ({
+      forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true },
+      actions: {
+        addCustomer:true, editCustomer:true, addVehicle:true,
+        createEditInvoice:true, deleteInvoice:false, printPaper:true,
+        toggleRepairStatus:true, deleteStock:false, exportCsv:true, toggleLang:true
+      },
+      edits: {
+        inlineEdit:false, openTextEditor:false, changeCreds:false, managePerms:false
+      }
+    });
 
     const DEFAULT_I18N = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
@@ -523,7 +590,15 @@
     };
     const createGarageSystem = () => {
       const fLogin=makeForm('login','g_login'),fMenu=makeForm('menu','g_menu'),fCust=makeForm('customers','g_cust'),fVeh=makeForm('vehicles','g_veh'),fRep=makeForm('repairs','g_rep'),fStk=makeForm('stock','g_stk'),fInv=makeForm('invoice','g_inv'),fRpt=makeForm('report','g_rpt');
-      fMenu.buttons=[{id:'m1',label:'Register',targets:[fCust.id],kind:'nav'},{id:'m2',label:'Invoice A4',targets:[fInv.id],kind:'nav'},{id:'m3',label:'Vehicles',targets:[fVeh.id],kind:'nav'},{id:'m4',label:'Repairs',targets:[fRep.id],kind:'nav'},{id:'m5',label:'Stock In/Out',targets:[fStk.id],kind:'nav'},{id:'m6',label:'Report',targets:[fRpt.id],kind:'nav'},{id:'m7',label:'Logout',targets:[],kind:'logout'}];
+      fMenu.buttons=[
+        {id:'m1',label:'Register',subLabel:'→ ចុះឈ្មោះអតិថិជន (Register)',targets:[fCust.id],kind:'nav'},
+        {id:'m2',label:'Invoice',subLabel:'→ វិក្កយបត្រ (Invoice A4)',targets:[fInv.id],kind:'nav'},
+        {id:'m3',label:'Vehicles',subLabel:'→ ព័ត៌មានរថយន្ត (Vehicles — Form 2)',targets:[fVeh.id],kind:'nav'},
+        {id:'m4',label:'Repairs',subLabel:'→ ការជួសជុល (Repairs)',targets:[fRep.id],kind:'nav'},
+        {id:'m5',label:'Stock In/Out',subLabel:'→ ស្តុកចេញចូល (Stock In/Out)',targets:[fStk.id],kind:'nav'},
+        {id:'m6',label:'Report',subLabel:'→ របាយការណ៍ (Report)',targets:[fRpt.id],kind:'nav'},
+        {id:'m7',label:'Logout',subLabel:'ចាកចេញ',targets:[],kind:'logout'}
+      ];
       return {forms:[fLogin,fMenu,fCust,fVeh,fInv,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
@@ -550,6 +625,7 @@
 
     function normalizeState(raw){
       if(!raw?.forms?.length)return structuredClone(DEFAULT_STATE);
+      const defP = defaultUserPerms();
       return {
         ...structuredClone(DEFAULT_STATE),
         ...raw,
@@ -558,7 +634,11 @@
         labels:{...DEFAULT_LABELS,...(raw.labels||{})},
         columns:{...DEFAULT_COLUMNS,...(raw.columns||{})},
         i18nOverrides:{km:{...(raw.i18nOverrides?.km||{})},en:{...(raw.i18nOverrides?.en||{})}},
-        userPerms:{forms:{...defaultUserPerms().forms,...(raw.userPerms?.forms||{})}},
+        userPerms:{
+          forms:{...defP.forms,...(raw.userPerms?.forms||{})},
+          actions:{...defP.actions,...(raw.userPerms?.actions||{})},
+          edits:{...defP.edits,...(raw.userPerms?.edits||{})}
+        },
         flow:{...starter.flow,...(raw.flow||{})},
         garage:{
           ...defaultGarageData(),
@@ -614,8 +694,15 @@
     let activePaperInvId=null, paperToastText='';
     let modalDraftItems=[];
     let pendingDeleteCallback=null;
+    let activeInlineTarget=null;
+    let suppressNextClick=false;
 
     const isAdminSession = () => !!session && session.role==='admin';
+    const hasPerm = (group, key) => {
+      if(isAdminSession()) return true;
+      const p = draftState.userPerms?.[group]?.[key];
+      return p !== false;
+    };
 
     function openConfirmDelete({ title, message, detail, onConfirm }){
       confirmDeleteTitle.textContent = title || 'បញ្ជាក់ការលុបទិន្នន័យ';
@@ -629,6 +716,7 @@
     acceptDeleteBtn.onclick = () => { const cb = pendingDeleteCallback; closeConfirmDelete(); if(typeof cb === 'function') cb(); };
 
     function deleteInvoiceWithConfirm(invId){
+      if(!hasPerm('actions','deleteInvoice')){ alert('អ្នកមិនមានសិទ្ធិលុប Invoice ទេ។'); return; }
       const inv = draftState.garage.invoices.find(x=>String(x.id)===String(invId));
       if(!inv)return;
       openConfirmDelete({
@@ -677,11 +765,181 @@
       }
     }
 
-    const canUserAccessForm = type => !session || session.role==='admin' || type==='login' || type==='menu' || (draftState.userPerms?.forms?.[type] !== false);
+    const canUserAccessForm = type => !session || isAdminSession() || type==='login' || type==='menu' || (draftState.userPerms?.forms?.[type] !== false);
     const L = key => draftState.labels?.[key] ?? DEFAULT_LABELS[key] ?? key;
     const C = key => draftState.columns?.[key] ?? DEFAULT_COLUMNS[key] ?? key;
 
-    /* All-Text Editor Logic */
+    /* Permissions Manager Modal (Reusable from anywhere) */
+    const PERM_META = {
+      forms: {
+        login:'Login Form', menu:'Menu Hub', customers:'Register (ចុះឈ្មោះ)', vehicles:'Vehicles (រថយន្ត)',
+        repairs:'Repairs (ជួសជុល)', stock:'Stock In/Out (ស្តុក)', invoice:'Invoice A4', report:'Report (របាយការណ៍)'
+      },
+      actions: {
+        addCustomer:'បន្ថែមអតិថិជន', editCustomer:'កែព័ត៌មាន/ឈ្មោះអតិថិជន', addVehicle:'បន្ថែមរថយន្ត',
+        createEditInvoice:'បង្កើត / កែ Invoice', deleteInvoice:'លុប Invoice', printPaper:'ព្រីន / មើលក្រដាស A4',
+        toggleRepairStatus:'ប្តូរស្ថានភាពជួសជុល', deleteStock:'លុបទិន្នន័យស្តុក', exportCsv:'Export CSV', toggleLang:'ប្តូរភាសា KM/EN'
+      },
+      edits: {
+        inlineEdit:'Inline Edit ផ្ទាល់លើ Form', openTextEditor:'បើក Text Editor Modal',
+        changeCreds:'ប្តូរ Username/Password', managePerms:'កំណត់ Permissions'
+      }
+    };
+    let permDraft = null;
+    function renderPermissionsTabs(){
+      permDraft = structuredClone(draftState.userPerms || defaultUserPerms());
+      ['forms','actions','edits'].forEach(group => {
+        const box = document.getElementById('permTab_' + group);
+        const meta = PERM_META[group] || {};
+        box.innerHTML = Object.keys(meta).map(key => {
+          const checked = permDraft[group]?.[key] !== false;
+          return `<label class="perm-toggle"><span>${esc(meta[key])}</span><input type="checkbox" data-perm-group="${group}" data-perm-key="${key}" ${checked?'checked':''} /></label>`;
+        }).join('');
+      });
+    }
+    function openPermissionsModal(){
+      if(!isAdminSession()){ alert('Admin តែមួយគត់ដែលអាចកំណត់ Permissions បាន។'); return; }
+      permissionsMsg.className = 'status-msg';
+      permissionsMsg.textContent = '';
+      renderPermissionsTabs();
+      permissionsModal.classList.add('open');
+    }
+    window.openPermissionsModal = openPermissionsModal;
+    openPermsStripBtn.onclick = openPermissionsModal;
+    closePermissionsBtn.onclick = () => permissionsModal.classList.remove('open');
+    permissionsModal.onclick = e => { if(e.target === permissionsModal) permissionsModal.classList.remove('open'); };
+    permTabs.onclick = e => {
+      const btn = e.target.closest('[data-ptab]');
+      if(!btn) return;
+      const tab = btn.dataset.ptab;
+      permTabs.querySelectorAll('[data-ptab]').forEach(b => b.classList.toggle('active', b.dataset.ptab === tab));
+      ['forms','actions','edits'].forEach(g => {
+        const el = document.getElementById('permTab_' + g);
+        if(el) el.style.display = (g === tab) ? 'grid' : 'none';
+      });
+    };
+    permissionsModal.addEventListener('change', e => {
+      const inp = e.target.closest('[data-perm-group]');
+      if(!inp || !permDraft) return;
+      const g = inp.dataset.permGroup, k = inp.dataset.permKey;
+      permDraft[g] = permDraft[g] || {};
+      permDraft[g][k] = inp.checked;
+    });
+    permAllowAllBtn.onclick = () => {
+      const all = defaultUserPerms();
+      Object.keys(all).forEach(g => Object.keys(all[g]).forEach(k => all[g][k] = true));
+      draftState.userPerms = all;
+      renderPermissionsTabs();
+    };
+    permDenyAllBtn.onclick = () => {
+      const none = defaultUserPerms();
+      Object.keys(none).forEach(g => Object.keys(none[g]).forEach(k => none[g][k] = false));
+      none.forms.login = true; none.forms.menu = true;
+      draftState.userPerms = none;
+      renderPermissionsTabs();
+    };
+    savePermissionsBtn.onclick = () => {
+      if(!permDraft) return;
+      draftState.userPerms = normalizeState({ ...draftState, userPerms: permDraft }).userPerms;
+      savePersistent('Saved User Permissions');
+      applyDraft();
+      permissionsMsg.className = 'status-msg ok';
+      permissionsMsg.textContent = 'បានរក្សាទុក Permissions សម្រាប់ User រួចរាល់!';
+    };
+
+    /* Inline Direct Edit Popover */
+    function closeInlinePopover(){ activeInlineTarget = null; inlinePopover.classList.remove('open'); }
+    inlinePopoverClose.onclick = closeInlinePopover;
+
+    function getInlineValue(spec){
+      const [kind, a] = spec.split(':');
+      if(kind === 'brandTitle') return currentLang === 'en' ? (draftState.master.brandTitleEn || '') : (draftState.master.brandTitleKm || '');
+      if(kind === 'brandSub') return draftState.master.brandSub || '';
+      if(kind === 'formTitle') return draftState.forms[+a]?.title || '';
+      if(kind === 'menuLabel') return draftState.forms.find(f=>f.type==='menu')?.buttons?.[+a]?.label || '';
+      if(kind === 'menuSub') return draftState.forms.find(f=>f.type==='menu')?.buttons?.[+a]?.subLabel || '';
+      if(kind === 'label') return L(a);
+      if(kind === 'col') return C(a);
+      return '';
+    }
+    function setInlineValue(spec, val, clearDefault=false){
+      const [kind, a] = spec.split(':');
+      if(kind === 'brandTitle'){
+        if(currentLang === 'en') draftState.master.brandTitleEn = clearDefault ? DEFAULT_MASTER.brandTitleEn : val;
+        else draftState.master.brandTitleKm = clearDefault ? DEFAULT_MASTER.brandTitleKm : val;
+      } else if(kind === 'brandSub'){
+        draftState.master.brandSub = clearDefault ? DEFAULT_MASTER.brandSub : val;
+      } else if(kind === 'formTitle'){
+        const f = draftState.forms[+a];
+        if(f) f.title = clearDefault ? (DEFAULT_I18N.km[f.type+'Title'] || f.type) : val;
+      } else if(kind === 'menuLabel'){
+        const btn = draftState.forms.find(f=>f.type==='menu')?.buttons?.[+a];
+        if(btn && !clearDefault) btn.label = val;
+      } else if(kind === 'menuSub'){
+        const btn = draftState.forms.find(f=>f.type==='menu')?.buttons?.[+a];
+        if(btn) btn.subLabel = clearDefault ? '' : val;
+      } else if(kind === 'label'){
+        draftState.labels[a] = clearDefault ? DEFAULT_LABELS[a] : val;
+      } else if(kind === 'col'){
+        draftState.columns[a] = clearDefault ? DEFAULT_COLUMNS[a] : val;
+      }
+      savePersistent('Inline Saved');
+      applyDraft();
+      applyLangUI();
+    }
+    function openInlinePopover(el){
+      if(!hasPerm('edits','inlineEdit')) return;
+      const spec = el.dataset.inlineEdit;
+      if(!spec) return;
+      activeInlineTarget = spec;
+      inlinePopoverTitle.textContent = `កែអក្សរផ្ទាល់ (${spec})`;
+      inlinePopoverInput.value = getInlineValue(spec);
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 160, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 372, Math.max(12, rect.left));
+      inlinePopover.style.top = top + 'px';
+      inlinePopover.style.left = left + 'px';
+      inlinePopover.classList.add('open');
+      setTimeout(()=>{ inlinePopoverInput.focus(); inlinePopoverInput.select(); }, 20);
+    }
+    inlinePopoverSave.onclick = () => {
+      if(!activeInlineTarget) return;
+      const val = inlinePopoverInput.value;
+      if(!val.trim() && !activeInlineTarget.startsWith('menuSub:')) return;
+      setInlineValue(activeInlineTarget, val, false);
+      closeInlinePopover();
+    };
+    inlinePopoverClear.onclick = () => {
+      if(!activeInlineTarget) return;
+      setInlineValue(activeInlineTarget, '', true);
+      closeInlinePopover();
+    };
+    inlinePopoverInput.onkeydown = e => {
+      if(e.key === 'Enter'){ e.preventDefault(); inlinePopoverSave.click(); }
+      if(e.key === 'Escape'){ e.preventDefault(); closeInlinePopover(); }
+    };
+
+    /* Alt+Click (desktop) or Long-Press (mobile) on any inline-editable text */
+    let _longPressTimer = null;
+    document.addEventListener('pointerdown', e => {
+      if(!hasPerm('edits','inlineEdit')) return;
+      const target = e.target.closest('[data-inline-edit]');
+      if(!target) return;
+      if(e.altKey){ e.preventDefault(); suppressNextClick = true; openInlinePopover(target); return; }
+      clearTimeout(_longPressTimer);
+      _longPressTimer = setTimeout(()=>{ suppressNextClick = true; openInlinePopover(target); }, 550);
+    });
+    document.addEventListener('pointerup', () => clearTimeout(_longPressTimer));
+    document.addEventListener('pointercancel', () => clearTimeout(_longPressTimer));
+    document.addEventListener('dblclick', e => {
+      if(!hasPerm('edits','inlineEdit')) return;
+      const target = e.target.closest('[data-inline-edit]');
+      if(!target) return;
+      e.preventDefault();
+      openInlinePopover(target);
+    });
+
+    /* All-Text Editor Modal (Internal/Programmatic; gated by edits.openTextEditor) */
     function renderTextEditorTabs(){
       const m = draftState.master || DEFAULT_MASTER;
       const comp = draftState.company || DEFAULT_STATE.company;
@@ -698,9 +956,9 @@
       ).join('');
       const menuForm = draftState.forms.find(f => f.type === 'menu');
       const menuRows = (menuForm?.buttons || []).map((b, bi) =>
-        `<div class="text-editor-row"><label class="field-lbl">Menu Button #${bi+1} (${esc(b.kind)})</label><input class="field-control" data-menu-btn="${bi}" value="${esc(b.label)}" /></div>`
+        `<div class="text-editor-row"><label class="field-lbl">Menu Button #${bi+1}</label><div style="display:grid;gap:6px;"><input class="field-control" data-menu-btn="${bi}" value="${esc(b.label)}" placeholder="Label" /><input class="field-control" data-menu-sub="${bi}" value="${esc(b.subLabel || '')}" placeholder="Sub-text (ទទេ = យក Form Title)" /></div></div>`
       ).join('');
-      textTab_forms.innerHTML = formRows + (menuRows ? `<strong style="color:var(--gold-bright);margin-top:4px;">Menu Buttons</strong>` + menuRows : '');
+      textTab_forms.innerHTML = formRows + (menuRows ? `<strong style="color:var(--gold-bright);margin-top:4px;">Menu Buttons &amp; Sub-Text</strong>` + menuRows : '');
 
       textTab_labels.innerHTML = Object.keys(DEFAULT_LABELS).map(k =>
         `<div class="text-editor-row"><label class="field-lbl">${esc(k)}</label><input class="field-control" data-label-key="${esc(k)}" value="${esc(L(k))}" /></div>`
@@ -715,18 +973,13 @@
       ).join('');
       textTab_columns.innerHTML = colRows + `<strong style="color:var(--gold-bright);margin-top:4px;">UI Texts (${currentLang.toUpperCase()})</strong>` + uiRows;
     }
-
-    function openTextEditorModal(){
-      if(!isAdminSession()){ alert('Admin តែមួយគត់ដែលអាចកែអក្សរក្នុងប្រព័ន្ធបាន។'); return; }
-      textEditorMsg.className = 'status-msg';
-      textEditorMsg.textContent = '';
-      renderTextEditorTabs();
-      textEditorModal.classList.add('open');
-    }
-    openTextEditorBtn.onclick = openTextEditorModal;
+    window.openTextEditorModal = () => {
+      if(!hasPerm('edits','openTextEditor')){ alert('អ្នកមិនមានសិទ្ធិបើក Text Editor ទេ។'); return; }
+      textEditorMsg.className = 'status-msg'; textEditorMsg.textContent = '';
+      renderTextEditorTabs(); textEditorModal.classList.add('open');
+    };
     closeTextEditorBtn.onclick = () => textEditorModal.classList.remove('open');
     textEditorModal.onclick = e => { if(e.target === textEditorModal) textEditorModal.classList.remove('open'); };
-
     textEditorTabs.onclick = e => {
       const btn = e.target.closest('[data-ttab]');
       if(!btn) return;
@@ -737,7 +990,6 @@
         if(el) el.classList.toggle('active', k === tab);
       });
     };
-
     saveAllTextBtn.onclick = () => {
       textEditorModal.querySelectorAll('[data-text-path]').forEach(inp => {
         const [objKey, prop] = inp.dataset.textPath.split('.');
@@ -753,25 +1005,18 @@
         const bi = +inp.dataset.menuBtn;
         if(menuForm?.buttons?.[bi]) menuForm.buttons[bi].label = inp.value;
       });
-      textEditorModal.querySelectorAll('[data-label-key]').forEach(inp => {
-        draftState.labels[inp.dataset.labelKey] = inp.value;
+      textEditorModal.querySelectorAll('[data-menu-sub]').forEach(inp => {
+        const bi = +inp.dataset.menuSub;
+        if(menuForm?.buttons?.[bi]) menuForm.buttons[bi].subLabel = inp.value;
       });
-      textEditorModal.querySelectorAll('[data-col-key]').forEach(inp => {
-        draftState.columns[inp.dataset.colKey] = inp.value;
-      });
+      textEditorModal.querySelectorAll('[data-label-key]').forEach(inp => { draftState.labels[inp.dataset.labelKey] = inp.value; });
+      textEditorModal.querySelectorAll('[data-col-key]').forEach(inp => { draftState.columns[inp.dataset.colKey] = inp.value; });
       draftState.i18nOverrides = draftState.i18nOverrides || { km:{}, en:{} };
       draftState.i18nOverrides[currentLang] = draftState.i18nOverrides[currentLang] || {};
-      textEditorModal.querySelectorAll('[data-ui-key]').forEach(inp => {
-        draftState.i18nOverrides[currentLang][inp.dataset.uiKey] = inp.value;
-      });
-      syncI18nFromState();
-      savePersistent('Saved All Texts');
-      applyDraft();
-      applyLangUI();
-      textEditorMsg.className = 'status-msg ok';
-      textEditorMsg.textContent = 'បានរក្សាទុកអក្សរទាំងអស់រួចរាល់!';
+      textEditorModal.querySelectorAll('[data-ui-key]').forEach(inp => { draftState.i18nOverrides[currentLang][inp.dataset.uiKey] = inp.value; });
+      syncI18nFromState(); savePersistent('Saved All Texts'); applyDraft(); applyLangUI();
+      textEditorMsg.className = 'status-msg ok'; textEditorMsg.textContent = 'បានរក្សាទុកអក្សរទាំងអស់រួចរាល់!';
     };
-
     resetAllTextBtn.onclick = () => {
       openConfirmDelete({
         title: 'បញ្ជាក់ការ Reset អក្សរ',
@@ -790,16 +1035,11 @@
             if(def) f.title = def.title;
             if(f.type === 'menu'){
               const defMenu = fresh.forms.find(x => x.type === 'menu');
-              (f.buttons || []).forEach((b, i) => { if(defMenu?.buttons?.[i]) b.label = defMenu.buttons[i].label; });
+              (f.buttons || []).forEach((b, i) => { if(defMenu?.buttons?.[i]){ b.label = defMenu.buttons[i].label; b.subLabel = defMenu.buttons[i].subLabel || ''; } });
             }
           });
-          syncI18nFromState();
-          savePersistent('Reset All Texts');
-          applyDraft();
-          applyLangUI();
-          renderTextEditorTabs();
-          textEditorMsg.className = 'status-msg ok';
-          textEditorMsg.textContent = 'បាន Reset អក្សរទៅដើមវិញ!';
+          syncI18nFromState(); savePersistent('Reset All Texts'); applyDraft(); applyLangUI(); renderTextEditorTabs();
+          textEditorMsg.className = 'status-msg ok'; textEditorMsg.textContent = 'បាន Reset អក្សរទៅដើមវិញ!';
         }
       });
     };
@@ -833,15 +1073,16 @@
       lockViewportFit();
     };
     const doLogout=()=>{
-      historyStack=[];
-      persistSession(null); credsModal.classList.remove('open'); textEditorModal.classList.remove('open');
+      historyStack=[]; closeInlinePopover();
+      persistSession(null); credsModal.classList.remove('open'); textEditorModal.classList.remove('open'); permissionsModal.classList.remove('open');
       const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];
       updateAccessUI();renderWorkspace();
     };
     const updateAccessUI=()=>{
       sessionStrip.classList.toggle('active',!!session);
       if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;
-      openTextEditorBtn.style.display = isAdminSession() ? '' : 'none';
+      openPermsStripBtn.style.display = isAdminSession() ? '' : 'none';
+      document.body.classList.toggle('admin-inline-ready', hasPerm('edits','inlineEdit'));
     };
 
     function calcStockBalance(){
@@ -869,6 +1110,7 @@
       });
     }
     function exportReportCsv(){
+      if(!hasPerm('actions','exportCsv')){ alert('អ្នកមិនមានសិទ្ធិ Export CSV ទេ។'); return; }
       const fInv = getFilteredReportInvoices().slice().reverse();
       const rev = fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
       const rows = [[C('rptDate'), C('rptNo'), C('rptName'), C('rptGender'), C('rptPlate'), C('invJob'), 'Status', C('rptTotal')],
@@ -886,6 +1128,7 @@
       customerEditHistoryList.innerHTML = logs.length ? logs.map((log,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">#${logs.length-i} · ${esc(log.oldName)} → <strong>${esc(log.newName)}</strong></span><span class="list-sub">ដោយ: <strong>${esc(log.actorUser||'unknown')}</strong> · ${esc(log.editedAt||'')} ${log.detail?`· ${esc(log.detail)}`:''}</span></div></div>`).join('') : `<div class="save-hint">មិនទាន់មានប្រវត្តិ Edit សម្រាប់អតិថិជននេះទេ។</div>`;
     }
     function openCustomerEditModal(customerName){
+      if(!hasPerm('actions','editCustomer')){ alert('អ្នកមិនមានសិទ្ធិកែព័ត៌មានអតិថិជនទេ។'); return; }
       const g=draftState.garage,cust=g.customers.find(c=>c.name===customerName),lastInv=[...g.invoices].reverse().find(i=>i.customer===customerName);
       editingCustomerOriginalName=cust?.name||customerName||'';
       customerEditTitle.textContent=`Edit ព័ត៌មានអតិថិជន — ${editingCustomerOriginalName}`;
@@ -902,6 +1145,7 @@
 
     customerEditForm.onsubmit = e => {
       e.preventDefault();
+      if(!hasPerm('actions','editCustomer')) return;
       const g=draftState.garage,oldName=editingCustomerOriginalName,newName=customerEditForm.name.value.trim(),newPhone=customerEditForm.phone.value.trim(),newGender=customerEditForm.gender.value;
       if(!newName)return;
       let cust=g.customers.find(c=>c.name===oldName);
@@ -932,6 +1176,7 @@
 
     function closeInvoiceFormModal(){ invoiceFormModal.classList.remove('open'); document.body.classList.remove('modal-locked'); }
     function openInvoiceFormModal(mode='add', customerName='', editingInvId=null){
+      if(!hasPerm('actions','createEditInvoice')){ alert('អ្នកមិនមានសិទ្ធិបង្កើត ឬកែ Invoice ទេ។'); return; }
       const t=T(),g=draftState.garage,bal=calcStockBalance(),isEdit=mode==='edit'&&editingInvId!=null;
       const existing=isEdit?g.invoices.find(x=>String(x.id)===String(editingInvId)):null;
       const name=isEdit?existing.customer:(customerName||selectedCustomerName||g.customers[0]?.name||'');
@@ -941,14 +1186,14 @@
       invoiceFormTitle.textContent=isEdit?`${t.editInv} — ${existing.invNo}`:`${t.addInvoiceForCust} — ${name}`;
       standaloneInvoiceForm.innerHTML=`
         <div class="locked-form-top"><div class="grid-4">
-          <label class="field-lbl">${esc(L('invCustomer'))}<select class="field-control" name="customer" required><option value="">-- ជ្រើសឈ្មោះ --</option>${g.customers.map(c=>`<option value="${esc(c.name)}" ${name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}</select></label>
-          <label class="field-lbl">${esc(L('invPhone'))}<input class="field-control" name="phone" value="${esc(existing?.phone||custObj?.phone||lastInv?.phone||'')}" required /></label>
-          <label class="field-lbl">${esc(L('invGender'))}<select class="field-control" name="gender"><option value="ប្រុស" ${((existing?.gender||custObj?.gender||lastInv?.gender)||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option><option value="ស្រី" ${(existing?.gender||custObj?.gender||lastInv?.gender)==='ស្រី'?'selected':''}>${t.female}</option></select></label>
-          <label class="field-lbl">${esc(L('invDate'))}<input class="field-control" type="date" name="date" value="${esc(existing?.date||todayISO())}" required /></label>
-          <label class="field-lbl">${esc(L('invPlate'))}<input class="field-control" name="plate" value="${esc(existing?.plate||lastVeh?.plate||lastInv?.plate||'')}" required /></label>
-          <label class="field-lbl">${esc(L('invEngine'))}<input class="field-control" name="engineNo" value="${esc(existing?.engineNo||lastVeh?.engineNo||lastInv?.engineNo||'')}" /></label>
-          <label class="field-lbl">${esc(L('invTech'))}<input class="field-control" name="tech" value="${esc(existing?.tech||lastInv?.tech||'')}" required /></label>
-          <label class="field-lbl">${esc(L('invLabor'))}<input class="field-control" type="number" step="0.01" min="0" name="labor" value="${existing?.labor??0}" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invCustomer">${esc(L('invCustomer'))}</span><select class="field-control" name="customer" required><option value="">-- ជ្រើសឈ្មោះ --</option>${g.customers.map(c=>`<option value="${esc(c.name)}" ${name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}</select></label>
+          <label class="field-lbl"><span data-inline-edit="label:invPhone">${esc(L('invPhone'))}</span><input class="field-control" name="phone" value="${esc(existing?.phone||custObj?.phone||lastInv?.phone||'')}" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invGender">${esc(L('invGender'))}</span><select class="field-control" name="gender"><option value="ប្រុស" ${((existing?.gender||custObj?.gender||lastInv?.gender)||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option><option value="ស្រី" ${(existing?.gender||custObj?.gender||lastInv?.gender)==='ស្រី'?'selected':''}>${t.female}</option></select></label>
+          <label class="field-lbl"><span data-inline-edit="label:invDate">${esc(L('invDate'))}</span><input class="field-control" type="date" name="date" value="${esc(existing?.date||todayISO())}" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invPlate">${esc(L('invPlate'))}</span><input class="field-control" name="plate" value="${esc(existing?.plate||lastVeh?.plate||lastInv?.plate||'')}" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invEngine">${esc(L('invEngine'))}</span><input class="field-control" name="engineNo" value="${esc(existing?.engineNo||lastVeh?.engineNo||lastInv?.engineNo||'')}" /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invTech">${esc(L('invTech'))}</span><input class="field-control" name="tech" value="${esc(existing?.tech||lastInv?.tech||'')}" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invLabor">${esc(L('invLabor'))}</span><input class="field-control" type="number" step="0.01" min="0" name="labor" value="${existing?.labor??0}" required /></label>
         </div></div>
         <div class="locked-form-items items-box">
           <div class="items-head"><strong>${t.itemsTitle}</strong></div>
@@ -1002,6 +1247,7 @@
     }
 
     function openInvoicePaper(inv, toast=''){
+      if(!hasPerm('actions','printPaper')){ alert('អ្នកមិនមានសិទ្ធិមើល/ព្រីនក្រដាស A4 ទេ។'); return; }
       const t=T();activePaperInvId=inv.id;paperToastText=toast;const c=draftState.company||DEFAULT_STATE.company,items=normalizeInvoiceItems(inv),bk=calcInvoiceBreakdown(inv),pay=getInvoicePaymentState(inv);
       paperSheet.innerHTML=`<div class="paper-head"><div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div><div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div><div>Status: <strong>${esc(pay.label)}</strong></div></div></div>
         <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div></div>
@@ -1014,11 +1260,13 @@
     function openCustomerHistory(customerName){
       historyCustomerName=customerName;selectedCustomerName=customerName;persistRoute();
       const editCnt=getCustomerEditLogs(customerName).length;
+      historyEditCustBtn.style.display = hasPerm('actions','editCustomer') ? '' : 'none';
+      historyAddNewBtn.style.display = hasPerm('actions','createEditInvoice') ? '' : 'none';
       historyEditCustBtn.textContent=`✎ Edit ឈ្មោះ (${editCnt})`;
       historyEditCustBtn.onclick=()=>{historyModal.classList.remove('open');openCustomerEditModal(customerName);};
       const invs=draftState.garage.invoices.filter(i=>(i.customer||'').toLowerCase()===customerName.toLowerCase());
       historyTitle.textContent=`${customerName} — ${T().historyBtn} (${invs.length})`;
-      historyBody.innerHTML=invs.length?invs.slice().reverse().map(v=>{const pay=getInvoicePaymentState(v);return `<div class="perm-row"><span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · <span class="status-badge ${pay.code}">${esc(pay.label)}</span> · <strong>$${pay.total.toFixed(2)}</strong></span><div class="btn-row"><button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎ ${T().editInv}</button><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button><button class="btn btn-danger btn-sm" type="button" data-del-inv="${v.id}">🗑 ${T().deleteInv}</button></div></div>`;}).join(''):'<div class="save-hint">No past invoices.</div>';
+      historyBody.innerHTML=invs.length?invs.slice().reverse().map(v=>{const pay=getInvoicePaymentState(v);return `<div class="perm-row"><span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · <span class="status-badge ${pay.code}">${esc(pay.label)}</span> · <strong>$${pay.total.toFixed(2)}</strong></span><div class="btn-row">${hasPerm('actions','createEditInvoice')?`<button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎ ${T().editInv}</button>`:''}${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button>`:''}${hasPerm('actions','deleteInvoice')?`<button class="btn btn-danger btn-sm" type="button" data-del-inv="${v.id}">🗑 ${T().deleteInv}</button>`:''}</div></div>`;}).join(''):'<div class="save-hint">No past invoices.</div>';
       historyModal.classList.add('open');
     }
 
@@ -1045,35 +1293,47 @@
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl">Username<input class="field-control" name="username" required /></label><label class="field-lbl">Password<input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
-          body=`<div class="menu-grid">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
+          const tilesHtml = (f.buttons||[]).map((b,bi)=>{
+            if(b.kind!=='logout' && !(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})) return '';
+            const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');
+            const defaultSub = isOut ? t.logout : '→ ' + (names || 'Form');
+            const subText = (b.subLabel && b.subLabel.trim()) ? b.subLabel : defaultSub;
+            return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span data-inline-edit="menuLabel:${bi}">${esc(b.label)}</span><small data-inline-edit="menuSub:${bi}">${esc(subText)}</small></button>`;
+          }).join('');
+          const permTileHtml = isAdminSession()
+            ? `<button class="menu-tile perm-tile" type="button" data-open-perms="1"><span>🛡 Permissions</span><small>→ កំណត់សិទ្ធិឱ្យ User</small></button>`
+            : '';
+          body=`<div class="menu-grid">${tilesHtml}${permTileHtml}</div>`;
         } else if(f.type==='customers'){
+          const canAddCust = hasPerm('actions','addCustomer');
           body=`<form data-add-cust="1" class="register-split-wrap">
             <div class="register-split-grid">
               <div class="register-col-pane">
                 <h3 class="register-col-title">ឆ្វេង · អតិថិជន</h3>
-                <label class="field-lbl">${esc(L('custName'))}<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
-                <label class="field-lbl">${esc(L('custGender'))}<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
-                <label class="field-lbl">${esc(L('custPhone'))}<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
+                <label class="field-lbl"><span data-inline-edit="label:custName">${esc(L('custName'))}</span><input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
+                <label class="field-lbl"><span data-inline-edit="label:custGender">${esc(L('custGender'))}</span><select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
+                <label class="field-lbl"><span data-inline-edit="label:custPhone">${esc(L('custPhone'))}</span><input class="field-control" name="phone" placeholder="012 345 678" required /></label>
               </div>
               <div class="register-col-pane">
                 <h3 class="register-col-title">ស្តាំ · រថយន្ត</h3>
                 <label class="field-lbl">ម៉ាករថយន្ត (Model)<input class="field-control" name="model" placeholder="Toyota Camry" /></label>
-                <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" /></label>
+                <label class="field-lbl"><span data-inline-edit="label:vehPlate">${esc(L('vehPlate'))}</span><input class="field-control" name="plate" placeholder="2CD-8899" /></label>
                 <label class="field-lbl">លេខតួ (Chassis No)<input class="field-control" name="chassisNo" placeholder="JT2BF22K..." /></label>
               </div>
             </div>
-            <button class="btn btn-gold btn-sm" type="submit">+ រក្សាទុក &amp; ទៅ Form ទី ២ (រថយន្ត)</button>
+            ${canAddCust ? `<button class="btn btn-gold btn-sm" type="submit">+ រក្សាទុក &amp; ទៅ Form ទី ២ (រថយន្ត)</button>` : `<div class="save-hint">🔒 គ្មានសិទ្ធិបន្ថែមអតិថិជន</div>`}
           </form>`;
         } else if(f.type==='vehicles'){
           const ownerDefault = selectedCustomerName || g.customers[0]?.name || '';
+          const canAddVeh = hasPerm('actions','addVehicle');
           body=`<form data-add-veh="1" class="grid-4">
-            <label class="field-lbl">${esc(L('vehDate'))}<input class="field-control" type="date" name="date" value="${todayISO()}" required /></label>
-            <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" required /></label>
-            <label class="field-lbl">${esc(L('vehEngine'))}<input class="field-control" name="engineNo" placeholder="2GR-998877" /></label>
-            <label class="field-lbl">${esc(L('vehOwner'))}<select class="field-control" name="owner" required>${g.customers.map(c=>`<option value="${esc(c.name)}" ${c.name===ownerDefault?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
-            <div class="btn-row span-all-fit" style="justify-content:flex-end;"><button class="btn btn-sm" type="submit">+ រក្សាទុករថយន្ត</button><button class="btn btn-gold btn-sm" type="button" data-veh-next-inv="1">${t.nextInvoice}</button></div>
+            <label class="field-lbl"><span data-inline-edit="label:vehDate">${esc(L('vehDate'))}</span><input class="field-control" type="date" name="date" value="${todayISO()}" required /></label>
+            <label class="field-lbl"><span data-inline-edit="label:vehPlate">${esc(L('vehPlate'))}</span><input class="field-control" name="plate" placeholder="2CD-8899" required /></label>
+            <label class="field-lbl"><span data-inline-edit="label:vehEngine">${esc(L('vehEngine'))}</span><input class="field-control" name="engineNo" placeholder="2GR-998877" /></label>
+            <label class="field-lbl"><span data-inline-edit="label:vehOwner">${esc(L('vehOwner'))}</span><select class="field-control" name="owner" required>${g.customers.map(c=>`<option value="${esc(c.name)}" ${c.name===ownerDefault?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+            <div class="btn-row span-all-fit" style="justify-content:flex-end;">${canAddVeh?`<button class="btn btn-sm" type="submit">+ រក្សាទុករថយន្ត</button>`:''}<button class="btn btn-gold btn-sm" type="button" data-veh-next-inv="1">${t.nextInvoice}</button></div>
           </form>
-          <div class="list-scroll">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card"><div class="list-main"><span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span><span class="list-sub">${esc(v.date||'')} · Engine: ${esc(v.engineNo||'-')}</span></div><div class="list-actions"><button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></div></div>`;}).join('')}</div>`;
+          <div class="list-scroll">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card"><div class="list-main"><span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span><span class="list-sub">${esc(v.date||'')} · Engine: ${esc(v.engineNo||'-')}</span></div><div class="list-actions"><button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button>${hasPerm('actions','deleteStock')?`<button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button>`:''}</div></div>`;}).join('')}</div>`;
         } else if(f.type==='invoice'){
           const q=invSearchQuery.trim().toLowerCase(),custNamesSet=new Set([...g.customers.map(c=>c.name),...g.invoices.map(i=>i.customer).filter(Boolean)]);
           const custEntries=[...custNamesSet].map(name=>{
@@ -1088,25 +1348,26 @@
           const filtered=q?custEntries.filter(x=>x.matchesStatus&&x.isMatch):custEntries.filter(x=>x.matchesStatus);
           body=`<div class="filter-pills"><button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all">${t.invAll}</button><button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid">${t.invPaid}</button><button type="button" class="filter-pill ${invStatusFilter==='unpaid'?'active':''}" data-inv-status="unpaid">${t.invUnpaid}</button><button type="button" class="filter-pill ${invStatusFilter==='debt'?'active':''}" data-inv-status="debt">${t.invDebt}</button></div>
             <label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" /></label>
-            <div class="cust-inv-box"><div class="list-scroll">${filtered.map(entry=>`<div class="list-card ${entry.name===selectedCustomerName?'active':''}"><div class="list-main"><span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span><span class="list-sub">${esc(entry.phone||'-')} · ${entry.custInvs.length} Inv</span></div><div class="list-actions"><span class="item-sub">$${entry.totalSum.toFixed(2)}</span><button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button><button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button><button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button></div></div>`).join('')}</div></div>`;
+            <div class="cust-inv-box"><div class="list-scroll">${filtered.map(entry=>`<div class="list-card ${entry.name===selectedCustomerName?'active':''}"><div class="list-main"><span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span><span class="list-sub">${esc(entry.phone||'-')} · ${entry.custInvs.length} Inv</span></div><div class="list-actions"><span class="item-sub">$${entry.totalSum.toFixed(2)}</span>${hasPerm('actions','editCustomer')?`<button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button>`:''}<button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button>${hasPerm('actions','createEditInvoice')?`<button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button>`:''}</div></div>`).join('')}</div></div>`;
         } else if(f.type==='repairs'){
-          body=`<div class="list-scroll">${g.repairs.map((r,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(r.plate)} · ${esc(r.owner||'-')} · ${esc(r.job)}</span><span class="list-sub">${esc(r.date||'')} · Labor: $${r.labor}</span></div><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></div>`).join('')}</div>`;
+          const canToggle = hasPerm('actions','toggleRepairStatus');
+          body=`<div class="list-scroll">${g.repairs.map((r,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(r.plate)} · ${esc(r.owner||'-')} · ${esc(r.job)}</span><span class="list-sub">${esc(r.date||'')} · Labor: $${r.labor}</span></div><button class="btn btn-sm" ${canToggle?`data-rep-status="${i}"`:'disabled'}>${esc(r.status)}</button></div>`).join('')}</div>`;
         } else if(f.type==='stock'){
-          const canImportStock=isAdminSession();
+          const canDelStock = hasPerm('actions','deleteStock');
           body=`<div class="grid-2">
-            <div class="sub-panel in"><strong>${t.stockInList}</strong><div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div></div>
-            <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+            <div class="sub-panel in"><strong>${t.stockInList}</strong><div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canDelStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+            <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canDelStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
           </div>`;
         } else {
           const fInv=getFilteredReportInvoices(),rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
-          body=`<div class="report-toolbar no-print"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button></div><div class="btn-row"><button class="btn btn-sm" type="button" id="exportReportCsvBtn">${t.repExportCsv}</button><button class="btn btn-gold btn-sm" type="button" id="printReportBtn">${t.repPrintBtn}</button></div></div>
+          body=`<div class="report-toolbar no-print"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button></div><div class="btn-row">${hasPerm('actions','exportCsv')?`<button class="btn btn-sm" type="button" id="exportReportCsvBtn">${t.repExportCsv}</button>`:''}${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" id="printReportBtn">${t.repPrintBtn}</button>`:''}</div></div>
             <div class="kpi-grid"><div class="kpi-box"><small>Invoices</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small>Revenue</small><div class="kpi-val">$${rev.toFixed(2)}</div></div></div>
-            <div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th>${esc(C('rptDate'))}</th><th>${esc(C('rptNo'))}</th><th>${esc(C('rptName'))}</th><th>${esc(C('rptPlate'))}</th><th style="text-align:right;">${esc(C('rptTotal'))}</th><th class="no-print">Action</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
+            <div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th data-inline-edit="col:rptDate">${esc(C('rptDate'))}</th><th data-inline-edit="col:rptNo">${esc(C('rptNo'))}</th><th data-inline-edit="col:rptName">${esc(C('rptName'))}</th><th data-inline-edit="col:rptPlate">${esc(C('rptPlate'))}</th><th style="text-align:right;" data-inline-edit="col:rptTotal">${esc(C('rptTotal'))}</th><th class="no-print">Action</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print">${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
         }
 
         const actions=[];
         if(draftState.flow.mode==='step'&&f.type!=='login'){if(historyStack.length)actions.push(`<button class="btn btn-sm" type="button" data-back="1">${t.back}</button>`);const mf=draftState.forms.find(x=>x.type==='menu');if(mf&&f.type!=='menu')actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}">${t.home}</button>`);}
-        card.innerHTML=`<div class="plat-head"><div class="plat-brand"><h2 class="plat-title" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
+        card.innerHTML=`<div class="plat-head"><div class="plat-brand"><h2 class="plat-title" data-inline-edit="formTitle:${fi}" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
         workspaceView.appendChild(card);
       });
     }
@@ -1118,9 +1379,11 @@
       brandTitle.classList.toggle('en-mode',currentLang==='en');
       brandSub.textContent=m.brandSub||t.brandSub;
       langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
+      langToggleBtn.style.display = hasPerm('actions','toggleLang') ? '' : 'none';
+      openCredsBtn.style.display = hasPerm('edits','changeCreds') ? '' : 'none';
       localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();renderWorkspace();
     }
-    langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
+    langToggleBtn.onclick=()=>{if(!hasPerm('actions','toggleLang'))return;currentLang=currentLang==='km'?'en':'km';applyLangUI();};
     function applyDraft(){ applyMasterTheme();updateAccessUI();renderWorkspace(); }
 
     workspaceView.oninput=e=>{
@@ -1128,9 +1391,11 @@
       if(e.target.id==='reportSearchInput'){reportSearchQuery=e.target.value;renderWorkspace();}
     };
     workspaceView.onclick=e=>{
+      if(suppressNextClick){ suppressNextClick=false; e.preventDefault(); e.stopPropagation(); return; }
+      if(e.target.closest('[data-open-perms]')){openPermissionsModal();return;}
       if(e.target.dataset.invStatus){invStatusFilter=e.target.dataset.invStatus;renderWorkspace();return;}
       if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
-      if(e.target.closest('#printReportBtn')){window.print();return;}
+      if(e.target.closest('#printReportBtn')){if(hasPerm('actions','printPaper'))window.print();return;}
       if(e.target.dataset.rperiod){reportPeriod=e.target.dataset.rperiod;renderWorkspace();return;}
       if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;persistRoute();renderWorkspace();}return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){requestLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
@@ -1140,8 +1405,8 @@
       if(e.target.closest('[data-edit-cust]')){openCustomerEditModal(e.target.closest('[data-edit-cust]').dataset.editCust);return;}
       if(e.target.closest('[data-add-inv-cust]')){const name=e.target.closest('[data-add-inv-cust]').dataset.addInvCust;selectedCustomerName=name;persistRoute();openInvoiceFormModal('add',name);return;}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft();}
-      if(e.target.dataset.delArr){if(!isAdminSession())return;const[k,i]=e.target.dataset.delArr.split(':');openConfirmDelete({title:'បញ្ជាក់ការលុប',message:'តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?',onConfirm:()=>{draftState.garage[k].splice(+i,1);savePersistent('Auto-Saved');applyDraft();}});return;}
-      if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];savePersistent('Auto-Saved');applyDraft();}
+      if(e.target.dataset.delArr){if(!hasPerm('actions','deleteStock'))return;const[k,i]=e.target.dataset.delArr.split(':');openConfirmDelete({title:'បញ្ជាក់ការលុប',message:'តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?',onConfirm:()=>{draftState.garage[k].splice(+i,1);savePersistent('Auto-Saved');applyDraft();}});return;}
+      if(e.target.dataset.repStatus!==undefined){if(!hasPerm('actions','toggleRepairStatus'))return;const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];savePersistent('Auto-Saved');applyDraft();}
       if(e.target.dataset.histCust)openCustomerHistory(e.target.dataset.histCust);
       if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv)openInvoicePaper(inv,'');}
       if(e.target.dataset.editPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.editPaper);if(inv)openInvoiceFormModal('edit',inv.customer,inv.id);}
@@ -1155,7 +1420,7 @@
         persistSession({role,user:acc.user});updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);
       }
       if(f.dataset.addCust){
-        e.preventDefault();
+        e.preventDefault();if(!hasPerm('actions','addCustomer')){alert('អ្នកមិនមានសិទ្ធិបន្ថែមអតិថិជនទេ។');return;}
         const name=f.name.value.trim(),phone=f.phone.value.trim(),gender=f.gender.value,model=(f.model?.value||'').trim(),plate=(f.plate?.value||'').trim(),chassisNo=(f.chassisNo?.value||'').trim(),date=todayISO();
         g.customers.push({id:Date.now(),date,name,phone,gender});
         if(plate||model||chassisNo)g.vehicles.push({id:Date.now()+1,date,plate,model,engineNo:'',chassisNo,owner:name});
@@ -1163,7 +1428,7 @@
         const vehForm=draftState.forms.find(x=>x.type==='vehicles');if(draftState.flow.mode==='step'&&vehForm)navigateTo(vehForm.id);
       }
       if(f.dataset.addVeh){
-        e.preventDefault();
+        e.preventDefault();if(!hasPerm('actions','addVehicle')){alert('អ្នកមិនមានសិទ្ធិបន្ថែមរថយន្តទេ។');return;}
         const owner=f.owner.value.trim()||selectedCustomerName,plate=f.plate.value.trim(),engineNo=f.engineNo.value.trim(),date=f.date.value||todayISO();
         g.vehicles.push({id:Date.now(),date,plate,engineNo,owner});selectedCustomerName=owner;persistRoute();savePersistent('Auto-Saved');applyDraft();
       }
@@ -1180,10 +1445,10 @@
     homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
     logoutBtn.onclick=requestLogout;
 
-    openCredsBtn.onclick=async()=>{if(!isAdminSession()){alert('Admin តែមួយគត់។');return;}const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsMsg.className='status-msg';credsModal.classList.add('open');};
+    openCredsBtn.onclick=async()=>{if(!hasPerm('edits','changeCreds')){alert('អ្នកមិនមានសិទ្ធិប្តូរគណនីទេ។');return;}const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsMsg.className='status-msg';credsModal.classList.add('open');};
     closeCredsBtn.onclick=()=>credsModal.classList.remove('open');
     credsForm.onsubmit=async e=>{
-      e.preventDefault();if(!isAdminSession())return;
+      e.preventDefault();if(!hasPerm('edits','changeCreds'))return;
       if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='Password ត្រូវមាន ៨+ តួ';return;}
       const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_${Date.now()}`;
       c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};
