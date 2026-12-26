@@ -23,15 +23,16 @@
       --master-bg-image: none;
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; overscroll-behavior: none; }
     html:lang(km) { --font-active: var(--font-km); }
     html:lang(en) { --font-active: var(--font-en); }
     body {
-      margin: 0; min-height: 100dvh; width: 100%; max-width: 100vw; overflow-x: hidden;
+      margin: 0; min-height: 100dvh; width: 100%; max-width: 100vw; overflow-x: hidden; overscroll-behavior: none;
       font-family: var(--font-active); font-size: var(--font-size); color: var(--text);
       padding: 68px clamp(10px, 3vw, 18px) 96px; position: relative; text-rendering: optimizeLegibility;
       background: linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
+    body.screen-locked { overflow: hidden; height: 100dvh; position: fixed; inset: 0; }
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background-image: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.16), transparent 55%), var(--master-bg-image);
@@ -68,7 +69,9 @@
       backdrop-filter: blur(var(--glass-blur));
       padding: clamp(12px, 2.6vw, 20px); display: grid; gap: 12px; align-content: start;
       box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+      user-select: none;
     }
+    .plat-card input, .plat-card textarea, .plat-card select { user-select: text; }
     .plat-card.has-master-bg::before {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background-image: var(--master-bg-image);
@@ -110,9 +113,22 @@
     .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
+    .inv-top-bar {
+      display: grid;
+      grid-template-columns: minmax(190px, 260px) minmax(200px, 1fr);
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 640px) { .inv-top-bar { grid-template-columns: 1fr; } }
+
+    .status-badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; display: inline-block; }
+    .status-badge.paid { background: rgba(34,197,94,0.22); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
+    .status-badge.unpaid { background: rgba(239,68,68,0.22); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .status-badge.debt { background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
+
     .report-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .report-search-wrap { flex: 1 1 240px; min-width: 180px; }
-    .report-tbl-wrap { max-height: 360px; overflow: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,12,22,0.58); }
+    .report-tbl-wrap { max-height: 360px; overflow: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,12,22,0.58); overscroll-behavior: contain; }
     .report-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .report-tbl th, .report-tbl td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.11); text-align: left; white-space: nowrap; }
     .report-tbl th { position: sticky; top: 0; z-index: 2; background: #101726; color: var(--gold-bright); font-weight: 800; }
@@ -128,7 +144,7 @@
       display: grid; gap: 6px;
       max-height: clamp(220px, 42dvh, 360px);
       overflow-y: auto; padding-right: 4px;
-      -webkit-overflow-scrolling: touch;
+      -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
     }
     .list-card {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -149,6 +165,15 @@
       display: grid;
       grid-template-columns: minmax(110px, 1fr) minmax(150px, 1.8fr) minmax(96px, 0.9fr) 76px 92px auto;
       gap: 6px; align-items: center;
+    }
+    .inv-items-dropdown-wrap {
+      max-height: 210px;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      background: rgba(6, 10, 18, 0.72);
+      padding: 6px;
+      overscroll-behavior: contain;
     }
     .item-list-card {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -195,10 +220,10 @@
     .btn-danger { background: rgba(239,68,68,0.22); color: #fecaca; border-color: rgba(239,68,68,0.45); }
     .btn-sm { padding: 5px 8px; font-size: 0.76em; }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
     .modal-backdrop.open { display: flex; }
     #confirmDeleteModal, #confirmLogoutModal { z-index: 120; }
-    .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; }
+    .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; overscroll-behavior: contain; }
     .modal-card.wide-modal { width: min(780px, 96vw); }
     .confirm-card { border-color: rgba(239,68,68,0.8); box-shadow: 0 20px 48px rgba(0,0,0,0.65); }
     .confirm-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(239,68,68,0.2); color: #fca5a5; font-size: 11px; font-weight: 800; width: fit-content; }
@@ -252,7 +277,7 @@
       .brand-title { font-size: clamp(20px, 4.5vw, 30px); }
     }
     @media print {
-      body { background: #fff !important; color: #111827 !important; padding: 0 !important; }
+      body { position: static !important; overflow: visible !important; height: auto !important; background: #fff !important; color: #111827 !important; padding: 0 !important; }
       body::before, body::after, .top-bar, .edit-fab, .edit-backdrop, .edit-drawer, #camboDriveSyncBar, .no-print { display: none !important; }
       .app-wrap { max-width: 100% !important; }
       .brand-header .session-strip { display: none !important; }
@@ -268,12 +293,15 @@
       .report-tbl tfoot td { position: static !important; background: #f1f5f9 !important; color: #0f172a !important; }
       .gender-tag { background: #e2e8f0 !important; color: #0f172a !important; }
       #paperModal { display: flex !important; position: static !important; background: #fff !important; padding: 0 !important; }
-      .paper-sheet { width: 100% !important; max-height: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+      .paper-sheet { width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+      .paper-sheet .paper-tbl { page-break-inside: auto; }
+      .paper-sheet .paper-tbl tr { page-break-inside: avoid; page-break-after: auto; }
     }
   </style>
 </head>
-<body>
+<body class="screen-locked">
   <div class="top-bar" id="topBar">
+    <button class="pill-btn" id="lockScreenBtn" type="button" title="Lock / Unlock Form Scroll">🔒 Locked</button>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
   </div>
@@ -614,8 +642,15 @@
       rptDate: 'Date', rptNo: '#', rptName: 'Name', rptGender: 'Gender', rptPlate: 'Plate', rptTotal: 'Total'
     };
 
+    let isScreenLocked = true;
+    function syncScreenLockUI(){
+      document.body.classList.toggle('screen-locked', isScreenLocked);
+      lockScreenBtn.textContent = isScreenLocked ? '🔒 Locked' : '🔓 Unlocked';
+    }
+    lockScreenBtn.onclick = () => { isScreenLocked = !isScreenLocked; syncScreenLockUI(); };
+
     function lockViewportFit() {
-      try { window.scrollTo({ left: 0, top: window.scrollY, behavior: 'instant' }); } catch {}
+      try { window.scrollTo({ left: 0, top: 0, behavior: 'instant' }); } catch {}
     }
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', () => {
@@ -671,9 +706,11 @@
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរសព្ទ / ស្លាកលេខ — លទ្ធផលលោតមកលើគេ)',
         custInvListTitle:'បញ្ជីអតិថិជន (Customer Invoice List)',
+        invFilterLbl:'ជ្រើសស្ថានភាព (Filter)', invSelectCustLbl:'ជ្រើសអតិថិជន (ចាស់ + ថ្មី)',
+        invAll:'ទាំងអស់ (All)', invPaid:'Paid (បង់គ្រប់)', invUnpaid:'Unpaid (មិនទាន់បង់)', invDebt:'ជំពាក់ (Debt / Partial)',
         openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',addInvoiceForCust:'+ Add New Invoice',male:'ប្រុស',female:'ស្រី',
         editInv:'Edit',deleteInv:'Delete',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
-        addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List)',nextInvoice:'បន្តទៅ Invoice →',
+        addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List Scroll)',nextInvoice:'បន្តទៅ Invoice →',
         exportStock:'Export Stock CSV'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
         loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles (Form 2)',
@@ -684,9 +721,11 @@
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'Search Customer (Name / Phone / Plate — Matches Jump to Top)',
         custInvListTitle:'Customer Invoice List',
+        invFilterLbl:'Status Filter', invSelectCustLbl:'Select Customer (All)',
+        invAll:'All', invPaid:'Paid', invUnpaid:'Unpaid', invDebt:'ជំពាក់ (Debt)',
         openPaper:'A4 Sheet',historyBtn:'Past Invoices',addInvoiceForCust:'+ Add New Invoice',male:'Male',female:'Female',
         editInv:'Edit',deleteInv:'Delete',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
-        addItem:'Add to List',itemsTitle:'Repair Parts & Services (List)',nextInvoice:'Continue to Invoice →',
+        addItem:'Add to List',itemsTitle:'Repair Parts & Services (List Scroll)',nextInvoice:'Continue to Invoice →',
         exportStock:'Export Stock CSV'}
     };
     let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
@@ -733,6 +772,27 @@
     }
     const calcInvoiceTotal = inv => calcInvoiceBreakdown(inv).total;
 
+    function getInvoicePaymentState(inv){
+      const total = calcInvoiceTotal(inv);
+      const rawPaid = inv.paidAmount !== undefined && inv.paidAmount !== null && inv.paidAmount !== ''
+        ? Math.max(0, +inv.paidAmount || 0)
+        : ((inv.status||'Paid').toLowerCase() === 'paid' ? total : 0);
+      const paid = Math.min(total, rawPaid);
+      const balance = Math.max(0, +(total - paid).toFixed(2));
+      let code = 'paid', label = 'Paid';
+      if (total <= 0) {
+        code = (inv.status||'Paid').toLowerCase() === 'unpaid' ? 'unpaid' : 'paid';
+        label = code === 'unpaid' ? 'Unpaid' : 'Paid';
+      } else if (balance <= 0.009) {
+        code = 'paid'; label = 'Paid';
+      } else if (paid <= 0.009) {
+        code = 'unpaid'; label = 'Unpaid';
+      } else {
+        code = 'debt'; label = 'ជំពាក់';
+      }
+      return { total, paid, balance, code, label };
+    }
+
     const defaultGarageData = () => ({
       customers:[{id:1,date:'2026-12-20',name:'សុខ ដារ៉ា',phone:'012 345 678',gender:'ប្រុស'}],
       vehicles:[{id:1,date:'2026-12-20',plate:'2CD-8899',model:'Toyota Camry',engineNo:'2GR-998877',owner:'សុខ ដារ៉ា'}],
@@ -741,7 +801,7 @@
       stockOut:[{id:1,date:'2026-12-25',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:5,price:28}],
       invoices:[{
         id:1,invNo:'INV-001',date:'2026-12-25',customer:'សុខ ដារ៉ា',phone:'012 345 678',gender:'ប្រុស',
-        plate:'2CD-8899',engineNo:'2GR-998877',tech:'ជាង វណ្ណា',labor:65,discountPct:0,vatPct:0,status:'Paid',
+        plate:'2CD-8899',engineNo:'2GR-998877',tech:'ជាង វណ្ណា',labor:65,discountPct:0,vatPct:0,paidAmount:205,status:'Paid',
         items:[{sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',unit:'L',qty:5,price:28}]
       }]
     });
@@ -835,6 +895,7 @@
       : (session ? [draftState.forms.find(f=>f.type==='menu')?.id || draftState.flow.firstId] : [draftState.flow.firstId||draftState.forms[0]?.id]);
     let historyStack = Array.isArray(savedRoute?.historyStack) ? savedRoute.historyStack : [];
     let selectedSource=null,invSearchQuery='',reportSearchQuery='';
+    let invStatusFilter='all'; // 'all' | 'paid' | 'unpaid' | 'debt'
     let selectedCustomerName=savedRoute?.selectedCustomerName||'';
     let historyCustomerName='';
     let reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
@@ -1121,7 +1182,8 @@
       return (draftState.garage.invoices || []).filter(v=>{
         if(!inPeriod(v.date,reportPeriod,reportRefDate))return false;
         if(!rq)return true;
-        const hay = `${v.invNo||''} ${v.customer||''} ${v.phone||''} ${v.gender||''} ${v.plate||''} ${v.job||''} ${v.status||''}`.toLowerCase();
+        const st = getInvoicePaymentState(v).label;
+        const hay = `${v.invNo||''} ${v.customer||''} ${v.phone||''} ${v.gender||''} ${v.plate||''} ${v.job||''} ${v.status||''} ${st}`.toLowerCase();
         return hay.includes(rq);
       });
     }
@@ -1131,7 +1193,7 @@
       const rows = [
         [C('rptDate'), C('rptNo'), C('rptName'), C('rptGender'), C('rptPlate'), C('invJob'), 'Status', C('rptTotal')],
         ...fInv.map(v=>[
-          v.date||'', v.invNo||'', v.customer||'-', v.gender||'-', v.plate||'-', v.job||'-', v.status||'Paid', calcInvoiceTotal(v).toFixed(2)
+          v.date||'', v.invNo||'', v.customer||'-', v.gender||'-', v.plate||'-', v.job||'-', getInvoicePaymentState(v).label, calcInvoiceTotal(v).toFixed(2)
         ]),
         ['Total', `${fInv.length} Invoices`, '', '', '', '', '', rev.toFixed(2)]
       ];
@@ -1183,6 +1245,10 @@
       const custObj = g.customers.find(c=>c.name===name);
       const lastInv = [...g.invoices].reverse().find(i=>i.customer===name);
       const lastVeh = [...g.vehicles].reverse().find(v=>v.owner===name);
+      const existingTotal = existing ? calcInvoiceTotal(existing) : 0;
+      const defaultPaidAmt = existing
+        ? (existing.paidAmount !== undefined && existing.paidAmount !== null ? existing.paidAmount : ((existing.status||'Paid').toLowerCase()==='paid' ? existingTotal : 0))
+        : 0;
 
       modalDraftItems = isEdit ? normalizeInvoiceItems(existing).map(x=>({...x})) : [];
       invoiceFormTitle.textContent = isEdit ? `${t.editInv} — ${existing.invNo}` : `${t.addInvoiceForCust} — ${name}`;
@@ -1225,18 +1291,22 @@
             <input class="field-control" type="number" step="0.01" min="0" id="mPrice" value="0" />
             <button class="btn btn-gold btn-sm" type="button" id="mAddItemBtn">+ ${t.addItem}</button>
           </div>
-          <div id="mItemsList" class="list-scroll" style="max-height:170px;">${renderInvoiceListItemsHtml(modalDraftItems)}</div>
+          <div class="inv-items-dropdown-wrap">
+            <div id="mItemsList" style="display:grid;gap:6px;">${renderInvoiceListItemsHtml(modalDraftItems)}</div>
+          </div>
           <div class="items-summary">
             <div class="calc-bar">
               <div class="btn-row">
                 <label class="field-lbl" style="grid-template-columns:auto 76px;align-items:center;">Discount %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="discountPct" value="${existing?.discountPct ?? 0}" /></label>
                 <label class="field-lbl" style="grid-template-columns:auto 76px;align-items:center;">VAT %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="vatPct" value="${existing?.vatPct ?? 0}" /></label>
+                <label class="field-lbl" style="grid-template-columns:auto 92px;align-items:center;">Paid $<input class="field-control" style="padding:5px 8px;" type="number" step="0.01" min="0" name="paidAmount" value="${defaultPaidAmt}" /></label>
               </div>
               <div class="calc-totals">
                 <span>Subtotal: <strong id="mSubPreview">$0.00</strong></span>
                 <span>Disc: <strong id="mDiscPreview">$0.00</strong></span>
                 <span>VAT: <strong id="mVatPreview">$0.00</strong></span>
                 <span>Total: <strong id="mGrandPreview" style="color:var(--gold-bright);">$0.00</strong></span>
+                <span>ជំពាក់: <strong id="mDebtPreview" style="color:#fde68a;">$0.00</strong></span>
               </div>
             </div>
           </div>
@@ -1260,10 +1330,14 @@
         const vPct = Math.max(0,Math.min(100,+standaloneInvoiceForm.vatPct.value||0));
         const dAmt = subtotal*(dPct/100);
         const vAmt = (subtotal-dAmt)*(vPct/100);
+        const grand = subtotal-dAmt+vAmt;
+        const paid = Math.max(0,+standaloneInvoiceForm.paidAmount.value||0);
+        const debt = Math.max(0,+(grand-paid).toFixed(2));
         document.getElementById('mSubPreview').textContent = `$${subtotal.toFixed(2)}`;
         document.getElementById('mDiscPreview').textContent = `-$${dAmt.toFixed(2)}`;
         document.getElementById('mVatPreview').textContent = `+$${vAmt.toFixed(2)}`;
-        document.getElementById('mGrandPreview').textContent = `$${(subtotal-dAmt+vAmt).toFixed(2)}`;
+        document.getElementById('mGrandPreview').textContent = `$${grand.toFixed(2)}`;
+        document.getElementById('mDebtPreview').textContent = `$${debt.toFixed(2)}`;
       };
       mSku.onchange = () => {
         const found = bal.find(b=>b.sku===mSku.value);
@@ -1278,7 +1352,7 @@
       listEl.onclick = e => { const rm = e.target.closest('[data-rm-draft-item]'); if(!rm)return; modalDraftItems.splice(+rm.dataset.rmDraftItem,1); listEl.innerHTML = renderInvoiceListItemsHtml(modalDraftItems); recalc(); };
       standaloneInvoiceForm.querySelectorAll('[data-m-disc]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.mDisc; standaloneInvoiceForm.discountPct.value = (+standaloneInvoiceForm.discountPct.value===v)?0:v; recalc(); });
       standaloneInvoiceForm.querySelectorAll('[data-m-vat]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.mVat; standaloneInvoiceForm.vatPct.value = (+standaloneInvoiceForm.vatPct.value===v)?0:v; recalc(); });
-      standaloneInvoiceForm.labor.oninput = standaloneInvoiceForm.discountPct.oninput = standaloneInvoiceForm.vatPct.oninput = recalc;
+      standaloneInvoiceForm.labor.oninput = standaloneInvoiceForm.discountPct.oninput = standaloneInvoiceForm.vatPct.oninput = standaloneInvoiceForm.paidAmount.oninput = recalc;
       document.getElementById('cancelInvoiceFormBtn').onclick = () => invoiceFormModal.classList.remove('open');
       recalc();
 
@@ -1295,6 +1369,7 @@
         const labor = Math.max(0,+fd.labor.value||0);
         const discountPct = Math.max(0,Math.min(100,+fd.discountPct.value||0));
         const vatPct = Math.max(0,Math.min(100,+fd.vatPct.value||0));
+        const paidAmount = Math.max(0,+fd.paidAmount.value||0);
         const items = modalDraftItems.length ? modalDraftItems.map(x=>({...x})) : [{sku:'',name:'សេវាកម្មជួសជុល',unit:'job',qty:1,price:0}];
         const job = items.map(x=>x.name).filter(Boolean).join(' + ') || 'សេវាកម្មជួសជុល';
         const qty = items.reduce((s,x)=>s+(+x.qty||0),0) || 1;
@@ -1302,11 +1377,13 @@
 
         let targetInv;
         if(isEdit && existing){
-          Object.assign(existing, {customer:custName,phone,gender,date,plate,engineNo,tech,labor,discountPct,vatPct,items,job,qty,retailPrice});
+          Object.assign(existing, {customer:custName,phone,gender,date,plate,engineNo,tech,labor,discountPct,vatPct,paidAmount,items,job,qty,retailPrice});
+          existing.status = getInvoicePaymentState(existing).label;
           targetInv = existing;
         } else {
           const invNo = 'INV-'+String(g.invoices.length+1).padStart(3,'0');
-          targetInv = {id:Date.now(),invNo,date,customer:custName,phone,gender,plate,engineNo,job,tech,qty,retailPrice,labor,discountPct,vatPct,items,status:'Paid'};
+          targetInv = {id:Date.now(),invNo,date,customer:custName,phone,gender,plate,engineNo,job,tech,qty,retailPrice,labor,discountPct,vatPct,paidAmount,items,status:'Paid'};
+          targetInv.status = getInvoicePaymentState(targetInv).label;
           g.invoices.push(targetInv);
           if(!g.vehicles.some(v=>v.plate===plate))g.vehicles.push({id:Date.now()+1,date,plate,engineNo,owner:custName});
           g.repairs.push({id:Date.now()+2,date,plate,owner:custName,job,tech,labor,status:'In Repair'});
@@ -1339,11 +1416,12 @@
       const c=draftState.company||DEFAULT_STATE.company;
       const items=normalizeInvoiceItems(inv);
       const bk=calcInvoiceBreakdown(inv);
+      const pay=getInvoicePaymentState(inv);
 
       paperSheet.innerHTML=`
         <div class="paper-head">
           <div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div>
-          <div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div><div>Status: <strong>${esc(inv.status||'Paid')}</strong></div></div>
+          <div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div><div>Status: <strong>${esc(pay.label)}</strong></div></div>
         </div>
         <div class="paper-meta">
           <div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div>
@@ -1360,6 +1438,8 @@
           <div class="paper-sum-row"><span>Subtotal</span><strong>$${bk.subtotal.toFixed(2)}</strong></div>
           <div class="paper-sum-row"><span>Discount (${bk.discountPct}%)</span><strong>-$${bk.discountAmt.toFixed(2)}</strong></div>
           <div class="paper-sum-row"><span>VAT (${bk.vatPct}%)</span><strong>+$${bk.vatAmt.toFixed(2)}</strong></div>
+          <div class="paper-sum-row"><span>Paid</span><strong>$${pay.paid.toFixed(2)}</strong></div>
+          <div class="paper-sum-row"><span>ជំពាក់ (Balance)</span><strong>$${pay.balance.toFixed(2)}</strong></div>
           <div class="paper-total">Grand Total: $${bk.total.toFixed(2)}</div>
         </div>
         <div style="margin-top:20px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;" class="no-print">
@@ -1384,14 +1464,17 @@
       const invs=draftState.garage.invoices.filter(i=>(i.customer||'').toLowerCase()===customerName.toLowerCase());
       historyTitle.textContent=`${customerName} — ${T().historyBtn} (${invs.length})`;
       historyBody.innerHTML=invs.length
-        ? invs.slice().reverse().map(v=>`<div class="perm-row">
-            <span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · ${esc(v.job||'')} · <strong>$${calcInvoiceTotal(v).toFixed(2)}</strong></span>
-            <div class="btn-row">
-              <button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎ ${T().editInv}</button>
-              <button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button>
-              <button class="btn btn-danger btn-sm" type="button" data-del-inv="${v.id}">🗑 ${T().deleteInv}</button>
-            </div>
-          </div>`).join('')
+        ? invs.slice().reverse().map(v=>{
+            const pay=getInvoicePaymentState(v);
+            return `<div class="perm-row">
+              <span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · ${esc(v.job||'')} · <span class="status-badge ${pay.code}">${esc(pay.label)}</span> · <strong>$${pay.total.toFixed(2)}</strong>${pay.balance>0?` (ជំពាក់ $${pay.balance.toFixed(2)})`:''}</span>
+              <div class="btn-row">
+                <button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎ ${T().editInv}</button>
+                <button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button>
+                <button class="btn btn-danger btn-sm" type="button" data-del-inv="${v.id}">🗑 ${T().deleteInv}</button>
+              </div>
+            </div>`;
+          }).join('')
         : '<div class="save-hint">No past invoices.</div>';
       historyModal.classList.add('open');
     }
@@ -1474,7 +1557,8 @@
             ...g.customers.map(c=>c.name),
             ...g.invoices.map(i=>i.customer).filter(Boolean)
           ]);
-          const custEntries=[...custNamesSet].map(name=>{
+          const allCustNames=[...custNamesSet];
+          const custEntries=allCustNames.map(name=>{
             const custObj=g.customers.find(c=>c.name===name);
             const custInvs=g.invoices.filter(i=>i.customer===name);
             const lastInv=[...custInvs].pop();
@@ -1482,17 +1566,55 @@
             const gender=custObj?.gender||lastInv?.gender||'ប្រុស';
             const plates=[...new Set(custInvs.map(i=>i.plate).filter(Boolean))].join(', ');
             const totalSum=custInvs.reduce((s,iv)=>s+calcInvoiceTotal(iv),0);
+            const debtSum=custInvs.reduce((s,iv)=>s+getInvoicePaymentState(iv).balance,0);
+            const hasPaid=custInvs.some(iv=>getInvoicePaymentState(iv).code==='paid');
+            const hasUnpaid=custInvs.some(iv=>getInvoicePaymentState(iv).code==='unpaid');
+            const hasDebt=custInvs.some(iv=>getInvoicePaymentState(iv).code==='debt') || debtSum > 0.009;
+
+            let matchesStatus = true;
+            if(invStatusFilter==='paid') matchesStatus = hasPaid && !hasDebt && !hasUnpaid;
+            else if(invStatusFilter==='unpaid') matchesStatus = hasUnpaid;
+            else if(invStatusFilter==='debt') matchesStatus = hasDebt;
+
+            const statusCode = hasDebt ? 'debt' : (hasUnpaid ? 'unpaid' : (custInvs.length ? 'paid' : 'unpaid'));
+            const statusLabel = hasDebt ? 'ជំពាក់' : (hasUnpaid ? 'Unpaid' : (custInvs.length ? 'Paid' : 'Unpaid'));
+
             const hay=`${name} ${phone} ${plates} ${custInvs.map(i=>i.invNo||'').join(' ')}`.toLowerCase();
             const isMatch=q ? hay.includes(q) : false;
-            return {name,phone,gender,plates,custInvs,totalSum,isMatch};
+            return {name,phone,gender,plates,custInvs,totalSum,debtSum,statusCode,statusLabel,matchesStatus,isMatch};
           });
-          const filteredEntries = q ? custEntries.filter(x=>x.isMatch) : custEntries;
+
+          const byStatus = custEntries.filter(x=>x.matchesStatus);
+          const filteredEntries = q ? byStatus.filter(x=>x.isMatch) : byStatus;
           const sortedEntries = [
             ...filteredEntries.filter(x=>x.isMatch),
             ...filteredEntries.filter(x=>!x.isMatch)
           ];
 
-          body=`<label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" placeholder="វាយឈ្មោះ ឬលេខទូរសព្ទ ឬស្លាកលេខ..." /></label>
+          body=`
+            <div class="inv-top-bar">
+              <label class="field-lbl"><strong>${t.invFilterLbl}</strong>
+                <select class="field-control" id="invStatusSelect">
+                  <option value="all" ${invStatusFilter==='all'?'selected':''}>${t.invAll}</option>
+                  <option value="paid" ${invStatusFilter==='paid'?'selected':''}>${t.invPaid}</option>
+                  <option value="unpaid" ${invStatusFilter==='unpaid'?'selected':''}>${t.invUnpaid}</option>
+                  <option value="debt" ${invStatusFilter==='debt'?'selected':''}>${t.invDebt}</option>
+                </select>
+              </label>
+              <label class="field-lbl"><strong>${t.invSelectCustLbl}</strong>
+                <select class="field-control" id="invCustomerDropdown">
+                  <option value="">-- ទាំងអស់ (All Customers) --</option>
+                  ${allCustNames.map(n=>`<option value="${esc(n)}" ${selectedCustomerName===n?'selected':''}>${esc(n)}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all">${t.invAll}</button>
+              <button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid">${t.invPaid}</button>
+              <button type="button" class="filter-pill ${invStatusFilter==='unpaid'?'active':''}" data-inv-status="unpaid">${t.invUnpaid}</button>
+              <button type="button" class="filter-pill ${invStatusFilter==='debt'?'active':''}" data-inv-status="debt">${t.invDebt}</button>
+            </div>
+            <label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" placeholder="វាយឈ្មោះ ឬលេខទូរសព្ទ ឬស្លាកលេខ..." /></label>
             <div class="cust-inv-box">
               <div class="cust-inv-head">
                 <strong>${t.custInvListTitle}</strong>
@@ -1502,8 +1624,8 @@
                 ${sortedEntries.length ? sortedEntries.map(entry=>`
                   <div class="list-card ${entry.isMatch && q ? 'matched' : ''} ${selectedCustomerName===entry.name ? 'active' : ''}">
                     <div class="list-main">
-                      <span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span></span>
-                      <span class="list-sub">${esc(entry.phone||'-')} ${entry.plates?`· ${esc(entry.plates)}`:''} · ${entry.custInvs.length} Inv</span>
+                      <span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span>
+                      <span class="list-sub">${esc(entry.phone||'-')} ${entry.plates?`· ${esc(entry.plates)}`:''} · ${entry.custInvs.length} Inv${entry.debtSum>0?` · ជំពាក់ $${entry.debtSum.toFixed(2)}`:''}</span>
                     </div>
                     <div class="list-actions">
                       <span class="item-sub">$${entry.totalSum.toFixed(2)}</span>
@@ -1511,7 +1633,7 @@
                       <button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button>
                     </div>
                   </div>
-                `).join('') : `<div class="save-hint">រកមិនឃើញអតិថិជនដែលស្វែងរកទេ</div>`}
+                `).join('') : `<div class="save-hint">រកមិនឃើញអតិថិជនតាមស្ថានភាពដែលបានជ្រើសទេ</div>`}
               </div>
             </div>`;
         } else if(f.type==='repairs'){
@@ -1598,17 +1720,20 @@
                   </tr>
                 </thead>
                 <tbody>
-                  ${fInv.length ? fInv.slice().reverse().map(v=>`<tr>
-                    <td>${esc(v.date||'')}</td>
-                    <td><strong>${esc(v.invNo||'')}</strong></td>
-                    <td>${esc(v.customer||'-')}</td>
-                    <td><span class="gender-tag">${esc(v.gender||'-')}</span></td>
-                    <td>${esc(v.plate||'-')}</td>
-                    <td>${esc(v.job||'-')}</td>
-                    <td>${esc(v.status||'Paid')}</td>
-                    <td style="text-align:right;"><strong class="item-sub">$${calcInvoiceTotal(v).toFixed(2)}</strong></td>
-                    <td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td>
-                  </tr>`).join('') : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">មិនមានទិន្នន័យរបាយការណ៍ត្រូវនឹងការស្វែងរកទេ</td></tr>`}
+                  ${fInv.length ? fInv.slice().reverse().map(v=>{
+                    const pay=getInvoicePaymentState(v);
+                    return `<tr>
+                      <td>${esc(v.date||'')}</td>
+                      <td><strong>${esc(v.invNo||'')}</strong></td>
+                      <td>${esc(v.customer||'-')}</td>
+                      <td><span class="gender-tag">${esc(v.gender||'-')}</span></td>
+                      <td>${esc(v.plate||'-')}</td>
+                      <td>${esc(v.job||'-')}</td>
+                      <td><span class="status-badge ${pay.code}">${esc(pay.label)}</span></td>
+                      <td style="text-align:right;"><strong class="item-sub">$${calcInvoiceTotal(v).toFixed(2)}</strong></td>
+                      <td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td>
+                    </tr>`;
+                  }).join('') : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">មិនមានទិន្នន័យរបាយការណ៍ត្រូវនឹងការស្វែងរកទេ</td></tr>`}
                 </tbody>
                 <tfoot>
                   <tr>
@@ -1674,7 +1799,7 @@
       brandTitle.classList.toggle('en-mode',currentLang==='en');
       brandSub.textContent=m.brandSub||t.brandSub;
       langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
-      localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();syncCardDesignerUI();renderWorkspace();applyPermissionsUI();
+      localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();syncCardDesignerUI();renderWorkspace();applyPermissionsUI();syncScreenLockUI();
     }
     langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
 
@@ -1701,6 +1826,15 @@
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
     diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}savePersistent('Auto-Saved');applyDraft(false);};
 
+    workspaceView.onchange=e=>{
+      if(e.target.id==='invStatusSelect'){ invStatusFilter=e.target.value||'all'; renderWorkspace(); }
+      if(e.target.id==='invCustomerDropdown'){
+        selectedCustomerName=e.target.value||'';
+        invSearchQuery=selectedCustomerName;
+        persistRoute();
+        renderWorkspace();
+      }
+    };
     workspaceView.oninput=e=>{
       if(e.target.id==='invSearchInput'){
         invSearchQuery=e.target.value;renderWorkspace();
@@ -1715,6 +1849,7 @@
       if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}
     };
     workspaceView.onclick=e=>{
+      if(e.target.dataset.invStatus){invStatusFilter=e.target.dataset.invStatus;renderWorkspace();return;}
       if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
       if(e.target.closest('#printReportBtn')){window.print();return;}
       if(e.target.dataset.exportStock){exportStockCsv();return;}
