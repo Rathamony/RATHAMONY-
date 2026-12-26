@@ -48,6 +48,45 @@
     .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: calc(100vw - 28px); }
     .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.88); color: var(--gold-bright); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
     .pill-btn.gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
+    .pill-btn.active-edit { background: #22c55e; color: #052e16; border-color: #86efac; }
+
+    /* Visual Form Builder Styles */
+    .edit-dock {
+      display: none; position: sticky; top: 56px; z-index: 50;
+      margin: 0 auto 12px; max-width: var(--app-max-w);
+      padding: 10px 14px; border-radius: 16px;
+      background: rgba(10, 15, 26, 0.94); border: 1.5px solid var(--gold);
+      backdrop-filter: blur(12px); gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    body.design-mode .edit-dock { display: flex; }
+
+    body.design-mode .plat-card {
+      outline: 2px dashed rgba(245, 185, 33, 0.72);
+      outline-offset: 2px;
+    }
+    body.design-mode .plat-card.drag-over {
+      outline: 2.5px solid #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+    }
+    .drag-handle {
+      cursor: grab; padding: 4px 8px; border-radius: 8px;
+      border: 1px solid rgba(245, 185, 33, 0.5); background: rgba(245, 185, 33, 0.16);
+      color: var(--gold-bright); font-size: 12px; font-weight: 800; user-select: none;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .title-inline-input {
+      background: rgba(6, 9, 15, 0.82); border: 1px solid var(--gold);
+      color: var(--gold-bright); font-family: inherit; font-weight: 800;
+      font-size: 15px; padding: 4px 10px; border-radius: 10px; min-width: 190px;
+    }
+    .block-drag-handle {
+      display: none; cursor: grab; padding: 2px 7px; border-radius: 7px;
+      border: 1px dashed rgba(56, 189, 248, 0.7); background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd; font-size: 11px; font-weight: 700; margin-bottom: 6px; width: fit-content;
+    }
+    body.design-mode .block-drag-handle { display: inline-flex; align-items: center; gap: 4px; }
+    .block-drag-over { outline: 2px solid #38bdf8 !important; border-radius: 12px; }
 
     .app-wrap { max-width: var(--app-max-w); width: 100%; margin: 0 auto; position: relative; z-index: 1; }
     .brand-header { max-width: 760px; margin: 0 auto 18px; text-align: center; }
@@ -89,12 +128,11 @@
     .plat-card.pos-full { grid-column: 1 / -1; max-width: none; }
 
     .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 10px; }
-    .plat-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .plat-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
     .plat-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); flex-shrink: 0; }
     .plat-title { margin: 0; font-size: clamp(1rem, 2.2vw, 1.2em); font-weight: 700; color: var(--gold-bright); overflow-wrap: anywhere; }
     .field-lbl { display: grid; gap: 4px; font-size: clamp(11.5px, 1.5vw, 13px); color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 
-    /* Forced 2-column left/right split across ALL screens including portrait phones */
     .register-split-wrap { display: grid; gap: 10px; width: 100%; min-width: 0; }
     .register-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
     .register-col-pane { padding: 10px; border-radius: 12px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; min-width: 0; align-content: start; }
@@ -108,12 +146,8 @@
       .register-split-wrap .field-lbl { font-size: 10.5px; gap: 3px; }
       .register-split-wrap .field-control { padding: 6px 7px; font-size: 12.5px; border-radius: 8px; }
     }
-    @media (max-width: 900px) and (orientation: landscape) {
-      body { padding-top: 56px; padding-bottom: 76px; }
-    }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 8px; }
     .span-all-fit { grid-column: 1 / -1; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; }
@@ -145,24 +179,10 @@
     .report-tbl th { position: sticky; top: 0; z-index: 2; background: #101726; color: var(--gold-bright); font-weight: 800; }
     .report-tbl tfoot td { position: sticky; bottom: 0; z-index: 2; background: #131a2b; color: var(--gold-bright); font-weight: 800; border-top: 1.5px solid var(--gold-soft); }
 
-    .cust-inv-box {
-      padding: 10px; border-radius: 14px;
-      background: rgba(9, 14, 24, 0.62); border: 1px solid rgba(255,255,255,0.14);
-      display: grid; gap: 8px;
-    }
+    .cust-inv-box { padding: 10px; border-radius: 14px; background: rgba(9, 14, 24, 0.62); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; }
     .cust-inv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .list-scroll {
-      display: grid; gap: 6px;
-      max-height: clamp(220px, 42dvh, 360px);
-      overflow-y: auto; padding-right: 4px;
-      -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-    }
-    .list-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 9px 12px; border-radius: 12px;
-      background: rgba(10,15,26,0.56); border: 1px solid rgba(255,255,255,0.13);
-      font-size: 12.5px;
-    }
+    .list-scroll { display: grid; gap: 6px; max-height: clamp(220px, 42dvh, 360px); overflow-y: auto; padding-right: 4px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .list-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; border-radius: 12px; background: rgba(10,15,26,0.56); border: 1px solid rgba(255,255,255,0.13); font-size: 12.5px; }
     .list-card.matched { border-color: var(--gold-bright); background: rgba(245,185,33,0.16); }
     .list-card.active { border-color: #38bdf8; background: rgba(56,189,248,0.14); }
     .list-main { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
@@ -172,28 +192,9 @@
 
     .items-box { padding: 10px; border-radius: 14px; background: rgba(10,15,26,0.58); border: 1px solid var(--gold-soft); display: grid; gap: 8px; min-width: 0; }
     .items-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .quick-add-bar {
-      display: grid;
-      grid-template-columns: minmax(110px, 1fr) minmax(150px, 1.8fr) minmax(96px, 0.9fr) 76px 92px auto;
-      gap: 6px; align-items: center;
-    }
-    .inv-items-dropdown-wrap {
-      max-height: 210px;
-      min-height: 92px;
-      overflow-y: auto;
-      border-radius: 12px;
-      border: 1px solid rgba(245, 185, 33, 0.35);
-      background: rgba(6, 10, 18, 0.72);
-      padding: 6px;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-    }
-    .item-list-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      padding: 8px 10px; border-radius: 10px;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-      font-size: 12.5px;
-    }
+    .quick-add-bar { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(150px, 1.8fr) minmax(96px, 0.9fr) 76px 92px auto; gap: 6px; align-items: center; }
+    .inv-items-dropdown-wrap { max-height: 210px; min-height: 92px; overflow-y: auto; border-radius: 12px; border: 1px solid rgba(245, 185, 33, 0.35); background: rgba(6, 10, 18, 0.72); padding: 6px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .item-list-card { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); font-size: 12.5px; }
     .item-sub { font-size: 12.5px; font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
     .items-summary { display: grid; gap: 6px; font-size: 12.5px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12); }
     .calc-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
@@ -236,19 +237,8 @@
     #confirmDeleteModal, #confirmLogoutModal { z-index: 120; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; overscroll-behavior: contain; }
     .modal-card.wide-modal { width: min(780px, 96vw); }
-    .modal-card.locked-form-card {
-      height: min(86dvh, 720px);
-      max-height: 86dvh;
-      overflow: hidden;
-      grid-template-rows: auto minmax(0, 1fr);
-    }
-    #standaloneInvoiceForm {
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr) auto;
-      gap: 10px;
-      min-height: 0;
-      overflow: hidden;
-    }
+    .modal-card.locked-form-card { height: min(86dvh, 720px); max-height: 86dvh; overflow: hidden; grid-template-rows: auto minmax(0, 1fr); }
+    #standaloneInvoiceForm { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; min-height: 0; overflow: hidden; }
     .locked-form-top { overflow-y: auto; max-height: 170px; padding-right: 2px; }
     .locked-form-items { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; min-height: 0; overflow: hidden; }
     .lock-badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
@@ -259,9 +249,7 @@
     .save-hint { font-size: 12px; color: var(--muted); }
 
     input.field-control, select.field-control, textarea.field-control { font-size: 16px; }
-    @media (min-width: 900px) {
-      input.field-control, select.field-control, textarea.field-control { font-size: 13.5px; }
-    }
+    @media (min-width: 900px) { input.field-control, select.field-control, textarea.field-control { font-size: 13.5px; } }
     @media (max-width: 720px) {
       .quick-add-bar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
       .modal-card.locked-form-card { height: 92dvh; max-height: 92dvh; }
@@ -269,34 +257,37 @@
     }
     @media print {
       body { position: static !important; overflow: visible !important; height: auto !important; background: #fff !important; color: #111827 !important; padding: 0 !important; }
-      body::before, body::after, .top-bar, #camboDriveSyncBar, .no-print { display: none !important; }
+      body::before, body::after, .top-bar, .edit-dock, #camboDriveSyncBar, .no-print { display: none !important; }
       .app-wrap { max-width: 100% !important; }
       .brand-header .session-strip { display: none !important; }
       .brand-title { -webkit-text-fill-color: #111827 !important; background: none !important; filter: none !important; }
       .brand-sub { color: #334155 !important; text-shadow: none !important; }
       .plat-card { background: #fff !important; color: #111827 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
-      .plat-title { color: #111827 !important; }
-      .kpi-box { background: #f8fafc !important; border-color: #cbd5e1 !important; }
-      .kpi-val, .item-sub { color: #0f172a !important; }
-      .report-tbl-wrap { max-height: none !important; overflow: visible !important; border-color: #cbd5e1 !important; background: #fff !important; }
-      .report-tbl th { position: static !important; background: #0f172a !important; color: #fff !important; }
-      .report-tbl td { color: #111827 !important; border-color: #cbd5e1 !important; }
-      .report-tbl tfoot td { position: static !important; background: #f1f5f9 !important; color: #0f172a !important; }
-      .gender-tag { background: #e2e8f0 !important; color: #0f172a !important; }
       #paperModal { display: block !important; position: static !important; background: #fff !important; padding: 0 !important; }
       .paper-sheet { width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 12mm !important; }
-      .paper-sheet .paper-tbl { page-break-inside: auto; }
-      .paper-sheet .paper-tbl tr { page-break-inside: avoid; page-break-after: auto; }
     }
   </style>
 </head>
 <body class="screen-locked">
   <div class="top-bar" id="topBar">
+    <button class="pill-btn" id="editFormBtn" type="button">✎ Edit Form</button>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
   </div>
 
   <div class="app-wrap">
+    <div class="edit-dock" id="editDock">
+      <div class="btn-row">
+        <strong style="color:var(--gold-bright);">🎨 Visual Form Editor</strong>
+        <button class="btn btn-sm" id="toggleLayoutModeBtn" type="button">Layout: Stack</button>
+        <button class="btn btn-sm" id="resetLayoutBtn" type="button">↺ Reset Layout</button>
+      </div>
+      <div class="btn-row">
+        <span class="save-hint" id="designSaveStatus">Auto-Sync: Ready</span>
+        <button class="btn btn-gold btn-sm" id="exportHtmlBtn" type="button">⬇ Export HTML (Embed)</button>
+      </div>
+    </div>
+
     <header class="brand-header">
       <h1 class="brand-title" id="brandTitle">ខេមបូ អេហ្វិច</h1>
       <p class="brand-sub" id="brandSub">AUTO GARAGE SYSTEM</p>
@@ -352,17 +343,10 @@
       </div>
       <form id="customerEditForm" style="display:grid;gap:10px;">
         <div class="grid-3">
-          <label class="field-lbl">ឈ្មោះអតិថិជន (Name)
-            <input class="field-control" name="name" required />
-          </label>
-          <label class="field-lbl">លេខទូរសព្ទ (Phone)
-            <input class="field-control" name="phone" required />
-          </label>
+          <label class="field-lbl">ឈ្មោះអតិថិជន (Name)<input class="field-control" name="name" required /></label>
+          <label class="field-lbl">លេខទូរសព្ទ (Phone)<input class="field-control" name="phone" required /></label>
           <label class="field-lbl">ភេទ (Gender)
-            <select class="field-control" name="gender">
-              <option value="ប្រុស">ប្រុស (Male)</option>
-              <option value="ស្រី">ស្រី (Female)</option>
-            </select>
+            <select class="field-control" name="gender"><option value="ប្រុស">ប្រុស (Male)</option><option value="ស្រី">ស្រី (Female)</option></select>
           </label>
         </div>
         <div class="status-msg" id="customerEditMsg"></div>
@@ -448,7 +432,7 @@
       custName: 'ឈ្មោះ (Name)', custPhone: 'លេខទូរសព្ទ (Phone)', custGender: 'ភេទ (Gender)',
       vehDate: 'កាលបរិច្ឆេទ (Date)', vehPlate: 'ស្លាកលេខ (Plate)', vehEngine: 'លេខម៉ាស៊ីន (Engine No)', vehOwner: 'ម្ចាស់រថយន្ត (Owner)',
       invCustomer: 'ឈ្មោះ (Auto-Fill)', invPhone: 'លេខទូរសព្ទ (Phone)', invGender: 'ភេទ (Gender)', invDate: 'កាលបរិច្ឆេទ (Date)',
-      invPlate: 'ស្លាកលេខ (Plate)', invEngine: 'លេខម៉ាស៊ីន (Engine No)', invTech: 'ឈ្មោះជាង (Mechanic)', invLabor: 'ថ្លៃឈ្នួល (Labor $)'
+      invPlate: 'ស្លាកលេខ (Plate)', invEngine: 'លេខម៉ាស៊ីន (Engine No)', invTech: 'ឈ្ោះជាង (Mechanic)', invLabor: 'ថ្លៃឈ្នួល (Labor $)'
     };
 
     const DEFAULT_COLUMNS = {
@@ -462,18 +446,12 @@
       rptDate: 'Date', rptNo: '#', rptName: 'Name', rptGender: 'Gender', rptPlate: 'Plate', rptTotal: 'Total'
     };
 
-    function lockViewportFit() {
-      try { window.scrollTo({ left: 0, top: 0, behavior: 'instant' }); } catch {}
-    }
+    function lockViewportFit() { try { window.scrollTo({ left: 0, top: 0, behavior: 'instant' }); } catch {} }
     if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', () => {
-        if (window.visualViewport.scale <= 1.01) lockViewportFit();
-      });
+      window.visualViewport.addEventListener('resize', () => { if (window.visualViewport.scale <= 1.01) lockViewportFit(); });
     }
 
-    const defaultUserPerms = () => ({
-      forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true }
-    });
+    const defaultUserPerms = () => ({ forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true } });
 
     const i18n = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
@@ -548,10 +526,8 @@
       const paid = Math.min(total, rawPaid);
       const balance = Math.max(0, +(total - paid).toFixed(2));
       let code = 'paid', label = 'Paid';
-      if (total <= 0) {
-        code = (inv.status||'Paid').toLowerCase() === 'unpaid' ? 'unpaid' : 'paid';
-        label = code === 'unpaid' ? 'Unpaid' : 'Paid';
-      } else if (balance <= 0.009) { code = 'paid'; label = 'Paid'; }
+      if (total <= 0) { code = (inv.status||'Paid').toLowerCase() === 'unpaid' ? 'unpaid' : 'paid'; label = code === 'unpaid' ? 'Unpaid' : 'Paid'; }
+      else if (balance <= 0.009) { code = 'paid'; label = 'Paid'; }
       else if (paid <= 0.009) { code = 'unpaid'; label = 'Unpaid'; }
       else { code = 'debt'; label = 'ជំពាក់'; }
       return { total, paid, balance, code, label };
@@ -591,6 +567,7 @@
       columns:structuredClone(DEFAULT_COLUMNS),
       userPerms:defaultUserPerms(),
       layoutMode:'stack',
+      blockOrders:{},
       forms:starter.forms,
       flow:starter.flow,
       garage:defaultGarageData()
@@ -606,6 +583,7 @@
         labels:{...DEFAULT_LABELS,...(raw.labels||{})},
         columns:{...DEFAULT_COLUMNS,...(raw.columns||{})},
         userPerms:{forms:{...defaultUserPerms().forms,...(raw.userPerms?.forms||{})}},
+        blockOrders:{...(raw.blockOrders||{})},
         flow:{...starter.flow,...(raw.flow||{})},
         garage:{
           ...defaultGarageData(),
@@ -636,29 +614,17 @@
     function persistSession(sess){
       session = sess;
       try{
-        if(sess){
-          localStorage.setItem(SESSION_KEY,JSON.stringify(sess));
-          sessionStorage.setItem(SESSION_KEY,JSON.stringify(sess));
-        } else {
-          localStorage.removeItem(SESSION_KEY);
-          sessionStorage.removeItem(SESSION_KEY);
-          localStorage.removeItem(ROUTE_KEY);
-        }
+        if(sess){ localStorage.setItem(SESSION_KEY,JSON.stringify(sess)); sessionStorage.setItem(SESSION_KEY,JSON.stringify(sess)); }
+        else { localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); localStorage.removeItem(ROUTE_KEY); }
       }catch{}
     }
     function persistRoute(){
-      try{
-        if(session){
-          localStorage.setItem(ROUTE_KEY,JSON.stringify({ activeFormIds, historyStack, selectedCustomerName }));
-        }
-      }catch{}
+      try{ if(session) localStorage.setItem(ROUTE_KEY,JSON.stringify({ activeFormIds, historyStack, selectedCustomerName })); }catch{}
     }
 
     let savedState=loadState(),draftState=structuredClone(savedState);
     let session=loadPersistedSession();
-    let savedRoute=(()=>{
-      try{ return session ? JSON.parse(localStorage.getItem(ROUTE_KEY)||'null') : null; }catch{ return null; }
-    })();
+    let savedRoute=(()=>{ try{ return session ? JSON.parse(localStorage.getItem(ROUTE_KEY)||'null') : null; }catch{ return null; } })();
     let activeFormIds = Array.isArray(savedRoute?.activeFormIds) && savedRoute.activeFormIds.length
       ? savedRoute.activeFormIds
       : (session ? [draftState.forms.find(f=>f.type==='menu')?.id || draftState.flow.firstId] : [draftState.flow.firstId||draftState.forms[0]?.id]);
@@ -672,6 +638,72 @@
     let activePaperInvId=null, paperToastText='';
     let modalDraftItems=[];
     let pendingDeleteCallback=null;
+    let isDesignMode = false;
+    let draggedFormId = null;
+    let draggedBlock = null; // { formId, blockKey }
+
+    const isAdminSession = () => !!session && session.role==='admin';
+
+    function setDesignMode(enabled){
+      if(enabled && !isAdminSession()){
+        alert('Admin តែមួយគត់ដែលអាចប្រើ Edit Form / Design Mode បាន។');
+        return;
+      }
+      isDesignMode = !!enabled;
+      document.body.classList.toggle('design-mode', isDesignMode);
+      editFormBtn.classList.toggle('active-edit', isDesignMode);
+      editFormBtn.textContent = isDesignMode ? '✓ Done Edit Form' : '✎ Edit Form';
+      toggleLayoutModeBtn.textContent = `Layout: ${draftState.layoutMode === 'grid' ? 'Grid' : 'Stack'}`;
+      renderWorkspace();
+    }
+
+    function applyBlockOrder(container, formId){
+      const order = draftState.blockOrders?.[formId];
+      if(!Array.isArray(order) || !order.length) return;
+      const children = [...container.children];
+      const keyed = new Map(children.map((el, idx) => {
+        const key = el.dataset.blockKey || `blk_${idx}`;
+        el.dataset.blockKey = key;
+        return [key, el];
+      }));
+      order.forEach(k => { if(keyed.has(k)) container.appendChild(keyed.get(k)); });
+    }
+
+    function exportHtmlWithEmbeddedState(){
+      const clone = document.documentElement.cloneNode(true);
+      const seedEl = clone.querySelector('#embeddedStateSeed');
+      if(seedEl){
+        seedEl.textContent = JSON.stringify(draftState);
+      }
+      clone.querySelector('body')?.classList.remove('design-mode');
+      const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cambo-garage-updated-${todayISO()}.html`;
+      a.click();
+      designSaveStatus.textContent = 'Exported HTML ✓';
+    }
+
+    editFormBtn.onclick = () => setDesignMode(!isDesignMode);
+    toggleLayoutModeBtn.onclick = () => {
+      draftState.layoutMode = draftState.layoutMode === 'grid' ? 'stack' : 'grid';
+      toggleLayoutModeBtn.textContent = `Layout: ${draftState.layoutMode === 'grid' ? 'Grid' : 'Stack'}`;
+      savePersistent('Layout Saved');
+      renderWorkspace();
+    };
+    resetLayoutBtn.onclick = () => {
+      const fresh = createGarageSystem();
+      draftState.forms.forEach(f => {
+        const def = fresh.forms.find(x => x.type === f.type);
+        if(def){ f.title = def.title; f.size = def.size; f.pos = def.pos; }
+      });
+      draftState.blockOrders = {};
+      draftState.layoutMode = 'stack';
+      savePersistent('Layout Reset');
+      setDesignMode(true);
+    };
+    exportHtmlBtn.onclick = exportHtmlWithEmbeddedState;
 
     function openConfirmDelete({ title, message, detail, onConfirm }){
       confirmDeleteTitle.textContent = title || 'បញ្ជាក់ការលុបទិន្នន័យ';
@@ -694,8 +726,7 @@
         onConfirm: ()=>{
           draftState.garage.invoices = draftState.garage.invoices.filter(x=>String(x.id)!==String(invId));
           if(String(activePaperInvId)===String(invId))paperModal.classList.remove('open');
-          savePersistent('Auto-Saved');
-          applyDraft();
+          savePersistent('Auto-Saved'); applyDraft();
           if(historyModal.classList.contains('open') && historyCustomerName) openCustomerHistory(historyCustomerName);
         }
       });
@@ -705,12 +736,8 @@
       if(!session){ doLogout(); return; }
       const isEn = currentLang === 'en';
       confirmLogoutTitle.textContent = isEn ? 'Confirm Logout' : 'បញ្ជាក់ការចាកចេញ (Logout)';
-      confirmLogoutMessage.textContent = isEn
-        ? `Are you sure you want to log out of ${session.user} (${session.role.toUpperCase()})?`
-        : `តើអ្នកពិតជាចង់ចាកចេញពីគណនី ${session.user} (${session.role.toUpperCase()}) មែនទេ?`;
-      confirmLogoutDetail.textContent = isEn
-        ? 'Your session and current form route will be cleared until you sign in again.'
-        : 'Session និងទីតាំង Form បច្ចុប្បន្ននឹងត្រូវបិទ រហូតដល់អ្នក Login ម្តងទៀត។';
+      confirmLogoutMessage.textContent = isEn ? `Are you sure you want to log out of ${session.user} (${session.role.toUpperCase()})?` : `តើអ្នកពិតជាចង់ចាកចេញពីគណនី ${session.user} (${session.role.toUpperCase()}) មែនទេ?`;
+      confirmLogoutDetail.textContent = isEn ? 'Your session and current form route will be cleared until you sign in again.' : 'Session និងទីតាំង Form បច្ចុប្បន្ននឹងត្រូវបិទ រហូតដល់អ្នក Login ម្តងទៀត។';
       cancelLogoutBtn.textContent = isEn ? 'Cancel' : 'បោះបង់ (Cancel)';
       acceptLogoutBtn.textContent = isEn ? 'Confirm Logout' : 'ចាកចេញ (Confirm Logout)';
       confirmLogoutModal.classList.add('open');
@@ -720,30 +747,22 @@
     confirmLogoutModal.onclick = e => { if(e.target === confirmLogoutModal) closeConfirmLogout(); };
     acceptLogoutBtn.onclick = () => { closeConfirmLogout(); doLogout(); };
 
-    const isAdminSession = () => !!session && session.role==='admin';
-
     let _drivePushTimer = null;
     function savePersistent(label='Auto-Saved', skipDrive=false){
       try{
         savedState=structuredClone(draftState);
         localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState));
+        const ds = document.getElementById('designSaveStatus');
+        if(ds) ds.textContent = `${label} ✓`;
         if(!skipDrive && typeof DRIVE_SYNC_CFG!=='undefined' && DRIVE_SYNC_CFG.enabled && typeof pushToDrive==='function'){
           clearTimeout(_drivePushTimer);
           _drivePushTimer=setTimeout(()=>{
-            pushToDrive(savedState,'merge')
-              .then(r=>{
-                if(r?.ok){
-                  const st=document.getElementById('driveSyncStatus');
-                  if(st)st.textContent='Synced ✓';
-                }
-              })
-              .catch(e=>console.warn('Drive push error:',e));
+            pushToDrive(savedState,'merge').then(r=>{ if(r?.ok){ const st=document.getElementById('driveSyncStatus'); if(st)st.textContent='Synced ✓'; } }).catch(()=>{});
           },800);
         }
         return true;
       }catch(err){
-        alert('មិនអាច Save ក្នុង Browser បានទេ (ទិន្នន័យ/រូបភាពធំពេក)។');
-        console.warn('Persist failed:',err);
+        alert('មិនអាច Save ក្នុង Browser បានទេ។');
         return false;
       }
     }
@@ -776,19 +795,21 @@
       if(!allowed.length)return;
       if(pushHist)historyStack.push([...activeFormIds]);
       activeFormIds=allowed;
-      persistRoute();
-      renderWorkspace();
+      persistRoute(); renderWorkspace();
       window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
       lockViewportFit();
     };
     const doLogout=()=>{
-      historyStack=[];
-      persistSession(null);
-      credsModal.classList.remove('open');
+      historyStack=[]; isDesignMode=false; document.body.classList.remove('design-mode'); editFormBtn.classList.remove('active-edit');
+      persistSession(null); credsModal.classList.remove('open');
       const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];
       updateAccessUI();renderWorkspace();
     };
-    const updateAccessUI=()=>{sessionStrip.classList.toggle('active',!!session);if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;};
+    const updateAccessUI=()=>{
+      sessionStrip.classList.toggle('active',!!session);
+      if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;
+      editFormBtn.style.display = isAdminSession() ? '' : 'none';
+    };
 
     function calcStockBalance(){
       const map=new Map();
@@ -800,36 +821,7 @@
       const bal=calcStockBalance();
       const rows=[[C('stkBalSku'),C('stkBalName'),C('stkBalQty'),C('stkBalPrice')],...bal.map(b=>[b.sku,b.name,b.qty,b.price])];
       const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));
-      a.download=`cambo-stock-${todayISO()}.csv`;
-      a.click();
-    }
-    function getFilteredReportInvoices(){
-      const rq = reportSearchQuery.trim().toLowerCase();
-      return (draftState.garage.invoices || []).filter(v=>{
-        if(!inPeriod(v.date,reportPeriod,reportRefDate))return false;
-        if(!rq)return true;
-        const st = getInvoicePaymentState(v).label;
-        const hay = `${v.invNo||''} ${v.customer||''} ${v.phone||''} ${v.gender||''} ${v.plate||''} ${v.job||''} ${v.status||''} ${st}`.toLowerCase();
-        return hay.includes(rq);
-      });
-    }
-    function exportReportCsv(){
-      const fInv = getFilteredReportInvoices().slice().reverse();
-      const rev = fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
-      const rows = [
-        [C('rptDate'), C('rptNo'), C('rptName'), C('rptGender'), C('rptPlate'), C('invJob'), 'Status', C('rptTotal')],
-        ...fInv.map(v=>[
-          v.date||'', v.invNo||'', v.customer||'-', v.gender||'-', v.plate||'-', v.job||'-', getInvoicePaymentState(v).label, calcInvoiceTotal(v).toFixed(2)
-        ]),
-        ['Total', `${fInv.length} Invoices`, '', '', '', '', '', rev.toFixed(2)]
-      ];
-      const csv = rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));
-      a.download = `cambo-report-${reportPeriod}-${reportRefDate||todayISO()}.csv`;
-      a.click();
+      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'})); a.download=`cambo-stock-${todayISO()}.csv`; a.click();
     }
     function inPeriod(dateStr,period,refStr){
       if(period==='all'||!dateStr)return true;
@@ -840,425 +832,166 @@
       if(period==='yearly')return d.getFullYear()===ref.getFullYear();
       return Math.abs(ref-d)/86400000<=7&&d.getFullYear()===ref.getFullYear();
     }
+    function getFilteredReportInvoices(){
+      const rq = reportSearchQuery.trim().toLowerCase();
+      return (draftState.garage.invoices || []).filter(v=>{
+        if(!inPeriod(v.date,reportPeriod,reportRefDate))return false;
+        if(!rq)return true;
+        const st = getInvoicePaymentState(v).label;
+        return `${v.invNo||''} ${v.customer||''} ${v.phone||''} ${v.gender||''} ${v.plate||''} ${v.job||''} ${v.status||''} ${st}`.toLowerCase().includes(rq);
+      });
+    }
+    function exportReportCsv(){
+      const fInv = getFilteredReportInvoices().slice().reverse();
+      const rev = fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
+      const rows = [[C('rptDate'), C('rptNo'), C('rptName'), C('rptGender'), C('rptPlate'), C('invJob'), 'Status', C('rptTotal')],
+        ...fInv.map(v=>[v.date||'', v.invNo||'', v.customer||'-', v.gender||'-', v.plate||'-', v.job||'-', getInvoicePaymentState(v).label, calcInvoiceTotal(v).toFixed(2)]),
+        ['Total', `${fInv.length} Invoices`, '', '', '', '', '', rev.toFixed(2)]];
+      const csv = rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'})); a.download = `cambo-report-${reportPeriod}-${reportRefDate||todayISO()}.csv`; a.click();
+    }
 
-    function formatDateTimeNow(){
-      const d = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-    }
-    function getCustomerEditLogs(name){
-      const logs = draftState.garage.customerEditLogs || [];
-      const q = (name || '').toLowerCase();
-      return logs.filter(x => (x.targetName || '').toLowerCase() === q || (x.oldName || '').toLowerCase() === q);
-    }
+    function formatDateTimeNow(){ const d=new Date(),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+    function getCustomerEditLogs(name){ const logs=draftState.garage.customerEditLogs||[],q=(name||'').toLowerCase(); return logs.filter(x=>(x.targetName||'').toLowerCase()===q||(x.oldName||'').toLowerCase()===q); }
     function renderCustomerEditHistory(name){
-      const logs = getCustomerEditLogs(name).slice().reverse();
-      customerEditCountBadge.textContent = `បាន Edit ${logs.length} ដង`;
-      if(!logs.length){
-        customerEditHistoryList.innerHTML = `<div class="save-hint">មិនទាន់មានប្រវត្តិ Edit សម្រាប់អតិថិជននេះទេ។</div>`;
-        return;
-      }
-      customerEditHistoryList.innerHTML = logs.map((log, i) => `
-        <div class="list-card">
-          <div class="list-main">
-            <span class="list-title">#${logs.length - i} · ${esc(log.oldName)} → <strong>${esc(log.newName)}</strong></span>
-            <span class="list-sub">
-              ដោយ: <strong>${esc(log.actorUser || 'unknown')}</strong> <span class="gender-tag">${esc((log.actorRole || 'user').toUpperCase())}</span>
-              · ពេលវេលា: <strong>${esc(log.editedAt || '')}</strong>
-              ${log.detail ? `· ${esc(log.detail)}` : ''}
-            </span>
-          </div>
-        </div>
-      `).join('');
+      const logs=getCustomerEditLogs(name).slice().reverse();
+      customerEditCountBadge.textContent=`បាន Edit ${logs.length} ដង`;
+      customerEditHistoryList.innerHTML = logs.length ? logs.map((log,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">#${logs.length-i} · ${esc(log.oldName)} → <strong>${esc(log.newName)}</strong></span><span class="list-sub">ដោយ: <strong>${esc(log.actorUser||'unknown')}</strong> · ${esc(log.editedAt||'')} ${log.detail?`· ${esc(log.detail)}`:''}</span></div></div>`).join('') : `<div class="save-hint">មិនទាន់មានប្រវត្តិ Edit សម្រាប់អតិថិជននេះទេ។</div>`;
     }
     function openCustomerEditModal(customerName){
-      const g = draftState.garage;
-      const cust = g.customers.find(c => c.name === customerName);
-      const lastInv = [...g.invoices].reverse().find(i => i.customer === customerName);
-      const currentName = cust?.name || customerName || '';
-      const currentPhone = cust?.phone || lastInv?.phone || '';
-      const currentGender = cust?.gender || lastInv?.gender || 'ប្រុស';
-
-      editingCustomerOriginalName = currentName;
-      customerEditTitle.textContent = `Edit ព័ត៌មានអតិថិជន — ${currentName}`;
-      customerEditForm.name.value = currentName;
-      customerEditForm.phone.value = currentPhone;
-      customerEditForm.gender.value = currentGender;
-      customerEditMsg.className = 'status-msg';
-      customerEditMsg.textContent = '';
-
-      renderCustomerEditHistory(currentName);
+      const g=draftState.garage,cust=g.customers.find(c=>c.name===customerName),lastInv=[...g.invoices].reverse().find(i=>i.customer===customerName);
+      editingCustomerOriginalName=cust?.name||customerName||'';
+      customerEditTitle.textContent=`Edit ព័ត៌មានអតិថិជន — ${editingCustomerOriginalName}`;
+      customerEditForm.name.value=editingCustomerOriginalName;
+      customerEditForm.phone.value=cust?.phone||lastInv?.phone||'';
+      customerEditForm.gender.value=cust?.gender||lastInv?.gender||'ប្រុស';
+      customerEditMsg.className='status-msg'; customerEditMsg.textContent='';
+      renderCustomerEditHistory(editingCustomerOriginalName);
       customerEditModal.classList.add('open');
     }
-    function closeCustomerEditModal(){
-      customerEditModal.classList.remove('open');
-      editingCustomerOriginalName = '';
-    }
+    function closeCustomerEditModal(){ customerEditModal.classList.remove('open'); editingCustomerOriginalName=''; }
     closeCustomerEditBtn.onclick = cancelCustomerEditBtn.onclick = closeCustomerEditModal;
-    customerEditModal.onclick = e => { if(e.target === customerEditModal) closeCustomerEditModal(); };
+    customerEditModal.onclick = e => { if(e.target===customerEditModal) closeCustomerEditModal(); };
 
     customerEditForm.onsubmit = e => {
       e.preventDefault();
-      const g = draftState.garage;
-      const oldName = editingCustomerOriginalName;
-      const newName = customerEditForm.name.value.trim();
-      const newPhone = customerEditForm.phone.value.trim();
-      const newGender = customerEditForm.gender.value;
-      if(!newName) return;
-
-      let cust = g.customers.find(c => c.name === oldName);
-      const oldPhone = cust?.phone || '';
-      const oldGender = cust?.gender || 'ប្រុស';
-
-      if(cust){ cust.name = newName; cust.phone = newPhone; cust.gender = newGender; }
-      else { cust = { id: Date.now(), date: todayISO(), name: newName, phone: newPhone, gender: newGender }; g.customers.push(cust); }
-
-      if(oldName && oldName !== newName){
-        g.vehicles.forEach(v => { if(v.owner === oldName) v.owner = newName; });
-        g.repairs.forEach(r => { if(r.owner === oldName) r.owner = newName; });
-        g.invoices.forEach(inv => { if(inv.customer === oldName) inv.customer = newName; });
+      const g=draftState.garage,oldName=editingCustomerOriginalName,newName=customerEditForm.name.value.trim(),newPhone=customerEditForm.phone.value.trim(),newGender=customerEditForm.gender.value;
+      if(!newName)return;
+      let cust=g.customers.find(c=>c.name===oldName);
+      if(cust){cust.name=newName;cust.phone=newPhone;cust.gender=newGender;}
+      else{cust={id:Date.now(),date:todayISO(),name:newName,phone:newPhone,gender:newGender};g.customers.push(cust);}
+      if(oldName&&oldName!==newName){
+        g.vehicles.forEach(v=>{if(v.owner===oldName)v.owner=newName;});
+        g.repairs.forEach(r=>{if(r.owner===oldName)r.owner=newName;});
+        g.invoices.forEach(inv=>{if(inv.customer===oldName)inv.customer=newName;});
       }
-      g.invoices.forEach(inv => { if(inv.customer === newName){ inv.phone = newPhone; inv.gender = newGender; } });
-
-      const changes = [];
-      if(oldName !== newName) changes.push(`ឈ្មោះ: "${oldName}" → "${newName}"`);
-      if(oldPhone !== newPhone) changes.push(`ទូរសព្ទ: "${oldPhone}" → "${newPhone}"`);
-      if(oldGender !== newGender) changes.push(`ភេទ: "${oldGender}" → "${newGender}"`);
-
-      g.customerEditLogs = g.customerEditLogs || [];
-      g.customerEditLogs.push({
-        id: Date.now(), targetName: newName, oldName, newName,
-        actorUser: session?.user || 'guest', actorRole: session?.role || 'guest',
-        editedAt: formatDateTimeNow(), detail: changes.join(', ') || 'កែព័ត៌មានអតិថិជន'
-      });
-
-      if(selectedCustomerName === oldName) selectedCustomerName = newName;
-      persistRoute(); savePersistent('Saved Customer Edit'); applyDraft();
-
-      editingCustomerOriginalName = newName;
-      customerEditTitle.textContent = `Edit ព័ត៌មានអតិថិជន — ${newName}`;
-      renderCustomerEditHistory(newName);
-      customerEditMsg.className = 'status-msg ok';
-      customerEditMsg.textContent = 'បានរក្សាទុកការកែ និងកត់ត្រាប្រវត្តិរួចរាល់!';
+      g.invoices.forEach(inv=>{if(inv.customer===newName){inv.phone=newPhone;inv.gender=newGender;}});
+      g.customerEditLogs=g.customerEditLogs||[];
+      g.customerEditLogs.push({id:Date.now(),targetName:newName,oldName,newName,actorUser:session?.user||'guest',actorRole:session?.role||'guest',editedAt:formatDateTimeNow(),detail:`${oldName} → ${newName}`});
+      if(selectedCustomerName===oldName)selectedCustomerName=newName;
+      persistRoute();savePersistent('Saved Customer Edit');applyDraft();
+      editingCustomerOriginalName=newName;renderCustomerEditHistory(newName);
+      customerEditMsg.className='status-msg ok';customerEditMsg.textContent='បានរក្សាទុកការកែរួចរាល់!';
     };
 
     function renderUnitSelectHtml(selectedUnit, idAttr=''){
       const cur=selectedUnit||'L';
-      const hasCur=UNIT_OPTIONS.some(u=>u.value===cur);
-      const extra=hasCur?'':`<option value="${esc(cur)}" selected>${esc(cur)}</option>`;
-      return `<select class="field-control" ${idAttr?`id="${idAttr}"`:''} data-item-field="unit" title="ខ្នាត">${extra}${UNIT_OPTIONS.map(u=>`<option value="${u.value}" ${u.value===cur?'selected':''}>${u.label}</option>`).join('')}</select>`;
+      return `<select class="field-control" ${idAttr?`id="${idAttr}"`:''}>${UNIT_OPTIONS.map(u=>`<option value="${u.value}" ${u.value===cur?'selected':''}>${u.label}</option>`).join('')}</select>`;
     }
-
     function renderInvoiceListItemsHtml(items){
-      if(!items.length) return `<div class="save-hint" style="padding:6px 2px;">មិនទាន់មានផ្នែកជួសជុលក្នុង List ទេ — បំពេញខាងលើហើយចុច <strong>+</strong>។</div>`;
-      return items.map((it,idx)=>{
-        const sub=(+it.qty||0)*(+it.price||0);
-        return `<div class="item-list-card">
-          <div class="list-main">
-            <span class="list-title">#${idx+1} · ${esc(it.name||'សេវាកម្ម')} ${it.sku?`<span class="gender-tag">${esc(it.sku)}</span>`:''}</span>
-            <span class="list-sub">${it.qty} ${esc(it.unit||'L')} × $${(+it.price||0).toFixed(2)}</span>
-          </div>
-          <div class="list-actions">
-            <span class="item-sub">$${sub.toFixed(2)}</span>
-            <button class="btn btn-danger btn-sm" type="button" data-rm-draft-item="${idx}">✕</button>
-          </div>
-        </div>`;
-      }).join('');
+      if(!items.length)return `<div class="save-hint" style="padding:6px 2px;">មិនទាន់មានផ្នែកជួសជុលក្នុង List ទេ។</div>`;
+      return items.map((it,idx)=>`<div class="item-list-card"><div class="list-main"><span class="list-title">#${idx+1} · ${esc(it.name||'សេវាកម្ម')} ${it.sku?`<span class="gender-tag">${esc(it.sku)}</span>`:''}</span><span class="list-sub">${it.qty} ${esc(it.unit||'L')} × $${(+it.price||0).toFixed(2)}</span></div><div class="list-actions"><span class="item-sub">$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</span><button class="btn btn-danger btn-sm" type="button" data-rm-draft-item="${idx}">✕</button></div></div>`).join('');
     }
 
     function closeInvoiceFormModal(){ invoiceFormModal.classList.remove('open'); document.body.classList.remove('modal-locked'); }
-
     function openInvoiceFormModal(mode='add', customerName='', editingInvId=null){
-      const t=T(), g=draftState.garage, bal=calcStockBalance();
-      const isEdit = mode==='edit' && editingInvId!=null;
-      const existing = isEdit ? g.invoices.find(x=>String(x.id)===String(editingInvId)) : null;
-      const name = isEdit ? existing.customer : (customerName || selectedCustomerName || g.customers[0]?.name || '');
-      const custObj = g.customers.find(c=>c.name===name);
-      const lastInv = [...g.invoices].reverse().find(i=>i.customer===name);
-      const lastVeh = [...g.vehicles].reverse().find(v=>v.owner===name);
-      const existingPay = existing ? getInvoicePaymentState(existing) : null;
-      const defaultPaidAmt = existing ? existingPay.paid : 0;
-      const defaultStatusCode = existing ? existingPay.code : 'unpaid';
-
-      modalDraftItems = isEdit ? normalizeInvoiceItems(existing).map(x=>({...x})) : [];
-      invoiceFormTitle.textContent = isEdit ? `${t.editInv} — ${existing.invNo}` : `${t.addInvoiceForCust} — ${name}`;
-
-      standaloneInvoiceForm.innerHTML = `
-        <div class="locked-form-top">
-          <div class="grid-4">
-            <label class="field-lbl">${esc(L('invCustomer'))}
-              <select class="field-control" name="customer" required>
-                <option value="">-- ជ្រើសឈ្មោះ --</option>
-                ${g.customers.map(c=>`<option value="${esc(c.name)}" ${name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}
-              </select>
-            </label>
-            <label class="field-lbl">${esc(L('invPhone'))}<input class="field-control" name="phone" value="${esc(existing?.phone || custObj?.phone || lastInv?.phone || '')}" required /></label>
-            <label class="field-lbl">${esc(L('invGender'))}
-              <select class="field-control" name="gender">
-                <option value="ប្រុស" ${((existing?.gender||custObj?.gender||lastInv?.gender)||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option>
-                <option value="ស្រី" ${(existing?.gender||custObj?.gender||lastInv?.gender)==='ស្រី'?'selected':''}>${t.female}</option>
-              </select>
-            </label>
-            <label class="field-lbl">${esc(L('invDate'))}<input class="field-control" type="date" name="date" value="${esc(existing?.date || todayISO())}" required /></label>
-            <label class="field-lbl">${esc(L('invPlate'))}<input class="field-control" name="plate" value="${esc(existing?.plate || lastVeh?.plate || lastInv?.plate || '')}" required /></label>
-            <label class="field-lbl">${esc(L('invEngine'))}<input class="field-control" name="engineNo" value="${esc(existing?.engineNo || lastVeh?.engineNo || lastInv?.engineNo || '')}" /></label>
-            <label class="field-lbl">${esc(L('invTech'))}<input class="field-control" name="tech" value="${esc(existing?.tech || lastInv?.tech || '')}" required /></label>
-            <label class="field-lbl">${esc(L('invLabor'))}<input class="field-control" type="number" step="0.01" min="0" name="labor" value="${existing?.labor ?? 0}" required /></label>
-          </div>
-        </div>
+      const t=T(),g=draftState.garage,bal=calcStockBalance(),isEdit=mode==='edit'&&editingInvId!=null;
+      const existing=isEdit?g.invoices.find(x=>String(x.id)===String(editingInvId)):null;
+      const name=isEdit?existing.customer:(customerName||selectedCustomerName||g.customers[0]?.name||'');
+      const custObj=g.customers.find(c=>c.name===name),lastInv=[...g.invoices].reverse().find(i=>i.customer===name),lastVeh=[...g.vehicles].reverse().find(v=>v.owner===name);
+      const existingPay=existing?getInvoicePaymentState(existing):null;
+      modalDraftItems=isEdit?normalizeInvoiceItems(existing).map(x=>({...x})):[];
+      invoiceFormTitle.textContent=isEdit?`${t.editInv} — ${existing.invNo}`:`${t.addInvoiceForCust} — ${name}`;
+      standaloneInvoiceForm.innerHTML=`
+        <div class="locked-form-top"><div class="grid-4">
+          <label class="field-lbl">${esc(L('invCustomer'))}<select class="field-control" name="customer" required><option value="">-- ជ្រើសឈ្មោះ --</option>${g.customers.map(c=>`<option value="${esc(c.name)}" ${name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}</select></label>
+          <label class="field-lbl">${esc(L('invPhone'))}<input class="field-control" name="phone" value="${esc(existing?.phone||custObj?.phone||lastInv?.phone||'')}" required /></label>
+          <label class="field-lbl">${esc(L('invGender'))}<select class="field-control" name="gender"><option value="ប្រុស" ${((existing?.gender||custObj?.gender||lastInv?.gender)||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option><option value="ស្រី" ${(existing?.gender||custObj?.gender||lastInv?.gender)==='ស្រី'?'selected':''}>${t.female}</option></select></label>
+          <label class="field-lbl">${esc(L('invDate'))}<input class="field-control" type="date" name="date" value="${esc(existing?.date||todayISO())}" required /></label>
+          <label class="field-lbl">${esc(L('invPlate'))}<input class="field-control" name="plate" value="${esc(existing?.plate||lastVeh?.plate||lastInv?.plate||'')}" required /></label>
+          <label class="field-lbl">${esc(L('invEngine'))}<input class="field-control" name="engineNo" value="${esc(existing?.engineNo||lastVeh?.engineNo||lastInv?.engineNo||'')}" /></label>
+          <label class="field-lbl">${esc(L('invTech'))}<input class="field-control" name="tech" value="${esc(existing?.tech||lastInv?.tech||'')}" required /></label>
+          <label class="field-lbl">${esc(L('invLabor'))}<input class="field-control" type="number" step="0.01" min="0" name="labor" value="${existing?.labor??0}" required /></label>
+        </div></div>
         <div class="locked-form-items items-box">
-          <div class="items-head">
-            <strong>${t.itemsTitle}</strong>
-            <div class="btn-row">
-              <button class="btn btn-sm" type="button" data-m-disc="5">Discount 5%</button>
-              <button class="btn btn-sm" type="button" data-m-disc="10">Discount 10%</button>
-              <button class="btn btn-sm" type="button" data-m-vat="10">VAT 10%</button>
-            </div>
-          </div>
+          <div class="items-head"><strong>${t.itemsTitle}</strong></div>
           <div class="quick-add-bar">
             <select class="field-control" id="mSku"><option value="">-- SKU --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (${b.qty})</option>`).join('')}</select>
             <input class="field-control" id="mName" placeholder="ផ្នែកជួសជុល / សេវាកម្ម" />
-            ${renderUnitSelectHtml('L', 'mUnit')}
+            ${renderUnitSelectHtml('L','mUnit')}
             <input class="field-control" type="number" step="0.01" min="0.01" id="mQty" value="1" />
             <input class="field-control" type="number" step="0.01" min="0" id="mPrice" value="0" />
             <button class="btn btn-gold btn-sm" type="button" id="mAddItemBtn">+ ${t.addItem}</button>
           </div>
-          <div class="inv-items-dropdown-wrap" id="mItemsScrollWrap">
-            <div id="mItemsList" style="display:grid;gap:6px;">${renderInvoiceListItemsHtml(modalDraftItems)}</div>
-          </div>
-          <div class="items-summary">
-            <div class="calc-bar">
-              <div class="btn-row">
-                <label class="field-lbl" style="grid-template-columns:auto 118px;align-items:center;"><strong>ស្ថានភាព</strong>
-                  <select class="field-control" style="padding:5px 8px;" name="paymentStatus" id="mPaymentStatus">
-                    <option value="paid" ${defaultStatusCode==='paid'?'selected':''}>Paid (បង់ហើយ)</option>
-                    <option value="unpaid" ${defaultStatusCode==='unpaid'?'selected':''}>Unpaid (មិនទាន់បង់)</option>
-                    <option value="debt" ${defaultStatusCode==='debt'?'selected':''}>ជំពាក់ (Debt)</option>
-                  </select>
-                </label>
-                <label class="field-lbl" style="grid-template-columns:auto 70px;align-items:center;">Disc %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="discountPct" value="${existing?.discountPct ?? 0}" /></label>
-                <label class="field-lbl" style="grid-template-columns:auto 70px;align-items:center;">VAT %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="vatPct" value="${existing?.vatPct ?? 0}" /></label>
-                <label class="field-lbl" style="grid-template-columns:auto 88px;align-items:center;">Paid $<input class="field-control" style="padding:5px 8px;" type="number" step="0.01" min="0" name="paidAmount" value="${defaultPaidAmt}" /></label>
-              </div>
-              <div class="calc-totals">
-                <span>Sub: <strong id="mSubPreview">$0.00</strong></span>
-                <span>Disc: <strong id="mDiscPreview">$0.00</strong></span>
-                <span>VAT: <strong id="mVatPreview">$0.00</strong></span>
-                <span>Total: <strong id="mGrandPreview" style="color:var(--gold-bright);">$0.00</strong></span>
-                <span>ជំពាក់: <strong id="mDebtPreview" style="color:#fde68a;">$0.00</strong></span>
-              </div>
+          <div class="inv-items-dropdown-wrap" id="mItemsScrollWrap"><div id="mItemsList" style="display:grid;gap:6px;">${renderInvoiceListItemsHtml(modalDraftItems)}</div></div>
+          <div class="items-summary"><div class="calc-bar">
+            <div class="btn-row">
+              <select class="field-control" style="padding:5px 8px;width:auto;" name="paymentStatus" id="mPaymentStatus">
+                <option value="paid" ${existingPay?.code==='paid'?'selected':''}>Paid</option>
+                <option value="unpaid" ${(!existingPay||existingPay.code==='unpaid')?'selected':''}>Unpaid</option>
+                <option value="debt" ${existingPay?.code==='debt'?'selected':''}>ជំពាក់</option>
+              </select>
+              <label class="field-lbl" style="grid-template-columns:auto 70px;align-items:center;">Disc %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="discountPct" value="${existing?.discountPct??0}" /></label>
+              <label class="field-lbl" style="grid-template-columns:auto 70px;align-items:center;">VAT %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="vatPct" value="${existing?.vatPct??0}" /></label>
+              <label class="field-lbl" style="grid-template-columns:auto 88px;align-items:center;">Paid $<input class="field-control" style="padding:5px 8px;" type="number" step="0.01" min="0" name="paidAmount" value="${existingPay?.paid??0}" /></label>
             </div>
-          </div>
+            <div class="calc-totals"><span>Total: <strong id="mGrandPreview" style="color:var(--gold-bright);">$0.00</strong></span></div>
+          </div></div>
         </div>
         <div class="btn-row" style="justify-content:flex-end;">
           <button class="btn btn-sm" type="button" id="cancelInvoiceFormBtn">បោះបង់</button>
           <button class="btn btn-gold btn-sm" type="submit">✓ ${t.saveInv}</button>
-        </div>
-      `;
-
-      const listEl = document.getElementById('mItemsList');
-      const scrollWrap = document.getElementById('mItemsScrollWrap');
-      const mSku = document.getElementById('mSku');
-      const mName = document.getElementById('mName');
-      const mUnit = document.getElementById('mUnit');
-      const mQty = document.getElementById('mQty');
-      const mPrice = document.getElementById('mPrice');
-      const statusSel = document.getElementById('mPaymentStatus');
-
-      const getGrandTotal = () => {
-        const itemsSum = modalDraftItems.reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0);
-        const subtotal = itemsSum + Math.max(0,+standaloneInvoiceForm.labor.value||0);
-        const dPct = Math.max(0,Math.min(100,+standaloneInvoiceForm.discountPct.value||0));
-        const vPct = Math.max(0,Math.min(100,+standaloneInvoiceForm.vatPct.value||0));
-        const dAmt = subtotal*(dPct/100);
-        const vAmt = (subtotal-dAmt)*(vPct/100);
-        return { subtotal, dAmt, vAmt, grand: subtotal-dAmt+vAmt };
-      };
-
-      const recalc = (syncStatusFromPaid=false) => {
-        const { subtotal, dAmt, vAmt, grand } = getGrandTotal();
-        const paid = Math.max(0,+standaloneInvoiceForm.paidAmount.value||0);
-        const debt = Math.max(0,+(grand-paid).toFixed(2));
-        document.getElementById('mSubPreview').textContent = `$${subtotal.toFixed(2)}`;
-        document.getElementById('mDiscPreview').textContent = `-$${dAmt.toFixed(2)}`;
-        document.getElementById('mVatPreview').textContent = `+$${vAmt.toFixed(2)}`;
-        document.getElementById('mGrandPreview').textContent = `$${grand.toFixed(2)}`;
-        document.getElementById('mDebtPreview').textContent = `$${debt.toFixed(2)}`;
-        if (syncStatusFromPaid && statusSel.value !== 'debt') {
-          if (grand > 0 && paid >= grand - 0.009) statusSel.value = 'paid';
-          else if (paid <= 0.009) statusSel.value = 'unpaid';
-          else statusSel.value = 'debt';
-        }
-      };
-
-      statusSel.onchange = () => {
-        const { grand } = getGrandTotal();
-        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = grand.toFixed(2);
-        else if (statusSel.value === 'unpaid') standaloneInvoiceForm.paidAmount.value = '0';
-        else if (statusSel.value === 'debt') {
-          const cur = Math.max(0, +standaloneInvoiceForm.paidAmount.value || 0);
-          if (cur >= grand - 0.009 && grand > 0) standaloneInvoiceForm.paidAmount.value = (grand / 2).toFixed(2);
-        }
-        recalc(false);
-      };
-
-      mSku.onchange = () => {
-        const found = bal.find(b=>b.sku===mSku.value);
-        if(found){ if(!mName.value)mName.value=found.name; if(!+mPrice.value)mPrice.value=found.price||0; }
-      };
-      document.getElementById('mAddItemBtn').onclick = () => {
-        const itemName = mName.value.trim() || mSku.value.trim() || 'សេវាកម្មជួសជុល';
-        modalDraftItems.push({sku:mSku.value.trim().toUpperCase(),name:itemName,unit:mUnit.value||'L',qty:Math.max(0.01,+mQty.value||1),price:Math.max(0,+mPrice.value||0)});
-        mSku.value=''; mName.value=''; mQty.value='1'; mPrice.value='0';
-        listEl.innerHTML = renderInvoiceListItemsHtml(modalDraftItems);
-        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
-        recalc(false);
-        requestAnimationFrame(() => { scrollWrap.scrollTop = scrollWrap.scrollHeight; });
-      };
-      listEl.onclick = e => {
-        const rm = e.target.closest('[data-rm-draft-item]');
-        if(!rm)return;
-        modalDraftItems.splice(+rm.dataset.rmDraftItem,1);
-        listEl.innerHTML = renderInvoiceListItemsHtml(modalDraftItems);
-        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
-        recalc(false);
-      };
-      standaloneInvoiceForm.querySelectorAll('[data-m-disc]').forEach(b=>b.onclick=()=>{
-        const v=+b.dataset.mDisc;
-        standaloneInvoiceForm.discountPct.value = (+standaloneInvoiceForm.discountPct.value===v)?0:v;
-        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
-        recalc(false);
-      });
-      standaloneInvoiceForm.querySelectorAll('[data-m-vat]').forEach(b=>b.onclick=()=>{
-        const v=+b.dataset.mVat;
-        standaloneInvoiceForm.vatPct.value = (+standaloneInvoiceForm.vatPct.value===v)?0:v;
-        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
-        recalc(false);
-      });
-      standaloneInvoiceForm.labor.oninput = standaloneInvoiceForm.discountPct.oninput = standaloneInvoiceForm.vatPct.oninput = () => {
-        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
-        recalc(false);
-      };
-      standaloneInvoiceForm.paidAmount.oninput = () => recalc(true);
-      document.getElementById('cancelInvoiceFormBtn').onclick = closeInvoiceFormModal;
-      recalc(false);
-
-      standaloneInvoiceForm.onsubmit = e => {
-        e.preventDefault();
-        const fd = standaloneInvoiceForm;
-        const custName = fd.customer.value.trim(), phone = fd.phone.value.trim(), gender = fd.gender.value;
-        const date = fd.date.value, plate = fd.plate.value.trim(), engineNo = fd.engineNo.value.trim(), tech = fd.tech.value.trim();
-        const labor = Math.max(0,+fd.labor.value||0);
-        const discountPct = Math.max(0,Math.min(100,+fd.discountPct.value||0));
-        const vatPct = Math.max(0,Math.min(100,+fd.vatPct.value||0));
-        const items = modalDraftItems.length ? modalDraftItems.map(x=>({...x})) : [{sku:'',name:'សេវាកម្មជួសជុល',unit:'job',qty:1,price:0}];
-        const job = items.map(x=>x.name).filter(Boolean).join(' + ') || 'សេវាកម្មជួសជុល';
-        const qty = items.reduce((s,x)=>s+(+x.qty||0),0) || 1;
-        const retailPrice = items[0]?.price ?? 0;
-
-        const tempBreakdown = calcInvoiceBreakdown({ items, labor, discountPct, vatPct });
-        let paidAmount = Math.max(0,+fd.paidAmount.value||0);
-        const chosenStatus = statusSel.value;
-        if (chosenStatus === 'paid') paidAmount = tempBreakdown.total;
-        else if (chosenStatus === 'unpaid') paidAmount = 0;
-
-        const statusLabel = chosenStatus === 'paid' ? 'Paid' : (chosenStatus === 'debt' ? 'ជំពាក់' : 'Unpaid');
-
+        </div>`;
+      const listEl=document.getElementById('mItemsList'),scrollWrap=document.getElementById('mItemsScrollWrap'),statusSel=document.getElementById('mPaymentStatus');
+      const recalc=()=>{const itemsSum=modalDraftItems.reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0),sub=itemsSum+Math.max(0,+standaloneInvoiceForm.labor.value||0),d=sub*(Math.max(0,Math.min(100,+standaloneInvoiceForm.discountPct.value||0))/100),v=(sub-d)*(Math.max(0,Math.min(100,+standaloneInvoiceForm.vatPct.value||0))/100);document.getElementById('mGrandPreview').textContent=`$${(sub-d+v).toFixed(2)}`};
+      document.getElementById('mAddItemBtn').onclick=()=>{const mName=document.getElementById('mName'),mSku=document.getElementById('mSku'),mUnit=document.getElementById('mUnit'),mQty=document.getElementById('mQty'),mPrice=document.getElementById('mPrice');modalDraftItems.push({sku:mSku.value.trim().toUpperCase(),name:mName.value.trim()||mSku.value.trim()||'សេវាកម្មជួសជុល',unit:mUnit.value||'L',qty:Math.max(0.01,+mQty.value||1),price:Math.max(0,+mPrice.value||0)});mName.value='';mQty.value='1';mPrice.value='0';listEl.innerHTML=renderInvoiceListItemsHtml(modalDraftItems);recalc();scrollWrap.scrollTop=scrollWrap.scrollHeight;};
+      listEl.onclick=e=>{const rm=e.target.closest('[data-rm-draft-item]');if(!rm)return;modalDraftItems.splice(+rm.dataset.rmDraftItem,1);listEl.innerHTML=renderInvoiceListItemsHtml(modalDraftItems);recalc();};
+      standaloneInvoiceForm.labor.oninput=standaloneInvoiceForm.discountPct.oninput=standaloneInvoiceForm.vatPct.oninput=recalc;
+      document.getElementById('cancelInvoiceFormBtn').onclick=closeInvoiceFormModal;
+      recalc();
+      standaloneInvoiceForm.onsubmit=e=>{
+        e.preventDefault();const fd=standaloneInvoiceForm,custName=fd.customer.value.trim(),phone=fd.phone.value.trim(),gender=fd.gender.value,date=fd.date.value,plate=fd.plate.value.trim(),engineNo=fd.engineNo.value.trim(),tech=fd.tech.value.trim(),labor=Math.max(0,+fd.labor.value||0),discountPct=Math.max(0,Math.min(100,+fd.discountPct.value||0)),vatPct=Math.max(0,Math.min(100,+fd.vatPct.value||0));
+        const items=modalDraftItems.length?modalDraftItems.map(x=>({...x})):[{sku:'',name:'សេវាកម្មជួសជុល',unit:'job',qty:1,price:0}];
+        const job=items.map(x=>x.name).filter(Boolean).join(' + ')||'សេវាកម្មជួសជុល',bk=calcInvoiceBreakdown({items,labor,discountPct,vatPct});
+        let paidAmount=Math.max(0,+fd.paidAmount.value||0);const chosenStatus=statusSel.value;
+        if(chosenStatus==='paid')paidAmount=bk.total;else if(chosenStatus==='unpaid')paidAmount=0;
+        const statusLabel=chosenStatus==='paid'?'Paid':(chosenStatus==='debt'?'ជំពាក់':'Unpaid');
         let targetInv;
-        if(isEdit && existing){
-          Object.assign(existing, {customer:custName,phone,gender,date,plate,engineNo,tech,labor,discountPct,vatPct,paidAmount,items,job,qty,retailPrice,status:statusLabel});
-          targetInv = existing;
-        } else {
-          const invNo = 'INV-'+String(g.invoices.length+1).padStart(3,'0');
-          targetInv = {id:Date.now(),invNo,date,customer:custName,phone,gender,plate,engineNo,job,tech,qty,retailPrice,labor,discountPct,vatPct,paidAmount,items,status:statusLabel};
-          g.invoices.push(targetInv);
-          if(!g.vehicles.some(v=>v.plate===plate))g.vehicles.push({id:Date.now()+1,date,plate,engineNo,owner:custName});
-          g.repairs.push({id:Date.now()+2,date,plate,owner:custName,job,tech,labor,status:'In Repair'});
-          const balList=calcStockBalance();
-          g.stockOut=g.stockOut||[];
-          items.forEach((it,idx)=>{
-            if(it.sku){
-              const balItem=balList.find(b=>b.sku===it.sku);
-              g.stockOut.push({id:Date.now()+10+idx,date,sku:it.sku,name:balItem?.name||it.name||it.sku,qty:it.qty,price:it.price||balItem?.price||0});
-            }
-          });
-        }
-        const cust=g.customers.find(c=>c.name===custName); if(cust){cust.phone=phone;cust.gender=gender;}
-        selectedCustomerName = custName;
-        persistRoute(); savePersistent(t.savedToast); applyDraft();
-        closeInvoiceFormModal();
-        if(historyModal.classList.contains('open') && historyCustomerName) openCustomerHistory(historyCustomerName);
-        openInvoicePaper(targetInv, t.savedToast);
+        if(isEdit&&existing){Object.assign(existing,{customer:custName,phone,gender,date,plate,engineNo,tech,labor,discountPct,vatPct,paidAmount,items,job,status:statusLabel});targetInv=existing;}
+        else{targetInv={id:Date.now(),invNo:'INV-'+String(g.invoices.length+1).padStart(3,'0'),date,customer:custName,phone,gender,plate,engineNo,job,tech,labor,discountPct,vatPct,paidAmount,items,status:statusLabel};g.invoices.push(targetInv);g.repairs.push({id:Date.now()+2,date,plate,owner:custName,job,tech,labor,status:'In Repair'});}
+        selectedCustomerName=custName;persistRoute();savePersistent(t.savedToast);applyDraft();closeInvoiceFormModal();openInvoicePaper(targetInv,t.savedToast);
       };
-
-      invoiceFormModal.classList.add('open');
-      document.body.classList.add('modal-locked');
+      invoiceFormModal.classList.add('open');document.body.classList.add('modal-locked');
     }
 
     function openInvoicePaper(inv, toast=''){
-      const t=T(); activePaperInvId=inv.id; paperToastText=toast;
-      const c=draftState.company||DEFAULT_STATE.company;
-      const items=normalizeInvoiceItems(inv); const bk=calcInvoiceBreakdown(inv); const pay=getInvoicePaymentState(inv);
-
-      paperSheet.innerHTML=`
-        <div class="paper-head">
-          <div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div>
-          <div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div><div>Status: <strong>${esc(pay.label)}</strong></div></div>
-        </div>
-        <div class="paper-meta">
-          <div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div>
-          <div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div>
-        </div>
-        <table class="paper-tbl">
-          <thead><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th>Unit Price ($)</th><th>Total ($)</th></tr></thead>
-          <tbody>
-            ${items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${esc(it.unit||'L')}</td><td>${it.qty}</td><td>$${(+it.price||0).toFixed(2)}</td><td>$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}
-            <tr><td>${items.length+1}</td><td>Labor Fee</td><td>job</td><td>1</td><td>$${bk.labor.toFixed(2)}</td><td>$${bk.labor.toFixed(2)}</td></tr>
-          </tbody>
-        </table>
-        <div class="paper-summary">
-          <div class="paper-sum-row"><span>Subtotal</span><strong>$${bk.subtotal.toFixed(2)}</strong></div>
-          <div class="paper-sum-row"><span>Discount (${bk.discountPct}%)</span><strong>-$${bk.discountAmt.toFixed(2)}</strong></div>
-          <div class="paper-sum-row"><span>VAT (${bk.vatPct}%)</span><strong>+$${bk.vatAmt.toFixed(2)}</strong></div>
-          <div class="paper-sum-row"><span>Paid</span><strong>$${pay.paid.toFixed(2)}</strong></div>
-          <div class="paper-sum-row"><span>ជំពាក់ (Balance)</span><strong>$${pay.balance.toFixed(2)}</strong></div>
-          <div class="paper-total">Grand Total: $${bk.total.toFixed(2)}</div>
-        </div>
-        <div style="margin-top:20px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;" class="no-print">
-          <span class="paper-toast" id="paperToast">${paperToastText ? '✓ ' + esc(paperToastText) : ''}</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm" type="button" style="color:#111;border-color:#64748b;background:#f8fafc;" id="paperEditBtn">✎ ${t.editInv}</button>
-            <button class="btn btn-danger btn-sm" type="button" id="paperDeleteBtn">🗑 ${t.deleteInv}</button>
-            <button class="btn btn-gold btn-sm" type="button" onclick="window.print()">🖨 Print A4</button>
-            <button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" onclick="paperModal.classList.remove('open')">Close</button>
-          </div>
-        </div>`;
-
+      const t=T();activePaperInvId=inv.id;paperToastText=toast;const c=draftState.company||DEFAULT_STATE.company,items=normalizeInvoiceItems(inv),bk=calcInvoiceBreakdown(inv),pay=getInvoicePaymentState(inv);
+      paperSheet.innerHTML=`<div class="paper-head"><div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div><div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div><div>Status: <strong>${esc(pay.label)}</strong></div></div></div>
+        <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div></div>
+        <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th>Unit Price ($)</th><th>Total ($)</th></tr></thead><tbody>${items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${esc(it.unit||'L')}</td><td>${it.qty}</td><td>$${(+it.price||0).toFixed(2)}</td><td>$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}<tr><td>${items.length+1}</td><td>Labor Fee</td><td>job</td><td>1</td><td>$${bk.labor.toFixed(2)}</td><td>$${bk.labor.toFixed(2)}</td></tr></tbody></table>
+        <div class="paper-summary"><div class="paper-sum-row"><span>Subtotal</span><strong>$${bk.subtotal.toFixed(2)}</strong></div><div class="paper-sum-row"><span>Paid</span><strong>$${pay.paid.toFixed(2)}</strong></div><div class="paper-sum-row"><span>ជំពាក់</span><strong>$${pay.balance.toFixed(2)}</strong></div><div class="paper-total">Grand Total: $${bk.total.toFixed(2)}</div></div>
+        <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;" class="no-print"><button class="btn btn-gold btn-sm" type="button" onclick="window.print()">🖨 Print A4</button><button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" onclick="paperModal.classList.remove('open')">Close</button></div>`;
       paperModal.classList.add('open');
-      document.getElementById('paperEditBtn').onclick = () => { paperModal.classList.remove('open'); openInvoiceFormModal('edit', inv.customer, inv.id); };
-      document.getElementById('paperDeleteBtn').onclick = () => deleteInvoiceWithConfirm(inv.id);
     }
 
     function openCustomerHistory(customerName){
-      historyCustomerName = customerName; selectedCustomerName = customerName; persistRoute();
-      const editCnt = getCustomerEditLogs(customerName).length;
-      historyEditCustBtn.textContent = `✎ Edit ឈ្មោះ (${editCnt})`;
-      historyEditCustBtn.onclick = () => { historyModal.classList.remove('open'); openCustomerEditModal(customerName); };
+      historyCustomerName=customerName;selectedCustomerName=customerName;persistRoute();
+      const editCnt=getCustomerEditLogs(customerName).length;
+      historyEditCustBtn.textContent=`✎ Edit ឈ្មោះ (${editCnt})`;
+      historyEditCustBtn.onclick=()=>{historyModal.classList.remove('open');openCustomerEditModal(customerName);};
       const invs=draftState.garage.invoices.filter(i=>(i.customer||'').toLowerCase()===customerName.toLowerCase());
       historyTitle.textContent=`${customerName} — ${T().historyBtn} (${invs.length})`;
-      historyBody.innerHTML=invs.length
-        ? invs.slice().reverse().map(v=>{
-            const pay=getInvoicePaymentState(v);
-            return `<div class="perm-row">
-              <span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · ${esc(v.job||'')} · <span class="status-badge ${pay.code}">${esc(pay.label)}</span> · <strong>$${pay.total.toFixed(2)}</strong>${pay.balance>0?` (ជំពាក់ $${pay.balance.toFixed(2)})`:''}</span>
-              <div class="btn-row">
-                <button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎ ${T().editInv}</button>
-                <button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button>
-                <button class="btn btn-danger btn-sm" type="button" data-del-inv="${v.id}">🗑 ${T().deleteInv}</button>
-              </div>
-            </div>`;
-          }).join('')
-        : '<div class="save-hint">No past invoices.</div>';
+      historyBody.innerHTML=invs.length?invs.slice().reverse().map(v=>{const pay=getInvoicePaymentState(v);return `<div class="perm-row"><span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · <span class="status-badge ${pay.code}">${esc(pay.label)}</span> · <strong>$${pay.total.toFixed(2)}</strong></span><div class="btn-row"><button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎ ${T().editInv}</button><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button><button class="btn btn-danger btn-sm" type="button" data-del-inv="${v.id}">🗑 ${T().deleteInv}</button></div></div>`;}).join(''):'<div class="save-hint">No past invoices.</div>';
       historyModal.classList.add('open');
     }
 
@@ -1272,18 +1005,40 @@
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
         card.dataset.formId = f.id;
+        card.draggable = isDesignMode;
         const hasMasterBg = !f.bgImage && !!m.bgImage;
         card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}${hasMasterBg?' has-master-bg':''}`;
         card.style.fontSize=(f.fontSize||m.fontSize||14)+'px';
         card.style.borderRadius=(f.radius??20)+'px';
         card.style.color=f.text||m.text||'#f5f7fb';
         card.style.borderColor=f.accent||m.accent||'var(--gold-soft)';
-        if(f.bgImage){
-          card.style.background=`linear-gradient(180deg,rgba(10,14,22,0.58),rgba(8,11,18,0.72)),url("${f.bgImage}") center/cover no-repeat`;
-        } else {
-          const alpha=Number(m.opacity ?? 0.58);
-          card.style.background=`linear-gradient(180deg,${hexToRgba(f.bg1||m.bg1||'#171d2c',alpha)},${hexToRgba(f.bg2||m.bg2||'#0c111c',Math.min(0.92,alpha+0.1))})`;
-        }
+
+        // Card Drag & Drop reordering
+        card.ondragstart = e => {
+          if(!isDesignMode || e.target.closest('.block-drag-handle')) return;
+          draggedFormId = f.id;
+          e.dataTransfer.effectAllowed = 'move';
+        };
+        card.ondragover = e => {
+          if(!isDesignMode || !draggedFormId || draggedFormId === f.id) return;
+          e.preventDefault();
+          card.classList.add('drag-over');
+        };
+        card.ondragleave = () => card.classList.remove('drag-over');
+        card.ondrop = e => {
+          card.classList.remove('drag-over');
+          if(!isDesignMode || !draggedFormId || draggedFormId === f.id) return;
+          e.preventDefault();
+          const fromIdx = draftState.forms.findIndex(x=>x.id===draggedFormId);
+          const toIdx = draftState.forms.findIndex(x=>x.id===f.id);
+          if(fromIdx>-1 && toIdx>-1){
+            const [moved] = draftState.forms.splice(fromIdx,1);
+            draftState.forms.splice(toIdx,0,moved);
+            savePersistent('Order Saved');
+            renderWorkspace();
+          }
+          draggedFormId = null;
+        };
 
         let body='';
         if(f.type==='login'){
@@ -1291,17 +1046,19 @@
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl">Username<input class="field-control" name="username" required /></label><label class="field-lbl">Password<input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
-          body=`<div class="menu-grid">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
+          body=`<div class="menu-grid" data-blocks-container="1">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-block-key="btn_${b.id}" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
           body=`<form data-add-cust="1" class="register-split-wrap">
-            <div class="register-split-grid">
-              <div class="register-col-pane">
+            <div class="register-split-grid" data-blocks-container="1">
+              <div class="register-col-pane" data-block-key="col_left">
+                <span class="block-drag-handle" draggable="true" data-drag-block="col_left">⠿ Column Left</span>
                 <h3 class="register-col-title">ឆ្វេង · អតិថិជន</h3>
                 <label class="field-lbl">${esc(L('custName'))}<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
                 <label class="field-lbl">${esc(L('custGender'))}<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
                 <label class="field-lbl">${esc(L('custPhone'))}<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
               </div>
-              <div class="register-col-pane">
+              <div class="register-col-pane" data-block-key="col_right">
+                <span class="block-drag-handle" draggable="true" data-drag-block="col_right">⠿ Column Right</span>
                 <h3 class="register-col-title">ស្តាំ · រថយន្ត</h3>
                 <label class="field-lbl">ម៉ាករថយន្ត (Model)<input class="field-control" name="model" placeholder="Toyota Camry" /></label>
                 <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" /></label>
@@ -1317,159 +1074,85 @@
             <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" required /></label>
             <label class="field-lbl">${esc(L('vehEngine'))}<input class="field-control" name="engineNo" placeholder="2GR-998877" /></label>
             <label class="field-lbl">${esc(L('vehOwner'))}<select class="field-control" name="owner" required>${g.customers.map(c=>`<option value="${esc(c.name)}" ${c.name===ownerDefault?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
-            <div class="btn-row span-all-fit" style="justify-content:flex-end;">
-              <button class="btn btn-sm" type="submit">+ រក្សាទុករថយន្ត</button>
-              <button class="btn btn-gold btn-sm" type="button" data-veh-next-inv="1">${t.nextInvoice}</button>
-            </div>
+            <div class="btn-row span-all-fit" style="justify-content:flex-end;"><button class="btn btn-sm" type="submit">+ រក្សាទុករថយន្ត</button><button class="btn btn-gold btn-sm" type="button" data-veh-next-inv="1">${t.nextInvoice}</button></div>
           </form>
-          <div class="list-scroll">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card">
-            <div class="list-main">
-              <span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span>
-              <span class="list-sub">${esc(v.date||'')} · ${v.model?`Model: ${esc(v.model)} · `:''}Engine: ${esc(v.engineNo||'-')}${v.chassisNo?` · Chassis: ${esc(v.chassisNo)}`:''}</span>
-            </div>
-            <div class="list-actions">
-              <button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button>
-              <button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button>
-            </div>
-          </div>`;}).join('')}</div>`;
+          <div class="list-scroll" data-block-key="veh_list">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card"><div class="list-main"><span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span><span class="list-sub">${esc(v.date||'')} · Engine: ${esc(v.engineNo||'-')}</span></div><div class="list-actions"><button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></div></div>`;}).join('')}</div>`;
         } else if(f.type==='invoice'){
-          const q=invSearchQuery.trim().toLowerCase();
-          const custNamesSet=new Set([...g.customers.map(c=>c.name),...g.invoices.map(i=>i.customer).filter(Boolean)]);
+          const q=invSearchQuery.trim().toLowerCase(),custNamesSet=new Set([...g.customers.map(c=>c.name),...g.invoices.map(i=>i.customer).filter(Boolean)]);
           const custEntries=[...custNamesSet].map(name=>{
-            const custObj=g.customers.find(c=>c.name===name);
-            const custInvs=g.invoices.filter(i=>i.customer===name);
-            const lastInv=[...custInvs].pop();
-            const phone=custObj?.phone||lastInv?.phone||'';
-            const gender=custObj?.gender||lastInv?.gender||'ប្រុស';
-            const plates=[...new Set(custInvs.map(i=>i.plate).filter(Boolean))].join(', ');
-            const totalSum=custInvs.reduce((s,iv)=>s+calcInvoiceTotal(iv),0);
-            const debtSum=custInvs.reduce((s,iv)=>s+getInvoicePaymentState(iv).balance,0);
-            const hasPaid=custInvs.some(iv=>getInvoicePaymentState(iv).code==='paid');
-            const hasUnpaid=custInvs.some(iv=>getInvoicePaymentState(iv).code==='unpaid');
-            const hasDebt=custInvs.some(iv=>getInvoicePaymentState(iv).code==='debt') || debtSum > 0.009;
-            const editCount=getCustomerEditLogs(name).length;
-
-            let matchesStatus = true;
-            if(invStatusFilter==='paid') matchesStatus = hasPaid && !hasDebt && !hasUnpaid;
-            else if(invStatusFilter==='unpaid') matchesStatus = hasUnpaid;
-            else if(invStatusFilter==='debt') matchesStatus = hasDebt;
-
-            const statusCode = hasDebt ? 'debt' : (hasUnpaid ? 'unpaid' : (custInvs.length ? 'paid' : 'unpaid'));
-            const statusLabel = hasDebt ? 'ជំពាក់' : (hasUnpaid ? 'Unpaid' : (custInvs.length ? 'Paid' : 'Unpaid'));
-            const hay=`${name} ${phone} ${plates} ${custInvs.map(i=>i.invNo||'').join(' ')}`.toLowerCase();
-            const isMatch=q ? hay.includes(q) : false;
-            return {name,phone,gender,plates,custInvs,totalSum,debtSum,editCount,statusCode,statusLabel,matchesStatus,isMatch};
+            const custObj=g.customers.find(c=>c.name===name),custInvs=g.invoices.filter(i=>i.customer===name),lastInv=[...custInvs].pop();
+            const phone=custObj?.phone||lastInv?.phone||'',gender=custObj?.gender||lastInv?.gender||'ប្រុស';
+            const totalSum=custInvs.reduce((s,iv)=>s+calcInvoiceTotal(iv),0),debtSum=custInvs.reduce((s,iv)=>s+getInvoicePaymentState(iv).balance,0);
+            const hasDebt=custInvs.some(iv=>getInvoicePaymentState(iv).code==='debt')||debtSum>0.009,hasUnpaid=custInvs.some(iv=>getInvoicePaymentState(iv).code==='unpaid');
+            let matchesStatus=true; if(invStatusFilter==='paid')matchesStatus=custInvs.length&&!hasDebt&&!hasUnpaid; else if(invStatusFilter==='unpaid')matchesStatus=hasUnpaid; else if(invStatusFilter==='debt')matchesStatus=hasDebt;
+            const hay=`${name} ${phone} ${custInvs.map(i=>i.invNo||'').join(' ')}`.toLowerCase();
+            return {name,phone,gender,custInvs,totalSum,debtSum,editCount:getCustomerEditLogs(name).length,statusCode:hasDebt?'debt':(hasUnpaid?'unpaid':'paid'),statusLabel:hasDebt?'ជំពាក់':(hasUnpaid?'Unpaid':'Paid'),matchesStatus,isMatch:q?hay.includes(q):false};
           });
-          const byStatus = custEntries.filter(x=>x.matchesStatus);
-          const filteredEntries = q ? byStatus.filter(x=>x.isMatch) : byStatus;
-          const sortedEntries = [...filteredEntries.filter(x=>x.isMatch),...filteredEntries.filter(x=>!x.isMatch)];
-
-          body=`
-            <div class="filter-pills">
-              <button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all">${t.invAll}</button>
-              <button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid">${t.invPaid}</button>
-              <button type="button" class="filter-pill ${invStatusFilter==='unpaid'?'active':''}" data-inv-status="unpaid">${t.invUnpaid}</button>
-              <button type="button" class="filter-pill ${invStatusFilter==='debt'?'active':''}" data-inv-status="debt">${t.invDebt}</button>
-            </div>
-            <label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" placeholder="វាយឈ្មោះ ឬលេខទូរសព្ទ ឬស្លាកលេខ..." /></label>
-            <div class="cust-inv-box">
-              <div class="cust-inv-head"><strong>${t.custInvListTitle}</strong><span class="save-hint">${sortedEntries.length} customers</span></div>
-              <div class="list-scroll">
-                ${sortedEntries.length ? sortedEntries.map(entry=>`
-                  <div class="list-card ${entry.isMatch && q ? 'matched' : ''} ${selectedCustomerName===entry.name ? 'active' : ''}">
-                    <div class="list-main">
-                      <span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span>
-                      <span class="list-sub">${esc(entry.phone||'-')} ${entry.plates?`· ${esc(entry.plates)}`:''} · ${entry.custInvs.length} Inv${entry.debtSum>0?` · ជំពាក់ $${entry.debtSum.toFixed(2)}`:''}</span>
-                    </div>
-                    <div class="list-actions">
-                      <span class="item-sub">$${entry.totalSum.toFixed(2)}</span>
-                      <button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button>
-                      <button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button>
-                      <button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button>
-                    </div>
-                  </div>
-                `).join('') : `<div class="save-hint">រកមិនឃើញអតិថិជនតាមស្ថានភាពដែលបានជ្រើសទេ</div>`}
-              </div>
-            </div>`;
+          const filtered=q?custEntries.filter(x=>x.matchesStatus&&x.isMatch):custEntries.filter(x=>x.matchesStatus);
+          body=`<div class="filter-pills"><button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all">${t.invAll}</button><button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid">${t.invPaid}</button><button type="button" class="filter-pill ${invStatusFilter==='unpaid'?'active':''}" data-inv-status="unpaid">${t.invUnpaid}</button><button type="button" class="filter-pill ${invStatusFilter==='debt'?'active':''}" data-inv-status="debt">${t.invDebt}</button></div>
+            <label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" /></label>
+            <div class="cust-inv-box" data-block-key="inv_list"><div class="list-scroll">${filtered.map(entry=>`<div class="list-card ${entry.active?'active':''}"><div class="list-main"><span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span><span class="list-sub">${esc(entry.phone||'-')} · ${entry.custInvs.length} Inv</span></div><div class="list-actions"><span class="item-sub">$${entry.totalSum.toFixed(2)}</span><button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button><button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button><button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button></div></div>`).join('')}</div></div>`;
         } else if(f.type==='repairs'){
-          body=`<div class="list-scroll">${g.repairs.map((r,i)=>`<div class="list-card">
-            <div class="list-main"><span class="list-title">${esc(r.plate)} · ${esc(r.owner||'-')} · ${esc(r.job)}</span><span class="list-sub">${esc(r.date||'')} · ជាង: ${esc(r.tech||'-')} · Labor: $${r.labor}</span></div>
-            <div class="list-actions"><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></div>
-          </div>`).join('')}</div>`;
+          body=`<div class="list-scroll" data-block-key="rep_list">${g.repairs.map((r,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(r.plate)} · ${esc(r.owner||'-')} · ${esc(r.job)}</span><span class="list-sub">${esc(r.date||'')} · Labor: $${r.labor}</span></div><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></div>`).join('')}</div>`;
         } else if(f.type==='stock'){
-          const canImportStock = isAdminSession();
-          const stockInPanel = canImportStock ? `
-            <div class="sub-panel in">
-              <strong>${t.stockInList} (Import — Admin Only)</strong>
-              <form data-add-stock="IN" class="grid-2">
-                <input class="field-control" type="date" name="date" value="${todayISO()}" required />
-                <input class="field-control" name="sku" placeholder="SKU" required />
-                <input class="field-control" name="name" placeholder="Part Name" required />
-                <div class="grid-2"><input class="field-control" type="number" name="qty" placeholder="Qty" min="1" required /><input class="field-control" type="number" name="price" placeholder="$" min="0" required /></div>
-                <button class="btn btn-gold btn-sm span-all-fit" type="submit">+ Import Stock IN</button>
-              </form>
-              <div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div>
-            </div>` : `
-            <div class="sub-panel in">
-              <strong>${t.stockInList} (View Only — Admin Required to Import)</strong>
-              <div class="save-hint">គណនី User មានសិទ្ធិមើល និង Export ស្តុកតែប៉ុណ្ណោះ។</div>
-              <div class="list-scroll">${(g.stockIn||[]).map(x=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div></div>`).join('')}</div>
-            </div>`;
-          body=`<div class="btn-row" style="justify-content:space-between;">
-              <span class="save-hint">${canImportStock ? 'Role: ADMIN (Import & Export)' : 'Role: USER (Export Only)'}</span>
-              <button class="btn btn-gold btn-sm" type="button" data-export-stock="1">⬇ ${t.exportStock}</button>
-            </div>
-            <div class="grid-2">
-              ${stockInPanel}
-              <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
-            </div>
-            <div class="sub-panel"><strong>${t.stockBalance}</strong><div class="tbl-wrap"><table class="tbl"><thead><tr><th>${esc(C('stkBalSku'))}</th><th>${esc(C('stkBalName'))}</th><th>${esc(C('stkBalQty'))}</th><th>${esc(C('stkBalPrice'))}</th></tr></thead><tbody>${bal.map(b=>`<tr><td>${esc(b.sku)}</td><td>${esc(b.name)}</td><td><strong>${b.qty}</strong></td><td>$${b.price}</td></tr>`).join('')}</tbody></table></div></div>`;
+          const canImportStock=isAdminSession();
+          body=`<div class="grid-2" data-blocks-container="1">
+            <div class="sub-panel in" data-block-key="stk_in"><span class="block-drag-handle" draggable="true" data-drag-block="stk_in">⠿ Stock IN</span><strong>${t.stockInList}</strong><div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+            <div class="sub-panel out" data-block-key="stk_out"><span class="block-drag-handle" draggable="true" data-drag-block="stk_out">⠿ Stock OUT</span><strong>${t.stockOutList}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+          </div>`;
         } else {
-          const fInv = getFilteredReportInvoices();
-          const fIn=(g.stockIn||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
-          const fOut=(g.stockOut||[]).filter(x=>inPeriod(x.date,reportPeriod,reportRefDate));
-          const rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
-          const outCost=fOut.reduce((a,b)=>a+(+b.qty||0)*(+b.price||0),0);
-
-          body=`<div class="report-toolbar">
-              <div class="filter-pills no-print">
-                <button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button>
-                <button class="filter-pill ${reportPeriod==='weekly'?'active':''}" data-rperiod="weekly">${t.repWeekly}</button>
-                <button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button>
-                <button class="filter-pill ${reportPeriod==='yearly'?'active':''}" data-rperiod="yearly">${t.repYearly}</button>
-                <button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button>
-              </div>
-              <div class="btn-row no-print">
-                <input class="field-control" style="max-width:165px;" type="date" id="reportRefDateInput" value="${esc(reportRefDate)}" />
-                <button class="btn btn-sm" type="button" id="exportReportCsvBtn">${t.repExportCsv}</button>
-                <button class="btn btn-gold btn-sm" type="button" id="printReportBtn">${t.repPrintBtn}</button>
-              </div>
-            </div>
-            <div class="report-search-wrap no-print"><input class="field-control" id="reportSearchInput" value="${esc(reportSearchQuery)}" placeholder="${esc(t.repSearchPlaceholder)}" /></div>
-            <div class="kpi-grid">
-              <div class="kpi-box"><small style="color:var(--muted);">Invoices</small><div class="kpi-val">${fInv.length}</div></div>
-              <div class="kpi-box"><small style="color:var(--muted);">Revenue</small><div class="kpi-val">$${rev.toFixed(2)}</div></div>
-              <div class="kpi-box"><small style="color:var(--muted);">Stock IN / OUT</small><div class="kpi-val">${fIn.length} / ${fOut.length}</div></div>
-              <div class="kpi-box"><small style="color:var(--muted);">Net</small><div class="kpi-val">$${(rev-outCost).toFixed(2)}</div></div>
-            </div>
-            <div class="report-tbl-wrap">
-              <table class="report-tbl">
-                <thead><tr><th>${esc(C('rptDate'))}</th><th>${esc(C('rptNo'))}</th><th>${esc(C('rptName'))}</th><th>${esc(C('rptGender'))}</th><th>${esc(C('rptPlate'))}</th><th>${esc(C('invJob'))}</th><th>Status</th><th style="text-align:right;">${esc(C('rptTotal'))}</th><th class="no-print">Action</th></tr></thead>
-                <tbody>
-                  ${fInv.length ? fInv.slice().reverse().map(v=>{
-                    const pay=getInvoicePaymentState(v);
-                    return `<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td><span class="gender-tag">${esc(v.gender||'-')}</span></td><td>${esc(v.plate||'-')}</td><td>${esc(v.job||'-')}</td><td><span class="status-badge ${pay.code}">${esc(pay.label)}</span></td><td style="text-align:right;"><strong class="item-sub">$${calcInvoiceTotal(v).toFixed(2)}</strong></td><td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`;
-                  }).join('') : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">មិនមានទិន្នន័យរបាយការណ៍ត្រូវនឹងការស្វែងរកទេ</td></tr>`}
-                </tbody>
-                <tfoot><tr><td colspan="7">Total (${fInv.length} Invoices)</td><td style="text-align:right;">$${rev.toFixed(2)}</td><td class="no-print"></td></tr></tfoot>
-              </table>
-            </div>`;
+          const fInv=getFilteredReportInvoices(),rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
+          body=`<div class="report-toolbar no-print"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button></div><div class="btn-row"><button class="btn btn-sm" type="button" id="exportReportCsvBtn">${t.repExportCsv}</button><button class="btn btn-gold btn-sm" type="button" id="printReportBtn">${t.repPrintBtn}</button></div></div>
+            <div class="kpi-grid"><div class="kpi-box"><small>Invoices</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small>Revenue</small><div class="kpi-val">$${rev.toFixed(2)}</div></div></div>
+            <div class="report-tbl-wrap" data-block-key="rpt_table"><table class="report-tbl"><thead><tr><th>${esc(C('rptDate'))}</th><th>${esc(C('rptNo'))}</th><th>${esc(C('rptName'))}</th><th>${esc(C('rptPlate'))}</th><th style="text-align:right;">${esc(C('rptTotal'))}</th><th class="no-print">Action</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
         }
 
         const actions=[];
         if(draftState.flow.mode==='step'&&f.type!=='login'){if(historyStack.length)actions.push(`<button class="btn btn-sm" type="button" data-back="1">${t.back}</button>`);const mf=draftState.forms.find(x=>x.type==='menu');if(mf&&f.type!=='menu')actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}">${t.home}</button>`);}
-        const logoHtml=f.logo?`<img class="plat-logo" src="${esc(f.logo)}" alt="logo" />`:'';
-        card.innerHTML=`<div class="plat-head"><div class="plat-brand">${logoHtml}<h2 class="plat-title" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
+        const titleHtml = isDesignMode
+          ? `<input class="title-inline-input" data-edit-title="${fi}" value="${esc(f.title)}" />`
+          : `<h2 class="plat-title" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2>`;
+        const dragHandleHtml = isDesignMode ? `<span class="drag-handle" title="អូស Form">⠿ Form</span>` : '';
+        card.innerHTML=`<div class="plat-head"><div class="plat-brand">${dragHandleHtml}${titleHtml}</div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
+
+        // Bind block drag & drop inside card
+        const blkContainer = card.querySelector('[data-blocks-container="1"]');
+        if(blkContainer){
+          applyBlockOrder(blkContainer, f.id);
+          blkContainer.querySelectorAll('[data-drag-block]').forEach(h => {
+            h.ondragstart = e => {
+              e.stopPropagation();
+              draggedBlock = { formId: f.id, blockKey: h.dataset.dragBlock };
+              e.dataTransfer.effectAllowed = 'move';
+            };
+          });
+          [...blkContainer.children].forEach(child => {
+            child.ondragover = e => {
+              if(!isDesignMode || !draggedBlock || draggedBlock.formId !== f.id) return;
+              const k = child.dataset.blockKey;
+              if(!k || k === draggedBlock.blockKey) return;
+              e.preventDefault(); e.stopPropagation();
+              child.classList.add('block-drag-over');
+            };
+            child.ondragleave = () => child.classList.remove('block-drag-over');
+            child.ondrop = e => {
+              child.classList.remove('block-drag-over');
+              if(!isDesignMode || !draggedBlock || draggedBlock.formId !== f.id) return;
+              e.preventDefault(); e.stopPropagation();
+              const targetKey = child.dataset.blockKey;
+              const keys = [...blkContainer.children].map(el => el.dataset.blockKey);
+              const fromI = keys.indexOf(draggedBlock.blockKey), toI = keys.indexOf(targetKey);
+              if(fromI>-1 && toI>-1){
+                const [mv] = keys.splice(fromI,1); keys.splice(toI,0,mv);
+                draftState.blockOrders[f.id] = keys;
+                savePersistent('Column/Block Order Saved');
+                renderWorkspace();
+              }
+              draggedBlock = null;
+            };
+          });
+        }
+
         workspaceView.appendChild(card);
       });
     }
@@ -1484,31 +1167,28 @@
       localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();renderWorkspace();
     }
     langToggleBtn.onclick=()=>{currentLang=currentLang==='km'?'en':'km';applyLangUI();};
-
-    function applyDraft(){
-      applyMasterTheme();updateAccessUI();renderWorkspace();
-    }
+    function applyDraft(){ applyMasterTheme();updateAccessUI();renderWorkspace(); }
 
     workspaceView.oninput=e=>{
-      if(e.target.id==='invSearchInput'){
-        invSearchQuery=e.target.value;renderWorkspace();
-        const inp=document.getElementById('invSearchInput');
-        if(inp){inp.focus({preventScroll:true});inp.setSelectionRange(inp.value.length,inp.value.length);}
+      const titleInp = e.target.closest('[data-edit-title]');
+      if(titleInp){
+        const idx = +titleInp.dataset.editTitle;
+        if(draftState.forms[idx]){
+          draftState.forms[idx].title = titleInp.value;
+          savePersistent('Title Saved');
+        }
+        return;
       }
-      if(e.target.id==='reportSearchInput'){
-        reportSearchQuery=e.target.value;renderWorkspace();
-        const inp=document.getElementById('reportSearchInput');
-        if(inp){inp.focus({preventScroll:true});inp.setSelectionRange(inp.value.length,inp.value.length);}
-      }
-      if(e.target.id==='reportRefDateInput'){reportRefDate=e.target.value||todayISO();renderWorkspace();}
+      if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();}
+      if(e.target.id==='reportSearchInput'){reportSearchQuery=e.target.value;renderWorkspace();}
     };
     workspaceView.onclick=e=>{
+      if(isDesignMode && (e.target.closest('.title-inline-input') || e.target.closest('.drag-handle') || e.target.closest('.block-drag-handle'))) return;
       if(e.target.dataset.invStatus){invStatusFilter=e.target.dataset.invStatus;renderWorkspace();return;}
       if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
       if(e.target.closest('#printReportBtn')){window.print();return;}
-      if(e.target.dataset.exportStock){exportStockCsv();return;}
       if(e.target.dataset.rperiod){reportPeriod=e.target.dataset.rperiod;renderWorkspace();return;}
-      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;persistRoute();renderWorkspace();window.scrollTo({left:0,top:0,behavior:'instant'});lockViewportFit();}return;}
+      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;persistRoute();renderWorkspace();}return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){requestLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
       if(e.target.dataset.vehNextInv){const invForm=draftState.forms.find(x=>x.type==='invoice');if(invForm){navigateTo(invForm.id);setTimeout(()=>openInvoiceFormModal('add',selectedCustomerName),40);}}
@@ -1516,19 +1196,7 @@
       if(e.target.closest('[data-edit-cust]')){openCustomerEditModal(e.target.closest('[data-edit-cust]').dataset.editCust);return;}
       if(e.target.closest('[data-add-inv-cust]')){const name=e.target.closest('[data-add-inv-cust]').dataset.addInvCust;selectedCustomerName=name;persistRoute();openInvoiceFormModal('add',name);return;}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft();}
-      if(e.target.dataset.delArr){
-        if(!isAdminSession()){alert('Admin តែមួយគត់ដែលអាចលុបទិន្នន័យបាន។');return;}
-        const[k,i]=e.target.dataset.delArr.split(':');
-        const idx=+i, row=draftState.garage[k]?.[idx];
-        const label = row ? (row.name || row.plate || row.sku || `#${idx+1}`) : `#${idx+1}`;
-        openConfirmDelete({
-          title: 'បញ្ជាក់ការលុបទិន្នន័យ (Delete Confirmation)',
-          message: `តើអ្នកពិតជាចង់លុប "${label}" ពី ${k} មែនទេ?`,
-          detail: 'សូមចុច "យល់ព្រមលុប" ដើម្បីបន្ត ឬ "មិនព្រម / បោះបង់" ដើម្បីរក្សាទុកវិញ។',
-          onConfirm: ()=>{ draftState.garage[k].splice(idx,1); savePersistent('Auto-Saved'); applyDraft(); }
-        });
-        return;
-      }
+      if(e.target.dataset.delArr){if(!isAdminSession())return;const[k,i]=e.target.dataset.delArr.split(':');openConfirmDelete({title:'បញ្ជាក់ការលុប',message:'តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?',onConfirm:()=>{draftState.garage[k].splice(+i,1);savePersistent('Auto-Saved');applyDraft();}});return;}
       if(e.target.dataset.repStatus!==undefined){const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];savePersistent('Auto-Saved');applyDraft();}
       if(e.target.dataset.histCust)openCustomerHistory(e.target.dataset.histCust);
       if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv)openInvoicePaper(inv,'');}
@@ -1540,50 +1208,27 @@
         e.preventDefault();const i=+f.dataset.login,role=draftState.forms[i]?.role==='user'?'user':'admin',msg=f.querySelector(`[data-msg="l-${i}"]`);
         const creds=await getCreds(),acc=creds[role];
         if(f.username?.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${f.password?.value||''}`),acc.hash)){msg.className='status-msg err';msg.textContent='Invalid credentials';return;}
-        persistSession({role,user:acc.user});
-        updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);
+        persistSession({role,user:acc.user});updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);
       }
       if(f.dataset.addCust){
         e.preventDefault();
-        const name=f.name.value.trim(),phone=f.phone.value.trim(),gender=f.gender.value;
-        const model=(f.model?.value||'').trim(),plate=(f.plate?.value||'').trim(),chassisNo=(f.chassisNo?.value||'').trim();
-        const date=todayISO();
+        const name=f.name.value.trim(),phone=f.phone.value.trim(),gender=f.gender.value,model=(f.model?.value||'').trim(),plate=(f.plate?.value||'').trim(),chassisNo=(f.chassisNo?.value||'').trim(),date=todayISO();
         g.customers.push({id:Date.now(),date,name,phone,gender});
-        if(plate||model||chassisNo){
-          const existingVeh=plate?g.vehicles.find(v=>v.plate===plate):null;
-          if(existingVeh){ existingVeh.owner=name; if(model)existingVeh.model=model; if(chassisNo)existingVeh.chassisNo=chassisNo; existingVeh.date=date; }
-          else g.vehicles.push({id:Date.now()+1,date,plate,model,engineNo:'',chassisNo,owner:name});
-        }
+        if(plate||model||chassisNo)g.vehicles.push({id:Date.now()+1,date,plate,model,engineNo:'',chassisNo,owner:name});
         selectedCustomerName=name;persistRoute();savePersistent('Auto-Saved');applyDraft();
-        const vehForm=draftState.forms.find(x=>x.type==='vehicles'),invForm=draftState.forms.find(x=>x.type==='invoice');
-        if(draftState.flow.mode==='step'){if(vehForm)navigateTo(vehForm.id);else if(invForm)navigateTo(invForm.id);}
+        const vehForm=draftState.forms.find(x=>x.type==='vehicles');if(draftState.flow.mode==='step'&&vehForm)navigateTo(vehForm.id);
       }
       if(f.dataset.addVeh){
         e.preventDefault();
         const owner=f.owner.value.trim()||selectedCustomerName,plate=f.plate.value.trim(),engineNo=f.engineNo.value.trim(),date=f.date.value||todayISO();
-        const existing=g.vehicles.find(v=>v.plate===plate);
-        if(existing){existing.owner=owner;existing.engineNo=engineNo;existing.date=date;}
-        else g.vehicles.push({id:Date.now(),date,plate,engineNo,owner});
-        selectedCustomerName=owner;persistRoute();savePersistent('Auto-Saved');applyDraft();
-        const invForm=draftState.forms.find(x=>x.type==='invoice');
-        if(invForm&&draftState.flow.mode==='step')navigateTo(invForm.id);
-      }
-      if(f.dataset.addStock){
-        e.preventDefault();
-        if(!isAdminSession()){alert('Admin តែមួយគត់ដែលអាច Import អីវ៉ាន់ចូល Stock បាន។');return;}
-        g.stockIn=g.stockIn||[];
-        g.stockIn.push({id:Date.now(),date:f.date.value,sku:f.sku.value.trim().toUpperCase(),name:f.name.value.trim(),qty:+f.qty.value||1,price:+f.price.value||0});
-        savePersistent('Auto-Saved');applyDraft();
+        g.vehicles.push({id:Date.now(),date,plate,engineNo,owner});selectedCustomerName=owner;persistRoute();savePersistent('Auto-Saved');applyDraft();
       }
     };
 
     historyBody.onclick=e=>{
-      const openBtn=e.target.closest('[data-open-paper]');
-      if(openBtn){const inv=draftState.garage.invoices.find(x=>String(x.id)===openBtn.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv,'');}return;}
-      const editBtn=e.target.closest('[data-edit-paper]');
-      if(editBtn){const inv=draftState.garage.invoices.find(x=>String(x.id)===editBtn.dataset.editPaper);if(inv){historyModal.classList.remove('open');openInvoiceFormModal('edit',inv.customer,inv.id);}return;}
-      const delBtn=e.target.closest('[data-del-inv]');
-      if(delBtn){deleteInvoiceWithConfirm(delBtn.dataset.delInv);}
+      const openBtn=e.target.closest('[data-open-paper]');if(openBtn){const inv=draftState.garage.invoices.find(x=>String(x.id)===openBtn.dataset.openPaper);if(inv){historyModal.classList.remove('open');openInvoicePaper(inv,'');}return;}
+      const editBtn=e.target.closest('[data-edit-paper]');if(editBtn){const inv=draftState.garage.invoices.find(x=>String(x.id)===editBtn.dataset.editPaper);if(inv){historyModal.classList.remove('open');openInvoiceFormModal('edit',inv.customer,inv.id);}return;}
+      const delBtn=e.target.closest('[data-del-inv]');if(delBtn)deleteInvoiceWithConfirm(delBtn.dataset.delInv);
     };
     historyAddNewBtn.onclick=()=>{historyModal.classList.remove('open');openInvoiceFormModal('add',historyCustomerName);};
     closeHistoryBtn.onclick=()=>historyModal.classList.remove('open');
@@ -1591,33 +1236,17 @@
     homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
     logoutBtn.onclick=requestLogout;
 
-    openCredsBtn.onclick=async()=>{
-      if(!isAdminSession()){alert('Admin តែមួយគត់ដែលអាចប្តូរ Username/Password បាន។');return;}
-      const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsMsg.className='status-msg';credsMsg.textContent='';credsModal.classList.add('open');
-    };
-    credTargetRole.onchange=async()=>{
-      if(!isAdminSession())return;
-      const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;
-    };
+    openCredsBtn.onclick=async()=>{if(!isAdminSession()){alert('Admin តែមួយគត់។');return;}const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsMsg.className='status-msg';credsModal.classList.add('open');};
     closeCredsBtn.onclick=()=>credsModal.classList.remove('open');
     credsForm.onsubmit=async e=>{
-      e.preventDefault();
-      if(!isAdminSession()){credsMsg.className='status-msg err';credsMsg.textContent='Admin តែមួយគត់ដែលអាចប្តូរ Username/Password បាន។';return;}
-      if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='Password ត្រូវមានយ៉ាងតិច ៨ តួ និងត្រូវគ្នា';return;}
+      e.preventDefault();if(!isAdminSession())return;
+      if(credNewPass.value.length<8||credNewPass.value!==credConfirmPass.value){credsMsg.className='status-msg err';credsMsg.textContent='Password ត្រូវមាន ៨+ តួ';return;}
       const c=await getCreds(),role=credTargetRole.value,salt=`cambo_${role}_${Date.now()}`;
       c[role]={user:credNewUser.value.trim(),salt,hash:await sha256(`${salt}:${credNewPass.value}`)};
-      localStorage.setItem(CREDS_KEY,JSON.stringify(c));credsCache=c;
-      if(session.role===role){persistSession({role:session.role,user:c[role].user});updateAccessUI();}
-      credsMsg.className='status-msg ok';credsMsg.textContent=`បានប្តូរគណនី ${role.toUpperCase()} រួចរាល់`;
+      localStorage.setItem(CREDS_KEY,JSON.stringify(c));credsCache=c;credsMsg.className='status-msg ok';credsMsg.textContent='រួចរាល់';
     };
 
-    window.addEventListener('beforeunload',()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(draftState));persistRoute();}catch{}});
-    window.addEventListener('focusout',()=>setTimeout(lockViewportFit,60));
-    window.addEventListener('orientationchange',()=>setTimeout(lockViewportFit,120));
-
-    persistRoute();
-    applyDraft();
-    applyLangUI();
+    persistRoute(); applyDraft(); applyLangUI();
 
     const DRIVE_SYNC_CFG = {
       enabled: true,
@@ -1625,54 +1254,21 @@
       apiKey: 'CAMBO_SECRET_202Cambo@Adin20266',
       deviceId: navigator.userAgent.slice(0, 40) || 'client'
     };
+    async function pullFromDrive(){if(!DRIVE_SYNC_CFG.enabled||!DRIVE_SYNC_CFG.url)return null;const res=await fetch(`${DRIVE_SYNC_CFG.url}?key=${encodeURIComponent(DRIVE_SYNC_CFG.apiKey)}&_t=${Date.now()}`,{cache:'no-store'});const json=await res.json();return json?.ok&&json?.data?.state?json.data.state:null;}
+    async function pushToDrive(stateObj,mode='merge'){if(!DRIVE_SYNC_CFG.enabled||!DRIVE_SYNC_CFG.url)return null;const res=await fetch(DRIVE_SYNC_CFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:DRIVE_SYNC_CFG.apiKey,device:DRIVE_SYNC_CFG.deviceId,mode,state:stateObj})});return res.json();}
 
-    async function pullFromDrive() {
-      if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
-      const endpoint = `${DRIVE_SYNC_CFG.url}?key=${encodeURIComponent(DRIVE_SYNC_CFG.apiKey)}&_t=${Date.now()}`;
-      const res = await fetch(endpoint, { cache: 'no-store' });
-      const json = await res.json();
-      if (!json.ok || !json.data || !json.data.state) return null;
-      return json.data.state;
-    }
-
-    async function pushToDrive(stateObj, mode = 'merge') {
-      if (!DRIVE_SYNC_CFG.enabled || !DRIVE_SYNC_CFG.url) return null;
-      const res = await fetch(DRIVE_SYNC_CFG.url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ key: DRIVE_SYNC_CFG.apiKey, device: DRIVE_SYNC_CFG.deviceId, mode, state: stateObj })
-      });
-      return res.json();
-    }
-
-    function mountDriveSyncBar_() {
-      if (document.getElementById('camboDriveSyncBar')) return;
-      const bar = document.createElement('div');
-      bar.id = 'camboDriveSyncBar';
-      bar.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:65;display:flex;gap:6px;align-items:center;background:rgba(15,20,32,0.92);border:1px solid rgba(245,185,33,0.45);color:#fff;padding:6px 10px;border-radius:999px;font:11.5px/1.2 sans-serif;backdrop-filter:blur(8px)';
-      bar.innerHTML = `<span id="driveSyncStatus">Drive: Ready</span><button id="btnDrivePush" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#2563eb;color:#fff;cursor:pointer;font-weight:700">Push</button><button id="btnDrivePull" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#059669;color:#fff;cursor:pointer;font-weight:700">Pull</button>`;
+    function mountDriveSyncBar_(){
+      if(document.getElementById('camboDriveSyncBar'))return;
+      const bar=document.createElement('div'); bar.id='camboDriveSyncBar';
+      bar.style.cssText='position:fixed;left:12px;bottom:12px;z-index:65;display:flex;gap:6px;align-items:center;background:rgba(15,20,32,0.92);border:1px solid rgba(245,185,33,0.45);color:#fff;padding:6px 10px;border-radius:999px;font:11.5px/1.2 sans-serif;backdrop-filter:blur(8px)';
+      bar.innerHTML=`<span id="driveSyncStatus">Drive: Ready</span><button id="btnDrivePush" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#2563eb;color:#fff;cursor:pointer;font-weight:700">Push</button><button id="btnDrivePull" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#059669;color:#fff;cursor:pointer;font-weight:700">Pull</button>`;
       document.body.appendChild(bar);
-      const setStatus = (t) => { const el = document.getElementById('driveSyncStatus'); if (el) el.textContent = t; };
-      document.getElementById('btnDrivePush').onclick = async () => { try { setStatus('Pushing...'); const r = await pushToDrive(draftState, 'merge'); setStatus(r && r.ok ? 'Pushed ✓' : 'Push fail'); } catch { setStatus('Push err'); } };
-      document.getElementById('btnDrivePull').onclick = async () => { try { setStatus('Pulling...'); const remoteState = await pullFromDrive(); if (remoteState) { draftState = normalizeState(remoteState); savePersistent('Synced from Drive', true); applyDraft(); applyLangUI(); setStatus('Pulled ✓'); } else setStatus('No data'); } catch { setStatus('Pull err'); } };
+      document.getElementById('btnDrivePush').onclick=async()=>{const r=await pushToDrive(draftState,'merge');document.getElementById('driveSyncStatus').textContent=r?.ok?'Pushed ✓':'Push fail';};
+      document.getElementById('btnDrivePull').onclick=async()=>{const remote=await pullFromDrive();if(remote){draftState=normalizeState(remote);savePersistent('Synced from Drive',true);applyDraft();applyLangUI();document.getElementById('driveSyncStatus').textContent='Pulled ✓';}};
     }
-
     window.addEventListener('load', async () => {
       mountDriveSyncBar_();
-      const statusEl = document.getElementById('driveSyncStatus');
-      try {
-        if (statusEl) statusEl.textContent = 'Syncing...';
-        const remoteState = await pullFromDrive();
-        if (remoteState && typeof normalizeState === 'function') {
-          draftState = normalizeState(remoteState);
-          savePersistent('Synced from Drive', true);
-          applyDraft();
-          applyLangUI();
-          if (statusEl) statusEl.textContent = 'Synced ✓';
-        } else if (statusEl) statusEl.textContent = 'Drive: Empty';
-      } catch {
-        if (statusEl) statusEl.textContent = 'Drive: Offline';
-      }
+      try{const remote=await pullFromDrive();if(remote){draftState=normalizeState(remote);savePersistent('Synced from Drive',true);applyDraft();applyLangUI();document.getElementById('driveSyncStatus').textContent='Synced ✓';}}catch{}
     });
   </script>
 </body>
