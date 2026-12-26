@@ -121,7 +121,6 @@
     .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.22); color: #fecaca; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
 
-    /* Normal state: គ្មាន outline ឬ highlight រំខានពេលចុច/មើលធម្មតា */
     body.admin-inline-ready [data-inline-edit] {
       cursor: pointer;
       -webkit-touch-callout: none;
@@ -714,6 +713,7 @@
       ? savedRoute.activeFormIds
       : (session ? [draftState.forms.find(f=>f.type==='menu')?.id || draftState.flow.firstId] : [draftState.flow.firstId||draftState.forms[0]?.id]);
     let historyStack = Array.isArray(savedRoute?.historyStack) ? savedRoute.historyStack : [];
+    let navStack = historyStack.map(ids => ({ kind: 'form', forms: [...ids] }));
     let invSearchQuery='',reportSearchQuery='';
     let invStatusFilter='all';
     let selectedCustomerName=savedRoute?.selectedCustomerName||'';
@@ -756,7 +756,7 @@
           draftState.garage.invoices = draftState.garage.invoices.filter(x=>String(x.id)!==String(invId));
           if(String(activePaperInvId)===String(invId))paperModal.classList.remove('open');
           savePersistent('Auto-Saved'); applyDraft();
-          if(historyModal.classList.contains('open') && historyCustomerName) openCustomerHistory(historyCustomerName);
+          if(historyModal.classList.contains('open') && historyCustomerName) openCustomerHistory(historyCustomerName, false);
         }
       });
     }
@@ -1087,18 +1087,92 @@
       brandSub.textContent=m.brandSub||DEFAULT_MASTER.brandSub;
     }
 
+    // Step-by-step navigation helpers (forms + modals)
+    function closeAllModals(){
+      closeInlinePopover();
+      paperModal.classList.remove('open');
+      customerEditModal.classList.remove('open');
+      invoiceFormModal.classList.remove('open');
+      document.body.classList.remove('modal-locked');
+      historyModal.classList.remove('open');
+    }
+    function pushNavStep(entry){
+      if(entry.kind === 'form'){
+        const last = navStack[navStack.length - 1];
+        if(last?.kind === 'form' && JSON.stringify(last.forms) === JSON.stringify(entry.forms)) return;
+        historyStack.push([...entry.forms]);
+      }
+      navStack.push(entry);
+    }
+    function forceGoToMenu(){
+      const mf = draftState.forms.find(f => f.type === 'menu');
+      if(!mf) return;
+      closeAllModals();
+      if(JSON.stringify(activeFormIds) !== JSON.stringify([mf.id])){
+        pushNavStep({ kind: 'form', forms: [...activeFormIds] });
+        activeFormIds = [mf.id];
+      }
+      persistRoute();
+      renderWorkspace();
+      window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+      lockViewportFit();
+    }
+    function stepBack(){
+      closeInlinePopover();
+      if(paperModal.classList.contains('open')){
+        paperModal.classList.remove('open');
+        if(historyCustomerName) openCustomerHistory(historyCustomerName, false);
+        return;
+      }
+      if(customerEditModal.classList.contains('open')){
+        closeCustomerEditModal();
+        if(historyCustomerName) openCustomerHistory(historyCustomerName, false);
+        return;
+      }
+      if(invoiceFormModal.classList.contains('open')){
+        closeInvoiceFormModal();
+        if(historyCustomerName) openCustomerHistory(historyCustomerName, false);
+        return;
+      }
+      if(historyModal.classList.contains('open')){
+        historyModal.classList.remove('open');
+        return;
+      }
+      while(navStack.length){
+        const prev = navStack.pop();
+        if(prev?.kind === 'form' && Array.isArray(prev.forms) && prev.forms.length){
+          historyStack = navStack.filter(x=>x.kind==='form').map(x=>[...x.forms]);
+          activeFormIds = prev.forms;
+          persistRoute();
+          renderWorkspace();
+          window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+          lockViewportFit();
+          return;
+        }
+      }
+      const prevIds = historyStack.pop();
+      if(prevIds?.length){
+        activeFormIds = prevIds;
+        persistRoute();
+        renderWorkspace();
+      }
+    }
+
     const navigateTo=(targetIds,pushHist=true)=>{
       const arr=(Array.isArray(targetIds)?targetIds:[targetIds]).filter(Boolean);
       const allowed=arr.filter(id=>{const f=draftState.forms.find(x=>x.id===id);return f && canUserAccessForm(f.type);});
       if(!allowed.length)return;
-      if(pushHist)historyStack.push([...activeFormIds]);
+      const menuId = draftState.forms.find(f=>f.type==='menu')?.id;
+      if(allowed.length===1 && allowed[0]===menuId){ forceGoToMenu(); return; }
+      if(pushHist) pushNavStep({ kind: 'form', forms: [...activeFormIds] });
+      closeAllModals();
       activeFormIds=allowed;
       persistRoute(); renderWorkspace();
       window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
       lockViewportFit();
     };
     const doLogout=()=>{
-      historyStack=[]; closeInlinePopover();
+      historyStack=[]; navStack=[]; closeInlinePopover();
       persistSession(null); credsModal.classList.remove('open'); textEditorModal.classList.remove('open'); permissionsModal.classList.remove('open');
       const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];
       updateAccessUI();renderWorkspace();
@@ -1162,11 +1236,12 @@
       customerEditForm.gender.value=cust?.gender||lastInv?.gender||'ប្រុស';
       customerEditMsg.className='status-msg'; customerEditMsg.textContent='';
       renderCustomerEditHistory(editingCustomerOriginalName);
+      navStack.push({ kind: 'modal', modal: 'customerEdit', customerName: editingCustomerOriginalName });
       customerEditModal.classList.add('open');
     }
     function closeCustomerEditModal(){ customerEditModal.classList.remove('open'); editingCustomerOriginalName=''; }
-    closeCustomerEditBtn.onclick = cancelCustomerEditBtn.onclick = closeCustomerEditModal;
-    customerEditModal.onclick = e => { if(e.target===customerEditModal) closeCustomerEditModal(); };
+    closeCustomerEditBtn.onclick = cancelCustomerEditBtn.onclick = stepBack;
+    customerEditModal.onclick = e => { if(e.target===customerEditModal) stepBack(); };
 
     customerEditForm.onsubmit = e => {
       e.preventDefault();
@@ -1252,7 +1327,7 @@
       document.getElementById('mAddItemBtn').onclick=()=>{const mName=document.getElementById('mName'),mSku=document.getElementById('mSku'),mUnit=document.getElementById('mUnit'),mQty=document.getElementById('mQty'),mPrice=document.getElementById('mPrice');modalDraftItems.push({sku:mSku.value.trim().toUpperCase(),name:mName.value.trim()||mSku.value.trim()||'សេវាកម្មជួសជុល',unit:mUnit.value||'L',qty:Math.max(0.01,+mQty.value||1),price:Math.max(0,+mPrice.value||0)});mName.value='';mQty.value='1';mPrice.value='0';listEl.innerHTML=renderInvoiceListItemsHtml(modalDraftItems);recalc();scrollWrap.scrollTop=scrollWrap.scrollHeight;};
       listEl.onclick=e=>{const rm=e.target.closest('[data-rm-draft-item]');if(!rm)return;modalDraftItems.splice(+rm.dataset.rmDraftItem,1);listEl.innerHTML=renderInvoiceListItemsHtml(modalDraftItems);recalc();};
       standaloneInvoiceForm.labor.oninput=standaloneInvoiceForm.discountPct.oninput=standaloneInvoiceForm.vatPct.oninput=recalc;
-      document.getElementById('cancelInvoiceFormBtn').onclick=closeInvoiceFormModal;
+      document.getElementById('cancelInvoiceFormBtn').onclick=stepBack;
       recalc();
       standaloneInvoiceForm.onsubmit=e=>{
         e.preventDefault();const fd=standaloneInvoiceForm,custName=fd.customer.value.trim(),phone=fd.phone.value.trim(),gender=fd.gender.value,date=fd.date.value,plate=fd.plate.value.trim(),engineNo=fd.engineNo.value.trim(),tech=fd.tech.value.trim(),labor=Math.max(0,+fd.labor.value||0),discountPct=Math.max(0,Math.min(100,+fd.discountPct.value||0)),vatPct=Math.max(0,Math.min(100,+fd.vatPct.value||0));
@@ -1266,6 +1341,7 @@
         else{targetInv={id:Date.now(),invNo:'INV-'+String(g.invoices.length+1).padStart(3,'0'),date,customer:custName,phone,gender,plate,engineNo,job,tech,labor,discountPct,vatPct,paidAmount,items,status:statusLabel};g.invoices.push(targetInv);}
         selectedCustomerName=custName;persistRoute();savePersistent(t.savedToast);applyDraft();closeInvoiceFormModal();openInvoicePaper(targetInv,t.savedToast);
       };
+      navStack.push({ kind: 'modal', modal: 'invoiceForm', customerName: name });
       invoiceFormModal.classList.add('open');document.body.classList.add('modal-locked');
     }
 
@@ -1276,11 +1352,12 @@
         <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div></div>
         <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th>Unit Price ($)</th><th>Total ($)</th></tr></thead><tbody>${items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${esc(it.unit||'L')}</td><td>${it.qty}</td><td>$${(+it.price||0).toFixed(2)}</td><td>$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}<tr><td>${items.length+1}</td><td>Labor Fee</td><td>job</td><td>1</td><td>$${bk.labor.toFixed(2)}</td><td>$${bk.labor.toFixed(2)}</td></tr></tbody></table>
         <div class="paper-summary"><div class="paper-sum-row"><span>Subtotal</span><strong>$${bk.subtotal.toFixed(2)}</strong></div><div class="paper-sum-row"><span>Paid</span><strong>$${pay.paid.toFixed(2)}</strong></div><div class="paper-sum-row"><span>ជំពាក់</span><strong>$${pay.balance.toFixed(2)}</strong></div><div class="paper-total">Grand Total: $${bk.total.toFixed(2)}</div></div>
-        <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;" class="no-print"><button class="btn btn-gold btn-sm" type="button" onclick="window.print()">🖨 Print A4</button><button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" onclick="paperModal.classList.remove('open')">Close</button></div>`;
+        <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;" class="no-print"><button class="btn btn-gold btn-sm" type="button" onclick="window.print()">🖨 Print A4</button><button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" onclick="stepBack()">Close</button></div>`;
+      navStack.push({ kind: 'modal', modal: 'paper', invId: inv.id });
       paperModal.classList.add('open');
     }
 
-    function openCustomerHistory(customerName){
+    function openCustomerHistory(customerName, pushStep=true){
       historyCustomerName=customerName;selectedCustomerName=customerName;persistRoute();
       const editCnt=getCustomerEditLogs(customerName).length;
       historyEditCustBtn.style.display = hasPerm('actions','editCustomer') ? '' : 'none';
@@ -1290,6 +1367,7 @@
       const invs=draftState.garage.invoices.filter(i=>(i.customer||'').toLowerCase()===customerName.toLowerCase());
       historyTitle.textContent=`${customerName} — ${T().historyBtn} (${invs.length})`;
       historyBody.innerHTML=invs.length?invs.slice().reverse().map(v=>{const pay=getInvoicePaymentState(v);return `<div class="perm-row"><span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · <span class="status-badge ${pay.code}">${esc(pay.label)}</span> · <strong>$${pay.total.toFixed(2)}</strong></span><div class="btn-row">${hasPerm('actions','createEditInvoice')?`<button class="btn btn-sm" type="button" data-edit-paper="${v.id}">✎ ${T().editInv}</button>`:''}${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button>`:''}${hasPerm('actions','deleteInvoice')?`<button class="btn btn-danger btn-sm" type="button" data-del-inv="${v.id}">🗑 ${T().deleteInv}</button>`:''}</div></div>`;}).join(''):'<div class="save-hint">No past invoices.</div>';
+      if(pushStep) navStack.push({ kind: 'modal', modal: 'history', customerName });
       historyModal.classList.add('open');
     }
 
@@ -1372,7 +1450,11 @@
         }
 
         const actions=[];
-        if(draftState.flow.mode==='step'&&f.type!=='login'){if(historyStack.length)actions.push(`<button class="btn btn-sm" type="button" data-back="1" data-inline-edit="ui:back">${esc(t.back)}</button>`);const mf=draftState.forms.find(x=>x.type==='menu');if(mf&&f.type!=='menu')actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}" data-inline-edit="ui:home">${esc(t.home)}</button>`);}
+        if(draftState.flow.mode==='step'&&f.type!=='login'){
+          if(historyStack.length || navStack.length || f.type!=='menu') actions.push(`<button class="btn btn-sm" type="button" data-back="1" data-inline-edit="ui:back">${esc(t.back)}</button>`);
+          const mf=draftState.forms.find(x=>x.type==='menu');
+          if(mf&&f.type!=='menu') actions.push(`<button class="btn btn-sm" type="button" data-menu-force="1" data-go="${mf.id}" data-inline-edit="ui:home">${esc(t.home)}</button>`);
+        }
         card.innerHTML=`<div class="plat-head"><div class="plat-brand"><h2 class="plat-title" data-inline-edit="formTitle:${fi}" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
         workspaceView.appendChild(card);
       });
@@ -1402,9 +1484,10 @@
       if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
       if(e.target.closest('#printReportBtn')){if(hasPerm('actions','printPaper'))window.print();return;}
       if(e.target.dataset.rperiod){reportPeriod=e.target.dataset.rperiod;renderWorkspace();return;}
-      if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;persistRoute();renderWorkspace();}return;}
+      if(e.target.closest('[data-back]')){stepBack();return;}
+      if(e.target.closest('[data-menu-force]')){forceGoToMenu();return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){requestLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
-      if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
+      const goBtn=e.target.closest('[data-go]');if(goBtn){navigateTo(goBtn.dataset.go.split(','));return;}
       if(e.target.closest('[data-edit-cust]')){openCustomerEditModal(e.target.closest('[data-edit-cust]').dataset.editCust);return;}
       if(e.target.closest('[data-add-inv-cust]')){const name=e.target.closest('[data-add-inv-cust]').dataset.addInvCust;selectedCustomerName=name;persistRoute();openInvoiceFormModal('add',name);return;}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft();}
@@ -1419,7 +1502,9 @@
         e.preventDefault();const i=+f.dataset.login,role=draftState.forms[i]?.role==='user'?'user':'admin',msg=f.querySelector(`[data-msg="l-${i}"]`);
         const creds=await getCreds(),acc=creds[role];
         if(f.username?.value.trim()!==acc.user||!eq(await sha256(`${acc.salt}:${f.password?.value||''}`),acc.hash)){msg.className='status-msg err';msg.textContent='Invalid credentials';return;}
-        persistSession({role,user:acc.user});updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);
+        persistSession({role,user:acc.user});updateAccessUI();
+        historyStack=[]; navStack=[];
+        navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id], false);
       }
       if(f.dataset.addCust){
         e.preventDefault();if(!hasPerm('actions','addCustomer')){alert('អ្នកមិនមានសិទ្ធិបន្ថែមអតិថិជនទេ។');return;}
@@ -1436,9 +1521,9 @@
       const delBtn=e.target.closest('[data-del-inv]');if(delBtn)deleteInvoiceWithConfirm(delBtn.dataset.delInv);
     };
     historyAddNewBtn.onclick=()=>{historyModal.classList.remove('open');openInvoiceFormModal('add',historyCustomerName);};
-    closeHistoryBtn.onclick=()=>historyModal.classList.remove('open');
-    closeInvoiceFormBtn.onclick=closeInvoiceFormModal;
-    homeMenuBtn.onclick=()=>{const m=draftState.forms.find(f=>f.type==='menu');if(m)navigateTo(m.id);};
+    closeHistoryBtn.onclick=stepBack;
+    closeInvoiceFormBtn.onclick=stepBack;
+    homeMenuBtn.onclick=()=>{if(session)forceGoToMenu();};
     logoutBtn.onclick=requestLogout;
 
     openCredsBtn.onclick=async()=>{if(!hasPerm('edits','changeCreds')){alert('អ្នកមិនមានសិទ្ធិប្តូរគណនីទេ។');return;}const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsMsg.className='status-msg';credsModal.classList.add('open');};
