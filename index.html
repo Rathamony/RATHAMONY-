@@ -119,13 +119,13 @@
     .report-tbl tfoot td { position: sticky; bottom: 0; z-index: 2; background: #131a2b; color: var(--gold-bright); font-weight: 800; border-top: 1.5px solid var(--gold-soft); }
 
     .search-single-line {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       padding: 8px 12px; border-radius: 12px;
       border: 1px solid var(--gold-bright); background: rgba(245,185,33,0.16);
       font-size: 12.5px; min-height: 40px;
     }
     .search-single-main {
-      flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      flex: 1 1 220px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       background: none; border: none; color: var(--text); font-family: inherit; cursor: pointer; text-align: left; padding: 0;
     }
     .list-scroll {
@@ -658,7 +658,7 @@
         repSearchPlaceholder:'ស្វែងរកតាម INV #, ឈ្មោះ, ទូរសព្ទ, ស្លាកលេខ, សេវាកម្ម...',
         repPrintBtn:'🖨 Print Report',
         repExportCsv:'⬇ Export CSV',
-        searchCust:'ស្វែងរកឈ្មោះ ឬលេខទូរសព្ទ (បង្ហាញតែ ១ បន្ទាត់)',openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',male:'ប្រុស',female:'ស្រី',
+        searchCust:'ស្វែងរកឈ្មោះ ឬលេខទូរសព្ទ (បង្ហាញតែ ១ បន្ទាត់)',openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',addInvoiceForCust:'+ Add Invoice',male:'ប្រុស',female:'ស្រី',
         editInv:'កែ Invoice',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
         addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List)',nextInvoice:'បន្តទៅ Invoice →',
         exportStock:'Export Stock CSV'},
@@ -670,7 +670,7 @@
         repSearchPlaceholder:'Search by INV #, customer, phone, plate, job...',
         repPrintBtn:'🖨 Print Report',
         repExportCsv:'⬇ Export CSV',
-        searchCust:'Search Name or Phone (Single-Line Match)',openPaper:'A4 Sheet',historyBtn:'Past Invoices',male:'Male',female:'Female',
+        searchCust:'Search Name or Phone (Single-Line Match)',openPaper:'A4 Sheet',historyBtn:'Past Invoices',addInvoiceForCust:'+ Add Invoice',male:'Male',female:'Female',
         editInv:'Edit Invoice',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
         addItem:'Add to List',itemsTitle:'Repair Parts & Services (List)',nextInvoice:'Continue to Invoice →',
         exportStock:'Export Stock CSV'}
@@ -1001,7 +1001,7 @@
       const lk = e.target.dataset.lblKey;
       if(lk){ draftState.labels[lk] = e.target.value; savePersistent('Auto-Saved'); renderWorkspace(); return; }
       const ck = e.target.dataset.colKey;
-      if(ck){ draftState.columns[ck] = e.target.value; savePersistent('Auto-Saved'); renderWorkspace(); }
+      if(ck){ draftState.columns[ck] = e.target.value; savePersistent('Auto-Saved'); }
     };
     masterRenameList.onchange = e => {
       const fv = e.target.dataset.fvis;
@@ -1321,7 +1321,7 @@
       historyBody.innerHTML=invs.length?invs.map(v=>`<div class="perm-row"><span><strong>${esc(v.invNo)}</strong> · ${esc(v.date||'')} · ${esc(v.plate)} · ${esc(v.job||'')} · <strong>$${calcInvoiceTotal(v).toFixed(2)}</strong></span><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${T().openPaper}</button></div>`).join(''):'<div class="save-hint">No past invoices.</div>';
       historyModal.classList.add('open');
     }
-    function fillInvoiceFormWithCustomer(name){
+    function fillInvoiceFormWithCustomer(name, resetForNewVisit=false){
       selectedCustomerName=name;
       persistRoute();
       const g=draftState.garage, cust=g.customers.find(c=>c.name===name);
@@ -1332,13 +1332,25 @@
       if(form.customer)form.customer.value=name;
       if(form.phone)form.phone.value=cust?.phone||lastInv?.phone||'';
       if(form.gender)form.gender.value=cust?.gender||lastInv?.gender||'ប្រុស';
+      if(form.date)form.date.value=todayISO();
       if(form.plate)form.plate.value=lastVeh?.plate||lastInv?.plate||'';
       if(form.engineNo)form.engineNo.value=lastVeh?.engineNo||lastInv?.engineNo||'';
       if(form.tech)form.tech.value=lastInv?.tech||'';
+      if(resetForNewVisit){
+        draftInvItems=[];
+        draftInvDiscountPct=0;
+        draftInvVatPct=0;
+        if(form.labor)form.labor.value='0';
+        const discEl=form.querySelector('#invDiscountInput');if(discEl)discEl.value='0';
+        const vatEl=form.querySelector('#invVatInput');if(vatEl)vatEl.value='0';
+        const listEl=form.querySelector('#invItemsList');if(listEl)listEl.innerHTML=renderInvoiceListItemsHtml(draftInvItems);
+        const qName=form.querySelector('#qName');
+        if(qName){ qName.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>qName.focus({preventScroll:true}),120); }
+      }
       const banner=document.getElementById('selectedCustBanner');
       if(banner){
         const cnt=g.invoices.filter(i=>i.customer===name).length;
-        banner.innerHTML=`<button class="search-single-main" type="button" data-fill-cust="${esc(name)}"><strong>${esc(name)}</strong> · ${esc(cust?.phone||'')} · <span class="gender-tag">${esc(cust?.gender||'')}</span></button><button class="btn btn-gold btn-sm" type="button" data-hist-cust="${esc(name)}">${T().historyBtn} (${cnt})</button>`;
+        banner.innerHTML=`<button class="search-single-main" type="button" data-fill-cust="${esc(name)}"><strong>${esc(name)}</strong> · ${esc(cust?.phone||'')} · <span class="gender-tag">${esc(cust?.gender||'')}</span></button><div class="btn-row"><button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(name)}">${T().addInvoiceForCust}</button><button class="btn btn-sm" type="button" data-hist-cust="${esc(name)}">${T().historyBtn} (${cnt})</button></div>`;
       }
     }
 
@@ -1428,7 +1440,7 @@
             <div class="search-single-line" id="selectedCustBanner">
               ${singleMatch
                 ? `<button class="search-single-main" type="button" data-fill-cust="${esc(singleMatch.name)}"><strong>${esc(singleMatch.name)}</strong> · ${esc(singleMatch.phone)} · <span class="gender-tag">${esc(singleMatch.gender||'-')}</span></button>
-                   <button class="btn btn-gold btn-sm" type="button" data-hist-cust="${esc(singleMatch.name)}">${t.historyBtn} (${activeCnt})</button>`
+                   <div class="btn-row"><button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(singleMatch.name)}">${t.addInvoiceForCust}</button><button class="btn btn-sm" type="button" data-hist-cust="${esc(singleMatch.name)}">${t.historyBtn} (${activeCnt})</button></div>`
                 : `<span class="save-hint">រកមិនឃើញអតិថិជនដែលស្វែងរក</span>`}
             </div>
             <form data-add-inv="1" style="display:grid;gap:10px;">
@@ -1776,6 +1788,7 @@
       if(e.target.dataset.vehNextInv){const invForm=draftState.forms.find(x=>x.type==='invoice');if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;persistRoute();if(invForm){navigateTo(invForm.id);setTimeout(()=>fillInvoiceFormWithCustomer(selectedCustomerName),30);}}
       if(e.target.dataset.fillCust){fillInvoiceFormWithCustomer(e.target.dataset.fillCust);renderWorkspace();}
+      if(e.target.dataset.addInvCust){fillInvoiceFormWithCustomer(e.target.dataset.addInvCust,true);return;}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft(false);}
       if(e.target.dataset.delArr){
         if(!isAdminSession()){alert('Admin តែមួយគត់ដែលអាចលុបទិន្នន័យបាន។');return;}
