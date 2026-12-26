@@ -851,7 +851,7 @@
 
     const defaultGarageData = () => ({
       customers:[{id:1,date:'2026-12-20',name:'សុខ ដារ៉ា',phone:'012 345 678',gender:'ប្រុស'}],
-      vehicles:[{id:1,date:'2026-12-20',plate:'2CD-8899',model:'Toyota Camry',engineNo:'2GR-998877',owner:'សុខ ដារ៉ា'}],
+      vehicles:[{id:1,date:'2026-12-20',plate:'2CD-8899',model:'Toyota Camry',engineNo:'2GR-998877',chassisNo:'',owner:'សុខ ដារ៉ា'}],
       repairs:[{id:1,date:'2026-12-25',plate:'2CD-8899',owner:'សុខ ដារ៉ា',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',tech:'ជាង វណ្ណា',status:'In Repair',labor:65}],
       stockIn:[{id:1,date:'2026-12-20',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:30,price:28}],
       stockOut:[{id:1,date:'2026-12-25',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:5,price:28}],
@@ -1275,7 +1275,6 @@
       return Math.abs(ref-d)/86400000<=7&&d.getFullYear()===ref.getFullYear();
     }
 
-    /* --- Invoice Customer Edit & Audit Log Helpers --- */
     function formatDateTimeNow(){
       const d = new Date();
       const pad = n => String(n).padStart(2, '0');
@@ -1773,25 +1772,15 @@
         } else if(f.type==='menu'){
           body=`<div class="menu-grid">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
-          const vehFormId=draftState.forms.find(x=>x.type==='vehicles')?.id||'';
-          const invFormId=draftState.forms.find(x=>x.type==='invoice')?.id||'';
           body=`<form data-add-cust="1" class="grid-3">
             <label class="field-lbl">${esc(L('custName'))}<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
             <label class="field-lbl">${esc(L('custPhone'))}<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
             <label class="field-lbl">${esc(L('custGender'))}<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
+            <label class="field-lbl">ម៉ាករថយន្ត (Model)<input class="field-control" name="model" placeholder="Toyota Camry" /></label>
+            <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" /></label>
+            <label class="field-lbl">លេខតួ (Chassis No)<input class="field-control" name="chassisNo" placeholder="JT2BF22K..." /></label>
             <button class="btn btn-gold btn-sm span-all-fit" type="submit">+ រក្សាទុក &amp; ទៅ Form ទី ២ (រថយន្ត)</button>
-          </form>
-          <div class="list-scroll">${g.customers.map((c,i)=>`<div class="list-card ${c.name===selectedCustomerName?'active':''}">
-            <div class="list-main">
-              <span class="list-title">${esc(c.name)} <span class="gender-tag">${esc(c.gender||'-')}</span></span>
-              <span class="list-sub">${esc(c.phone)}</span>
-            </div>
-            <div class="list-actions">
-              ${vehFormId?`<button class="btn btn-sm" data-go-veh="${esc(c.name)}">រថយន្ត</button>`:''}
-              ${invFormId?`<button class="btn btn-gold btn-sm" data-go-inv="${esc(c.name)}">Invoice</button>`:''}
-              <button class="btn btn-danger btn-sm" data-del-arr="customers:${i}">✕</button>
-            </div>
-          </div>`).join('')}</div>`;
+          </form>`;
         } else if(f.type==='vehicles'){
           const ownerDefault = selectedCustomerName || g.customers[0]?.name || '';
           body=`<form data-add-veh="1" class="grid-4">
@@ -1807,11 +1796,11 @@
           <div class="list-scroll">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card">
             <div class="list-main">
               <span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span>
-              <span class="list-sub">${esc(v.date||'')} · Engine: ${esc(v.engineNo||'-')}</span>
+              <span class="list-sub">${esc(v.date||'')} · ${v.model?`Model: ${esc(v.model)} · `:''}Engine: ${esc(v.engineNo||'-')}${v.chassisNo?` · Chassis: ${esc(v.chassisNo)}`:''}</span>
             </div>
             <div class="list-actions">
               <button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button>
-              <button class="btn btn-danger btn-sm" type="button" data-del-arr="vehicles:${i}">✕</button>
+              <button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button>
             </div>
           </div>`;}).join('')}</div>`;
         } else if(f.type==='invoice'){
@@ -2141,8 +2130,22 @@
         updateAccessUI();navigateTo(draftState.flow.afterLoginTargets||[draftState.forms.find(x=>x.type==='menu')?.id]);
       }
       if(f.dataset.addCust){
-        e.preventDefault();const name=f.name.value.trim();
-        g.customers.push({id:Date.now(),date:todayISO(),name,phone:f.phone.value.trim(),gender:f.gender.value});
+        e.preventDefault();
+        const name=f.name.value.trim(),phone=f.phone.value.trim(),gender=f.gender.value;
+        const model=(f.model?.value||'').trim(),plate=(f.plate?.value||'').trim(),chassisNo=(f.chassisNo?.value||'').trim();
+        const date=todayISO();
+        g.customers.push({id:Date.now(),date,name,phone,gender});
+        if(plate||model||chassisNo){
+          const existingVeh=plate?g.vehicles.find(v=>v.plate===plate):null;
+          if(existingVeh){
+            existingVeh.owner=name;
+            if(model)existingVeh.model=model;
+            if(chassisNo)existingVeh.chassisNo=chassisNo;
+            existingVeh.date=date;
+          } else {
+            g.vehicles.push({id:Date.now()+1,date,plate,model,engineNo:'',chassisNo,owner:name});
+          }
+        }
         selectedCustomerName=name;persistRoute();savePersistent('Auto-Saved');applyDraft(false);
         const vehForm=draftState.forms.find(x=>x.type==='vehicles'),invForm=draftState.forms.find(x=>x.type==='invoice');
         if(draftState.flow.mode==='step'){if(vehForm)navigateTo(vehForm.id);else if(invForm)navigateTo(invForm.id);}
