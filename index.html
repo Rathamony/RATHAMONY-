@@ -93,6 +93,10 @@
     .plat-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); flex-shrink: 0; }
     .plat-title { margin: 0; font-size: clamp(1rem, 2.2vw, 1.2em); font-weight: 700; color: var(--gold-bright); overflow-wrap: anywhere; }
     .field-lbl { display: grid; gap: 4px; font-size: clamp(11.5px, 1.5vw, 13px); color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+    .register-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+    @media (max-width: 640px) {
+      .register-split-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 8px; }
@@ -1772,12 +1776,12 @@
         } else if(f.type==='menu'){
           body=`<div class="menu-grid">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
-          body=`<form data-add-cust="1" class="grid-3">
+          body=`<form data-add-cust="1" class="register-split-grid">
             <label class="field-lbl">${esc(L('custName'))}<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
-            <label class="field-lbl">${esc(L('custPhone'))}<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
-            <label class="field-lbl">${esc(L('custGender'))}<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
             <label class="field-lbl">ម៉ាករថយន្ត (Model)<input class="field-control" name="model" placeholder="Toyota Camry" /></label>
+            <label class="field-lbl">${esc(L('custPhone'))}<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
             <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" /></label>
+            <label class="field-lbl">${esc(L('custGender'))}<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
             <label class="field-lbl">លេខតួ (Chassis No)<input class="field-control" name="chassisNo" placeholder="JT2BF22K..." /></label>
             <button class="btn btn-gold btn-sm span-all-fit" type="submit">+ រក្សាទុក &amp; ទៅ Form ទី ២ (រថយន្ត)</button>
           </form>`;
