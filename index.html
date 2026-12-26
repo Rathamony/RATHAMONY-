@@ -29,7 +29,7 @@
     body {
       margin: 0; min-height: 100dvh; width: 100%; max-width: 100vw; overflow-x: clip; overscroll-behavior: none;
       font-family: var(--font-active); font-size: var(--font-size); color: var(--text);
-      padding: 68px clamp(10px, 3vw, 18px) 96px; position: relative; text-rendering: optimizeLegibility;
+      padding: 68px clamp(10px, 3vw, 18px) 112px; position: relative; text-rendering: optimizeLegibility;
       background: linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
     body.modal-locked { overflow: hidden; height: 100dvh; position: fixed; inset: 0; }
@@ -117,27 +117,17 @@
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 10px; }
     .menu-tile { position: relative; padding: 14px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; text-align: left; display: grid; gap: 4px; min-width: 0; }
     .menu-tile:hover { border-color: var(--gold-bright); background: rgba(245,185,33,0.22); }
-    .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.22); color: #fecaca; }
-    .menu-tile.setting-tile { grid-column: 1 / -1; min-height: 76px; align-content: center; border-color: rgba(245,185,33,0.72); background: rgba(245,185,33,0.14); }
+    /* Point 1: Menu Hub swap — Logout full-width bottom tile, Setting in grid */
+    .menu-tile.logout-tile { grid-column: 1 / -1; min-height: 76px; align-content: center; border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.22); color: #fecaca; }
+    .menu-tile.setting-tile { border-color: rgba(245,185,33,0.72); background: rgba(245,185,33,0.14); }
     .menu-tile small { color: var(--muted); font-weight: 400; }
     .menu-role-note { padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: var(--muted); }
     .stock-alert-pill { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(239,68,68,0.28); color: #fecaca; border: 1px solid rgba(239,68,68,0.75); }
 
-    body.admin-inline-ready [data-inline-edit] {
-      cursor: pointer;
-      -webkit-touch-callout: none;
-    }
-    body.admin-inline-ready [data-inline-edit]:hover,
-    body.admin-inline-ready [data-inline-edit]:focus {
-      outline: none;
-      background: transparent;
-    }
+    body.admin-inline-ready [data-inline-edit] { cursor: pointer; -webkit-touch-callout: none; }
+    body.admin-inline-ready [data-inline-edit]:hover, body.admin-inline-ready [data-inline-edit]:focus { outline: none; background: transparent; }
 
-    .inline-popover {
-      position: fixed; z-index: 140; display: none; width: min(360px, 92vw);
-      background: #0f1522; border: 1.5px solid var(--gold); border-radius: 14px;
-      padding: 12px; box-shadow: 0 18px 44px rgba(0,0,0,0.72); gap: 8px;
-    }
+    .inline-popover { position: fixed; z-index: 140; display: none; width: min(360px, 92vw); background: #0f1522; border: 1.5px solid var(--gold); border-radius: 14px; padding: 12px; box-shadow: 0 18px 44px rgba(0,0,0,0.72); gap: 8px; }
     .inline-popover.open { display: grid; }
     .inline-popover-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--gold-bright); font-weight: 800; }
 
@@ -153,7 +143,7 @@
     .status-badge.debt { background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
 
     .report-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .report-tbl-wrap { max-height: 360px; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,12,22,0.58); overscroll-behavior: contain; }
+    .report-tbl-wrap { max-height: clamp(220px, 42dvh, 360px); overflow-y: auto; overflow-x: auto; touch-action: pan-y; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,12,22,0.58); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
     .report-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .report-tbl th, .report-tbl td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.11); text-align: left; }
     .report-tbl th { position: sticky; top: 0; z-index: 2; background: #101726; color: var(--gold-bright); font-weight: 800; }
@@ -165,6 +155,8 @@
 
     .cust-inv-box { padding: 10px; border-radius: 14px; background: rgba(9, 14, 24, 0.62); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; }
     .list-scroll { display: grid; gap: 6px; max-height: clamp(220px, 42dvh, 360px); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; padding-right: 4px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    /* Point 4: Stock Balance internal scroll list */
+    .stock-balance-scroll { max-height: clamp(210px, 34dvh, 300px); }
     .list-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; border-radius: 12px; background: rgba(10,15,26,0.56); border: 1px solid rgba(255,255,255,0.13); font-size: 12.5px; cursor: pointer; }
     .list-card.active { border-color: #38bdf8; background: rgba(56,189,248,0.14); }
     .list-main { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
@@ -182,16 +174,45 @@
     .calc-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .calc-totals { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 
-    .paper-sheet { background: #fff; color: #111827; padding: clamp(18px, 3.2vw, 32px); border-radius: 10px; width: min(860px, 96vw); max-height: 90vh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; font-family: var(--font-km), 'Inter', sans-serif; }
-    .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 16px; }
-    .paper-company { font-size: clamp(18px, 3vw, 22px); font-weight: 800; color: #0f172a; margin: 0; }
-    .paper-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 13px; border: 1px solid #e2e8f0; }
-    .paper-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13px; }
-    .paper-tbl th, .paper-tbl td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
-    .paper-tbl th { background: #0f172a; color: #fff; }
-    .paper-summary { margin-left: auto; width: min(320px, 100%); display: grid; gap: 6px; font-size: 13.5px; }
+    /* Point 6 & 7: Invoice A4 Paper — .paper-meta removed, metadata in .paper-head, standard A4 sizing */
+    .paper-sheet {
+      background: #fff; color: #111827; padding: 18px 22px; border-radius: 10px;
+      width: min(794px, 96vw); max-height: 90vh; overflow-y: auto; overflow-x: auto; touch-action: pan-y;
+      font-family: var(--font-km), 'Inter', sans-serif; font-variant-numeric: tabular-nums;
+    }
+    .paper-head {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 10px 18px; align-items: start;
+      border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .paper-company { font-size: 19px; font-weight: 800; color: #0f172a; margin: 0 0 4px; line-height: 1.3; }
+    .paper-invoice-box { text-align: right; font-size: 12px; line-height: 1.45; }
+    .paper-invoice-title { font-size: 17px; font-weight: 800; color: #b45309; }
+    .paper-head-meta {
+      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px; padding-top: 8px; border-top: 1px dashed #cbd5e1;
+      font-size: 11.5px; line-height: 1.45; color: #1e293b;
+    }
+    .paper-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 12px; font-size: 12px; }
+    .paper-tbl th, .paper-tbl td { border: 1px solid #cbd5e1; padding: 6px 8px; vertical-align: middle; }
+    .paper-tbl th { background: #0f172a; color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; text-align: left; }
+    .paper-tbl th.num, .paper-tbl td.num { text-align: right; white-space: nowrap; }
+    .paper-tbl th.center, .paper-tbl td.center { text-align: center; white-space: nowrap; }
+    .paper-tbl td.desc { overflow-wrap: anywhere; line-height: 1.4; }
+    .paper-summary { margin-left: auto; width: min(300px, 100%); display: grid; gap: 4px; font-size: 12.5px; }
     .paper-sum-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #cbd5e1; }
-    .paper-total { text-align: right; font-size: 17px; font-weight: 800; color: #0f172a; padding-top: 6px; }
+    .paper-total { text-align: right; font-size: 16px; font-weight: 800; color: #0f172a; padding-top: 6px; }
+
+    @media (max-width: 640px) {
+      .paper-sheet { padding: 14px; }
+      .paper-head { grid-template-columns: 1fr; gap: 8px; }
+      .paper-invoice-box { text-align: left; }
+      .paper-head-meta { grid-template-columns: 1fr; font-size: 11px; }
+      .paper-company { font-size: 16.5px; }
+      .paper-tbl { font-size: 11px; }
+      .paper-tbl th, .paper-tbl td { padding: 5px 5px; }
+      .paper-tbl th { font-size: 10px; }
+    }
 
     .gender-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.2); color: #bae6fd; }
     .role-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
@@ -242,6 +263,7 @@
       .locked-form-top { max-height: 150px; }
     }
     @media print {
+      @page { size: A4 portrait; margin: 10mm; }
       body { position: static !important; overflow: visible !important; height: auto !important; background: #fff !important; color: #111827 !important; padding: 0 !important; }
       body::before, body::after, .top-bar, #camboDriveSyncBar, .inline-popover, .no-print { display: none !important; }
       .app-wrap { max-width: 100% !important; }
@@ -249,7 +271,7 @@
       .brand-sub { color: #334155 !important; text-shadow: none !important; }
       .plat-card { background: #fff !important; color: #111827 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
       #paperModal { display: block !important; position: static !important; background: #fff !important; padding: 0 !important; }
-      .paper-sheet { width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 12mm !important; }
+      .paper-sheet { width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -280,6 +302,7 @@
     </div>
   </div>
 
+  <!-- Point 2 & 3: Permissions Modal with single Dropdown + Display tab -->
   <div class="modal-backdrop" id="permissionsModal" role="dialog" aria-modal="true" aria-labelledby="permissionsTitle">
     <div class="modal-card wide-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -290,15 +313,17 @@
           <button class="btn btn-sm" type="button" id="closePermissionsBtn">✕</button>
         </div>
       </div>
-      <div class="save-hint" data-inline-edit="ui:permHint">Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា និងការកែអក្សរណាដែល User មើលបាន ឬធ្វើបាន។</div>
-      <div class="text-tabs" id="permTabs">
-        <button class="filter-pill active" type="button" data-ptab="forms">Forms (មើល/ចូល)</button>
-        <button class="filter-pill" type="button" data-ptab="actions">Actions (ធ្វើ/លុប/ព្រីន)</button>
-        <button class="filter-pill" type="button" data-ptab="edits">Edit &amp; Settings</button>
-      </div>
+      <div class="save-hint" data-inline-edit="ui:permHint">Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា ការកែអក្សរណា និង Display Settings ណាដែល User មើលបាន ឬធ្វើបាន។</div>
+      <select class="field-control" id="permTabSelect" aria-label="Permissions Category">
+        <option value="forms">Forms (មើល/ចូល)</option>
+        <option value="actions">Actions (ធ្វើ/លុប/ព្រីន)</option>
+        <option value="edits">Edit &amp; Settings</option>
+        <option value="display">Display (ការបង្ហាញ)</option>
+      </select>
       <div id="permTab_forms" class="perm-grid"></div>
       <div id="permTab_actions" class="perm-grid" style="display:none;"></div>
       <div id="permTab_edits" class="perm-grid" style="display:none;"></div>
+      <div id="permTab_display" class="sub-panel" style="display:none;"></div>
       <div class="status-msg" id="permissionsMsg"></div>
       <div class="btn-row" style="justify-content:flex-end;">
         <button class="btn btn-gold btn-sm" type="button" id="savePermissionsBtn" data-inline-edit="ui:permSave">✓ រក្សាទុក Permissions</button>
@@ -480,14 +505,14 @@
         deleteStock:false, exportCsv:true, toggleLang:true
       },
       edits: {
-        inlineEdit:false, openTextEditor:false, changeCreds:false, managePerms:false
+        inlineEdit:false, openTextEditor:false, changeCreds:false, managePerms:false, displaySettings:true
       }
     });
 
     const DEFAULT_I18N = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
         settingBtn:'Setting', permsBtn:'🛡 សិទ្ធិ User', permsTitle:'🛡 កំណត់ Permissions ឱ្យ User', permAllowAll:'✓ អនុញ្ញាតទាំងអស់', permDenyAll:'✕ បិទទាំងអស់',
-        permHint:'Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា និងការកែអក្សរណាដែល User មើលបាន ឬធ្វើបាន។', permSave:'✓ រក្សាទុក Permissions',
+        permHint:'Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា ការកែអក្សរណា និង Display Settings ណាដែល User មើលបាន ឬធ្វើបាន។', permSave:'✓ រក្សាទុក Permissions',
         cancelBtn:'បោះបង់', saveEditBtn:'✓ រក្សាទុកការកែ', auditTitle:'កំណត់ត្រា Edit ឈ្មោះ (Audit Log)',
         credsTitle:'ប្តូរ Username & Password (Admin តែមួយគត់)', credsSave:'រក្សាទុក',
         loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'ចុះឈ្មោះអតិថិជន (Register)',
@@ -505,7 +530,7 @@
         addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List Scroll)'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
         settingBtn:'Setting', permsBtn:'🛡 User Perms', permsTitle:'🛡 User Permissions', permAllowAll:'✓ Allow All', permDenyAll:'✕ Deny All',
-        permHint:'Admin can choose which forms, actions, and text edits User can access.', permSave:'✓ Save Permissions',
+        permHint:'Admin can choose which forms, actions, text edits, and display settings User can access.', permSave:'✓ Save Permissions',
         cancelBtn:'Cancel', saveEditBtn:'✓ Save Edit', auditTitle:'Customer Edit Audit Log',
         credsTitle:'Change Username & Password (Admin Only)', credsSave:'Save',
         loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',
@@ -722,8 +747,8 @@
     let selectedCustomerName=savedRoute?.selectedCustomerName||'';
     let historyCustomerName='';
     let editingCustomerOriginalName='';
-    let reportPeriod='all',reportRefDate=todayISO();
-    let stockReportFilter='all';
+    /* Point 5: Single dropdown report mode ('all' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'stock_all' | 'stock_in' | 'stock_out') */
+    let reportViewMode='all', reportRefDate=todayISO();
     let activePaperInvId=null, paperToastText='';
     let modalDraftItems=[];
     let pendingDeleteCallback=null;
@@ -814,10 +839,42 @@
       },
       edits: {
         inlineEdit:'Inline Edit ផ្ទាល់លើ Form', openTextEditor:'បើក Text Editor Modal',
-        changeCreds:'ប្តូរ Username/Password', managePerms:'កំណត់ Permissions'
+        changeCreds:'ប្តូរ Username/Password', managePerms:'កំណត់ Permissions', displaySettings:'អនុញ្ញាតឱ្យ User កែ Display Settings'
       }
     };
     let permDraft = null;
+    function renderDisplayTab(){
+      const box = document.getElementById('permTab_display');
+      if(!box) return;
+      const m = draftState.master || DEFAULT_MASTER;
+      box.innerHTML = `
+        <div class="grid-2">
+          <label class="field-lbl">Accent Color<input class="field-control" type="color" id="dispAccent" value="${esc(m.accent || '#f5b921')}" /></label>
+          <label class="field-lbl">Layout Mode
+            <select class="field-control" id="dispLayout">
+              <option value="stack" ${draftState.layoutMode==='stack'?'selected':''}>Stack (ជួរឈរ)</option>
+              <option value="grid" ${draftState.layoutMode==='grid'?'selected':''}>Grid (ក្រឡាចត្រង្គ)</option>
+            </select>
+          </label>
+          <label class="field-lbl">Card Opacity (${Number(m.opacity ?? 0.58).toFixed(2)})<input class="field-control" type="range" min="0.15" max="0.95" step="0.01" id="dispOpacity" value="${Number(m.opacity ?? 0.58)}" /></label>
+          <label class="field-lbl">Master BG Dim (${Number(m.cardBgDim ?? 0.34).toFixed(2)})<input class="field-control" type="range" min="0" max="0.85" step="0.01" id="dispCardDim" value="${Number(m.cardBgDim ?? 0.34)}" /></label>
+        </div>
+        <label class="field-lbl">Master Background Image URL<input class="field-control" type="url" id="dispBgImage" value="${esc(m.bgImage || '')}" placeholder="https://..." /></label>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button class="btn btn-sm" type="button" id="dispResetBtn">↺ Reset Display</button>
+        </div>
+      `;
+      document.getElementById('dispAccent').oninput = e => { draftState.master.accent = e.target.value; applyMasterTheme(); renderWorkspace(); };
+      document.getElementById('dispLayout').onchange = e => { draftState.layoutMode = e.target.value; renderWorkspace(); };
+      document.getElementById('dispOpacity').oninput = e => { draftState.master.opacity = +e.target.value; applyMasterTheme(); };
+      document.getElementById('dispCardDim').oninput = e => { draftState.master.cardBgDim = +e.target.value; applyMasterTheme(); };
+      document.getElementById('dispBgImage').onchange = e => { draftState.master.bgImage = e.target.value.trim(); applyMasterTheme(); renderWorkspace(); };
+      document.getElementById('dispResetBtn').onclick = () => {
+        draftState.master = { ...draftState.master, accent: DEFAULT_MASTER.accent, opacity: DEFAULT_MASTER.opacity, cardBgDim: DEFAULT_MASTER.cardBgDim, bgImage: DEFAULT_MASTER.bgImage };
+        draftState.layoutMode = 'stack';
+        applyMasterTheme(); renderWorkspace(); renderDisplayTab();
+      };
+    }
     function renderPermissionsTabs(){
       permDraft = structuredClone(draftState.userPerms || defaultUserPerms());
       ['forms','actions','edits'].forEach(group => {
@@ -828,24 +885,27 @@
           return `<label class="perm-toggle"><span>${esc(meta[key])}</span><input type="checkbox" data-perm-group="${group}" data-perm-key="${key}" ${checked?'checked':''} /></label>`;
         }).join('');
       });
+      renderDisplayTab();
     }
     function openPermissionsModal(){
       if(!isAdminSession()){ alert('Admin តែមួយគត់ដែលអាចកំណត់ Permissions បាន។'); return; }
       permissionsMsg.className = 'status-msg'; permissionsMsg.textContent = '';
+      permTabSelect.value = 'forms';
+      ['forms','actions','edits'].forEach(g => { const el = document.getElementById('permTab_' + g); if(el) el.style.display = g === 'forms' ? 'grid' : 'none'; });
+      const dispEl = document.getElementById('permTab_display'); if(dispEl) dispEl.style.display = 'none';
       renderPermissionsTabs(); permissionsModal.classList.add('open');
     }
     window.openPermissionsModal = openPermissionsModal;
     closePermissionsBtn.onclick = () => permissionsModal.classList.remove('open');
     permissionsModal.onclick = e => { if(e.target === permissionsModal) permissionsModal.classList.remove('open'); };
-    permTabs.onclick = e => {
-      const btn = e.target.closest('[data-ptab]');
-      if(!btn) return;
-      const tab = btn.dataset.ptab;
-      permTabs.querySelectorAll('[data-ptab]').forEach(b => b.classList.toggle('active', b.dataset.ptab === tab));
+    permTabSelect.onchange = () => {
+      const tab = permTabSelect.value;
       ['forms','actions','edits'].forEach(g => {
         const el = document.getElementById('permTab_' + g);
         if(el) el.style.display = (g === tab) ? 'grid' : 'none';
       });
+      const dispEl = document.getElementById('permTab_display');
+      if(dispEl) dispEl.style.display = (tab === 'display') ? 'grid' : 'none';
     };
     permissionsModal.addEventListener('change', e => {
       const inp = e.target.closest('[data-perm-group]');
@@ -868,8 +928,8 @@
     savePermissionsBtn.onclick = () => {
       if(!permDraft) return;
       draftState.userPerms = normalizeState({ ...draftState, userPerms: permDraft }).userPerms;
-      savePersistent('Saved User Permissions'); applyDraft();
-      permissionsMsg.className = 'status-msg ok'; permissionsMsg.textContent = 'បានរក្សាទុក Permissions សម្រាប់ User រួចរាល់!';
+      savePersistent('Saved User Permissions & Display'); applyDraft();
+      permissionsMsg.className = 'status-msg ok'; permissionsMsg.textContent = 'បានរក្សាទុក Permissions និង Display Settings រួចរាល់!';
     };
 
     function closeInlinePopover(){ activeInlineTarget = null; inlinePopover.classList.remove('open'); }
@@ -1219,9 +1279,10 @@
       return Math.abs(ref-d)/86400000<=7&&d.getFullYear()===ref.getFullYear();
     }
     function getFilteredReportInvoices(){
+      const period = reportViewMode.startsWith('stock_') ? 'all' : reportViewMode;
       const rq = reportSearchQuery.trim().toLowerCase();
       return (draftState.garage.invoices || []).filter(v=>{
-        if(!inPeriod(v.date,reportPeriod,reportRefDate))return false;
+        if(!inPeriod(v.date,period,reportRefDate))return false;
         if(!rq)return true;
         const st = getInvoicePaymentState(v).label;
         return `${v.invNo||''} ${v.customer||''} ${v.phone||''} ${v.gender||''} ${v.plate||''} ${v.job||''} ${v.status||''} ${st}`.toLowerCase().includes(rq);
@@ -1235,7 +1296,7 @@
         ...fInv.map(v=>[v.date||'', v.invNo||'', v.customer||'-', v.gender||'-', v.plate||'-', v.job||'-', getInvoicePaymentState(v).label, calcInvoiceTotal(v).toFixed(2)]),
         ['Total', `${fInv.length} Invoices`, '', '', '', '', '', rev.toFixed(2)]];
       const csv = rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'})); a.download = `cambo-report-${reportPeriod}-${reportRefDate||todayISO()}.csv`; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'})); a.download = `cambo-report-${reportViewMode}-${reportRefDate||todayISO()}.csv`; a.click();
     }
 
     function getCustomerEditLogs(name){ const logs=draftState.garage.customerEditLogs||[],q=(name||'').toLowerCase(); return logs.filter(x=>(x.targetName||'').toLowerCase()===q||(x.oldName||'').toLowerCase()===q); }
@@ -1359,7 +1420,6 @@
         else{
           targetInv={id:Date.now(),invNo:'INV-'+String(g.invoices.length+1).padStart(3,'0'),date,customer:custName,phone,gender,plate,engineNo,job,tech,labor,discountPct,vatPct,paidAmount,items,status:statusLabel};
           g.invoices.push(targetInv);
-          // Auto Stock OUT deduction on new Invoice save + Stock Report log
           const ts = formatDateTimeNow();
           items.forEach(it=>{
             if(!it.sku) return;
@@ -1378,14 +1438,50 @@
       invoiceFormModal.classList.add('open');document.body.classList.add('modal-locked');
     }
 
+    /* Point 6 & 7: Invoice A4 Paper — metadata moved into .paper-head, .paper-meta removed, standard A4 table */
     function openInvoicePaper(inv, toast=''){
       if(!hasPerm('actions','printPaper')){ alert('អ្នកមិនមានសិទ្ធិមើល/ព្រីនក្រដាស A4 ទេ។'); return; }
       const t=T();activePaperInvId=inv.id;paperToastText=toast;const c=draftState.company||DEFAULT_STATE.company,items=normalizeInvoiceItems(inv),bk=calcInvoiceBreakdown(inv),pay=getInvoicePaymentState(inv);
-      paperSheet.innerHTML=`<div class="paper-head"><div><h2 class="paper-company">${esc(c.name)}</h2><div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div></div><div style="text-align:right;font-size:13px;"><div style="font-size:18px;font-weight:800;color:#b45309;">INVOICE</div><div>#${esc(inv.invNo)}</div><div>Date: <strong>${esc(inv.date||'')}</strong></div><div>Status: <strong>${esc(pay.label)}</strong></div></div></div>
-        <div class="paper-meta"><div><strong>Customer:</strong> ${esc(inv.customer||'-')}<br><strong>Phone:</strong> ${esc(inv.phone||'-')}<br><strong>Gender:</strong> ${esc(inv.gender||'-')}</div><div><strong>Plate:</strong> ${esc(inv.plate||'-')}<br><strong>Engine No:</strong> ${esc(inv.engineNo||'-')}<br><strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div></div>
-        <table class="paper-tbl"><thead><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th>Unit Price ($)</th><th>Total ($)</th></tr></thead><tbody>${items.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.name||'')}</td><td>${esc(it.unit||'L')}</td><td>${it.qty}</td><td>$${(+it.price||0).toFixed(2)}</td><td>$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}<tr><td>${items.length+1}</td><td>Labor Fee</td><td>job</td><td>1</td><td>$${bk.labor.toFixed(2)}</td><td>$${bk.labor.toFixed(2)}</td></tr></tbody></table>
-        <div class="paper-summary"><div class="paper-sum-row"><span>Subtotal</span><strong>$${bk.subtotal.toFixed(2)}</strong></div><div class="paper-sum-row"><span>Paid</span><strong>$${pay.paid.toFixed(2)}</strong></div><div class="paper-sum-row"><span>ជំពាក់</span><strong>$${pay.balance.toFixed(2)}</strong></div><div class="paper-total">Grand Total: $${bk.total.toFixed(2)}</div></div>
-        <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;" class="no-print"><button class="btn btn-gold btn-sm" type="button" onclick="window.print()">🖨 Print A4</button><button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" onclick="stepBack()">Close</button></div>`;
+      paperSheet.innerHTML=`
+        <div class="paper-head">
+          <div>
+            <h2 class="paper-company">${esc(c.name)}</h2>
+            <div style="font-size:12px;color:#475569;">${esc(c.address)} | Tel: ${esc(c.phone)}</div>
+          </div>
+          <div class="paper-invoice-box">
+            <div class="paper-invoice-title">INVOICE</div>
+            <div>#${esc(inv.invNo)} · Date: <strong>${esc(inv.date||'')}</strong> · Status: <strong>${esc(pay.label)}</strong></div>
+          </div>
+          <div class="paper-head-meta">
+            <div><strong>Customer:</strong> ${esc(inv.customer||'-')} · <strong>Phone:</strong> ${esc(inv.phone||'-')} · <strong>Gender:</strong> ${esc(inv.gender||'-')}</div>
+            <div><strong>Plate:</strong> ${esc(inv.plate||'-')} · <strong>Engine No:</strong> ${esc(inv.engineNo||'-')} · <strong>Mechanic:</strong> ${esc(inv.tech||'-')}</div>
+          </div>
+        </div>
+        <table class="paper-tbl">
+          <colgroup>
+            <col style="width:6%;" />
+            <col style="width:42%;" />
+            <col style="width:10%;" />
+            <col style="width:9%;" />
+            <col style="width:16%;" />
+            <col style="width:17%;" />
+          </colgroup>
+          <thead><tr><th class="center">#</th><th>Description</th><th class="center">Unit</th><th class="center">Qty</th><th class="num">Price ($)</th><th class="num">Total ($)</th></tr></thead>
+          <tbody>
+            ${items.map((it,i)=>`<tr><td class="center">${i+1}</td><td class="desc">${esc(it.name||'')}</td><td class="center">${esc(it.unit||'L')}</td><td class="center">${it.qty}</td><td class="num">$${(+it.price||0).toFixed(2)}</td><td class="num">$${((+it.qty||0)*(+it.price||0)).toFixed(2)}</td></tr>`).join('')}
+            <tr><td class="center">${items.length+1}</td><td class="desc">Labor Fee</td><td class="center">job</td><td class="center">1</td><td class="num">$${bk.labor.toFixed(2)}</td><td class="num">$${bk.labor.toFixed(2)}</td></tr>
+          </tbody>
+        </table>
+        <div class="paper-summary">
+          <div class="paper-sum-row"><span>Subtotal</span><strong>$${bk.subtotal.toFixed(2)}</strong></div>
+          <div class="paper-sum-row"><span>Paid</span><strong>$${pay.paid.toFixed(2)}</strong></div>
+          <div class="paper-sum-row"><span>ជំពាក់</span><strong>$${pay.balance.toFixed(2)}</strong></div>
+          <div class="paper-total">Grand Total: $${bk.total.toFixed(2)}</div>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-gold btn-sm" type="button" onclick="window.print()">🖨 Print A4</button>
+          <button class="btn btn-sm" type="button" style="color:#111;border-color:#94a3b8;background:#fff;" onclick="stepBack()">Close</button>
+        </div>`;
       navStack.push({ kind: 'modal', modal: 'paper', invId: inv.id });
       paperModal.classList.add('open');
     }
@@ -1499,62 +1595,66 @@
             </form>
             <div class="sub-panel">
               <strong data-inline-edit="ui:stockBalance">${esc(t.stockBalance)}</strong>
-              <div class="list-scroll">${bal.map(x=>{
+              <div class="list-scroll stock-balance-scroll">${bal.map(x=>{
                 const isLow = Number(x.qty) <= 1;
                 return `<div class="list-card" style="${isLow?'border-color:rgba(239,68,68,0.75);':''}"><div class="list-main"><span class="list-title">${esc(x.sku)} · ${esc(x.name||'')} ${isLow?'<span class="status-badge unpaid">ជិតអស់ / សល់ 1</span>':''}</span><span class="list-sub">${esc(C('stkBalPrice'))}: $${(+x.price||0).toFixed(2)}</span></div><span class="item-sub">${esc(C('stkBalQty'))}: ${x.qty}</span></div>`;
               }).join('')}</div>
             </div>`;
         } else {
-          const fInv=getFilteredReportInvoices(),rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
-          const stockLogs = (g.stockLogs || []).filter(l => stockReportFilter === 'all' || l.type === stockReportFilter).slice().reverse();
+          /* Point 5: Single dropdown selects EITHER Invoice report OR Stock report (never both together) */
+          const isStockView = reportViewMode.startsWith('stock_');
+          const stockFilterType = reportViewMode === 'stock_in' ? 'IN' : (reportViewMode === 'stock_out' ? 'OUT' : 'all');
+          const toolbarHtml = `<div class="report-toolbar no-print">
+              <select class="field-control" style="flex:1 1 260px;" id="reportViewSelect">
+                <option value="all" ${reportViewMode==='all'?'selected':''}>Invoice: ${esc(t.repAll)}</option>
+                <option value="daily" ${reportViewMode==='daily'?'selected':''}>Invoice: ${esc(t.repDaily)}</option>
+                <option value="weekly" ${reportViewMode==='weekly'?'selected':''}>Invoice: ${esc(t.repWeekly)}</option>
+                <option value="monthly" ${reportViewMode==='monthly'?'selected':''}>Invoice: ${esc(t.repMonthly)} (Folders)</option>
+                <option value="yearly" ${reportViewMode==='yearly'?'selected':''}>Invoice: ${esc(t.repYearly)} (Folders)</option>
+                <option value="stock_all" ${reportViewMode==='stock_all'?'selected':''}>Stock Report: ទាំងអស់ (All)</option>
+                <option value="stock_in" ${reportViewMode==='stock_in'?'selected':''}>Stock Report: Stock IN (ស្តុកចូល)</option>
+                <option value="stock_out" ${reportViewMode==='stock_out'?'selected':''}>Stock Report: Stock OUT (ស្តុកចេញ)</option>
+              </select>
+              <div class="btn-row">${hasPerm('actions','exportCsv')?`<button class="btn btn-sm" type="button" id="exportReportCsvBtn" data-inline-edit="ui:repExportCsv">${esc(t.repExportCsv)}</button>`:''}${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" id="printReportBtn" data-inline-edit="ui:repPrintBtn">${esc(t.repPrintBtn)}</button>`:''}</div>
+            </div>`;
 
-          let folderHtml = '';
-          if(reportPeriod === 'monthly' || reportPeriod === 'yearly'){
-            const groups = {};
-            fInv.forEach(inv=>{
-              const key = reportPeriod === 'monthly' ? (inv.date||'').slice(0,7) : (inv.date||'').slice(0,4);
-              const k = key || 'Unknown';
-              if(!groups[k]) groups[k] = [];
-              groups[k].push(inv);
-            });
-            folderHtml = Object.keys(groups).sort().reverse().map(key=>{
-              const items = groups[key];
-              const sum = items.reduce((a,b)=>a+calcInvoiceTotal(b),0);
-              return `<div class="folder-card open">
-                <button class="folder-head" type="button" data-toggle-folder="1"><span>📁 ${esc(key)} (${items.length} Invoices)</span><span>$${sum.toFixed(2)}</span></button>
-                <div class="folder-body">
-                  <div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th>${esc(C('rptDate'))}</th><th>${esc(C('rptNo'))}</th><th>${esc(C('rptName'))}</th><th>${esc(C('rptPlate'))}</th><th style="text-align:right;">${esc(C('rptTotal'))}</th><th class="no-print">${esc(t.repActionCol)}</th></tr></thead><tbody>${items.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print">${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${esc(t.openPaper)}</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+          if(isStockView){
+            const stockLogs = (g.stockLogs || []).filter(l => stockFilterType === 'all' || l.type === stockFilterType).slice().reverse();
+            body = `${toolbarHtml}
+              <div class="sub-panel">
+                <strong>Stock Report Log (កត់ត្រាគ្រប់ដង + ថ្ងៃទី/ម៉ោង)</strong>
+                <div class="report-tbl-wrap">
+                  <table class="report-tbl"><thead><tr><th>#</th><th>Type</th><th>SKU</th><th>Name</th><th>Qty</th><th>Price</th><th>Date &amp; Time</th></tr></thead><tbody>${stockLogs.map(l=>`<tr><td>${l.seq}</td><td>${l.type==='IN'?'Stock IN':'Stock OUT'}</td><td>${esc(l.sku)}</td><td>${esc(l.name||'')}</td><td>${l.type==='IN'?'+':'-'}${l.qty}</td><td>$${(+l.price||0).toFixed(2)}</td><td>${esc(l.timestamp||l.date||'')}</td></tr>`).join('')}</tbody></table>
                 </div>
               </div>`;
-            }).join('');
           } else {
-            folderHtml = `<div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th data-inline-edit="col:rptDate">${esc(C('rptDate'))}</th><th data-inline-edit="col:rptNo">${esc(C('rptNo'))}</th><th data-inline-edit="col:rptName">${esc(C('rptName'))}</th><th data-inline-edit="col:rptPlate">${esc(C('rptPlate'))}</th><th style="text-align:right;" data-inline-edit="col:rptTotal">${esc(C('rptTotal'))}</th><th class="no-print" data-inline-edit="ui:repActionCol">${esc(t.repActionCol)}</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print">${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}" data-inline-edit="ui:openPaper">${esc(t.openPaper)}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+            const fInv=getFilteredReportInvoices(),rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
+            let folderHtml = '';
+            if(reportViewMode === 'monthly' || reportViewMode === 'yearly'){
+              const groups = {};
+              fInv.forEach(inv=>{
+                const key = reportViewMode === 'monthly' ? (inv.date||'').slice(0,7) : (inv.date||'').slice(0,4);
+                const k = key || 'Unknown';
+                if(!groups[k]) groups[k] = [];
+                groups[k].push(inv);
+              });
+              folderHtml = Object.keys(groups).sort().reverse().map(key=>{
+                const items = groups[key];
+                const sum = items.reduce((a,b)=>a+calcInvoiceTotal(b),0);
+                return `<div class="folder-card open">
+                  <button class="folder-head" type="button" data-toggle-folder="1"><span>📁 ${esc(key)} (${items.length} Invoices)</span><span>$${sum.toFixed(2)}</span></button>
+                  <div class="folder-body">
+                    <div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th>${esc(C('rptDate'))}</th><th>${esc(C('rptNo'))}</th><th>${esc(C('rptName'))}</th><th>${esc(C('rptPlate'))}</th><th style="text-align:right;">${esc(C('rptTotal'))}</th><th class="no-print">${esc(t.repActionCol)}</th></tr></thead><tbody>${items.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print">${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${esc(t.openPaper)}</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+                  </div>
+                </div>`;
+              }).join('');
+            } else {
+              folderHtml = `<div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th data-inline-edit="col:rptDate">${esc(C('rptDate'))}</th><th data-inline-edit="col:rptNo">${esc(C('rptNo'))}</th><th data-inline-edit="col:rptName">${esc(C('rptName'))}</th><th data-inline-edit="col:rptPlate">${esc(C('rptPlate'))}</th><th style="text-align:right;" data-inline-edit="col:rptTotal">${esc(C('rptTotal'))}</th><th class="no-print" data-inline-edit="ui:repActionCol">${esc(t.repActionCol)}</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print">${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}" data-inline-edit="ui:openPaper">${esc(t.openPaper)}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+            }
+            body = `${toolbarHtml}
+              <div class="kpi-grid"><div class="kpi-box"><small data-inline-edit="ui:repInvoicesKpi">${esc(t.repInvoicesKpi)}</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small data-inline-edit="ui:repRevenueKpi">${esc(t.repRevenueKpi)}</small><div class="kpi-val">$${rev.toFixed(2)}</div></div></div>
+              ${folderHtml}`;
           }
-
-          body=`<div class="report-toolbar no-print">
-              <div class="grid-2" style="flex:1 1 320px;">
-                <select class="field-control" id="reportPeriodSelect">
-                  <option value="all" ${reportPeriod==='all'?'selected':''}>${esc(t.repAll)}</option>
-                  <option value="daily" ${reportPeriod==='daily'?'selected':''}>${esc(t.repDaily)}</option>
-                  <option value="monthly" ${reportPeriod==='monthly'?'selected':''}>${esc(t.repMonthly)} (Folders)</option>
-                  <option value="yearly" ${reportPeriod==='yearly'?'selected':''}>${esc(t.repYearly)} (Folders)</option>
-                </select>
-                <select class="field-control" id="stockReportFilterSelect">
-                  <option value="all" ${stockReportFilter==='all'?'selected':''}>Stock Report: ទាំងអស់ (All)</option>
-                  <option value="IN" ${stockReportFilter==='IN'?'selected':''}>Stock IN (ស្តុកចូល)</option>
-                  <option value="OUT" ${stockReportFilter==='OUT'?'selected':''}>Stock OUT (ស្តុកចេញ អូតូ)</option>
-                </select>
-              </div>
-              <div class="btn-row">${hasPerm('actions','exportCsv')?`<button class="btn btn-sm" type="button" id="exportReportCsvBtn" data-inline-edit="ui:repExportCsv">${esc(t.repExportCsv)}</button>`:''}${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" id="printReportBtn" data-inline-edit="ui:repPrintBtn">${esc(t.repPrintBtn)}</button>`:''}</div>
-            </div>
-            <div class="kpi-grid"><div class="kpi-box"><small data-inline-edit="ui:repInvoicesKpi">${esc(t.repInvoicesKpi)}</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small data-inline-edit="ui:repRevenueKpi">${esc(t.repRevenueKpi)}</small><div class="kpi-val">$${rev.toFixed(2)}</div></div></div>
-            ${folderHtml}
-            <div class="sub-panel">
-              <strong>Stock Report Log (កត់ត្រាគ្រប់ដង + ថ្ងៃទី/ម៉ោង)</strong>
-              <div class="report-tbl-wrap" style="max-height:240px;">
-                <table class="report-tbl"><thead><tr><th>#</th><th>Type</th><th>SKU</th><th>Name</th><th>Qty</th><th>Price</th><th>Date &amp; Time</th></tr></thead><tbody>${stockLogs.map(l=>`<tr><td>${l.seq}</td><td>${l.type==='IN'?'Stock IN':'Stock OUT'}</td><td>${esc(l.sku)}</td><td>${esc(l.name||'')}</td><td>${l.type==='IN'?'+':'-'}${l.qty}</td><td>$${(+l.price||0).toFixed(2)}</td><td>${esc(l.timestamp||l.date||'')}</td></tr>`).join('')}</tbody></table>
-              </div>
-            </div>`;
         }
 
         const actions=[];
@@ -1584,8 +1684,7 @@
 
     workspaceView.onchange=e=>{
       if(e.target.id==='invStatusSelect'){invStatusFilter=e.target.value;renderWorkspace();return;}
-      if(e.target.id==='reportPeriodSelect'){reportPeriod=e.target.value;renderWorkspace();return;}
-      if(e.target.id==='stockReportFilterSelect'){stockReportFilter=e.target.value;renderWorkspace();return;}
+      if(e.target.id==='reportViewSelect'){reportViewMode=e.target.value;renderWorkspace();return;}
     };
     workspaceView.oninput=e=>{
       if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();}
