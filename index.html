@@ -113,14 +113,6 @@
     .filter-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .filter-pill.active { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
 
-    .inv-top-bar {
-      display: grid;
-      grid-template-columns: minmax(190px, 260px) minmax(200px, 1fr);
-      gap: 8px;
-      align-items: end;
-    }
-    @media (max-width: 640px) { .inv-top-bar { grid-template-columns: 1fr; } }
-
     .status-badge { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; display: inline-block; }
     .status-badge.paid { background: rgba(34,197,94,0.22); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
     .status-badge.unpaid { background: rgba(239,68,68,0.22); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
@@ -706,7 +698,6 @@
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរសព្ទ / ស្លាកលេខ — លទ្ធផលលោតមកលើគេ)',
         custInvListTitle:'បញ្ជីអតិថិជន (Customer Invoice List)',
-        invFilterLbl:'ជ្រើសស្ថានភាព (Filter)', invSelectCustLbl:'ជ្រើសអតិថិជន (ចាស់ + ថ្មី)',
         invAll:'ទាំងអស់ (All)', invPaid:'Paid (បង់គ្រប់)', invUnpaid:'Unpaid (មិនទាន់បង់)', invDebt:'ជំពាក់ (Debt / Partial)',
         openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',addInvoiceForCust:'+ Add New Invoice',male:'ប្រុស',female:'ស្រី',
         editInv:'Edit',deleteInv:'Delete',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
@@ -721,7 +712,6 @@
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'Search Customer (Name / Phone / Plate — Matches Jump to Top)',
         custInvListTitle:'Customer Invoice List',
-        invFilterLbl:'Status Filter', invSelectCustLbl:'Select Customer (All)',
         invAll:'All', invPaid:'Paid', invUnpaid:'Unpaid', invDebt:'ជំពាក់ (Debt)',
         openPaper:'A4 Sheet',historyBtn:'Past Invoices',addInvoiceForCust:'+ Add New Invoice',male:'Male',female:'Female',
         editInv:'Edit',deleteInv:'Delete',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
@@ -1592,22 +1582,6 @@
           ];
 
           body=`
-            <div class="inv-top-bar">
-              <label class="field-lbl"><strong>${t.invFilterLbl}</strong>
-                <select class="field-control" id="invStatusSelect">
-                  <option value="all" ${invStatusFilter==='all'?'selected':''}>${t.invAll}</option>
-                  <option value="paid" ${invStatusFilter==='paid'?'selected':''}>${t.invPaid}</option>
-                  <option value="unpaid" ${invStatusFilter==='unpaid'?'selected':''}>${t.invUnpaid}</option>
-                  <option value="debt" ${invStatusFilter==='debt'?'selected':''}>${t.invDebt}</option>
-                </select>
-              </label>
-              <label class="field-lbl"><strong>${t.invSelectCustLbl}</strong>
-                <select class="field-control" id="invCustomerDropdown">
-                  <option value="">-- ទាំងអស់ (All Customers) --</option>
-                  ${allCustNames.map(n=>`<option value="${esc(n)}" ${selectedCustomerName===n?'selected':''}>${esc(n)}</option>`).join('')}
-                </select>
-              </label>
-            </div>
             <div class="filter-pills">
               <button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all">${t.invAll}</button>
               <button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid">${t.invPaid}</button>
@@ -1826,15 +1800,6 @@
     diagSources.onclick=e=>{const n=e.target.closest('[data-dsrc]');if(n){selectedSource=n.dataset.dsrc;renderDiagram();}};
     diagTargets.onclick=e=>{const n=e.target.closest('[data-dtgt]');if(!n||!selectedSource)return;const tid=n.dataset.dtgt,mf=draftState.forms.find(f=>f.type==='menu'),toggle=arr=>{const idx=arr.indexOf(tid);if(idx>=0)arr.splice(idx,1);else arr.push(tid);};if(selectedSource==='login_after'){draftState.flow.afterLoginTargets=draftState.flow.afterLoginTargets||[];toggle(draftState.flow.afterLoginTargets);}else if(selectedSource.startsWith('btn:')&&mf?.buttons){const b=mf.buttons[+selectedSource.split(':')[1]];if(b){b.targets=b.targets||[];toggle(b.targets);b.kind='nav';}}savePersistent('Auto-Saved');applyDraft(false);};
 
-    workspaceView.onchange=e=>{
-      if(e.target.id==='invStatusSelect'){ invStatusFilter=e.target.value||'all'; renderWorkspace(); }
-      if(e.target.id==='invCustomerDropdown'){
-        selectedCustomerName=e.target.value||'';
-        invSearchQuery=selectedCustomerName;
-        persistRoute();
-        renderWorkspace();
-      }
-    };
     workspaceView.oninput=e=>{
       if(e.target.id==='invSearchInput'){
         invSearchQuery=e.target.value;renderWorkspace();
