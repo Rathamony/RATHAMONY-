@@ -6,7 +6,7 @@
   <title>ខេមបូ អេហ្វិច — Auto Garage System (Card See-Through Master BG)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Serif+Khmer:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@500;700;800&family=Siemreap&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-overlay: rgba(7, 9, 14, 0.44);
@@ -108,9 +108,7 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 8px; }
-    .span-all-fit { grid-column: 1 / -1; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; }
     .kpi-box { padding: 12px; border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); min-width: 0; }
     .kpi-val { font-size: clamp(1.05em, 2.2vw, 1.3em); font-weight: 800; color: var(--gold-bright); margin-top: 4px; }
@@ -121,9 +119,16 @@
     .menu-tile.perm-tile { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.14); color: #bae6fd; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
 
-    /* Admin inline-editable visual cue */
-    body.admin-inline-ready [data-inline-edit] { cursor: pointer; }
-    body.admin-inline-ready [data-inline-edit]:hover { outline: 1px dashed rgba(255, 227, 125, 0.75); outline-offset: 2px; border-radius: 4px; }
+    /* Normal state: គ្មាន outline ឬ highlight រំខានពេលចុច/មើលធម្មតា */
+    body.admin-inline-ready [data-inline-edit] {
+      cursor: pointer;
+      -webkit-touch-callout: none;
+    }
+    body.admin-inline-ready [data-inline-edit]:hover,
+    body.admin-inline-ready [data-inline-edit]:focus {
+      outline: none;
+      background: transparent;
+    }
 
     .inline-popover {
       position: fixed; z-index: 140; display: none; width: min(360px, 92vw);
@@ -245,8 +250,8 @@
 </head>
 <body>
   <div class="top-bar" id="topBar">
-    <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
-    <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
+    <button class="pill-btn" id="openCredsBtn" type="button"><span data-inline-edit="ui:creds">គណនី</span></button>
+    <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel" data-inline-edit="ui:toggle">EN</span></button>
   </div>
 
   <div class="app-wrap">
@@ -257,16 +262,15 @@
       <div class="session-strip" id="sessionStrip">
         <span id="sessionInfo"></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-sm" id="openPermsStripBtn" type="button">🛡 សិទ្ធិ User</button>
-          <button class="btn btn-sm" id="homeMenuBtn" type="button">⌂ ម៉ឺនុយដើម</button>
-          <button class="btn btn-sm btn-danger" id="logoutBtn" type="button">ចាកចេញ</button>
+          <button class="btn btn-sm" id="openPermsStripBtn" type="button"><span data-inline-edit="ui:permsBtn">🛡 សិទ្ធិ User</span></button>
+          <button class="btn btn-sm" id="homeMenuBtn" type="button"><span data-inline-edit="ui:home">⌂ ម៉ឺនុយដើម</span></button>
+          <button class="btn btn-sm btn-danger" id="logoutBtn" type="button"><span data-inline-edit="ui:logout">ចាកចេញ</span></button>
         </div>
       </div>
     </header>
     <main class="workspace" id="workspaceView"></main>
   </div>
 
-  <!-- Inline Edit Popover (Direct edit on any form/menu/label/column text) -->
   <div class="inline-popover" id="inlinePopover" role="dialog" aria-label="Inline Text Edit">
     <div class="inline-popover-head">
       <span id="inlinePopoverTitle">កែអក្សរផ្ទាល់</span>
@@ -279,18 +283,17 @@
     </div>
   </div>
 
-  <!-- Admin Permissions Manager Modal (Reusable from Menu, Strip, or openPermissionsModal()) -->
   <div class="modal-backdrop" id="permissionsModal" role="dialog" aria-modal="true" aria-labelledby="permissionsTitle">
     <div class="modal-card wide-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="color:var(--gold-bright);" id="permissionsTitle">🛡 កំណត់ Permissions ឱ្យ User</strong>
+        <strong style="color:var(--gold-bright);" id="permissionsTitle" data-inline-edit="ui:permTitle">🛡 កំណត់ Permissions ឱ្យ User</strong>
         <div class="btn-row">
-          <button class="btn btn-sm" type="button" id="permAllowAllBtn">✓ អនុញ្ញាតទាំងអស់</button>
-          <button class="btn btn-danger btn-sm" type="button" id="permDenyAllBtn">✕ បិទទាំងអស់</button>
+          <button class="btn btn-sm" type="button" id="permAllowAllBtn" data-inline-edit="ui:permAllowAll">✓ អនុញ្ញាតទាំងអស់</button>
+          <button class="btn btn-danger btn-sm" type="button" id="permDenyAllBtn" data-inline-edit="ui:permDenyAll">✕ បិទទាំងអស់</button>
           <button class="btn btn-sm" type="button" id="closePermissionsBtn">✕</button>
         </div>
       </div>
-      <div class="save-hint">Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា និងការកែអក្សរណាដែល User មើលបាន ឬធ្វើបាន។</div>
+      <div class="save-hint" data-inline-edit="ui:permHint">Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា និងការកែអក្សរណាដែល User មើលបាន ឬធ្វើបាន។</div>
       <div class="text-tabs" id="permTabs">
         <button class="filter-pill active" type="button" data-ptab="forms">Forms (មើល/ចូល)</button>
         <button class="filter-pill" type="button" data-ptab="actions">Actions (ធ្វើ/លុប/ព្រីន)</button>
@@ -301,14 +304,13 @@
       <div id="permTab_edits" class="perm-grid" style="display:none;"></div>
       <div class="status-msg" id="permissionsMsg"></div>
       <div class="btn-row" style="justify-content:flex-end;">
-        <button class="btn btn-gold btn-sm" type="button" id="savePermissionsBtn">✓ រក្សាទុក Permissions</button>
+        <button class="btn btn-gold btn-sm" type="button" id="savePermissionsBtn" data-inline-edit="ui:permSave">✓ រក្សាទុក Permissions</button>
       </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="paperModal"><div class="paper-sheet" id="paperSheet"></div></div>
 
-  <!-- All-Text Editor Modal (Internal/Programmatic access; no top-bar button) -->
   <div class="modal-backdrop" id="textEditorModal" role="dialog" aria-modal="true" aria-labelledby="textEditorTitle">
     <div class="modal-card wide-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -335,14 +337,13 @@
     </div>
   </div>
 
-  <!-- Standalone Modal: Customer Past Invoices -->
   <div class="modal-backdrop" id="historyModal">
     <div class="modal-card wide-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="color:var(--gold-bright);" id="historyTitle">ប្រវត្តិ Invoice ចាស់ៗ</strong>
         <div class="btn-row">
           <button class="btn btn-sm" id="historyEditCustBtn" type="button">✎ Edit ឈ្មោះ</button>
-          <button class="btn btn-gold btn-sm" id="historyAddNewBtn" type="button">+ Add New Invoice</button>
+          <button class="btn btn-gold btn-sm" id="historyAddNewBtn" type="button"><span data-inline-edit="ui:addInvoiceForCust">+ Add New Invoice</span></button>
           <button class="btn btn-sm" id="closeHistoryBtn" type="button">✕</button>
         </div>
       </div>
@@ -350,7 +351,6 @@
     </div>
   </div>
 
-  <!-- Standalone Modal: Add New Invoice / Edit Invoice (Locked Form) -->
   <div class="modal-backdrop" id="invoiceFormModal" role="dialog" aria-modal="true" aria-labelledby="invoiceFormTitle">
     <div class="modal-card wide-modal locked-form-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -364,7 +364,6 @@
     </div>
   </div>
 
-  <!-- Standalone Modal: Edit Customer Info Only + Audit Log -->
   <div class="modal-backdrop" id="customerEditModal" role="dialog" aria-modal="true" aria-labelledby="customerEditTitle">
     <div class="modal-card wide-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -373,21 +372,21 @@
       </div>
       <form id="customerEditForm" style="display:grid;gap:10px;">
         <div class="grid-3">
-          <label class="field-lbl">ឈ្មោះអតិថិជន (Name)<input class="field-control" name="name" required /></label>
-          <label class="field-lbl">លេខទូរសព្ទ (Phone)<input class="field-control" name="phone" required /></label>
-          <label class="field-lbl">ភេទ (Gender)
+          <label class="field-lbl"><span data-inline-edit="label:custName">ឈ្មោះអតិថិជន (Name)</span><input class="field-control" name="name" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:custPhone">លេខទូរសព្ទ (Phone)</span><input class="field-control" name="phone" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:custGender">ភេទ (Gender)</span>
             <select class="field-control" name="gender"><option value="ប្រុស">ប្រុស (Male)</option><option value="ស្រី">ស្រី (Female)</option></select>
           </label>
         </div>
         <div class="status-msg" id="customerEditMsg"></div>
         <div class="btn-row" style="justify-content:flex-end;">
-          <button class="btn btn-sm" type="button" id="cancelCustomerEditBtn">បោះបង់</button>
-          <button class="btn btn-gold btn-sm" type="submit">✓ រក្សាទុកការកែ</button>
+          <button class="btn btn-sm" type="button" id="cancelCustomerEditBtn" data-inline-edit="ui:cancelBtn">បោះបង់</button>
+          <button class="btn btn-gold btn-sm" type="submit" data-inline-edit="ui:saveEditBtn">✓ រក្សាទុកការកែ</button>
         </div>
       </form>
       <div class="sub-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong>កំណត់ត្រា Edit ឈ្មោះ (Audit Log)</strong>
+          <strong data-inline-edit="ui:auditTitle">កំណត់ត្រា Edit ឈ្មោះ (Audit Log)</strong>
           <span class="save-hint" id="customerEditCountBadge">0 ដង</span>
         </div>
         <div class="list-scroll" id="customerEditHistoryList" style="max-height:220px;"></div>
@@ -424,7 +423,7 @@
   <div class="modal-backdrop" id="credsModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="color:var(--gold-bright);">ប្តូរ Username &amp; Password (Admin តែមួយគត់)</strong>
+        <strong style="color:var(--gold-bright);" data-inline-edit="ui:credsTitle">ប្តូរ Username &amp; Password (Admin តែមួយគត់)</strong>
         <button class="btn btn-sm" id="closeCredsBtn" type="button">✕</button>
       </div>
       <form id="credsForm" style="display:grid;gap:9px;">
@@ -433,7 +432,7 @@
         <input class="field-control" id="credNewPass" type="password" placeholder="New Password (8+ chars)" required />
         <input class="field-control" id="credConfirmPass" type="password" placeholder="Confirm Password" required />
         <div class="status-msg" id="credsMsg"></div>
-        <button class="btn btn-gold" type="submit">រក្សាទុក</button>
+        <button class="btn btn-gold" type="submit" data-inline-edit="ui:credsSave">រក្សាទុក</button>
       </form>
     </div>
   </div>
@@ -460,16 +459,14 @@
 
     const DEFAULT_LABELS = {
       custName: 'ឈ្មោះ (Name)', custPhone: 'លេខទូរសព្ទ (Phone)', custGender: 'ភេទ (Gender)',
-      vehDate: 'កាលបរិច្ឆេទ (Date)', vehPlate: 'ស្លាកលេខ (Plate)', vehEngine: 'លេខម៉ាស៊ីន (Engine No)', vehOwner: 'ម្ចាស់រថយន្ត (Owner)',
+      vehModel: 'ម៉ាករថយន្ត (Model)', vehPlate: 'ស្លាកលេខ (Plate)', vehChassis: 'លេខតួ (Chassis No)',
       invCustomer: 'ឈ្មោះ (Auto-Fill)', invPhone: 'លេខទូរសព្ទ (Phone)', invGender: 'ភេទ (Gender)', invDate: 'កាលបរិច្ឆេទ (Date)',
-      invPlate: 'ស្លាកលេខ (Plate)', invEngine: 'លេខម៉ាស៊ីន (Engine No)', invTech: 'ឈ្ោះជាង (Mechanic)', invLabor: 'ថ្លៃឈ្នួល (Labor $)'
+      invPlate: 'ស្លាកលេខ (Plate)', invEngine: 'លេខម៉ាស៊ីន (Engine No)', invTech: 'ឈ្មោះជាង (Mechanic)', invLabor: 'ថ្លៃឈ្នួល (Labor $)'
     };
 
     const DEFAULT_COLUMNS = {
       custName: 'Name', custPhone: 'Phone', custGender: 'Gender',
-      vehDate: 'Date', vehPlate: 'Plate', vehEngine: 'Engine No', vehOwner: 'Owner', vehGender: 'Gender',
       invDate: 'Date', invNo: '#', invName: 'Name', invGender: 'Gender', invPlate: 'Plate', invJob: 'Job', invTotal: 'Total',
-      repDate: 'Date', repPlate: 'Plate', repOwner: 'Owner', repJob: 'Job', repTech: 'Mechanic', repLabor: 'Labor', repStatus: 'Status',
       stkInDate: 'Date', stkInSku: 'SKU', stkInQty: 'Qty',
       stkOutDate: 'Date', stkOutSku: 'SKU', stkOutQty: 'Qty',
       stkBalSku: 'SKU', stkBalName: 'Part', stkBalQty: 'Balance', stkBalPrice: 'Price',
@@ -482,11 +479,11 @@
     }
 
     const defaultUserPerms = () => ({
-      forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true },
+      forms: { login:true, menu:true, customers:true, stock:true, invoice:true, report:true },
       actions: {
-        addCustomer:true, editCustomer:true, addVehicle:true,
+        addCustomer:true, editCustomer:true,
         createEditInvoice:true, deleteInvoice:false, printPaper:true,
-        toggleRepairStatus:true, deleteStock:false, exportCsv:true, toggleLang:true
+        deleteStock:false, exportCsv:true, toggleLang:true
       },
       edits: {
         inlineEdit:false, openTextEditor:false, changeCreds:false, managePerms:false
@@ -495,27 +492,41 @@
 
     const DEFAULT_I18N = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
-        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'ចុះឈ្មោះអតិថិជន (Register)',vehTitle:'ព័ត៌មានរថយន្ត (Vehicles — Form 2)',
-        repTitle:'ការជួសជុល (Repairs)',stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
+        permsBtn:'🛡 សិទ្ធិ User', permsTitle:'🛡 កំណត់ Permissions ឱ្យ User', permAllowAll:'✓ អនុញ្ញាតទាំងអស់', permDenyAll:'✕ បិទទាំងអស់',
+        permHint:'Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា និងការកែអក្សរណាដែល User មើលបាន ឬធ្វើបាន។', permSave:'✓ រក្សាទុក Permissions',
+        cancelBtn:'បោះបង់', saveEditBtn:'✓ រក្សាទុកការកែ', auditTitle:'កំណត់ត្រា Edit ឈ្មោះ (Audit Log)',
+        credsTitle:'ប្តូរ Username & Password (Admin តែមួយគត់)', credsSave:'រក្សាទុក',
+        loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'ចុះឈ្មោះអតិថិជន (Register)',
+        custLeftPane:'ឆ្វេង · អតិថិជន', custRightPane:'ស្តាំ · រថយន្ត', saveCustBtn:'+ រក្សាទុក & ទៅ Invoice',
+        loginUserLbl:'Username', loginPassLbl:'Password', loginBtn:'Login',
+        stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
         stockInList:'បញ្ជីស្តុកចូល (Stock IN List)',stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)',stockBalance:'ស្តុកនៅសល់ (Balance)',
+        repInvoicesKpi:'Invoices', repRevenueKpi:'Revenue', repActionCol:'Action',
         repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរសព្ទ / ស្លាកលេខ — លទ្ធផលលោតមកលើគេ)',
         invAll:'ទាំងអស់ (All)', invPaid:'Paid (បង់គ្រប់)', invUnpaid:'Unpaid (មិនទាន់បង់)', invDebt:'ជំពាក់ (Debt / Partial)',
         openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',addInvoiceForCust:'+ Add New Invoice',male:'ប្រុស',female:'ស្រី',
         editInv:'Edit',deleteInv:'Delete',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
-        addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List Scroll)',nextInvoice:'បន្តទៅ Invoice →'},
+        addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List Scroll)'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
-        loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles (Form 2)',
-        repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
+        permsBtn:'🛡 User Perms', permsTitle:'🛡 User Permissions', permAllowAll:'✓ Allow All', permDenyAll:'✕ Deny All',
+        permHint:'Admin can choose which forms, actions, and text edits User can access.', permSave:'✓ Save Permissions',
+        cancelBtn:'Cancel', saveEditBtn:'✓ Save Edit', auditTitle:'Customer Edit Audit Log',
+        credsTitle:'Change Username & Password (Admin Only)', credsSave:'Save',
+        loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',
+        custLeftPane:'Left · Customer', custRightPane:'Right · Vehicle', saveCustBtn:'+ Save & Go to Invoice',
+        loginUserLbl:'Username', loginPassLbl:'Password', loginBtn:'Login',
+        stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
         stockInList:'Stock IN List',stockOutList:'Stock OUT List',stockBalance:'Stock Balance',
+        repInvoicesKpi:'Invoices', repRevenueKpi:'Revenue', repActionCol:'Action',
         repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'Search Customer (Name / Phone / Plate — Matches Jump to Top)',
         invAll:'All', invPaid:'Paid', invUnpaid:'Unpaid', invDebt:'ជំពាក់ (Debt)',
         openPaper:'A4 Sheet',historyBtn:'Past Invoices',addInvoiceForCust:'+ Add New Invoice',male:'Male',female:'Female',
         editInv:'Edit',deleteInv:'Delete',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
-        addItem:'Add to List',itemsTitle:'Repair Parts & Services (List Scroll)',nextInvoice:'Continue to Invoice →'}
+        addItem:'Add to List',itemsTitle:'Repair Parts & Services (List Scroll)'}
     };
     const i18n = structuredClone(DEFAULT_I18N);
     let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
@@ -570,8 +581,6 @@
 
     const defaultGarageData = () => ({
       customers:[{id:1,date:'2026-12-20',name:'សុខ ដារ៉ា',phone:'012 345 678',gender:'ប្រុស'}],
-      vehicles:[{id:1,date:'2026-12-20',plate:'2CD-8899',model:'Toyota Camry',engineNo:'2GR-998877',chassisNo:'',owner:'សុខ ដារ៉ា'}],
-      repairs:[{id:1,date:'2026-12-25',plate:'2CD-8899',owner:'សុខ ដារ៉ា',job:'ប្តូរប្រេងម៉ាស៊ីន + ហ្វ្រាំង',tech:'ជាង វណ្ណា',status:'In Repair',labor:65}],
       stockIn:[{id:1,date:'2026-12-20',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:30,price:28}],
       stockOut:[{id:1,date:'2026-12-25',sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',qty:5,price:28}],
       invoices:[{
@@ -584,22 +593,20 @@
 
     const makeForm = (type, customId='') => {
       const id=customId||`${type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,5)}`;
-      const t=DEFAULT_I18N.km, map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,vehicles:t.vehTitle,repairs:t.repTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
-      const base={id,type,visible:true,size:(type==='repairs'||type==='stock'||type==='invoice'||type==='report')?'wide':(type==='login'?'compact':'normal'),pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:'',logo:'',title:map[type]||type};
+      const t=DEFAULT_I18N.km, map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
+      const base={id,type,visible:true,size:(type==='stock'||type==='invoice'||type==='report')?'wide':(type==='login'?'compact':'normal'),pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:'',logo:'',title:map[type]||type};
       if(type==='login')base.role='admin'; if(type==='menu')base.buttons=[]; return base;
     };
     const createGarageSystem = () => {
-      const fLogin=makeForm('login','g_login'),fMenu=makeForm('menu','g_menu'),fCust=makeForm('customers','g_cust'),fVeh=makeForm('vehicles','g_veh'),fRep=makeForm('repairs','g_rep'),fStk=makeForm('stock','g_stk'),fInv=makeForm('invoice','g_inv'),fRpt=makeForm('report','g_rpt');
+      const fLogin=makeForm('login','g_login'),fMenu=makeForm('menu','g_menu'),fCust=makeForm('customers','g_cust'),fStk=makeForm('stock','g_stk'),fInv=makeForm('invoice','g_inv'),fRpt=makeForm('report','g_rpt');
       fMenu.buttons=[
         {id:'m1',label:'Register',subLabel:'→ ចុះឈ្មោះអតិថិជន (Register)',targets:[fCust.id],kind:'nav'},
         {id:'m2',label:'Invoice',subLabel:'→ វិក្កយបត្រ (Invoice A4)',targets:[fInv.id],kind:'nav'},
-        {id:'m3',label:'Vehicles',subLabel:'→ ព័ត៌មានរថយន្ត (Vehicles — Form 2)',targets:[fVeh.id],kind:'nav'},
-        {id:'m4',label:'Repairs',subLabel:'→ ការជួសជុល (Repairs)',targets:[fRep.id],kind:'nav'},
         {id:'m5',label:'Stock In/Out',subLabel:'→ ស្តុកចេញចូល (Stock In/Out)',targets:[fStk.id],kind:'nav'},
         {id:'m6',label:'Report',subLabel:'→ របាយការណ៍ (Report)',targets:[fRpt.id],kind:'nav'},
         {id:'m7',label:'Logout',subLabel:'ចាកចេញ',targets:[],kind:'logout'}
       ];
-      return {forms:[fLogin,fMenu,fCust,fVeh,fInv,fRep,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
+      return {forms:[fLogin,fMenu,fCust,fInv,fStk,fRpt],flow:{mode:'step',firstId:fLogin.id,afterLoginTargets:[fMenu.id]}};
     };
     const starter=createGarageSystem();
     const DEFAULT_MASTER={brandTitleKm:'ខេមបូ អេហ្វិច',brandTitleEn:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',fontFamily:"'Kantumruy Pro', 'Noto Sans Khmer', 'Battambang', sans-serif",fontSize:14,accent:'#f5b921',text:'#f5f7fb',bg1:'#121826',bg2:'#0c111c',opacity:0.58,cardBgDim:0.34,bgImage:''};
@@ -623,12 +630,26 @@
       });
     }
 
+    function applyStaticInlineTexts(){
+      const t = T();
+      document.querySelectorAll('[data-inline-edit^="ui:"]').forEach(el=>{
+        const key = el.dataset.inlineEdit.split(':')[1];
+        if(key && t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-inline-edit^="label:"]').forEach(el=>{
+        const key = el.dataset.inlineEdit.split(':')[1];
+        if(key && draftState.labels?.[key] !== undefined) el.textContent = L(key);
+      });
+    }
+
     function normalizeState(raw){
       if(!raw?.forms?.length)return structuredClone(DEFAULT_STATE);
       const defP = defaultUserPerms();
+      const filteredForms = raw.forms.filter(f => f.type !== 'vehicles' && f.type !== 'repairs');
       return {
         ...structuredClone(DEFAULT_STATE),
         ...raw,
+        forms: filteredForms.length ? filteredForms : starter.forms,
         company:{...DEFAULT_STATE.company,...(raw.company||{})},
         master:{...structuredClone(DEFAULT_MASTER),...(raw.master||{})},
         labels:{...DEFAULT_LABELS,...(raw.labels||{})},
@@ -769,16 +790,15 @@
     const L = key => draftState.labels?.[key] ?? DEFAULT_LABELS[key] ?? key;
     const C = key => draftState.columns?.[key] ?? DEFAULT_COLUMNS[key] ?? key;
 
-    /* Permissions Manager Modal (Reusable from anywhere) */
     const PERM_META = {
       forms: {
-        login:'Login Form', menu:'Menu Hub', customers:'Register (ចុះឈ្មោះ)', vehicles:'Vehicles (រថយន្ត)',
-        repairs:'Repairs (ជួសជុល)', stock:'Stock In/Out (ស្តុក)', invoice:'Invoice A4', report:'Report (របាយការណ៍)'
+        login:'Login Form', menu:'Menu Hub', customers:'Register (ចុះឈ្មោះ)',
+        stock:'Stock In/Out (ស្តុក)', invoice:'Invoice A4', report:'Report (របាយការណ៍)'
       },
       actions: {
-        addCustomer:'បន្ថែមអតិថិជន', editCustomer:'កែព័ត៌មាន/ឈ្មោះអតិថិជន', addVehicle:'បន្ថែមរថយន្ត',
+        addCustomer:'បន្ថែមអតិថិជន', editCustomer:'កែព័ត៌មាន/ឈ្មោះអតិថិជន',
         createEditInvoice:'បង្កើត / កែ Invoice', deleteInvoice:'លុប Invoice', printPaper:'ព្រីន / មើលក្រដាស A4',
-        toggleRepairStatus:'ប្តូរស្ថានភាពជួសជុល', deleteStock:'លុបទិន្នន័យស្តុក', exportCsv:'Export CSV', toggleLang:'ប្តូរភាសា KM/EN'
+        deleteStock:'លុបទិន្នន័យស្តុក', exportCsv:'Export CSV', toggleLang:'ប្តូរភាសា KM/EN'
       },
       edits: {
         inlineEdit:'Inline Edit ផ្ទាល់លើ Form', openTextEditor:'បើក Text Editor Modal',
@@ -799,10 +819,8 @@
     }
     function openPermissionsModal(){
       if(!isAdminSession()){ alert('Admin តែមួយគត់ដែលអាចកំណត់ Permissions បាន។'); return; }
-      permissionsMsg.className = 'status-msg';
-      permissionsMsg.textContent = '';
-      renderPermissionsTabs();
-      permissionsModal.classList.add('open');
+      permissionsMsg.className = 'status-msg'; permissionsMsg.textContent = '';
+      renderPermissionsTabs(); permissionsModal.classList.add('open');
     }
     window.openPermissionsModal = openPermissionsModal;
     openPermsStripBtn.onclick = openPermissionsModal;
@@ -828,31 +846,27 @@
     permAllowAllBtn.onclick = () => {
       const all = defaultUserPerms();
       Object.keys(all).forEach(g => Object.keys(all[g]).forEach(k => all[g][k] = true));
-      draftState.userPerms = all;
-      renderPermissionsTabs();
+      draftState.userPerms = all; renderPermissionsTabs();
     };
     permDenyAllBtn.onclick = () => {
       const none = defaultUserPerms();
       Object.keys(none).forEach(g => Object.keys(none[g]).forEach(k => none[g][k] = false));
       none.forms.login = true; none.forms.menu = true;
-      draftState.userPerms = none;
-      renderPermissionsTabs();
+      draftState.userPerms = none; renderPermissionsTabs();
     };
     savePermissionsBtn.onclick = () => {
       if(!permDraft) return;
       draftState.userPerms = normalizeState({ ...draftState, userPerms: permDraft }).userPerms;
-      savePersistent('Saved User Permissions');
-      applyDraft();
-      permissionsMsg.className = 'status-msg ok';
-      permissionsMsg.textContent = 'បានរក្សាទុក Permissions សម្រាប់ User រួចរាល់!';
+      savePersistent('Saved User Permissions'); applyDraft();
+      permissionsMsg.className = 'status-msg ok'; permissionsMsg.textContent = 'បានរក្សាទុក Permissions សម្រាប់ User រួចរាល់!';
     };
 
-    /* Inline Direct Edit Popover */
     function closeInlinePopover(){ activeInlineTarget = null; inlinePopover.classList.remove('open'); }
     inlinePopoverClose.onclick = closeInlinePopover;
 
     function getInlineValue(spec){
-      const [kind, a] = spec.split(':');
+      const [kind, a, b] = spec.split(':');
+      if(kind === 'ui') return draftState.i18nOverrides?.[currentLang]?.[a] ?? DEFAULT_I18N[currentLang]?.[a] ?? '';
       if(kind === 'brandTitle') return currentLang === 'en' ? (draftState.master.brandTitleEn || '') : (draftState.master.brandTitleKm || '');
       if(kind === 'brandSub') return draftState.master.brandSub || '';
       if(kind === 'formTitle') return draftState.forms[+a]?.title || '';
@@ -864,7 +878,13 @@
     }
     function setInlineValue(spec, val, clearDefault=false){
       const [kind, a] = spec.split(':');
-      if(kind === 'brandTitle'){
+      if(kind === 'ui'){
+        draftState.i18nOverrides = draftState.i18nOverrides || { km:{}, en:{} };
+        draftState.i18nOverrides[currentLang] = draftState.i18nOverrides[currentLang] || {};
+        if(clearDefault) delete draftState.i18nOverrides[currentLang][a];
+        else draftState.i18nOverrides[currentLang][a] = val;
+        syncI18nFromState();
+      } else if(kind === 'brandTitle'){
         if(currentLang === 'en') draftState.master.brandTitleEn = clearDefault ? DEFAULT_MASTER.brandTitleEn : val;
         else draftState.master.brandTitleKm = clearDefault ? DEFAULT_MASTER.brandTitleKm : val;
       } else if(kind === 'brandSub'){
@@ -883,9 +903,7 @@
       } else if(kind === 'col'){
         draftState.columns[a] = clearDefault ? DEFAULT_COLUMNS[a] : val;
       }
-      savePersistent('Inline Saved');
-      applyDraft();
-      applyLangUI();
+      savePersistent('Inline Saved'); applyDraft(); applyLangUI();
     }
     function openInlinePopover(el){
       if(!hasPerm('edits','inlineEdit')) return;
@@ -895,10 +913,8 @@
       inlinePopoverTitle.textContent = `កែអក្សរផ្ទាល់ (${spec})`;
       inlinePopoverInput.value = getInlineValue(spec);
       const rect = el.getBoundingClientRect();
-      const top = Math.min(window.innerHeight - 160, Math.max(12, rect.bottom + 8));
-      const left = Math.min(window.innerWidth - 372, Math.max(12, rect.left));
-      inlinePopover.style.top = top + 'px';
-      inlinePopover.style.left = left + 'px';
+      inlinePopover.style.top = Math.min(window.innerHeight - 160, Math.max(12, rect.bottom + 8)) + 'px';
+      inlinePopover.style.left = Math.min(window.innerWidth - 372, Math.max(12, rect.left)) + 'px';
       inlinePopover.classList.add('open');
       setTimeout(()=>{ inlinePopoverInput.focus(); inlinePopoverInput.select(); }, 20);
     }
@@ -906,43 +922,48 @@
       if(!activeInlineTarget) return;
       const val = inlinePopoverInput.value;
       if(!val.trim() && !activeInlineTarget.startsWith('menuSub:')) return;
-      setInlineValue(activeInlineTarget, val, false);
-      closeInlinePopover();
+      setInlineValue(activeInlineTarget, val, false); closeInlinePopover();
     };
     inlinePopoverClear.onclick = () => {
       if(!activeInlineTarget) return;
-      setInlineValue(activeInlineTarget, '', true);
-      closeInlinePopover();
+      setInlineValue(activeInlineTarget, '', true); closeInlinePopover();
     };
     inlinePopoverInput.onkeydown = e => {
       if(e.key === 'Enter'){ e.preventDefault(); inlinePopoverSave.click(); }
       if(e.key === 'Escape'){ e.preventDefault(); closeInlinePopover(); }
     };
 
-    /* Alt+Click (desktop) or Long-Press (mobile) on any inline-editable text */
+    // ទុកតែ long-press (hold) / Alt+Click / dblclick ដើម្បីបើកផ្ទាំង edit
+    // ហើយបើអូសម្រាមដៃ (pointermove > 8px) ឱ្យ cancel timer ដើម្បីកុំឱ្យលោតច្រឡំពេល scroll
     let _longPressTimer = null;
+    let _pressStart = null;
     document.addEventListener('pointerdown', e => {
       if(!hasPerm('edits','inlineEdit')) return;
       const target = e.target.closest('[data-inline-edit]');
       if(!target) return;
       if(e.altKey){ e.preventDefault(); suppressNextClick = true; openInlinePopover(target); return; }
+      _pressStart = { x: e.clientX, y: e.clientY };
       clearTimeout(_longPressTimer);
       _longPressTimer = setTimeout(()=>{ suppressNextClick = true; openInlinePopover(target); }, 550);
     });
-    document.addEventListener('pointerup', () => clearTimeout(_longPressTimer));
-    document.addEventListener('pointercancel', () => clearTimeout(_longPressTimer));
+    document.addEventListener('pointermove', e => {
+      if(!_pressStart) return;
+      if(Math.hypot(e.clientX - _pressStart.x, e.clientY - _pressStart.y) > 8){
+        clearTimeout(_longPressTimer);
+        _pressStart = null;
+      }
+    });
+    document.addEventListener('pointerup', () => { clearTimeout(_longPressTimer); _pressStart = null; });
+    document.addEventListener('pointercancel', () => { clearTimeout(_longPressTimer); _pressStart = null; });
     document.addEventListener('dblclick', e => {
       if(!hasPerm('edits','inlineEdit')) return;
       const target = e.target.closest('[data-inline-edit]');
       if(!target) return;
-      e.preventDefault();
-      openInlinePopover(target);
+      e.preventDefault(); openInlinePopover(target);
     });
 
-    /* All-Text Editor Modal (Internal/Programmatic; gated by edits.openTextEditor) */
     function renderTextEditorTabs(){
-      const m = draftState.master || DEFAULT_MASTER;
-      const comp = draftState.company || DEFAULT_STATE.company;
+      const m = draftState.master || DEFAULT_MASTER, comp = draftState.company || DEFAULT_STATE.company;
       textTab_brand.innerHTML = `
         <div class="text-editor-row"><label class="field-lbl">Brand Title (KM)</label><input class="field-control" data-text-path="master.brandTitleKm" value="${esc(m.brandTitleKm)}" /></div>
         <div class="text-editor-row"><label class="field-lbl">Brand Title (EN)</label><input class="field-control" data-text-path="master.brandTitleEn" value="${esc(m.brandTitleEn)}" /></div>
@@ -959,15 +980,13 @@
         `<div class="text-editor-row"><label class="field-lbl">Menu Button #${bi+1}</label><div style="display:grid;gap:6px;"><input class="field-control" data-menu-btn="${bi}" value="${esc(b.label)}" placeholder="Label" /><input class="field-control" data-menu-sub="${bi}" value="${esc(b.subLabel || '')}" placeholder="Sub-text (ទទេ = យក Form Title)" /></div></div>`
       ).join('');
       textTab_forms.innerHTML = formRows + (menuRows ? `<strong style="color:var(--gold-bright);margin-top:4px;">Menu Buttons &amp; Sub-Text</strong>` + menuRows : '');
-
       textTab_labels.innerHTML = Object.keys(DEFAULT_LABELS).map(k =>
         `<div class="text-editor-row"><label class="field-lbl">${esc(k)}</label><input class="field-control" data-label-key="${esc(k)}" value="${esc(L(k))}" /></div>`
       ).join('');
-
       const colRows = Object.keys(DEFAULT_COLUMNS).map(k =>
         `<div class="text-editor-row"><label class="field-lbl">Col: ${esc(k)}</label><input class="field-control" data-col-key="${esc(k)}" value="${esc(C(k))}" /></div>`
       ).join('');
-      const uiKeys = ['home','logout','back','searchCust','invAll','invPaid','invUnpaid','invDebt','openPaper','historyBtn','addInvoiceForCust','editInv','deleteInv','saveInv','addItem','itemsTitle','nextInvoice','stockInList','stockOutList','repDaily','repMonthly','repAll','repPrintBtn','repExportCsv'];
+      const uiKeys = Object.keys(DEFAULT_I18N.km).filter(k => !k.endsWith('Title'));
       const uiRows = uiKeys.map(k =>
         `<div class="text-editor-row"><label class="field-lbl">UI (${currentLang}): ${esc(k)}</label><input class="field-control" data-ui-key="${esc(k)}" value="${esc(T()[k] || '')}" /></div>`
       ).join('');
@@ -1152,8 +1171,6 @@
       if(cust){cust.name=newName;cust.phone=newPhone;cust.gender=newGender;}
       else{cust={id:Date.now(),date:todayISO(),name:newName,phone:newPhone,gender:newGender};g.customers.push(cust);}
       if(oldName&&oldName!==newName){
-        g.vehicles.forEach(v=>{if(v.owner===oldName)v.owner=newName;});
-        g.repairs.forEach(r=>{if(r.owner===oldName)r.owner=newName;});
         g.invoices.forEach(inv=>{if(inv.customer===oldName)inv.customer=newName;});
       }
       g.invoices.forEach(inv=>{if(inv.customer===newName){inv.phone=newPhone;inv.gender=newGender;}});
@@ -1180,7 +1197,7 @@
       const t=T(),g=draftState.garage,bal=calcStockBalance(),isEdit=mode==='edit'&&editingInvId!=null;
       const existing=isEdit?g.invoices.find(x=>String(x.id)===String(editingInvId)):null;
       const name=isEdit?existing.customer:(customerName||selectedCustomerName||g.customers[0]?.name||'');
-      const custObj=g.customers.find(c=>c.name===name),lastInv=[...g.invoices].reverse().find(i=>i.customer===name),lastVeh=[...g.vehicles].reverse().find(v=>v.owner===name);
+      const custObj=g.customers.find(c=>c.name===name),lastInv=[...g.invoices].reverse().find(i=>i.customer===name);
       const existingPay=existing?getInvoicePaymentState(existing):null;
       modalDraftItems=isEdit?normalizeInvoiceItems(existing).map(x=>({...x})):[];
       invoiceFormTitle.textContent=isEdit?`${t.editInv} — ${existing.invNo}`:`${t.addInvoiceForCust} — ${name}`;
@@ -1190,20 +1207,20 @@
           <label class="field-lbl"><span data-inline-edit="label:invPhone">${esc(L('invPhone'))}</span><input class="field-control" name="phone" value="${esc(existing?.phone||custObj?.phone||lastInv?.phone||'')}" required /></label>
           <label class="field-lbl"><span data-inline-edit="label:invGender">${esc(L('invGender'))}</span><select class="field-control" name="gender"><option value="ប្រុស" ${((existing?.gender||custObj?.gender||lastInv?.gender)||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option><option value="ស្រី" ${(existing?.gender||custObj?.gender||lastInv?.gender)==='ស្រី'?'selected':''}>${t.female}</option></select></label>
           <label class="field-lbl"><span data-inline-edit="label:invDate">${esc(L('invDate'))}</span><input class="field-control" type="date" name="date" value="${esc(existing?.date||todayISO())}" required /></label>
-          <label class="field-lbl"><span data-inline-edit="label:invPlate">${esc(L('invPlate'))}</span><input class="field-control" name="plate" value="${esc(existing?.plate||lastVeh?.plate||lastInv?.plate||'')}" required /></label>
-          <label class="field-lbl"><span data-inline-edit="label:invEngine">${esc(L('invEngine'))}</span><input class="field-control" name="engineNo" value="${esc(existing?.engineNo||lastVeh?.engineNo||lastInv?.engineNo||'')}" /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invPlate">${esc(L('invPlate'))}</span><input class="field-control" name="plate" value="${esc(existing?.plate||lastInv?.plate||'')}" required /></label>
+          <label class="field-lbl"><span data-inline-edit="label:invEngine">${esc(L('invEngine'))}</span><input class="field-control" name="engineNo" value="${esc(existing?.engineNo||lastInv?.engineNo||'')}" /></label>
           <label class="field-lbl"><span data-inline-edit="label:invTech">${esc(L('invTech'))}</span><input class="field-control" name="tech" value="${esc(existing?.tech||lastInv?.tech||'')}" required /></label>
           <label class="field-lbl"><span data-inline-edit="label:invLabor">${esc(L('invLabor'))}</span><input class="field-control" type="number" step="0.01" min="0" name="labor" value="${existing?.labor??0}" required /></label>
         </div></div>
         <div class="locked-form-items items-box">
-          <div class="items-head"><strong>${t.itemsTitle}</strong></div>
+          <div class="items-head"><strong data-inline-edit="ui:itemsTitle">${esc(t.itemsTitle)}</strong></div>
           <div class="quick-add-bar">
             <select class="field-control" id="mSku"><option value="">-- SKU --</option>${bal.map(b=>`<option value="${esc(b.sku)}">${esc(b.sku)} (${b.qty})</option>`).join('')}</select>
             <input class="field-control" id="mName" placeholder="ផ្នែកជួសជុល / សេវាកម្ម" />
             ${renderUnitSelectHtml('L','mUnit')}
             <input class="field-control" type="number" step="0.01" min="0.01" id="mQty" value="1" />
             <input class="field-control" type="number" step="0.01" min="0" id="mPrice" value="0" />
-            <button class="btn btn-gold btn-sm" type="button" id="mAddItemBtn">+ ${t.addItem}</button>
+            <button class="btn btn-gold btn-sm" type="button" id="mAddItemBtn">+ <span data-inline-edit="ui:addItem">${esc(t.addItem)}</span></button>
           </div>
           <div class="inv-items-dropdown-wrap" id="mItemsScrollWrap"><div id="mItemsList" style="display:grid;gap:6px;">${renderInvoiceListItemsHtml(modalDraftItems)}</div></div>
           <div class="items-summary"><div class="calc-bar">
@@ -1221,8 +1238,8 @@
           </div></div>
         </div>
         <div class="btn-row" style="justify-content:flex-end;">
-          <button class="btn btn-sm" type="button" id="cancelInvoiceFormBtn">បោះបង់</button>
-          <button class="btn btn-gold btn-sm" type="submit">✓ ${t.saveInv}</button>
+          <button class="btn btn-sm" type="button" id="cancelInvoiceFormBtn" data-inline-edit="ui:cancelBtn">${esc(t.cancelBtn)}</button>
+          <button class="btn btn-gold btn-sm" type="submit">✓ <span data-inline-edit="ui:saveInv">${esc(t.saveInv)}</span></button>
         </div>`;
       const listEl=document.getElementById('mItemsList'),scrollWrap=document.getElementById('mItemsScrollWrap'),statusSel=document.getElementById('mPaymentStatus');
       const recalc=()=>{const itemsSum=modalDraftItems.reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0),sub=itemsSum+Math.max(0,+standaloneInvoiceForm.labor.value||0),d=sub*(Math.max(0,Math.min(100,+standaloneInvoiceForm.discountPct.value||0))/100),v=(sub-d)*(Math.max(0,Math.min(100,+standaloneInvoiceForm.vatPct.value||0))/100);document.getElementById('mGrandPreview').textContent=`$${(sub-d+v).toFixed(2)}`};
@@ -1240,7 +1257,7 @@
         const statusLabel=chosenStatus==='paid'?'Paid':(chosenStatus==='debt'?'ជំពាក់':'Unpaid');
         let targetInv;
         if(isEdit&&existing){Object.assign(existing,{customer:custName,phone,gender,date,plate,engineNo,tech,labor,discountPct,vatPct,paidAmount,items,job,status:statusLabel});targetInv=existing;}
-        else{targetInv={id:Date.now(),invNo:'INV-'+String(g.invoices.length+1).padStart(3,'0'),date,customer:custName,phone,gender,plate,engineNo,job,tech,labor,discountPct,vatPct,paidAmount,items,status:statusLabel};g.invoices.push(targetInv);g.repairs.push({id:Date.now()+2,date,plate,owner:custName,job,tech,labor,status:'In Repair'});}
+        else{targetInv={id:Date.now(),invNo:'INV-'+String(g.invoices.length+1).padStart(3,'0'),date,customer:custName,phone,gender,plate,engineNo,job,tech,labor,discountPct,vatPct,paidAmount,items,status:statusLabel};g.invoices.push(targetInv);}
         selectedCustomerName=custName;persistRoute();savePersistent(t.savedToast);applyDraft();closeInvoiceFormModal();openInvoicePaper(targetInv,t.savedToast);
       };
       invoiceFormModal.classList.add('open');document.body.classList.add('modal-locked');
@@ -1274,7 +1291,7 @@
       const t=T(); workspaceView.classList.toggle('layout-grid',draftState.layoutMode==='grid'); workspaceView.innerHTML='';
       const visible=draftState.forms.filter(f=>f.visible!==false && canUserAccessForm(f.type));
       const list=draftState.flow.mode==='step'?visible.filter(f=>activeFormIds.includes(f.id)):visible;
-      const g=draftState.garage, bal=calcStockBalance(), m=draftState.master||DEFAULT_MASTER;
+      const g=draftState.garage, m=draftState.master||DEFAULT_MASTER;
 
       list.forEach(f=>{
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
@@ -1291,7 +1308,7 @@
         if(f.type==='login'){
           const r=f.role==='user'?'user':'admin';
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
-            <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl">Username<input class="field-control" name="username" required /></label><label class="field-lbl">Password<input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
+            <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl"><span data-inline-edit="ui:loginUserLbl">${esc(t.loginUserLbl)}</span><input class="field-control" name="username" required /></label><label class="field-lbl"><span data-inline-edit="ui:loginPassLbl">${esc(t.loginPassLbl)}</span><input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit"><span data-inline-edit="ui:loginBtn">${esc(t.loginBtn)}</span> (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
           const tilesHtml = (f.buttons||[]).map((b,bi)=>{
             if(b.kind!=='logout' && !(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})) return '';
@@ -1301,7 +1318,7 @@
             return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span data-inline-edit="menuLabel:${bi}">${esc(b.label)}</span><small data-inline-edit="menuSub:${bi}">${esc(subText)}</small></button>`;
           }).join('');
           const permTileHtml = isAdminSession()
-            ? `<button class="menu-tile perm-tile" type="button" data-open-perms="1"><span>🛡 Permissions</span><small>→ កំណត់សិទ្ធិឱ្យ User</small></button>`
+            ? `<button class="menu-tile perm-tile" type="button" data-open-perms="1"><span data-inline-edit="ui:permsBtn">${esc(t.permsBtn)}</span><small data-inline-edit="ui:permHint">${esc(t.permHint)}</small></button>`
             : '';
           body=`<div class="menu-grid">${tilesHtml}${permTileHtml}</div>`;
         } else if(f.type==='customers'){
@@ -1309,31 +1326,20 @@
           body=`<form data-add-cust="1" class="register-split-wrap">
             <div class="register-split-grid">
               <div class="register-col-pane">
-                <h3 class="register-col-title">ឆ្វេង · អតិថិជន</h3>
+                <h3 class="register-col-title" data-inline-edit="ui:custLeftPane">${esc(t.custLeftPane)}</h3>
                 <label class="field-lbl"><span data-inline-edit="label:custName">${esc(L('custName'))}</span><input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
                 <label class="field-lbl"><span data-inline-edit="label:custGender">${esc(L('custGender'))}</span><select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
                 <label class="field-lbl"><span data-inline-edit="label:custPhone">${esc(L('custPhone'))}</span><input class="field-control" name="phone" placeholder="012 345 678" required /></label>
               </div>
               <div class="register-col-pane">
-                <h3 class="register-col-title">ស្តាំ · រថយន្ត</h3>
-                <label class="field-lbl">ម៉ាករថយន្ត (Model)<input class="field-control" name="model" placeholder="Toyota Camry" /></label>
+                <h3 class="register-col-title" data-inline-edit="ui:custRightPane">${esc(t.custRightPane)}</h3>
+                <label class="field-lbl"><span data-inline-edit="label:vehModel">${esc(L('vehModel'))}</span><input class="field-control" name="model" placeholder="Toyota Camry" /></label>
                 <label class="field-lbl"><span data-inline-edit="label:vehPlate">${esc(L('vehPlate'))}</span><input class="field-control" name="plate" placeholder="2CD-8899" /></label>
-                <label class="field-lbl">លេខតួ (Chassis No)<input class="field-control" name="chassisNo" placeholder="JT2BF22K..." /></label>
+                <label class="field-lbl"><span data-inline-edit="label:vehChassis">${esc(L('vehChassis'))}</span><input class="field-control" name="chassisNo" placeholder="JT2BF22K..." /></label>
               </div>
             </div>
-            ${canAddCust ? `<button class="btn btn-gold btn-sm" type="submit">+ រក្សាទុក &amp; ទៅ Form ទី ២ (រថយន្ត)</button>` : `<div class="save-hint">🔒 គ្មានសិទ្ធិបន្ថែមអតិថិជន</div>`}
+            ${canAddCust ? `<button class="btn btn-gold btn-sm" type="submit" data-inline-edit="ui:saveCustBtn">${esc(t.saveCustBtn)}</button>` : `<div class="save-hint">🔒 គ្មានសិទ្ធិបន្ថែមអតិថិជន</div>`}
           </form>`;
-        } else if(f.type==='vehicles'){
-          const ownerDefault = selectedCustomerName || g.customers[0]?.name || '';
-          const canAddVeh = hasPerm('actions','addVehicle');
-          body=`<form data-add-veh="1" class="grid-4">
-            <label class="field-lbl"><span data-inline-edit="label:vehDate">${esc(L('vehDate'))}</span><input class="field-control" type="date" name="date" value="${todayISO()}" required /></label>
-            <label class="field-lbl"><span data-inline-edit="label:vehPlate">${esc(L('vehPlate'))}</span><input class="field-control" name="plate" placeholder="2CD-8899" required /></label>
-            <label class="field-lbl"><span data-inline-edit="label:vehEngine">${esc(L('vehEngine'))}</span><input class="field-control" name="engineNo" placeholder="2GR-998877" /></label>
-            <label class="field-lbl"><span data-inline-edit="label:vehOwner">${esc(L('vehOwner'))}</span><select class="field-control" name="owner" required>${g.customers.map(c=>`<option value="${esc(c.name)}" ${c.name===ownerDefault?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
-            <div class="btn-row span-all-fit" style="justify-content:flex-end;">${canAddVeh?`<button class="btn btn-sm" type="submit">+ រក្សាទុករថយន្ត</button>`:''}<button class="btn btn-gold btn-sm" type="button" data-veh-next-inv="1">${t.nextInvoice}</button></div>
-          </form>
-          <div class="list-scroll">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card"><div class="list-main"><span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span><span class="list-sub">${esc(v.date||'')} · Engine: ${esc(v.engineNo||'-')}</span></div><div class="list-actions"><button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button>${hasPerm('actions','deleteStock')?`<button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button>`:''}</div></div>`;}).join('')}</div>`;
         } else if(f.type==='invoice'){
           const q=invSearchQuery.trim().toLowerCase(),custNamesSet=new Set([...g.customers.map(c=>c.name),...g.invoices.map(i=>i.customer).filter(Boolean)]);
           const custEntries=[...custNamesSet].map(name=>{
@@ -1346,27 +1352,24 @@
             return {name,phone,gender,custInvs,totalSum,debtSum,editCount:getCustomerEditLogs(name).length,statusCode:hasDebt?'debt':(hasUnpaid?'unpaid':'paid'),statusLabel:hasDebt?'ជំពាក់':(hasUnpaid?'Unpaid':'Paid'),matchesStatus,isMatch:q?hay.includes(q):false};
           });
           const filtered=q?custEntries.filter(x=>x.matchesStatus&&x.isMatch):custEntries.filter(x=>x.matchesStatus);
-          body=`<div class="filter-pills"><button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all">${t.invAll}</button><button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid">${t.invPaid}</button><button type="button" class="filter-pill ${invStatusFilter==='unpaid'?'active':''}" data-inv-status="unpaid">${t.invUnpaid}</button><button type="button" class="filter-pill ${invStatusFilter==='debt'?'active':''}" data-inv-status="debt">${t.invDebt}</button></div>
-            <label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" /></label>
-            <div class="cust-inv-box"><div class="list-scroll">${filtered.map(entry=>`<div class="list-card ${entry.name===selectedCustomerName?'active':''}"><div class="list-main"><span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span><span class="list-sub">${esc(entry.phone||'-')} · ${entry.custInvs.length} Inv</span></div><div class="list-actions"><span class="item-sub">$${entry.totalSum.toFixed(2)}</span>${hasPerm('actions','editCustomer')?`<button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button>`:''}<button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button>${hasPerm('actions','createEditInvoice')?`<button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button>`:''}</div></div>`).join('')}</div></div>`;
-        } else if(f.type==='repairs'){
-          const canToggle = hasPerm('actions','toggleRepairStatus');
-          body=`<div class="list-scroll">${g.repairs.map((r,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(r.plate)} · ${esc(r.owner||'-')} · ${esc(r.job)}</span><span class="list-sub">${esc(r.date||'')} · Labor: $${r.labor}</span></div><button class="btn btn-sm" ${canToggle?`data-rep-status="${i}"`:'disabled'}>${esc(r.status)}</button></div>`).join('')}</div>`;
+          body=`<div class="filter-pills"><button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all" data-inline-edit="ui:invAll">${esc(t.invAll)}</button><button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid" data-inline-edit="ui:invPaid">${esc(t.invPaid)}</button><button type="button" class="filter-pill ${invStatusFilter==='unpaid'?'active':''}" data-inv-status="unpaid" data-inline-edit="ui:invUnpaid">${esc(t.invUnpaid)}</button><button type="button" class="filter-pill ${invStatusFilter==='debt'?'active':''}" data-inv-status="debt" data-inline-edit="ui:invDebt">${esc(t.invDebt)}</button></div>
+            <label class="field-lbl"><strong data-inline-edit="ui:searchCust">${esc(t.searchCust)}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" /></label>
+            <div class="cust-inv-box"><div class="list-scroll">${filtered.map(entry=>`<div class="list-card ${entry.name===selectedCustomerName?'active':''}"><div class="list-main"><span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span><span class="list-sub">${esc(entry.phone||'-')} · ${entry.custInvs.length} Inv</span></div><div class="list-actions"><span class="item-sub">$${entry.totalSum.toFixed(2)}</span>${hasPerm('actions','editCustomer')?`<button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button>`:''}<button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}" data-inline-edit="ui:historyBtn">${esc(t.historyBtn)}</button>${hasPerm('actions','createEditInvoice')?`<button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}" data-inline-edit="ui:addInvoiceForCust">${esc(t.addInvoiceForCust)}</button>`:''}</div></div>`).join('')}</div></div>`;
         } else if(f.type==='stock'){
           const canDelStock = hasPerm('actions','deleteStock');
           body=`<div class="grid-2">
-            <div class="sub-panel in"><strong>${t.stockInList}</strong><div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canDelStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div></div>
-            <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canDelStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+            <div class="sub-panel in"><strong data-inline-edit="ui:stockInList">${esc(t.stockInList)}</strong><div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canDelStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+            <div class="sub-panel out"><strong data-inline-edit="ui:stockOutList">${esc(t.stockOutList)}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canDelStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
           </div>`;
         } else {
           const fInv=getFilteredReportInvoices(),rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
-          body=`<div class="report-toolbar no-print"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button></div><div class="btn-row">${hasPerm('actions','exportCsv')?`<button class="btn btn-sm" type="button" id="exportReportCsvBtn">${t.repExportCsv}</button>`:''}${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" id="printReportBtn">${t.repPrintBtn}</button>`:''}</div></div>
-            <div class="kpi-grid"><div class="kpi-box"><small>Invoices</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small>Revenue</small><div class="kpi-val">$${rev.toFixed(2)}</div></div></div>
-            <div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th data-inline-edit="col:rptDate">${esc(C('rptDate'))}</th><th data-inline-edit="col:rptNo">${esc(C('rptNo'))}</th><th data-inline-edit="col:rptName">${esc(C('rptName'))}</th><th data-inline-edit="col:rptPlate">${esc(C('rptPlate'))}</th><th style="text-align:right;" data-inline-edit="col:rptTotal">${esc(C('rptTotal'))}</th><th class="no-print">Action</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print">${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+          body=`<div class="report-toolbar no-print"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all" data-inline-edit="ui:repAll">${esc(t.repAll)}</button><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily" data-inline-edit="ui:repDaily">${esc(t.repDaily)}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly" data-inline-edit="ui:repMonthly">${esc(t.repMonthly)}</button></div><div class="btn-row">${hasPerm('actions','exportCsv')?`<button class="btn btn-sm" type="button" id="exportReportCsvBtn" data-inline-edit="ui:repExportCsv">${esc(t.repExportCsv)}</button>`:''}${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" id="printReportBtn" data-inline-edit="ui:repPrintBtn">${esc(t.repPrintBtn)}</button>`:''}</div></div>
+            <div class="kpi-grid"><div class="kpi-box"><small data-inline-edit="ui:repInvoicesKpi">${esc(t.repInvoicesKpi)}</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small data-inline-edit="ui:repRevenueKpi">${esc(t.repRevenueKpi)}</small><div class="kpi-val">$${rev.toFixed(2)}</div></div></div>
+            <div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th data-inline-edit="col:rptDate">${esc(C('rptDate'))}</th><th data-inline-edit="col:rptNo">${esc(C('rptNo'))}</th><th data-inline-edit="col:rptName">${esc(C('rptName'))}</th><th data-inline-edit="col:rptPlate">${esc(C('rptPlate'))}</th><th style="text-align:right;" data-inline-edit="col:rptTotal">${esc(C('rptTotal'))}</th><th class="no-print" data-inline-edit="ui:repActionCol">${esc(t.repActionCol)}</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print">${hasPerm('actions','printPaper')?`<button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}" data-inline-edit="ui:openPaper">${esc(t.openPaper)}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
         }
 
         const actions=[];
-        if(draftState.flow.mode==='step'&&f.type!=='login'){if(historyStack.length)actions.push(`<button class="btn btn-sm" type="button" data-back="1">${t.back}</button>`);const mf=draftState.forms.find(x=>x.type==='menu');if(mf&&f.type!=='menu')actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}">${t.home}</button>`);}
+        if(draftState.flow.mode==='step'&&f.type!=='login'){if(historyStack.length)actions.push(`<button class="btn btn-sm" type="button" data-back="1" data-inline-edit="ui:back">${esc(t.back)}</button>`);const mf=draftState.forms.find(x=>x.type==='menu');if(mf&&f.type!=='menu')actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}" data-inline-edit="ui:home">${esc(t.home)}</button>`);}
         card.innerHTML=`<div class="plat-head"><div class="plat-brand"><h2 class="plat-title" data-inline-edit="formTitle:${fi}" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
         workspaceView.appendChild(card);
       });
@@ -1378,7 +1381,7 @@
       brandTitle.textContent=currentLang==='en'?(m.brandTitleEn||t.brandTitle):(m.brandTitleKm||t.brandTitle);
       brandTitle.classList.toggle('en-mode',currentLang==='en');
       brandSub.textContent=m.brandSub||t.brandSub;
-      langLabel.textContent=t.toggle;openCredsBtn.textContent=t.creds;homeMenuBtn.textContent=t.home;logoutBtn.textContent=t.logout;
+      applyStaticInlineTexts();
       langToggleBtn.style.display = hasPerm('actions','toggleLang') ? '' : 'none';
       openCredsBtn.style.display = hasPerm('edits','changeCreds') ? '' : 'none';
       localStorage.setItem(LANG_KEY,currentLang);applyMasterTheme();renderWorkspace();
@@ -1400,13 +1403,10 @@
       if(e.target.dataset.back){const prev=historyStack.pop();if(prev){activeFormIds=prev;persistRoute();renderWorkspace();}return;}
       const tile=e.target.closest('[data-menu-kind]');if(tile){if(tile.dataset.menuKind==='logout'){requestLogout();return;}navigateTo(tile.dataset.go.split(','));return;}
       if(e.target.dataset.go){navigateTo(e.target.dataset.go.split(','));return;}
-      if(e.target.dataset.vehNextInv){const invForm=draftState.forms.find(x=>x.type==='invoice');if(invForm){navigateTo(invForm.id);setTimeout(()=>openInvoiceFormModal('add',selectedCustomerName),40);}}
-      if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;persistRoute();if(invForm)navigateTo(invForm.id);}
       if(e.target.closest('[data-edit-cust]')){openCustomerEditModal(e.target.closest('[data-edit-cust]').dataset.editCust);return;}
       if(e.target.closest('[data-add-inv-cust]')){const name=e.target.closest('[data-add-inv-cust]').dataset.addInvCust;selectedCustomerName=name;persistRoute();openInvoiceFormModal('add',name);return;}
       if(e.target.dataset.role){const[i,r]=e.target.dataset.role.split(':');draftState.forms[+i].role=r;savePersistent('Auto-Saved');applyDraft();}
       if(e.target.dataset.delArr){if(!hasPerm('actions','deleteStock'))return;const[k,i]=e.target.dataset.delArr.split(':');openConfirmDelete({title:'បញ្ជាក់ការលុប',message:'តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?',onConfirm:()=>{draftState.garage[k].splice(+i,1);savePersistent('Auto-Saved');applyDraft();}});return;}
-      if(e.target.dataset.repStatus!==undefined){if(!hasPerm('actions','toggleRepairStatus'))return;const st=['Pending','In Repair','Done'],r=draftState.garage.repairs[+e.target.dataset.repStatus];r.status=st[(st.indexOf(r.status)+1)%st.length];savePersistent('Auto-Saved');applyDraft();}
       if(e.target.dataset.histCust)openCustomerHistory(e.target.dataset.histCust);
       if(e.target.dataset.openPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.openPaper);if(inv)openInvoicePaper(inv,'');}
       if(e.target.dataset.editPaper){const inv=draftState.garage.invoices.find(x=>String(x.id)===e.target.dataset.editPaper);if(inv)openInvoiceFormModal('edit',inv.customer,inv.id);}
@@ -1421,16 +1421,10 @@
       }
       if(f.dataset.addCust){
         e.preventDefault();if(!hasPerm('actions','addCustomer')){alert('អ្នកមិនមានសិទ្ធិបន្ថែមអតិថិជនទេ។');return;}
-        const name=f.name.value.trim(),phone=f.phone.value.trim(),gender=f.gender.value,model=(f.model?.value||'').trim(),plate=(f.plate?.value||'').trim(),chassisNo=(f.chassisNo?.value||'').trim(),date=todayISO();
+        const name=f.name.value.trim(),phone=f.phone.value.trim(),gender=f.gender.value,date=todayISO();
         g.customers.push({id:Date.now(),date,name,phone,gender});
-        if(plate||model||chassisNo)g.vehicles.push({id:Date.now()+1,date,plate,model,engineNo:'',chassisNo,owner:name});
         selectedCustomerName=name;persistRoute();savePersistent('Auto-Saved');applyDraft();
-        const vehForm=draftState.forms.find(x=>x.type==='vehicles');if(draftState.flow.mode==='step'&&vehForm)navigateTo(vehForm.id);
-      }
-      if(f.dataset.addVeh){
-        e.preventDefault();if(!hasPerm('actions','addVehicle')){alert('អ្នកមិនមានសិទ្ធិបន្ថែមរថយន្តទេ។');return;}
-        const owner=f.owner.value.trim()||selectedCustomerName,plate=f.plate.value.trim(),engineNo=f.engineNo.value.trim(),date=f.date.value||todayISO();
-        g.vehicles.push({id:Date.now(),date,plate,engineNo,owner});selectedCustomerName=owner;persistRoute();savePersistent('Auto-Saved');applyDraft();
+        const invForm=draftState.forms.find(x=>x.type==='invoice');if(draftState.flow.mode==='step'&&invForm)navigateTo(invForm.id);
       }
     };
 
