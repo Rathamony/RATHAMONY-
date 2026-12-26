@@ -55,8 +55,8 @@
     .brand-title.en-mode { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; line-height: 1.2; letter-spacing: 0.1em; }
     .brand-sub { margin: 6px 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(11px, 2.6vw, 15px); font-weight: 800; letter-spacing: clamp(0.14em, 0.34vw, 0.34em); color: var(--muted); text-shadow: 0 2px 8px rgba(0,0,0,0.75); }
     .gold-rule { width: min(260px, 72vw); height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; backdrop-filter: blur(8px); }
-    .session-strip.active { display: flex; }
+
+    .menu-meta-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; background: rgba(245,185,33,0.14); border: 1px solid var(--gold-soft); font-size: 12px; }
 
     .setting-btn { display: inline-flex; align-items: center; gap: 6px; }
     .setting-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
@@ -240,7 +240,6 @@
       body { position: static !important; overflow: visible !important; height: auto !important; background: #fff !important; color: #111827 !important; padding: 0 !important; }
       body::before, body::after, .top-bar, #camboDriveSyncBar, .inline-popover, .no-print { display: none !important; }
       .app-wrap { max-width: 100% !important; }
-      .brand-header .session-strip { display: none !important; }
       .brand-title { -webkit-text-fill-color: #111827 !important; background: none !important; filter: none !important; }
       .brand-sub { color: #334155 !important; text-shadow: none !important; }
       .plat-card { background: #fff !important; color: #111827 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
@@ -260,20 +259,6 @@
       <h1 class="brand-title" id="brandTitle" data-inline-edit="brandTitle">ខេមបូ អេហ្វិច</h1>
       <p class="brand-sub" id="brandSub" data-inline-edit="brandSub">AUTO GARAGE SYSTEM</p>
       <div class="gold-rule"></div>
-      <div class="session-strip" id="sessionStrip">
-        <span id="sessionInfo"></span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-sm setting-btn" id="openPermsStripBtn" type="button" title="Setting">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-            <span data-inline-edit="ui:settingBtn">Setting</span>
-          </button>
-          <button class="btn btn-sm" id="homeMenuBtn" type="button"><span data-inline-edit="ui:home">⌂ ម៉ឺនុយដើម</span></button>
-          <button class="btn btn-sm btn-danger" id="logoutBtn" type="button"><span data-inline-edit="ui:logout">ចាកចេញ</span></button>
-        </div>
-      </div>
     </header>
     <main class="workspace" id="workspaceView"></main>
   </div>
@@ -831,7 +816,6 @@
       renderPermissionsTabs(); permissionsModal.classList.add('open');
     }
     window.openPermissionsModal = openPermissionsModal;
-    openPermsStripBtn.onclick = openPermissionsModal;
     closePermissionsBtn.onclick = () => permissionsModal.classList.remove('open');
     permissionsModal.onclick = e => { if(e.target === permissionsModal) permissionsModal.classList.remove('open'); };
     permTabs.onclick = e => {
@@ -873,7 +857,7 @@
     inlinePopoverClose.onclick = closeInlinePopover;
 
     function getInlineValue(spec){
-      const [kind, a, b] = spec.split(':');
+      const [kind, a] = spec.split(':');
       if(kind === 'ui') return draftState.i18nOverrides?.[currentLang]?.[a] ?? DEFAULT_I18N[currentLang]?.[a] ?? '';
       if(kind === 'brandTitle') return currentLang === 'en' ? (draftState.master.brandTitleEn || '') : (draftState.master.brandTitleKm || '');
       if(kind === 'brandSub') return draftState.master.brandSub || '';
@@ -1087,7 +1071,6 @@
       brandSub.textContent=m.brandSub||DEFAULT_MASTER.brandSub;
     }
 
-    // Step-by-step navigation helpers (forms + modals)
     function closeAllModals(){
       closeInlinePopover();
       paperModal.classList.remove('open');
@@ -1178,9 +1161,6 @@
       updateAccessUI();renderWorkspace();
     };
     const updateAccessUI=()=>{
-      sessionStrip.classList.toggle('active',!!session);
-      if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;
-      openPermsStripBtn.style.display = isAdminSession() ? '' : 'none';
       document.body.classList.toggle('admin-inline-ready', hasPerm('edits','inlineEdit'));
     };
 
@@ -1394,6 +1374,13 @@
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl"><span data-inline-edit="ui:loginUserLbl">${esc(t.loginUserLbl)}</span><input class="field-control" name="username" required /></label><label class="field-lbl"><span data-inline-edit="ui:loginPassLbl">${esc(t.loginPassLbl)}</span><input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit"><span data-inline-edit="ui:loginBtn">${esc(t.loginBtn)}</span> (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
+          const roleText = session ? `Role: ${session.role.toUpperCase()} (${session.user})` : '';
+          const settingBtnHtml = isAdminSession()
+            ? `<button class="btn btn-sm setting-btn" id="menuPermsBtn" type="button" title="Setting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span data-inline-edit="ui:settingBtn">${esc(t.settingBtn)}</span></button>`
+            : '';
+          const metaBarHtml = roleText
+            ? `<div class="menu-meta-bar"><span>${esc(roleText)}</span>${settingBtnHtml}</div>`
+            : '';
           const tilesHtml = (f.buttons||[]).map((b,bi)=>{
             if(b.kind!=='logout' && !(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})) return '';
             const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');
@@ -1401,7 +1388,7 @@
             const subText = (b.subLabel && b.subLabel.trim()) ? b.subLabel : defaultSub;
             return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span data-inline-edit="menuLabel:${bi}">${esc(b.label)}</span><small data-inline-edit="menuSub:${bi}">${esc(subText)}</small></button>`;
           }).join('');
-          body=`<div class="menu-grid">${tilesHtml}</div>`;
+          body=`${metaBarHtml}<div class="menu-grid">${tilesHtml}</div>`;
         } else if(f.type==='customers'){
           const canAddCust = hasPerm('actions','addCustomer');
           body=`<form data-add-cust="1" class="register-split-wrap">
@@ -1480,6 +1467,7 @@
     };
     workspaceView.onclick=e=>{
       if(suppressNextClick){ suppressNextClick=false; e.preventDefault(); e.stopPropagation(); return; }
+      if(e.target.closest('#menuPermsBtn')){openPermissionsModal();return;}
       if(e.target.dataset.invStatus){invStatusFilter=e.target.dataset.invStatus;renderWorkspace();return;}
       if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
       if(e.target.closest('#printReportBtn')){if(hasPerm('actions','printPaper'))window.print();return;}
@@ -1523,8 +1511,6 @@
     historyAddNewBtn.onclick=()=>{historyModal.classList.remove('open');openInvoiceFormModal('add',historyCustomerName);};
     closeHistoryBtn.onclick=stepBack;
     closeInvoiceFormBtn.onclick=stepBack;
-    homeMenuBtn.onclick=()=>{if(session)forceGoToMenu();};
-    logoutBtn.onclick=requestLogout;
 
     openCredsBtn.onclick=async()=>{if(!hasPerm('edits','changeCreds')){alert('អ្នកមិនមានសិទ្ធិប្តូរគណនីទេ។');return;}const c=await getCreds();credNewUser.value=c[credTargetRole.value].user;credsMsg.className='status-msg';credsModal.classList.add('open');};
     closeCredsBtn.onclick=()=>credsModal.classList.remove('open');
