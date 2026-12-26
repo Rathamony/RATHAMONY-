@@ -32,7 +32,7 @@
       padding: 68px clamp(10px, 3vw, 18px) 96px; position: relative; text-rendering: optimizeLegibility;
       background: linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
-    body.screen-locked, body.modal-locked { overflow: hidden; height: 100dvh; position: fixed; inset: 0; }
+    body.modal-locked { overflow: hidden; height: 100dvh; position: fixed; inset: 0; }
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background-image: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.16), transparent 55%), var(--master-bg-image);
@@ -48,45 +48,6 @@
     .top-bar { position: fixed; top: 14px; right: 14px; z-index: 55; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: calc(100vw - 28px); }
     .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: rgba(15,20,32,0.88); color: var(--gold-bright); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
     .pill-btn.gold { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #141005; border-color: transparent; }
-    .pill-btn.active-edit { background: #22c55e; color: #052e16; border-color: #86efac; }
-
-    /* Visual Form Builder Styles */
-    .edit-dock {
-      display: none; position: sticky; top: 56px; z-index: 50;
-      margin: 0 auto 12px; max-width: var(--app-max-w);
-      padding: 10px 14px; border-radius: 16px;
-      background: rgba(10, 15, 26, 0.94); border: 1.5px solid var(--gold);
-      backdrop-filter: blur(12px); gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    }
-    body.design-mode .edit-dock { display: flex; }
-
-    body.design-mode .plat-card {
-      outline: 2px dashed rgba(245, 185, 33, 0.72);
-      outline-offset: 2px;
-    }
-    body.design-mode .plat-card.drag-over {
-      outline: 2.5px solid #38bdf8;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
-    }
-    .drag-handle {
-      cursor: grab; padding: 4px 8px; border-radius: 8px;
-      border: 1px solid rgba(245, 185, 33, 0.5); background: rgba(245, 185, 33, 0.16);
-      color: var(--gold-bright); font-size: 12px; font-weight: 800; user-select: none;
-    }
-    .drag-handle:active { cursor: grabbing; }
-    .title-inline-input {
-      background: rgba(6, 9, 15, 0.82); border: 1px solid var(--gold);
-      color: var(--gold-bright); font-family: inherit; font-weight: 800;
-      font-size: 15px; padding: 4px 10px; border-radius: 10px; min-width: 190px;
-    }
-    .block-drag-handle {
-      display: none; cursor: grab; padding: 2px 7px; border-radius: 7px;
-      border: 1px dashed rgba(56, 189, 248, 0.7); background: rgba(56, 189, 248, 0.14);
-      color: #bae6fd; font-size: 11px; font-weight: 700; margin-bottom: 6px; width: fit-content;
-    }
-    body.design-mode .block-drag-handle { display: inline-flex; align-items: center; gap: 4px; }
-    .block-drag-over { outline: 2px solid #38bdf8 !important; border-radius: 12px; }
 
     .app-wrap { max-width: var(--app-max-w); width: 100%; margin: 0 auto; position: relative; z-index: 1; }
     .brand-header { max-width: 760px; margin: 0 auto 18px; text-align: center; }
@@ -129,7 +90,6 @@
 
     .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 10px; }
     .plat-brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
-    .plat-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold-soft); background: rgba(255,255,255,0.05); flex-shrink: 0; }
     .plat-title { margin: 0; font-size: clamp(1rem, 2.2vw, 1.2em); font-weight: 700; color: var(--gold-bright); overflow-wrap: anywhere; }
     .field-lbl { display: grid; gap: 4px; font-size: clamp(11.5px, 1.5vw, 13px); color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 
@@ -148,6 +108,7 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 8px; }
     .span-all-fit { grid-column: 1 / -1; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; }
@@ -172,18 +133,14 @@
     .status-badge.debt { background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
 
     .report-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .report-search-wrap { flex: 1 1 240px; min-width: 180px; }
     .report-tbl-wrap { max-height: 360px; overflow: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,12,22,0.58); overscroll-behavior: contain; }
     .report-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .report-tbl th, .report-tbl td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.11); text-align: left; white-space: nowrap; }
     .report-tbl th { position: sticky; top: 0; z-index: 2; background: #101726; color: var(--gold-bright); font-weight: 800; }
-    .report-tbl tfoot td { position: sticky; bottom: 0; z-index: 2; background: #131a2b; color: var(--gold-bright); font-weight: 800; border-top: 1.5px solid var(--gold-soft); }
 
     .cust-inv-box { padding: 10px; border-radius: 14px; background: rgba(9, 14, 24, 0.62); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; }
-    .cust-inv-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .list-scroll { display: grid; gap: 6px; max-height: clamp(220px, 42dvh, 360px); overflow-y: auto; padding-right: 4px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .list-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; border-radius: 12px; background: rgba(10,15,26,0.56); border: 1px solid rgba(255,255,255,0.13); font-size: 12.5px; }
-    .list-card.matched { border-color: var(--gold-bright); background: rgba(245,185,33,0.16); }
     .list-card.active { border-color: #38bdf8; background: rgba(56,189,248,0.14); }
     .list-main { display: grid; gap: 2px; min-width: 0; flex: 1 1 220px; }
     .list-title { font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
@@ -210,12 +167,7 @@
     .paper-summary { margin-left: auto; width: min(320px, 100%); display: grid; gap: 6px; font-size: 13.5px; }
     .paper-sum-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #cbd5e1; }
     .paper-total { text-align: right; font-size: 17px; font-weight: 800; color: #0f172a; padding-top: 6px; }
-    .paper-toast { font-size: 12px; font-weight: 700; color: #15803d; }
 
-    .tbl-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-    .tbl { width: 100%; border-collapse: collapse; font-size: 0.88em; }
-    .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left; white-space: nowrap; }
-    .tbl th { color: var(--gold-bright); font-weight: 700; }
     .gender-tag { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(56,189,248,0.2); color: #bae6fd; }
     .role-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
     .role-pill { padding: 9px; border-radius: 10px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; }
@@ -233,7 +185,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
     .modal-backdrop.open { display: flex; }
-    #invoiceFormModal, #customerEditModal { z-index: 105; }
+    #invoiceFormModal, #customerEditModal, #textEditorModal { z-index: 105; }
     #confirmDeleteModal, #confirmLogoutModal { z-index: 120; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; overscroll-behavior: contain; }
     .modal-card.wide-modal { width: min(780px, 96vw); }
@@ -242,6 +194,12 @@
     .locked-form-top { overflow-y: auto; max-height: 170px; padding-right: 2px; }
     .locked-form-items { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; min-height: 0; overflow: hidden; }
     .lock-badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+
+    .text-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .text-tab-panel { display: none; gap: 10px; max-height: 56dvh; overflow-y: auto; padding-right: 4px; }
+    .text-tab-panel.active { display: grid; }
+    .text-editor-row { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(220px, 1.4fr); gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
+    @media (max-width: 640px) { .text-editor-row { grid-template-columns: minmax(0, 1fr); } }
 
     .confirm-card { border-color: rgba(239,68,68,0.8); box-shadow: 0 20px 48px rgba(0,0,0,0.65); }
     .confirm-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(239,68,68,0.2); color: #fca5a5; font-size: 11px; font-weight: 800; width: fit-content; }
@@ -257,7 +215,7 @@
     }
     @media print {
       body { position: static !important; overflow: visible !important; height: auto !important; background: #fff !important; color: #111827 !important; padding: 0 !important; }
-      body::before, body::after, .top-bar, .edit-dock, #camboDriveSyncBar, .no-print { display: none !important; }
+      body::before, body::after, .top-bar, #camboDriveSyncBar, .no-print { display: none !important; }
       .app-wrap { max-width: 100% !important; }
       .brand-header .session-strip { display: none !important; }
       .brand-title { -webkit-text-fill-color: #111827 !important; background: none !important; filter: none !important; }
@@ -268,26 +226,14 @@
     }
   </style>
 </head>
-<body class="screen-locked">
+<body>
   <div class="top-bar" id="topBar">
-    <button class="pill-btn" id="editFormBtn" type="button">✎ Edit Form</button>
+    <button class="pill-btn" id="openTextEditorBtn" type="button">✎ អក្សរ</button>
     <button class="pill-btn" id="openCredsBtn" type="button">គណនី</button>
     <button class="pill-btn gold" id="langToggleBtn" type="button"><span id="langLabel">EN</span></button>
   </div>
 
   <div class="app-wrap">
-    <div class="edit-dock" id="editDock">
-      <div class="btn-row">
-        <strong style="color:var(--gold-bright);">🎨 Visual Form Editor</strong>
-        <button class="btn btn-sm" id="toggleLayoutModeBtn" type="button">Layout: Stack</button>
-        <button class="btn btn-sm" id="resetLayoutBtn" type="button">↺ Reset Layout</button>
-      </div>
-      <div class="btn-row">
-        <span class="save-hint" id="designSaveStatus">Auto-Sync: Ready</span>
-        <button class="btn btn-gold btn-sm" id="exportHtmlBtn" type="button">⬇ Export HTML (Embed)</button>
-      </div>
-    </div>
-
     <header class="brand-header">
       <h1 class="brand-title" id="brandTitle">ខេមបូ អេហ្វិច</h1>
       <p class="brand-sub" id="brandSub">AUTO GARAGE SYSTEM</p>
@@ -304,6 +250,33 @@
   </div>
 
   <div class="modal-backdrop" id="paperModal"><div class="paper-sheet" id="paperSheet"></div></div>
+
+  <!-- All-Text Editor Modal (Brand, Forms, Menu Buttons, Labels, Columns, UI) -->
+  <div class="modal-backdrop" id="textEditorModal" role="dialog" aria-modal="true" aria-labelledby="textEditorTitle">
+    <div class="modal-card wide-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--gold-bright);" id="textEditorTitle">✎ កែអក្សរទាំងអស់ក្នុងប្រព័ន្ធ (All Text Editor)</strong>
+        <div class="btn-row">
+          <button class="btn btn-danger btn-sm" id="resetAllTextBtn" type="button">↺ Reset អក្សរ</button>
+          <button class="btn btn-sm" id="closeTextEditorBtn" type="button">✕</button>
+        </div>
+      </div>
+      <div class="text-tabs" id="textEditorTabs">
+        <button class="filter-pill active" type="button" data-ttab="brand">Brand &amp; ក្រុមហ៊ុន</button>
+        <button class="filter-pill" type="button" data-ttab="forms">Forms &amp; Menu</button>
+        <button class="filter-pill" type="button" data-ttab="labels">Form Labels</button>
+        <button class="filter-pill" type="button" data-ttab="columns">Columns &amp; UI</button>
+      </div>
+      <div id="textTab_brand" class="text-tab-panel active"></div>
+      <div id="textTab_forms" class="text-tab-panel"></div>
+      <div id="textTab_labels" class="text-tab-panel"></div>
+      <div id="textTab_columns" class="text-tab-panel"></div>
+      <div class="status-msg" id="textEditorMsg"></div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-gold btn-sm" id="saveAllTextBtn" type="button">✓ រក្សាទុកអក្សរទាំងអស់</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Standalone Modal: Customer Past Invoices -->
   <div class="modal-backdrop" id="historyModal">
@@ -453,36 +426,31 @@
 
     const defaultUserPerms = () => ({ forms: { login:true, menu:true, customers:true, vehicles:true, repairs:true, stock:true, invoice:true, report:true } });
 
-    const i18n = {
+    const DEFAULT_I18N = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
         loginTitle:'ចូលប្រើប្រាស់ការ៉ាស់ (Login)',menuTitle:'ផ្ទាំងម៉ឺនុយ (Menu Hub)',custTitle:'ចុះឈ្មោះអតិថិជន (Register)',vehTitle:'ព័ត៌មានរថយន្ត (Vehicles — Form 2)',
         repTitle:'ការជួសជុល (Repairs)',stkTitle:'ស្តុកចេញចូល (Stock In/Out)',invTitle:'វិក្កយបត្រ (Invoice A4)',rptTitle:'របាយការណ៍ (Report)',
         stockInList:'បញ្ជីស្តុកចូល (Stock IN List)',stockOutList:'បញ្ជីស្តុកចេញ (Stock OUT List)',stockBalance:'ស្តុកនៅសល់ (Balance)',
         repDaily:'ប្រចាំថ្ងៃ',repWeekly:'ប្រចាំសប្តាហ៍',repMonthly:'ប្រចាំខែ',repYearly:'ប្រចាំឆ្នាំ',repAll:'ទាំងអស់',
-        repSearchPlaceholder:'ស្វែងរកតាម INV #, ឈ្មោះ, ទូរសព្ទ, ស្លាកលេខ, សេវាកម្ម...',
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'ស្វែងរកអតិថិជន (ឈ្មោះ / ទូរសព្ទ / ស្លាកលេខ — លទ្ធផលលោតមកលើគេ)',
-        custInvListTitle:'បញ្ជីអតិថិជន (Customer Invoice List)',
         invAll:'ទាំងអស់ (All)', invPaid:'Paid (បង់គ្រប់)', invUnpaid:'Unpaid (មិនទាន់បង់)', invDebt:'ជំពាក់ (Debt / Partial)',
         openPaper:'ក្រដាស A4',historyBtn:'Invoice ចាស់ៗ',addInvoiceForCust:'+ Add New Invoice',male:'ប្រុស',female:'ស្រី',
         editInv:'Edit',deleteInv:'Delete',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
-        addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List Scroll)',nextInvoice:'បន្តទៅ Invoice →',
-        exportStock:'Export Stock CSV'},
+        addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List Scroll)',nextInvoice:'បន្តទៅ Invoice →'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
         loginTitle:'Garage Login',menuTitle:'Menu Hub',custTitle:'Register Customer',vehTitle:'Vehicles (Form 2)',
         repTitle:'Repairs',stkTitle:'Stock In/Out',invTitle:'Invoice A4',rptTitle:'Report',
         stockInList:'Stock IN List',stockOutList:'Stock OUT List',stockBalance:'Stock Balance',
         repDaily:'Daily',repWeekly:'Weekly',repMonthly:'Monthly',repYearly:'Yearly',repAll:'All',
-        repSearchPlaceholder:'Search by INV #, customer, phone, plate, job...',
         repPrintBtn:'🖨 Print Report', repExportCsv:'⬇ Export CSV',
         searchCust:'Search Customer (Name / Phone / Plate — Matches Jump to Top)',
-        custInvListTitle:'Customer Invoice List',
         invAll:'All', invPaid:'Paid', invUnpaid:'Unpaid', invDebt:'ជំពាក់ (Debt)',
         openPaper:'A4 Sheet',historyBtn:'Past Invoices',addInvoiceForCust:'+ Add New Invoice',male:'Male',female:'Female',
         editInv:'Edit',deleteInv:'Delete',saveInv:'Save Invoice',savedToast:'Saved permanently in Browser',
-        addItem:'Add to List',itemsTitle:'Repair Parts & Services (List Scroll)',nextInvoice:'Continue to Invoice →',
-        exportStock:'Export Stock CSV'}
+        addItem:'Add to List',itemsTitle:'Repair Parts & Services (List Scroll)',nextInvoice:'Continue to Invoice →'}
     };
+    const i18n = structuredClone(DEFAULT_I18N);
     let currentLang = localStorage.getItem(LANG_KEY)==='en'?'en':'km';
     const T = () => i18n[currentLang]||i18n.km;
 
@@ -549,7 +517,7 @@
 
     const makeForm = (type, customId='') => {
       const id=customId||`${type}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,5)}`;
-      const t=T(), map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,vehicles:t.vehTitle,repairs:t.repTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
+      const t=DEFAULT_I18N.km, map={login:t.loginTitle,menu:t.menuTitle,customers:t.custTitle,vehicles:t.vehTitle,repairs:t.repTitle,stock:t.stkTitle,invoice:t.invTitle,report:t.rptTitle};
       const base={id,type,visible:true,size:(type==='repairs'||type==='stock'||type==='invoice'||type==='report')?'wide':(type==='login'?'compact':'normal'),pos:'auto',fontSize:14,radius:20,accent:'#f5b921',text:'#f5f7fb',bg1:'#171d2c',bg2:'#0c111c',bgImage:'',logo:'',title:map[type]||type};
       if(type==='login')base.role='admin'; if(type==='menu')base.buttons=[]; return base;
     };
@@ -565,13 +533,20 @@
       master:structuredClone(DEFAULT_MASTER),
       labels:structuredClone(DEFAULT_LABELS),
       columns:structuredClone(DEFAULT_COLUMNS),
+      i18nOverrides:{km:{},en:{}},
       userPerms:defaultUserPerms(),
       layoutMode:'stack',
-      blockOrders:{},
       forms:starter.forms,
       flow:starter.flow,
       garage:defaultGarageData()
     };
+
+    function syncI18nFromState(){
+      const ov = draftState.i18nOverrides || {};
+      ['km','en'].forEach(lang=>{
+        i18n[lang] = { ...structuredClone(DEFAULT_I18N[lang]), ...(ov[lang] || {}) };
+      });
+    }
 
     function normalizeState(raw){
       if(!raw?.forms?.length)return structuredClone(DEFAULT_STATE);
@@ -582,8 +557,8 @@
         master:{...structuredClone(DEFAULT_MASTER),...(raw.master||{})},
         labels:{...DEFAULT_LABELS,...(raw.labels||{})},
         columns:{...DEFAULT_COLUMNS,...(raw.columns||{})},
+        i18nOverrides:{km:{...(raw.i18nOverrides?.km||{})},en:{...(raw.i18nOverrides?.en||{})}},
         userPerms:{forms:{...defaultUserPerms().forms,...(raw.userPerms?.forms||{})}},
-        blockOrders:{...(raw.blockOrders||{})},
         flow:{...starter.flow,...(raw.flow||{})},
         garage:{
           ...defaultGarageData(),
@@ -623,6 +598,7 @@
     }
 
     let savedState=loadState(),draftState=structuredClone(savedState);
+    syncI18nFromState();
     let session=loadPersistedSession();
     let savedRoute=(()=>{ try{ return session ? JSON.parse(localStorage.getItem(ROUTE_KEY)||'null') : null; }catch{ return null; } })();
     let activeFormIds = Array.isArray(savedRoute?.activeFormIds) && savedRoute.activeFormIds.length
@@ -638,72 +614,8 @@
     let activePaperInvId=null, paperToastText='';
     let modalDraftItems=[];
     let pendingDeleteCallback=null;
-    let isDesignMode = false;
-    let draggedFormId = null;
-    let draggedBlock = null; // { formId, blockKey }
 
     const isAdminSession = () => !!session && session.role==='admin';
-
-    function setDesignMode(enabled){
-      if(enabled && !isAdminSession()){
-        alert('Admin តែមួយគត់ដែលអាចប្រើ Edit Form / Design Mode បាន។');
-        return;
-      }
-      isDesignMode = !!enabled;
-      document.body.classList.toggle('design-mode', isDesignMode);
-      editFormBtn.classList.toggle('active-edit', isDesignMode);
-      editFormBtn.textContent = isDesignMode ? '✓ Done Edit Form' : '✎ Edit Form';
-      toggleLayoutModeBtn.textContent = `Layout: ${draftState.layoutMode === 'grid' ? 'Grid' : 'Stack'}`;
-      renderWorkspace();
-    }
-
-    function applyBlockOrder(container, formId){
-      const order = draftState.blockOrders?.[formId];
-      if(!Array.isArray(order) || !order.length) return;
-      const children = [...container.children];
-      const keyed = new Map(children.map((el, idx) => {
-        const key = el.dataset.blockKey || `blk_${idx}`;
-        el.dataset.blockKey = key;
-        return [key, el];
-      }));
-      order.forEach(k => { if(keyed.has(k)) container.appendChild(keyed.get(k)); });
-    }
-
-    function exportHtmlWithEmbeddedState(){
-      const clone = document.documentElement.cloneNode(true);
-      const seedEl = clone.querySelector('#embeddedStateSeed');
-      if(seedEl){
-        seedEl.textContent = JSON.stringify(draftState);
-      }
-      clone.querySelector('body')?.classList.remove('design-mode');
-      const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
-      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `cambo-garage-updated-${todayISO()}.html`;
-      a.click();
-      designSaveStatus.textContent = 'Exported HTML ✓';
-    }
-
-    editFormBtn.onclick = () => setDesignMode(!isDesignMode);
-    toggleLayoutModeBtn.onclick = () => {
-      draftState.layoutMode = draftState.layoutMode === 'grid' ? 'stack' : 'grid';
-      toggleLayoutModeBtn.textContent = `Layout: ${draftState.layoutMode === 'grid' ? 'Grid' : 'Stack'}`;
-      savePersistent('Layout Saved');
-      renderWorkspace();
-    };
-    resetLayoutBtn.onclick = () => {
-      const fresh = createGarageSystem();
-      draftState.forms.forEach(f => {
-        const def = fresh.forms.find(x => x.type === f.type);
-        if(def){ f.title = def.title; f.size = def.size; f.pos = def.pos; }
-      });
-      draftState.blockOrders = {};
-      draftState.layoutMode = 'stack';
-      savePersistent('Layout Reset');
-      setDesignMode(true);
-    };
-    exportHtmlBtn.onclick = exportHtmlWithEmbeddedState;
 
     function openConfirmDelete({ title, message, detail, onConfirm }){
       confirmDeleteTitle.textContent = title || 'បញ្ជាក់ការលុបទិន្នន័យ';
@@ -752,8 +664,6 @@
       try{
         savedState=structuredClone(draftState);
         localStorage.setItem(STORAGE_KEY,JSON.stringify(savedState));
-        const ds = document.getElementById('designSaveStatus');
-        if(ds) ds.textContent = `${label} ✓`;
         if(!skipDrive && typeof DRIVE_SYNC_CFG!=='undefined' && DRIVE_SYNC_CFG.enabled && typeof pushToDrive==='function'){
           clearTimeout(_drivePushTimer);
           _drivePushTimer=setTimeout(()=>{
@@ -770,6 +680,129 @@
     const canUserAccessForm = type => !session || session.role==='admin' || type==='login' || type==='menu' || (draftState.userPerms?.forms?.[type] !== false);
     const L = key => draftState.labels?.[key] ?? DEFAULT_LABELS[key] ?? key;
     const C = key => draftState.columns?.[key] ?? DEFAULT_COLUMNS[key] ?? key;
+
+    /* All-Text Editor Logic */
+    function renderTextEditorTabs(){
+      const m = draftState.master || DEFAULT_MASTER;
+      const comp = draftState.company || DEFAULT_STATE.company;
+      textTab_brand.innerHTML = `
+        <div class="text-editor-row"><label class="field-lbl">Brand Title (KM)</label><input class="field-control" data-text-path="master.brandTitleKm" value="${esc(m.brandTitleKm)}" /></div>
+        <div class="text-editor-row"><label class="field-lbl">Brand Title (EN)</label><input class="field-control" data-text-path="master.brandTitleEn" value="${esc(m.brandTitleEn)}" /></div>
+        <div class="text-editor-row"><label class="field-lbl">Brand Subtitle</label><input class="field-control" data-text-path="master.brandSub" value="${esc(m.brandSub)}" /></div>
+        <div class="text-editor-row"><label class="field-lbl">Company Name</label><input class="field-control" data-text-path="company.name" value="${esc(comp.name)}" /></div>
+        <div class="text-editor-row"><label class="field-lbl">Company Phone</label><input class="field-control" data-text-path="company.phone" value="${esc(comp.phone)}" /></div>
+        <div class="text-editor-row"><label class="field-lbl">Company Address</label><input class="field-control" data-text-path="company.address" value="${esc(comp.address)}" /></div>
+      `;
+      const formRows = draftState.forms.map((f, fi) =>
+        `<div class="text-editor-row"><label class="field-lbl">Form Title (${esc(f.type)})</label><input class="field-control" data-form-title="${fi}" value="${esc(f.title)}" /></div>`
+      ).join('');
+      const menuForm = draftState.forms.find(f => f.type === 'menu');
+      const menuRows = (menuForm?.buttons || []).map((b, bi) =>
+        `<div class="text-editor-row"><label class="field-lbl">Menu Button #${bi+1} (${esc(b.kind)})</label><input class="field-control" data-menu-btn="${bi}" value="${esc(b.label)}" /></div>`
+      ).join('');
+      textTab_forms.innerHTML = formRows + (menuRows ? `<strong style="color:var(--gold-bright);margin-top:4px;">Menu Buttons</strong>` + menuRows : '');
+
+      textTab_labels.innerHTML = Object.keys(DEFAULT_LABELS).map(k =>
+        `<div class="text-editor-row"><label class="field-lbl">${esc(k)}</label><input class="field-control" data-label-key="${esc(k)}" value="${esc(L(k))}" /></div>`
+      ).join('');
+
+      const colRows = Object.keys(DEFAULT_COLUMNS).map(k =>
+        `<div class="text-editor-row"><label class="field-lbl">Col: ${esc(k)}</label><input class="field-control" data-col-key="${esc(k)}" value="${esc(C(k))}" /></div>`
+      ).join('');
+      const uiKeys = ['home','logout','back','searchCust','invAll','invPaid','invUnpaid','invDebt','openPaper','historyBtn','addInvoiceForCust','editInv','deleteInv','saveInv','addItem','itemsTitle','nextInvoice','stockInList','stockOutList','repDaily','repMonthly','repAll','repPrintBtn','repExportCsv'];
+      const uiRows = uiKeys.map(k =>
+        `<div class="text-editor-row"><label class="field-lbl">UI (${currentLang}): ${esc(k)}</label><input class="field-control" data-ui-key="${esc(k)}" value="${esc(T()[k] || '')}" /></div>`
+      ).join('');
+      textTab_columns.innerHTML = colRows + `<strong style="color:var(--gold-bright);margin-top:4px;">UI Texts (${currentLang.toUpperCase()})</strong>` + uiRows;
+    }
+
+    function openTextEditorModal(){
+      if(!isAdminSession()){ alert('Admin តែមួយគត់ដែលអាចកែអក្សរក្នុងប្រព័ន្ធបាន។'); return; }
+      textEditorMsg.className = 'status-msg';
+      textEditorMsg.textContent = '';
+      renderTextEditorTabs();
+      textEditorModal.classList.add('open');
+    }
+    openTextEditorBtn.onclick = openTextEditorModal;
+    closeTextEditorBtn.onclick = () => textEditorModal.classList.remove('open');
+    textEditorModal.onclick = e => { if(e.target === textEditorModal) textEditorModal.classList.remove('open'); };
+
+    textEditorTabs.onclick = e => {
+      const btn = e.target.closest('[data-ttab]');
+      if(!btn) return;
+      const tab = btn.dataset.ttab;
+      textEditorTabs.querySelectorAll('[data-ttab]').forEach(b => b.classList.toggle('active', b.dataset.ttab === tab));
+      ['brand','forms','labels','columns'].forEach(k => {
+        const el = document.getElementById('textTab_' + k);
+        if(el) el.classList.toggle('active', k === tab);
+      });
+    };
+
+    saveAllTextBtn.onclick = () => {
+      textEditorModal.querySelectorAll('[data-text-path]').forEach(inp => {
+        const [objKey, prop] = inp.dataset.textPath.split('.');
+        if(objKey === 'master') draftState.master[prop] = inp.value;
+        if(objKey === 'company') draftState.company[prop] = inp.value;
+      });
+      textEditorModal.querySelectorAll('[data-form-title]').forEach(inp => {
+        const fi = +inp.dataset.formTitle;
+        if(draftState.forms[fi]) draftState.forms[fi].title = inp.value;
+      });
+      const menuForm = draftState.forms.find(f => f.type === 'menu');
+      textEditorModal.querySelectorAll('[data-menu-btn]').forEach(inp => {
+        const bi = +inp.dataset.menuBtn;
+        if(menuForm?.buttons?.[bi]) menuForm.buttons[bi].label = inp.value;
+      });
+      textEditorModal.querySelectorAll('[data-label-key]').forEach(inp => {
+        draftState.labels[inp.dataset.labelKey] = inp.value;
+      });
+      textEditorModal.querySelectorAll('[data-col-key]').forEach(inp => {
+        draftState.columns[inp.dataset.colKey] = inp.value;
+      });
+      draftState.i18nOverrides = draftState.i18nOverrides || { km:{}, en:{} };
+      draftState.i18nOverrides[currentLang] = draftState.i18nOverrides[currentLang] || {};
+      textEditorModal.querySelectorAll('[data-ui-key]').forEach(inp => {
+        draftState.i18nOverrides[currentLang][inp.dataset.uiKey] = inp.value;
+      });
+      syncI18nFromState();
+      savePersistent('Saved All Texts');
+      applyDraft();
+      applyLangUI();
+      textEditorMsg.className = 'status-msg ok';
+      textEditorMsg.textContent = 'បានរក្សាទុកអក្សរទាំងអស់រួចរាល់!';
+    };
+
+    resetAllTextBtn.onclick = () => {
+      openConfirmDelete({
+        title: 'បញ្ជាក់ការ Reset អក្សរ',
+        message: 'តើអ្នកចង់ Reset អក្សរទាំងអស់ទៅដើមវិញមែនទេ?',
+        onConfirm: () => {
+          draftState.master.brandTitleKm = DEFAULT_MASTER.brandTitleKm;
+          draftState.master.brandTitleEn = DEFAULT_MASTER.brandTitleEn;
+          draftState.master.brandSub = DEFAULT_MASTER.brandSub;
+          draftState.company = structuredClone(DEFAULT_STATE.company);
+          draftState.labels = structuredClone(DEFAULT_LABELS);
+          draftState.columns = structuredClone(DEFAULT_COLUMNS);
+          draftState.i18nOverrides = { km:{}, en:{} };
+          const fresh = createGarageSystem();
+          draftState.forms.forEach(f => {
+            const def = fresh.forms.find(x => x.type === f.type);
+            if(def) f.title = def.title;
+            if(f.type === 'menu'){
+              const defMenu = fresh.forms.find(x => x.type === 'menu');
+              (f.buttons || []).forEach((b, i) => { if(defMenu?.buttons?.[i]) b.label = defMenu.buttons[i].label; });
+            }
+          });
+          syncI18nFromState();
+          savePersistent('Reset All Texts');
+          applyDraft();
+          applyLangUI();
+          renderTextEditorTabs();
+          textEditorMsg.className = 'status-msg ok';
+          textEditorMsg.textContent = 'បាន Reset អក្សរទៅដើមវិញ!';
+        }
+      });
+    };
 
     function applyMasterTheme(){
       const m=draftState.master||DEFAULT_MASTER;
@@ -800,15 +833,15 @@
       lockViewportFit();
     };
     const doLogout=()=>{
-      historyStack=[]; isDesignMode=false; document.body.classList.remove('design-mode'); editFormBtn.classList.remove('active-edit');
-      persistSession(null); credsModal.classList.remove('open');
+      historyStack=[];
+      persistSession(null); credsModal.classList.remove('open'); textEditorModal.classList.remove('open');
       const lf=draftState.forms.find(f=>f.type==='login');activeFormIds=[lf?.id||draftState.forms[0]?.id];
       updateAccessUI();renderWorkspace();
     };
     const updateAccessUI=()=>{
       sessionStrip.classList.toggle('active',!!session);
       if(session)sessionInfo.textContent=`Role: ${session.role.toUpperCase()} (${session.user})`;
-      editFormBtn.style.display = isAdminSession() ? '' : 'none';
+      openTextEditorBtn.style.display = isAdminSession() ? '' : 'none';
     };
 
     function calcStockBalance(){
@@ -816,12 +849,6 @@
       (draftState.garage.stockIn||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty+=(+tx.qty||0);c.price=+tx.price||c.price;map.set(tx.sku,c);});
       (draftState.garage.stockOut||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty-=(+tx.qty||0);map.set(tx.sku,c);});
       return [...map.values()];
-    }
-    function exportStockCsv(){
-      const bal=calcStockBalance();
-      const rows=[[C('stkBalSku'),C('stkBalName'),C('stkBalQty'),C('stkBalPrice')],...bal.map(b=>[b.sku,b.name,b.qty,b.price])];
-      const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'})); a.download=`cambo-stock-${todayISO()}.csv`; a.click();
     }
     function inPeriod(dateStr,period,refStr){
       if(period==='all'||!dateStr)return true;
@@ -1005,7 +1032,6 @@
         const fi=draftState.forms.findIndex(x=>x.id===f.id);
         const card=document.createElement('section');
         card.dataset.formId = f.id;
-        card.draggable = isDesignMode;
         const hasMasterBg = !f.bgImage && !!m.bgImage;
         card.className=`plat-card size-${f.size||'normal'} pos-${f.pos||'auto'}${hasMasterBg?' has-master-bg':''}`;
         card.style.fontSize=(f.fontSize||m.fontSize||14)+'px';
@@ -1013,52 +1039,23 @@
         card.style.color=f.text||m.text||'#f5f7fb';
         card.style.borderColor=f.accent||m.accent||'var(--gold-soft)';
 
-        // Card Drag & Drop reordering
-        card.ondragstart = e => {
-          if(!isDesignMode || e.target.closest('.block-drag-handle')) return;
-          draggedFormId = f.id;
-          e.dataTransfer.effectAllowed = 'move';
-        };
-        card.ondragover = e => {
-          if(!isDesignMode || !draggedFormId || draggedFormId === f.id) return;
-          e.preventDefault();
-          card.classList.add('drag-over');
-        };
-        card.ondragleave = () => card.classList.remove('drag-over');
-        card.ondrop = e => {
-          card.classList.remove('drag-over');
-          if(!isDesignMode || !draggedFormId || draggedFormId === f.id) return;
-          e.preventDefault();
-          const fromIdx = draftState.forms.findIndex(x=>x.id===draggedFormId);
-          const toIdx = draftState.forms.findIndex(x=>x.id===f.id);
-          if(fromIdx>-1 && toIdx>-1){
-            const [moved] = draftState.forms.splice(fromIdx,1);
-            draftState.forms.splice(toIdx,0,moved);
-            savePersistent('Order Saved');
-            renderWorkspace();
-          }
-          draggedFormId = null;
-        };
-
         let body='';
         if(f.type==='login'){
           const r=f.role==='user'?'user':'admin';
           body=`<div class="role-pills"><button type="button" class="role-pill ${r==='admin'?'active':''}" data-role="${fi}:admin">Admin</button><button type="button" class="role-pill ${r==='user'?'active':''}" data-role="${fi}:user">User</button></div>
             <form data-login="${fi}" style="display:grid;gap:8px;"><label class="field-lbl">Username<input class="field-control" name="username" required /></label><label class="field-lbl">Password<input class="field-control" name="password" type="password" required /></label><div class="btn-row"><button class="btn btn-gold" type="submit">Login (${r.toUpperCase()})</button></div><div class="status-msg" data-msg="l-${fi}"></div></form>`;
         } else if(f.type==='menu'){
-          body=`<div class="menu-grid" data-blocks-container="1">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-block-key="btn_${b.id}" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
+          body=`<div class="menu-grid">${(f.buttons||[]).filter(b=>b.kind==='logout'||(b.targets||[]).some(id=>{const tf=draftState.forms.find(x=>x.id===id);return tf&&canUserAccessForm(tf.type);})).map(b=>{const isOut=b.kind==='logout',ts=b.targets||[],names=ts.map(id=>draftState.forms.find(x=>x.id===id)?.title).filter(Boolean).join(' + ');return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span>${esc(b.label)}</span><small>${isOut?t.logout:'→ '+(names||'Form')}</small></button>`;}).join('')}</div>`;
         } else if(f.type==='customers'){
           body=`<form data-add-cust="1" class="register-split-wrap">
-            <div class="register-split-grid" data-blocks-container="1">
-              <div class="register-col-pane" data-block-key="col_left">
-                <span class="block-drag-handle" draggable="true" data-drag-block="col_left">⠿ Column Left</span>
+            <div class="register-split-grid">
+              <div class="register-col-pane">
                 <h3 class="register-col-title">ឆ្វេង · អតិថិជន</h3>
                 <label class="field-lbl">${esc(L('custName'))}<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
                 <label class="field-lbl">${esc(L('custGender'))}<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
                 <label class="field-lbl">${esc(L('custPhone'))}<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
               </div>
-              <div class="register-col-pane" data-block-key="col_right">
-                <span class="block-drag-handle" draggable="true" data-drag-block="col_right">⠿ Column Right</span>
+              <div class="register-col-pane">
                 <h3 class="register-col-title">ស្តាំ · រថយន្ត</h3>
                 <label class="field-lbl">ម៉ាករថយន្ត (Model)<input class="field-control" name="model" placeholder="Toyota Camry" /></label>
                 <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" /></label>
@@ -1076,7 +1073,7 @@
             <label class="field-lbl">${esc(L('vehOwner'))}<select class="field-control" name="owner" required>${g.customers.map(c=>`<option value="${esc(c.name)}" ${c.name===ownerDefault?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
             <div class="btn-row span-all-fit" style="justify-content:flex-end;"><button class="btn btn-sm" type="submit">+ រក្សាទុករថយន្ត</button><button class="btn btn-gold btn-sm" type="button" data-veh-next-inv="1">${t.nextInvoice}</button></div>
           </form>
-          <div class="list-scroll" data-block-key="veh_list">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card"><div class="list-main"><span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span><span class="list-sub">${esc(v.date||'')} · Engine: ${esc(v.engineNo||'-')}</span></div><div class="list-actions"><button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></div></div>`;}).join('')}</div>`;
+          <div class="list-scroll">${g.vehicles.map((v,i)=>{const c=g.customers.find(x=>x.name===v.owner);return `<div class="list-card"><div class="list-main"><span class="list-title">${esc(v.plate)} · ${esc(v.owner)} <span class="gender-tag">${esc(c?.gender||'-')}</span></span><span class="list-sub">${esc(v.date||'')} · Engine: ${esc(v.engineNo||'-')}</span></div><div class="list-actions"><button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button><button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button></div></div>`;}).join('')}</div>`;
         } else if(f.type==='invoice'){
           const q=invSearchQuery.trim().toLowerCase(),custNamesSet=new Set([...g.customers.map(c=>c.name),...g.invoices.map(i=>i.customer).filter(Boolean)]);
           const custEntries=[...custNamesSet].map(name=>{
@@ -1091,68 +1088,25 @@
           const filtered=q?custEntries.filter(x=>x.matchesStatus&&x.isMatch):custEntries.filter(x=>x.matchesStatus);
           body=`<div class="filter-pills"><button type="button" class="filter-pill ${invStatusFilter==='all'?'active':''}" data-inv-status="all">${t.invAll}</button><button type="button" class="filter-pill ${invStatusFilter==='paid'?'active':''}" data-inv-status="paid">${t.invPaid}</button><button type="button" class="filter-pill ${invStatusFilter==='unpaid'?'active':''}" data-inv-status="unpaid">${t.invUnpaid}</button><button type="button" class="filter-pill ${invStatusFilter==='debt'?'active':''}" data-inv-status="debt">${t.invDebt}</button></div>
             <label class="field-lbl"><strong>${t.searchCust}</strong><input class="field-control" id="invSearchInput" value="${esc(invSearchQuery)}" /></label>
-            <div class="cust-inv-box" data-block-key="inv_list"><div class="list-scroll">${filtered.map(entry=>`<div class="list-card ${entry.active?'active':''}"><div class="list-main"><span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span><span class="list-sub">${esc(entry.phone||'-')} · ${entry.custInvs.length} Inv</span></div><div class="list-actions"><span class="item-sub">$${entry.totalSum.toFixed(2)}</span><button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button><button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button><button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button></div></div>`).join('')}</div></div>`;
+            <div class="cust-inv-box"><div class="list-scroll">${filtered.map(entry=>`<div class="list-card ${entry.name===selectedCustomerName?'active':''}"><div class="list-main"><span class="list-title">${esc(entry.name)} <span class="gender-tag">${esc(entry.gender)}</span> <span class="status-badge ${entry.statusCode}">${esc(entry.statusLabel)}</span></span><span class="list-sub">${esc(entry.phone||'-')} · ${entry.custInvs.length} Inv</span></div><div class="list-actions"><span class="item-sub">$${entry.totalSum.toFixed(2)}</span><button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button><button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button><button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button></div></div>`).join('')}</div></div>`;
         } else if(f.type==='repairs'){
-          body=`<div class="list-scroll" data-block-key="rep_list">${g.repairs.map((r,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(r.plate)} · ${esc(r.owner||'-')} · ${esc(r.job)}</span><span class="list-sub">${esc(r.date||'')} · Labor: $${r.labor}</span></div><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></div>`).join('')}</div>`;
+          body=`<div class="list-scroll">${g.repairs.map((r,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(r.plate)} · ${esc(r.owner||'-')} · ${esc(r.job)}</span><span class="list-sub">${esc(r.date||'')} · Labor: $${r.labor}</span></div><button class="btn btn-sm" data-rep-status="${i}">${esc(r.status)}</button></div>`).join('')}</div>`;
         } else if(f.type==='stock'){
           const canImportStock=isAdminSession();
-          body=`<div class="grid-2" data-blocks-container="1">
-            <div class="sub-panel in" data-block-key="stk_in"><span class="block-drag-handle" draggable="true" data-drag-block="stk_in">⠿ Stock IN</span><strong>${t.stockInList}</strong><div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div></div>
-            <div class="sub-panel out" data-block-key="stk_out"><span class="block-drag-handle" draggable="true" data-drag-block="stk_out">⠿ Stock OUT</span><strong>${t.stockOutList}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+          body=`<div class="grid-2">
+            <div class="sub-panel in"><strong>${t.stockInList}</strong><div class="list-scroll">${(g.stockIn||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#4ade80;">+${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockIn:${i}">✕</button>`:''}</div>`).join('')}</div></div>
+            <div class="sub-panel out"><strong>${t.stockOutList}</strong><div class="list-scroll">${(g.stockOut||[]).map((x,i)=>`<div class="list-card"><div class="list-main"><span class="list-title">${esc(x.sku)} <strong style="color:#f87171;">-${x.qty}</strong></span><span class="list-sub">${esc(x.date||'')} · ${esc(x.name||'')}</span></div>${canImportStock?`<button class="btn btn-danger btn-sm" data-del-arr="stockOut:${i}">✕</button>`:''}</div>`).join('')}</div></div>
           </div>`;
         } else {
           const fInv=getFilteredReportInvoices(),rev=fInv.reduce((a,b)=>a+calcInvoiceTotal(b),0);
           body=`<div class="report-toolbar no-print"><div class="filter-pills"><button class="filter-pill ${reportPeriod==='all'?'active':''}" data-rperiod="all">${t.repAll}</button><button class="filter-pill ${reportPeriod==='daily'?'active':''}" data-rperiod="daily">${t.repDaily}</button><button class="filter-pill ${reportPeriod==='monthly'?'active':''}" data-rperiod="monthly">${t.repMonthly}</button></div><div class="btn-row"><button class="btn btn-sm" type="button" id="exportReportCsvBtn">${t.repExportCsv}</button><button class="btn btn-gold btn-sm" type="button" id="printReportBtn">${t.repPrintBtn}</button></div></div>
             <div class="kpi-grid"><div class="kpi-box"><small>Invoices</small><div class="kpi-val">${fInv.length}</div></div><div class="kpi-box"><small>Revenue</small><div class="kpi-val">$${rev.toFixed(2)}</div></div></div>
-            <div class="report-tbl-wrap" data-block-key="rpt_table"><table class="report-tbl"><thead><tr><th>${esc(C('rptDate'))}</th><th>${esc(C('rptNo'))}</th><th>${esc(C('rptName'))}</th><th>${esc(C('rptPlate'))}</th><th style="text-align:right;">${esc(C('rptTotal'))}</th><th class="no-print">Action</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
+            <div class="report-tbl-wrap"><table class="report-tbl"><thead><tr><th>${esc(C('rptDate'))}</th><th>${esc(C('rptNo'))}</th><th>${esc(C('rptName'))}</th><th>${esc(C('rptPlate'))}</th><th style="text-align:right;">${esc(C('rptTotal'))}</th><th class="no-print">Action</th></tr></thead><tbody>${fInv.slice().reverse().map(v=>`<tr><td>${esc(v.date||'')}</td><td><strong>${esc(v.invNo||'')}</strong></td><td>${esc(v.customer||'-')}</td><td>${esc(v.plate||'-')}</td><td style="text-align:right;">$${calcInvoiceTotal(v).toFixed(2)}</td><td class="no-print"><button class="btn btn-gold btn-sm" type="button" data-open-paper="${v.id}">${t.openPaper}</button></td></tr>`).join('')}</tbody></table></div>`;
         }
 
         const actions=[];
         if(draftState.flow.mode==='step'&&f.type!=='login'){if(historyStack.length)actions.push(`<button class="btn btn-sm" type="button" data-back="1">${t.back}</button>`);const mf=draftState.forms.find(x=>x.type==='menu');if(mf&&f.type!=='menu')actions.push(`<button class="btn btn-sm" type="button" data-go="${mf.id}">${t.home}</button>`);}
-        const titleHtml = isDesignMode
-          ? `<input class="title-inline-input" data-edit-title="${fi}" value="${esc(f.title)}" />`
-          : `<h2 class="plat-title" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2>`;
-        const dragHandleHtml = isDesignMode ? `<span class="drag-handle" title="អូស Form">⠿ Form</span>` : '';
-        card.innerHTML=`<div class="plat-head"><div class="plat-brand">${dragHandleHtml}${titleHtml}</div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
-
-        // Bind block drag & drop inside card
-        const blkContainer = card.querySelector('[data-blocks-container="1"]');
-        if(blkContainer){
-          applyBlockOrder(blkContainer, f.id);
-          blkContainer.querySelectorAll('[data-drag-block]').forEach(h => {
-            h.ondragstart = e => {
-              e.stopPropagation();
-              draggedBlock = { formId: f.id, blockKey: h.dataset.dragBlock };
-              e.dataTransfer.effectAllowed = 'move';
-            };
-          });
-          [...blkContainer.children].forEach(child => {
-            child.ondragover = e => {
-              if(!isDesignMode || !draggedBlock || draggedBlock.formId !== f.id) return;
-              const k = child.dataset.blockKey;
-              if(!k || k === draggedBlock.blockKey) return;
-              e.preventDefault(); e.stopPropagation();
-              child.classList.add('block-drag-over');
-            };
-            child.ondragleave = () => child.classList.remove('block-drag-over');
-            child.ondrop = e => {
-              child.classList.remove('block-drag-over');
-              if(!isDesignMode || !draggedBlock || draggedBlock.formId !== f.id) return;
-              e.preventDefault(); e.stopPropagation();
-              const targetKey = child.dataset.blockKey;
-              const keys = [...blkContainer.children].map(el => el.dataset.blockKey);
-              const fromI = keys.indexOf(draggedBlock.blockKey), toI = keys.indexOf(targetKey);
-              if(fromI>-1 && toI>-1){
-                const [mv] = keys.splice(fromI,1); keys.splice(toI,0,mv);
-                draftState.blockOrders[f.id] = keys;
-                savePersistent('Column/Block Order Saved');
-                renderWorkspace();
-              }
-              draggedBlock = null;
-            };
-          });
-        }
-
+        card.innerHTML=`<div class="plat-head"><div class="plat-brand"><h2 class="plat-title" style="color:${esc(f.accent||m.accent||'var(--gold-bright)')}">${esc(f.title)}</h2></div><div style="display:flex;gap:6px;">${actions.join('')}</div></div>${body}`;
         workspaceView.appendChild(card);
       });
     }
@@ -1170,20 +1124,10 @@
     function applyDraft(){ applyMasterTheme();updateAccessUI();renderWorkspace(); }
 
     workspaceView.oninput=e=>{
-      const titleInp = e.target.closest('[data-edit-title]');
-      if(titleInp){
-        const idx = +titleInp.dataset.editTitle;
-        if(draftState.forms[idx]){
-          draftState.forms[idx].title = titleInp.value;
-          savePersistent('Title Saved');
-        }
-        return;
-      }
       if(e.target.id==='invSearchInput'){invSearchQuery=e.target.value;renderWorkspace();}
       if(e.target.id==='reportSearchInput'){reportSearchQuery=e.target.value;renderWorkspace();}
     };
     workspaceView.onclick=e=>{
-      if(isDesignMode && (e.target.closest('.title-inline-input') || e.target.closest('.drag-handle') || e.target.closest('.block-drag-handle'))) return;
       if(e.target.dataset.invStatus){invStatusFilter=e.target.dataset.invStatus;renderWorkspace();return;}
       if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
       if(e.target.closest('#printReportBtn')){window.print();return;}
@@ -1264,11 +1208,11 @@
       bar.innerHTML=`<span id="driveSyncStatus">Drive: Ready</span><button id="btnDrivePush" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#2563eb;color:#fff;cursor:pointer;font-weight:700">Push</button><button id="btnDrivePull" type="button" style="padding:3px 8px;border:0;border-radius:999px;background:#059669;color:#fff;cursor:pointer;font-weight:700">Pull</button>`;
       document.body.appendChild(bar);
       document.getElementById('btnDrivePush').onclick=async()=>{const r=await pushToDrive(draftState,'merge');document.getElementById('driveSyncStatus').textContent=r?.ok?'Pushed ✓':'Push fail';};
-      document.getElementById('btnDrivePull').onclick=async()=>{const remote=await pullFromDrive();if(remote){draftState=normalizeState(remote);savePersistent('Synced from Drive',true);applyDraft();applyLangUI();document.getElementById('driveSyncStatus').textContent='Pulled ✓';}};
+      document.getElementById('btnDrivePull').onclick=async()=>{const remote=await pullFromDrive();if(remote){draftState=normalizeState(remote);syncI18nFromState();savePersistent('Synced from Drive',true);applyDraft();applyLangUI();document.getElementById('driveSyncStatus').textContent='Pulled ✓';}};
     }
     window.addEventListener('load', async () => {
       mountDriveSyncBar_();
-      try{const remote=await pullFromDrive();if(remote){draftState=normalizeState(remote);savePersistent('Synced from Drive',true);applyDraft();applyLangUI();document.getElementById('driveSyncStatus').textContent='Synced ✓';}}catch{}
+      try{const remote=await pullFromDrive();if(remote){draftState=normalizeState(remote);syncI18nFromState();savePersistent('Synced from Drive',true);applyDraft();applyLangUI();document.getElementById('driveSyncStatus').textContent='Synced ✓';}}catch{}
     });
   </script>
 </body>
