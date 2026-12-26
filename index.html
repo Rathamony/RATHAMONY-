@@ -58,6 +58,9 @@
     .session-strip { display: none; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 14px; border-radius: 14px; background: rgba(245,185,33,0.16); border: 1px solid var(--gold-soft); margin-top: 12px; font-size: 12px; backdrop-filter: blur(8px); }
     .session-strip.active { display: flex; }
 
+    .setting-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .setting-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
+
     .workspace { display: grid; gap: var(--block-gap); margin-top: 18px; grid-template-columns: minmax(0, 1fr); width: 100%; }
     .workspace.layout-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 
@@ -116,7 +119,6 @@
     .menu-tile { padding: 14px 12px; border-radius: 14px; border: 1px solid var(--gold-soft); background: rgba(12,18,30,0.52); color: var(--text); font-family: inherit; font-weight: 700; cursor: pointer; text-align: left; display: grid; gap: 4px; min-width: 0; }
     .menu-tile:hover { border-color: var(--gold-bright); background: rgba(245,185,33,0.22); }
     .menu-tile.logout-tile { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.22); color: #fecaca; }
-    .menu-tile.perm-tile { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.14); color: #bae6fd; }
     .menu-tile small { color: var(--muted); font-weight: 400; }
 
     /* Normal state: គ្មាន outline ឬ highlight រំខានពេលចុច/មើលធម្មតា */
@@ -262,7 +264,13 @@
       <div class="session-strip" id="sessionStrip">
         <span id="sessionInfo"></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-sm" id="openPermsStripBtn" type="button"><span data-inline-edit="ui:permsBtn">🛡 សិទ្ធិ User</span></button>
+          <button class="btn btn-sm setting-btn" id="openPermsStripBtn" type="button" title="Setting">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span data-inline-edit="ui:settingBtn">Setting</span>
+          </button>
           <button class="btn btn-sm" id="homeMenuBtn" type="button"><span data-inline-edit="ui:home">⌂ ម៉ឺនុយដើម</span></button>
           <button class="btn btn-sm btn-danger" id="logoutBtn" type="button"><span data-inline-edit="ui:logout">ចាកចេញ</span></button>
         </div>
@@ -492,7 +500,7 @@
 
     const DEFAULT_I18N = {
       km:{brandTitle:'ខេមបូ អេហ្វិច',brandSub:'AUTO GARAGE SYSTEM',toggle:'EN',creds:'គណនី',home:'⌂ ម៉ឺនុយដើម',logout:'ចាកចេញ',back:'← ថយក្រោយ',
-        permsBtn:'🛡 សិទ្ធិ User', permsTitle:'🛡 កំណត់ Permissions ឱ្យ User', permAllowAll:'✓ អនុញ្ញាតទាំងអស់', permDenyAll:'✕ បិទទាំងអស់',
+        settingBtn:'Setting', permsBtn:'🛡 សិទ្ធិ User', permsTitle:'🛡 កំណត់ Permissions ឱ្យ User', permAllowAll:'✓ អនុញ្ញាតទាំងអស់', permDenyAll:'✕ បិទទាំងអស់',
         permHint:'Admin អាចជ្រើសរើសថា Form ណា សកម្មភាពណា និងការកែអក្សរណាដែល User មើលបាន ឬធ្វើបាន។', permSave:'✓ រក្សាទុក Permissions',
         cancelBtn:'បោះបង់', saveEditBtn:'✓ រក្សាទុកការកែ', auditTitle:'កំណត់ត្រា Edit ឈ្មោះ (Audit Log)',
         credsTitle:'ប្តូរ Username & Password (Admin តែមួយគត់)', credsSave:'រក្សាទុក',
@@ -510,7 +518,7 @@
         editInv:'Edit',deleteInv:'Delete',saveInv:'រក្សាទុក Invoice',savedToast:'បានរក្សាទុកជាប់រហូតក្នុង Browser',
         addItem:'បន្ថែមចូល List',itemsTitle:'បញ្ជីផ្នែកជួសជុល & ទំនិញ (List Scroll)'},
       en:{brandTitle:'CAMBO EFFECT',brandSub:'AUTO GARAGE SYSTEM',toggle:'ខ្មែរ',creds:'Accounts',home:'⌂ Home Menu',logout:'Logout',back:'← Back',
-        permsBtn:'🛡 User Perms', permsTitle:'🛡 User Permissions', permAllowAll:'✓ Allow All', permDenyAll:'✕ Deny All',
+        settingBtn:'Setting', permsBtn:'🛡 User Perms', permsTitle:'🛡 User Permissions', permAllowAll:'✓ Allow All', permDenyAll:'✕ Deny All',
         permHint:'Admin can choose which forms, actions, and text edits User can access.', permSave:'✓ Save Permissions',
         cancelBtn:'Cancel', saveEditBtn:'✓ Save Edit', auditTitle:'Customer Edit Audit Log',
         credsTitle:'Change Username & Password (Admin Only)', credsSave:'Save',
@@ -933,8 +941,6 @@
       if(e.key === 'Escape'){ e.preventDefault(); closeInlinePopover(); }
     };
 
-    // ទុកតែ long-press (hold) / Alt+Click / dblclick ដើម្បីបើកផ្ទាំង edit
-    // ហើយបើអូសម្រាមដៃ (pointermove > 8px) ឱ្យ cancel timer ដើម្បីកុំឱ្យលោតច្រឡំពេល scroll
     let _longPressTimer = null;
     let _pressStart = null;
     document.addEventListener('pointerdown', e => {
@@ -1107,7 +1113,7 @@
     function calcStockBalance(){
       const map=new Map();
       (draftState.garage.stockIn||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty+=(+tx.qty||0);c.price=+tx.price||c.price;map.set(tx.sku,c);});
-      (draftState.garage.stockOut||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty-=(+tx.qty||0);map.set(tx.sku,c);});
+      (draftState.garage.stockOut||[]).forEach(tx=>{const c=map.get(tx.sku)||{sku:tx.sku,name:tx.name,qty:0,price:tx.price||0};c.qty-=(+tx.qty||0);c.price=+tx.price||c.price;map.set(tx.sku,c);});
       return [...map.values()];
     }
     function inPeriod(dateStr,period,refStr){
@@ -1317,10 +1323,7 @@
             const subText = (b.subLabel && b.subLabel.trim()) ? b.subLabel : defaultSub;
             return `<button class="menu-tile ${isOut?'logout-tile':''}" type="button" data-menu-kind="${b.kind}" data-go="${esc(ts.join(','))}"><span data-inline-edit="menuLabel:${bi}">${esc(b.label)}</span><small data-inline-edit="menuSub:${bi}">${esc(subText)}</small></button>`;
           }).join('');
-          const permTileHtml = isAdminSession()
-            ? `<button class="menu-tile perm-tile" type="button" data-open-perms="1"><span data-inline-edit="ui:permsBtn">${esc(t.permsBtn)}</span><small data-inline-edit="ui:permHint">${esc(t.permHint)}</small></button>`
-            : '';
-          body=`<div class="menu-grid">${tilesHtml}${permTileHtml}</div>`;
+          body=`<div class="menu-grid">${tilesHtml}</div>`;
         } else if(f.type==='customers'){
           const canAddCust = hasPerm('actions','addCustomer');
           body=`<form data-add-cust="1" class="register-split-wrap">
@@ -1395,7 +1398,6 @@
     };
     workspaceView.onclick=e=>{
       if(suppressNextClick){ suppressNextClick=false; e.preventDefault(); e.stopPropagation(); return; }
-      if(e.target.closest('[data-open-perms]')){openPermissionsModal();return;}
       if(e.target.dataset.invStatus){invStatusFilter=e.target.dataset.invStatus;renderWorkspace();return;}
       if(e.target.closest('#exportReportCsvBtn')){exportReportCsv();return;}
       if(e.target.closest('#printReportBtn')){if(hasPerm('actions','printPaper'))window.print();return;}
