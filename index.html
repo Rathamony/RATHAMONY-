@@ -32,7 +32,7 @@
       padding: 68px clamp(10px, 3vw, 18px) 96px; position: relative; text-rendering: optimizeLegibility;
       background: linear-gradient(180deg, #0b0e15 0%, #07090e 100%);
     }
-    body.screen-locked { overflow: hidden; height: 100dvh; position: fixed; inset: 0; }
+    body.screen-locked, body.modal-locked { overflow: hidden; height: 100dvh; position: fixed; inset: 0; }
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background-image: radial-gradient(ellipse at 50% 0%, rgba(245, 185, 33, 0.16), transparent 55%), var(--master-bg-image);
@@ -160,12 +160,14 @@
     }
     .inv-items-dropdown-wrap {
       max-height: 210px;
+      min-height: 92px;
       overflow-y: auto;
       border-radius: 12px;
       border: 1px solid rgba(245, 185, 33, 0.35);
       background: rgba(6, 10, 18, 0.72);
       padding: 6px;
       overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .item-list-card {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -178,7 +180,7 @@
     .calc-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .calc-totals { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 
-    .paper-sheet { background: #fff; color: #111827; padding: clamp(16px, 3vw, 28px); border-radius: 10px; width: min(860px, 96vw); max-height: 90vh; overflow-y: auto; font-family: var(--font-km), 'Inter', sans-serif; }
+    .paper-sheet { background: #fff; color: #111827; padding: clamp(18px, 3.2vw, 32px); border-radius: 10px; width: min(860px, 96vw); max-height: 90vh; overflow-y: auto; font-family: var(--font-km), 'Inter', sans-serif; }
     .paper-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 16px; }
     .paper-company { font-size: clamp(18px, 3vw, 22px); font-weight: 800; color: #0f172a; margin: 0; }
     .paper-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 8px; font-size: 13px; border: 1px solid #e2e8f0; }
@@ -214,9 +216,27 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
     .modal-backdrop.open { display: flex; }
+    #invoiceFormModal { z-index: 105; }
     #confirmDeleteModal, #confirmLogoutModal { z-index: 120; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; overscroll-behavior: contain; }
     .modal-card.wide-modal { width: min(780px, 96vw); }
+    .modal-card.locked-form-card {
+      height: min(86dvh, 720px);
+      max-height: 86dvh;
+      overflow: hidden;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    #standaloneInvoiceForm {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 10px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .locked-form-top { overflow-y: auto; max-height: 170px; padding-right: 2px; }
+    .locked-form-items { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; min-height: 0; overflow: hidden; }
+    .lock-badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+
     .confirm-card { border-color: rgba(239,68,68,0.8); box-shadow: 0 20px 48px rgba(0,0,0,0.65); }
     .confirm-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(239,68,68,0.2); color: #fca5a5; font-size: 11px; font-weight: 800; width: fit-content; }
     .perm-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 12px; }
@@ -259,6 +279,8 @@
     }
     @media (max-width: 720px) {
       .quick-add-bar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+      .modal-card.locked-form-card { height: 92dvh; max-height: 92dvh; }
+      .locked-form-top { max-height: 150px; }
     }
     @media (max-width: 480px) {
       .rename-row { grid-template-columns: minmax(0, 1fr); gap: 5px; }
@@ -284,8 +306,8 @@
       .report-tbl td { color: #111827 !important; border-color: #cbd5e1 !important; }
       .report-tbl tfoot td { position: static !important; background: #f1f5f9 !important; color: #0f172a !important; }
       .gender-tag { background: #e2e8f0 !important; color: #0f172a !important; }
-      #paperModal { display: flex !important; position: static !important; background: #fff !important; padding: 0 !important; }
-      .paper-sheet { width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+      #paperModal { display: block !important; position: static !important; background: #fff !important; padding: 0 !important; }
+      .paper-sheet { width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 12mm !important; }
       .paper-sheet .paper-tbl { page-break-inside: auto; }
       .paper-sheet .paper-tbl tr { page-break-inside: avoid; page-break-after: auto; }
     }
@@ -333,14 +355,17 @@
     </div>
   </div>
 
-  <!-- Standalone Modal: Add New Invoice / Edit Invoice -->
-  <div class="modal-backdrop" id="invoiceFormModal">
-    <div class="modal-card wide-modal">
+  <!-- Standalone Modal: Add New Invoice / Edit Invoice (Locked Form) -->
+  <div class="modal-backdrop" id="invoiceFormModal" role="dialog" aria-modal="true" aria-labelledby="invoiceFormTitle">
+    <div class="modal-card wide-modal locked-form-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <strong style="color:var(--gold-bright);" id="invoiceFormTitle">+ Add New Invoice</strong>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="color:var(--gold-bright);" id="invoiceFormTitle">+ Add New Invoice</strong>
+          <span class="lock-badge">🔒 Form Locked</span>
+        </div>
         <button class="btn btn-sm" id="closeInvoiceFormBtn" type="button">✕</button>
       </div>
-      <form id="standaloneInvoiceForm" style="display:grid;gap:10px;"></form>
+      <form id="standaloneInvoiceForm"></form>
     </div>
   </div>
 
@@ -636,7 +661,9 @@
 
     let isScreenLocked = true;
     function syncScreenLockUI(){
-      document.body.classList.toggle('screen-locked', isScreenLocked);
+      const modalOpen = invoiceFormModal.classList.contains('open');
+      document.body.classList.toggle('screen-locked', isScreenLocked && !modalOpen);
+      document.body.classList.toggle('modal-locked', modalOpen);
       lockScreenBtn.textContent = isScreenLocked ? '🔒 Locked' : '🔓 Unlocked';
     }
     lockScreenBtn.onclick = () => { isScreenLocked = !isScreenLocked; syncScreenLockUI(); };
@@ -885,7 +912,7 @@
       : (session ? [draftState.forms.find(f=>f.type==='menu')?.id || draftState.flow.firstId] : [draftState.flow.firstId||draftState.forms[0]?.id]);
     let historyStack = Array.isArray(savedRoute?.historyStack) ? savedRoute.historyStack : [];
     let selectedSource=null,invSearchQuery='',reportSearchQuery='';
-    let invStatusFilter='all'; // 'all' | 'paid' | 'unpaid' | 'debt'
+    let invStatusFilter='all';
     let selectedCustomerName=savedRoute?.selectedCustomerName||'';
     let historyCustomerName='';
     let reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
@@ -1227,6 +1254,11 @@
       }).join('');
     }
 
+    function closeInvoiceFormModal(){
+      invoiceFormModal.classList.remove('open');
+      syncScreenLockUI();
+    }
+
     function openInvoiceFormModal(mode='add', customerName='', editingInvId=null){
       const t=T(), g=draftState.garage, bal=calcStockBalance();
       const isEdit = mode==='edit' && editingInvId!=null;
@@ -1235,36 +1267,38 @@
       const custObj = g.customers.find(c=>c.name===name);
       const lastInv = [...g.invoices].reverse().find(i=>i.customer===name);
       const lastVeh = [...g.vehicles].reverse().find(v=>v.owner===name);
-      const existingTotal = existing ? calcInvoiceTotal(existing) : 0;
-      const defaultPaidAmt = existing
-        ? (existing.paidAmount !== undefined && existing.paidAmount !== null ? existing.paidAmount : ((existing.status||'Paid').toLowerCase()==='paid' ? existingTotal : 0))
-        : 0;
+      const existingPay = existing ? getInvoicePaymentState(existing) : null;
+      const defaultPaidAmt = existing ? existingPay.paid : 0;
+      const defaultStatusCode = existing ? existingPay.code : 'unpaid';
 
       modalDraftItems = isEdit ? normalizeInvoiceItems(existing).map(x=>({...x})) : [];
       invoiceFormTitle.textContent = isEdit ? `${t.editInv} — ${existing.invNo}` : `${t.addInvoiceForCust} — ${name}`;
 
       standaloneInvoiceForm.innerHTML = `
-        <div class="grid-4">
-          <label class="field-lbl">${esc(L('invCustomer'))}
-            <select class="field-control" name="customer" required>
-              <option value="">-- ជ្រើសឈ្មោះ --</option>
-              ${g.customers.map(c=>`<option value="${esc(c.name)}" ${name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}
-            </select>
-          </label>
-          <label class="field-lbl">${esc(L('invPhone'))}<input class="field-control" name="phone" value="${esc(existing?.phone || custObj?.phone || lastInv?.phone || '')}" required /></label>
-          <label class="field-lbl">${esc(L('invGender'))}
-            <select class="field-control" name="gender">
-              <option value="ប្រុស" ${((existing?.gender||custObj?.gender||lastInv?.gender)||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option>
-              <option value="ស្រី" ${(existing?.gender||custObj?.gender||lastInv?.gender)==='ស្រី'?'selected':''}>${t.female}</option>
-            </select>
-          </label>
-          <label class="field-lbl">${esc(L('invDate'))}<input class="field-control" type="date" name="date" value="${esc(existing?.date || todayISO())}" required /></label>
-          <label class="field-lbl">${esc(L('invPlate'))}<input class="field-control" name="plate" value="${esc(existing?.plate || lastVeh?.plate || lastInv?.plate || '')}" required /></label>
-          <label class="field-lbl">${esc(L('invEngine'))}<input class="field-control" name="engineNo" value="${esc(existing?.engineNo || lastVeh?.engineNo || lastInv?.engineNo || '')}" /></label>
-          <label class="field-lbl">${esc(L('invTech'))}<input class="field-control" name="tech" value="${esc(existing?.tech || lastInv?.tech || '')}" required /></label>
-          <label class="field-lbl">${esc(L('invLabor'))}<input class="field-control" type="number" step="0.01" min="0" name="labor" value="${existing?.labor ?? 0}" required /></label>
+        <div class="locked-form-top">
+          <div class="grid-4">
+            <label class="field-lbl">${esc(L('invCustomer'))}
+              <select class="field-control" name="customer" required>
+                <option value="">-- ជ្រើសឈ្មោះ --</option>
+                ${g.customers.map(c=>`<option value="${esc(c.name)}" ${name===c.name?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}
+              </select>
+            </label>
+            <label class="field-lbl">${esc(L('invPhone'))}<input class="field-control" name="phone" value="${esc(existing?.phone || custObj?.phone || lastInv?.phone || '')}" required /></label>
+            <label class="field-lbl">${esc(L('invGender'))}
+              <select class="field-control" name="gender">
+                <option value="ប្រុស" ${((existing?.gender||custObj?.gender||lastInv?.gender)||'ប្រុស')==='ប្រុស'?'selected':''}>${t.male}</option>
+                <option value="ស្រី" ${(existing?.gender||custObj?.gender||lastInv?.gender)==='ស្រី'?'selected':''}>${t.female}</option>
+              </select>
+            </label>
+            <label class="field-lbl">${esc(L('invDate'))}<input class="field-control" type="date" name="date" value="${esc(existing?.date || todayISO())}" required /></label>
+            <label class="field-lbl">${esc(L('invPlate'))}<input class="field-control" name="plate" value="${esc(existing?.plate || lastVeh?.plate || lastInv?.plate || '')}" required /></label>
+            <label class="field-lbl">${esc(L('invEngine'))}<input class="field-control" name="engineNo" value="${esc(existing?.engineNo || lastVeh?.engineNo || lastInv?.engineNo || '')}" /></label>
+            <label class="field-lbl">${esc(L('invTech'))}<input class="field-control" name="tech" value="${esc(existing?.tech || lastInv?.tech || '')}" required /></label>
+            <label class="field-lbl">${esc(L('invLabor'))}<input class="field-control" type="number" step="0.01" min="0" name="labor" value="${existing?.labor ?? 0}" required /></label>
+          </div>
         </div>
-        <div class="items-box">
+
+        <div class="locked-form-items items-box">
           <div class="items-head">
             <strong>${t.itemsTitle}</strong>
             <div class="btn-row">
@@ -1281,18 +1315,25 @@
             <input class="field-control" type="number" step="0.01" min="0" id="mPrice" value="0" />
             <button class="btn btn-gold btn-sm" type="button" id="mAddItemBtn">+ ${t.addItem}</button>
           </div>
-          <div class="inv-items-dropdown-wrap">
+          <div class="inv-items-dropdown-wrap" id="mItemsScrollWrap">
             <div id="mItemsList" style="display:grid;gap:6px;">${renderInvoiceListItemsHtml(modalDraftItems)}</div>
           </div>
           <div class="items-summary">
             <div class="calc-bar">
               <div class="btn-row">
-                <label class="field-lbl" style="grid-template-columns:auto 76px;align-items:center;">Discount %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="discountPct" value="${existing?.discountPct ?? 0}" /></label>
-                <label class="field-lbl" style="grid-template-columns:auto 76px;align-items:center;">VAT %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="vatPct" value="${existing?.vatPct ?? 0}" /></label>
-                <label class="field-lbl" style="grid-template-columns:auto 92px;align-items:center;">Paid $<input class="field-control" style="padding:5px 8px;" type="number" step="0.01" min="0" name="paidAmount" value="${defaultPaidAmt}" /></label>
+                <label class="field-lbl" style="grid-template-columns:auto 118px;align-items:center;"><strong>ស្ថានភាព</strong>
+                  <select class="field-control" style="padding:5px 8px;" name="paymentStatus" id="mPaymentStatus">
+                    <option value="paid" ${defaultStatusCode==='paid'?'selected':''}>Paid (បង់ហើយ)</option>
+                    <option value="unpaid" ${defaultStatusCode==='unpaid'?'selected':''}>Unpaid (មិនទាន់បង់)</option>
+                    <option value="debt" ${defaultStatusCode==='debt'?'selected':''}>ជំពាក់ (Debt)</option>
+                  </select>
+                </label>
+                <label class="field-lbl" style="grid-template-columns:auto 70px;align-items:center;">Disc %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="discountPct" value="${existing?.discountPct ?? 0}" /></label>
+                <label class="field-lbl" style="grid-template-columns:auto 70px;align-items:center;">VAT %<input class="field-control" style="padding:5px 8px;" type="number" step="0.1" min="0" max="100" name="vatPct" value="${existing?.vatPct ?? 0}" /></label>
+                <label class="field-lbl" style="grid-template-columns:auto 88px;align-items:center;">Paid $<input class="field-control" style="padding:5px 8px;" type="number" step="0.01" min="0" name="paidAmount" value="${defaultPaidAmt}" /></label>
               </div>
               <div class="calc-totals">
-                <span>Subtotal: <strong id="mSubPreview">$0.00</strong></span>
+                <span>Sub: <strong id="mSubPreview">$0.00</strong></span>
                 <span>Disc: <strong id="mDiscPreview">$0.00</strong></span>
                 <span>VAT: <strong id="mVatPreview">$0.00</strong></span>
                 <span>Total: <strong id="mGrandPreview" style="color:var(--gold-bright);">$0.00</strong></span>
@@ -1301,6 +1342,7 @@
             </div>
           </div>
         </div>
+
         <div class="btn-row" style="justify-content:flex-end;">
           <button class="btn btn-sm" type="button" id="cancelInvoiceFormBtn">បោះបង់</button>
           <button class="btn btn-gold btn-sm" type="submit">✓ ${t.saveInv}</button>
@@ -1308,19 +1350,26 @@
       `;
 
       const listEl = document.getElementById('mItemsList');
+      const scrollWrap = document.getElementById('mItemsScrollWrap');
       const mSku = document.getElementById('mSku');
       const mName = document.getElementById('mName');
       const mUnit = document.getElementById('mUnit');
       const mQty = document.getElementById('mQty');
       const mPrice = document.getElementById('mPrice');
-      const recalc = () => {
+      const statusSel = document.getElementById('mPaymentStatus');
+
+      const getGrandTotal = () => {
         const itemsSum = modalDraftItems.reduce((s,it)=>s+(+it.qty||0)*(+it.price||0),0);
         const subtotal = itemsSum + Math.max(0,+standaloneInvoiceForm.labor.value||0);
         const dPct = Math.max(0,Math.min(100,+standaloneInvoiceForm.discountPct.value||0));
         const vPct = Math.max(0,Math.min(100,+standaloneInvoiceForm.vatPct.value||0));
         const dAmt = subtotal*(dPct/100);
         const vAmt = (subtotal-dAmt)*(vPct/100);
-        const grand = subtotal-dAmt+vAmt;
+        return { subtotal, dAmt, vAmt, grand: subtotal-dAmt+vAmt };
+      };
+
+      const recalc = (syncStatusFromPaid=false) => {
+        const { subtotal, dAmt, vAmt, grand } = getGrandTotal();
         const paid = Math.max(0,+standaloneInvoiceForm.paidAmount.value||0);
         const debt = Math.max(0,+(grand-paid).toFixed(2));
         document.getElementById('mSubPreview').textContent = `$${subtotal.toFixed(2)}`;
@@ -1328,7 +1377,26 @@
         document.getElementById('mVatPreview').textContent = `+$${vAmt.toFixed(2)}`;
         document.getElementById('mGrandPreview').textContent = `$${grand.toFixed(2)}`;
         document.getElementById('mDebtPreview').textContent = `$${debt.toFixed(2)}`;
+        if (syncStatusFromPaid && statusSel.value !== 'debt') {
+          if (grand > 0 && paid >= grand - 0.009) statusSel.value = 'paid';
+          else if (paid <= 0.009) statusSel.value = 'unpaid';
+          else statusSel.value = 'debt';
+        }
       };
+
+      statusSel.onchange = () => {
+        const { grand } = getGrandTotal();
+        if (statusSel.value === 'paid') {
+          standaloneInvoiceForm.paidAmount.value = grand.toFixed(2);
+        } else if (statusSel.value === 'unpaid') {
+          standaloneInvoiceForm.paidAmount.value = '0';
+        } else if (statusSel.value === 'debt') {
+          const cur = Math.max(0, +standaloneInvoiceForm.paidAmount.value || 0);
+          if (cur >= grand - 0.009 && grand > 0) standaloneInvoiceForm.paidAmount.value = (grand / 2).toFixed(2);
+        }
+        recalc(false);
+      };
+
       mSku.onchange = () => {
         const found = bal.find(b=>b.sku===mSku.value);
         if(found){ if(!mName.value)mName.value=found.name; if(!+mPrice.value)mPrice.value=found.price||0; }
@@ -1337,14 +1405,42 @@
         const itemName = mName.value.trim() || mSku.value.trim() || 'សេវាកម្មជួសជុល';
         modalDraftItems.push({sku:mSku.value.trim().toUpperCase(),name:itemName,unit:mUnit.value||'L',qty:Math.max(0.01,+mQty.value||1),price:Math.max(0,+mPrice.value||0)});
         mSku.value=''; mName.value=''; mQty.value='1'; mPrice.value='0';
-        listEl.innerHTML = renderInvoiceListItemsHtml(modalDraftItems); recalc();
+        listEl.innerHTML = renderInvoiceListItemsHtml(modalDraftItems);
+        if (statusSel.value === 'paid') {
+          standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
+        }
+        recalc(false);
+        requestAnimationFrame(() => { scrollWrap.scrollTop = scrollWrap.scrollHeight; });
       };
-      listEl.onclick = e => { const rm = e.target.closest('[data-rm-draft-item]'); if(!rm)return; modalDraftItems.splice(+rm.dataset.rmDraftItem,1); listEl.innerHTML = renderInvoiceListItemsHtml(modalDraftItems); recalc(); };
-      standaloneInvoiceForm.querySelectorAll('[data-m-disc]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.mDisc; standaloneInvoiceForm.discountPct.value = (+standaloneInvoiceForm.discountPct.value===v)?0:v; recalc(); });
-      standaloneInvoiceForm.querySelectorAll('[data-m-vat]').forEach(b=>b.onclick=()=>{ const v=+b.dataset.mVat; standaloneInvoiceForm.vatPct.value = (+standaloneInvoiceForm.vatPct.value===v)?0:v; recalc(); });
-      standaloneInvoiceForm.labor.oninput = standaloneInvoiceForm.discountPct.oninput = standaloneInvoiceForm.vatPct.oninput = standaloneInvoiceForm.paidAmount.oninput = recalc;
-      document.getElementById('cancelInvoiceFormBtn').onclick = () => invoiceFormModal.classList.remove('open');
-      recalc();
+      listEl.onclick = e => {
+        const rm = e.target.closest('[data-rm-draft-item]');
+        if(!rm)return;
+        modalDraftItems.splice(+rm.dataset.rmDraftItem,1);
+        listEl.innerHTML = renderInvoiceListItemsHtml(modalDraftItems);
+        if (statusSel.value === 'paid') {
+          standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
+        }
+        recalc(false);
+      };
+      standaloneInvoiceForm.querySelectorAll('[data-m-disc]').forEach(b=>b.onclick=()=>{
+        const v=+b.dataset.mDisc;
+        standaloneInvoiceForm.discountPct.value = (+standaloneInvoiceForm.discountPct.value===v)?0:v;
+        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
+        recalc(false);
+      });
+      standaloneInvoiceForm.querySelectorAll('[data-m-vat]').forEach(b=>b.onclick=()=>{
+        const v=+b.dataset.mVat;
+        standaloneInvoiceForm.vatPct.value = (+standaloneInvoiceForm.vatPct.value===v)?0:v;
+        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
+        recalc(false);
+      });
+      standaloneInvoiceForm.labor.oninput = standaloneInvoiceForm.discountPct.oninput = standaloneInvoiceForm.vatPct.oninput = () => {
+        if (statusSel.value === 'paid') standaloneInvoiceForm.paidAmount.value = getGrandTotal().grand.toFixed(2);
+        recalc(false);
+      };
+      standaloneInvoiceForm.paidAmount.oninput = () => recalc(true);
+      document.getElementById('cancelInvoiceFormBtn').onclick = closeInvoiceFormModal;
+      recalc(false);
 
       standaloneInvoiceForm.onsubmit = e => {
         e.preventDefault();
@@ -1359,21 +1455,26 @@
         const labor = Math.max(0,+fd.labor.value||0);
         const discountPct = Math.max(0,Math.min(100,+fd.discountPct.value||0));
         const vatPct = Math.max(0,Math.min(100,+fd.vatPct.value||0));
-        const paidAmount = Math.max(0,+fd.paidAmount.value||0);
         const items = modalDraftItems.length ? modalDraftItems.map(x=>({...x})) : [{sku:'',name:'សេវាកម្មជួសជុល',unit:'job',qty:1,price:0}];
         const job = items.map(x=>x.name).filter(Boolean).join(' + ') || 'សេវាកម្មជួសជុល';
         const qty = items.reduce((s,x)=>s+(+x.qty||0),0) || 1;
         const retailPrice = items[0]?.price ?? 0;
 
+        const tempBreakdown = calcInvoiceBreakdown({ items, labor, discountPct, vatPct });
+        let paidAmount = Math.max(0,+fd.paidAmount.value||0);
+        const chosenStatus = statusSel.value;
+        if (chosenStatus === 'paid') paidAmount = tempBreakdown.total;
+        else if (chosenStatus === 'unpaid') paidAmount = 0;
+
+        const statusLabel = chosenStatus === 'paid' ? 'Paid' : (chosenStatus === 'debt' ? 'ជំពាក់' : 'Unpaid');
+
         let targetInv;
         if(isEdit && existing){
-          Object.assign(existing, {customer:custName,phone,gender,date,plate,engineNo,tech,labor,discountPct,vatPct,paidAmount,items,job,qty,retailPrice});
-          existing.status = getInvoicePaymentState(existing).label;
+          Object.assign(existing, {customer:custName,phone,gender,date,plate,engineNo,tech,labor,discountPct,vatPct,paidAmount,items,job,qty,retailPrice,status:statusLabel});
           targetInv = existing;
         } else {
           const invNo = 'INV-'+String(g.invoices.length+1).padStart(3,'0');
-          targetInv = {id:Date.now(),invNo,date,customer:custName,phone,gender,plate,engineNo,job,tech,qty,retailPrice,labor,discountPct,vatPct,paidAmount,items,status:'Paid'};
-          targetInv.status = getInvoicePaymentState(targetInv).label;
+          targetInv = {id:Date.now(),invNo,date,customer:custName,phone,gender,plate,engineNo,job,tech,qty,retailPrice,labor,discountPct,vatPct,paidAmount,items,status:statusLabel};
           g.invoices.push(targetInv);
           if(!g.vehicles.some(v=>v.plate===plate))g.vehicles.push({id:Date.now()+1,date,plate,engineNo,owner:custName});
           g.repairs.push({id:Date.now()+2,date,plate,owner:custName,job,tech,labor,status:'In Repair'});
@@ -1391,12 +1492,13 @@
         persistRoute();
         savePersistent(t.savedToast);
         applyDraft(false);
-        invoiceFormModal.classList.remove('open');
+        closeInvoiceFormModal();
         if(historyModal.classList.contains('open') && historyCustomerName) openCustomerHistory(historyCustomerName);
         openInvoicePaper(targetInv, t.savedToast);
       };
 
       invoiceFormModal.classList.add('open');
+      syncScreenLockUI();
     }
 
     function openInvoicePaper(inv, toast=''){
@@ -1896,7 +1998,7 @@
     };
     historyAddNewBtn.onclick=()=>{historyModal.classList.remove('open');openInvoiceFormModal('add',historyCustomerName);};
     closeHistoryBtn.onclick=()=>historyModal.classList.remove('open');
-    closeInvoiceFormBtn.onclick=()=>invoiceFormModal.classList.remove('open');
+    closeInvoiceFormBtn.onclick=closeInvoiceFormModal;
     openEditBtn.onclick=openEditStudioWithAdminCheck;
     closeEditBtn.onclick=editBackdrop.onclick=()=>{editDrawer.classList.remove('open');editBackdrop.classList.remove('open');};
     closeEditAuthBtn.onclick=()=>editAuthModal.classList.remove('open');
