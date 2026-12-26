@@ -94,18 +94,21 @@
     .plat-title { margin: 0; font-size: clamp(1rem, 2.2vw, 1.2em); font-weight: 700; color: var(--gold-bright); overflow-wrap: anywhere; }
     .field-lbl { display: grid; gap: 4px; font-size: clamp(11.5px, 1.5vw, 13px); color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 
-    /* Responsive Register Split: 2 columns on landscape/tablet/desktop, clean adaptive fit on portrait phone */
-    .register-split-wrap { display: grid; gap: 12px; width: 100%; min-width: 0; }
-    .register-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
-    .register-col-pane { padding: clamp(10px, 2.2vw, 14px); border-radius: 14px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 10px; min-width: 0; align-content: start; }
-    .register-col-title { margin: 0; font-size: clamp(11.5px, 2.8vw, 13px); font-weight: 800; color: var(--gold-bright); padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.12); overflow-wrap: anywhere; }
+    /* Forced 2-column left/right split across ALL screens including portrait phones */
+    .register-split-wrap { display: grid; gap: 10px; width: 100%; min-width: 0; }
+    .register-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+    .register-col-pane { padding: 10px; border-radius: 12px; background: rgba(10,15,26,0.48); border: 1px solid rgba(255,255,255,0.14); display: grid; gap: 8px; min-width: 0; align-content: start; }
+    .register-col-title { margin: 0; font-size: 12px; font-weight: 800; color: var(--gold-bright); padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.12); overflow-wrap: anywhere; }
 
-    @media (max-width: 768px) and (orientation: portrait) {
-      .register-split-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-      .plat-card { padding: 12px; gap: 10px; }
+    @media (max-width: 600px) {
+      .plat-card { padding: 10px; gap: 8px; }
+      .register-split-grid { gap: 7px; }
+      .register-col-pane { padding: 8px; gap: 6px; border-radius: 10px; }
+      .register-col-title { font-size: 10.5px; line-height: 1.35; }
+      .register-split-wrap .field-lbl { font-size: 10.5px; gap: 3px; }
+      .register-split-wrap .field-control { padding: 6px 7px; font-size: 12.5px; border-radius: 8px; }
     }
     @media (max-width: 900px) and (orientation: landscape) {
-      .register-split-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       body { padding-top: 56px; padding-bottom: 76px; }
     }
 
@@ -1303,13 +1306,13 @@
           body=`<form data-add-cust="1" class="register-split-wrap">
             <div class="register-split-grid">
               <div class="register-col-pane">
-                <h3 class="register-col-title">ផ្នែកខាងឆ្វេង · ព័ត៌មានអតិថិជន</h3>
+                <h3 class="register-col-title">ឆ្វេង · អតិថិជន</h3>
                 <label class="field-lbl">${esc(L('custName'))}<input class="field-control" name="name" placeholder="ឈ្មោះអតិថិជន" required /></label>
                 <label class="field-lbl">${esc(L('custGender'))}<select class="field-control" name="gender" required><option value="ប្រុស">${t.male} (Male)</option><option value="ស្រី">${t.female} (Female)</option></select></label>
                 <label class="field-lbl">${esc(L('custPhone'))}<input class="field-control" name="phone" placeholder="012 345 678" required /></label>
               </div>
               <div class="register-col-pane">
-                <h3 class="register-col-title">ផ្នែកខាងស្តាំ · ព័ត៌មានរថយន្ត</h3>
+                <h3 class="register-col-title">ស្តាំ · រថយន្ត</h3>
                 <label class="field-lbl">ម៉ាករថយន្ត (Model)<input class="field-control" name="model" placeholder="Toyota Camry" /></label>
                 <label class="field-lbl">${esc(L('vehPlate'))}<input class="field-control" name="plate" placeholder="2CD-8899" /></label>
                 <label class="field-lbl">លេខតួ (Chassis No)<input class="field-control" name="chassisNo" placeholder="JT2BF22K..." /></label>
