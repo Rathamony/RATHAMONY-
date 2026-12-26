@@ -216,7 +216,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
     .modal-backdrop.open { display: flex; }
-    #invoiceFormModal { z-index: 105; }
+    #invoiceFormModal, #customerEditModal { z-index: 105; }
     #confirmDeleteModal, #confirmLogoutModal { z-index: 120; }
     .modal-card { width: min(460px, 96vw); max-height: 88vh; overflow-y: auto; background: #0f1522; border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; display: grid; gap: 12px; overscroll-behavior: contain; }
     .modal-card.wide-modal { width: min(780px, 96vw); }
@@ -347,6 +347,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong style="color:var(--gold-bright);" id="historyTitle">ប្រវត្តិ Invoice ចាស់ៗ</strong>
         <div class="btn-row">
+          <button class="btn btn-sm" id="historyEditCustBtn" type="button">✎ Edit ឈ្មោះ</button>
           <button class="btn btn-gold btn-sm" id="historyAddNewBtn" type="button">+ Add New Invoice</button>
           <button class="btn btn-sm" id="closeHistoryBtn" type="button">✕</button>
         </div>
@@ -366,6 +367,44 @@
         <button class="btn btn-sm" id="closeInvoiceFormBtn" type="button">✕</button>
       </div>
       <form id="standaloneInvoiceForm"></form>
+    </div>
+  </div>
+
+  <!-- Standalone Modal: Edit Customer Info Only + Audit Log -->
+  <div class="modal-backdrop" id="customerEditModal" role="dialog" aria-modal="true" aria-labelledby="customerEditTitle">
+    <div class="modal-card wide-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--gold-bright);" id="customerEditTitle">Edit ព័ត៌មានអតិថិជន</strong>
+        <button class="btn btn-sm" id="closeCustomerEditBtn" type="button">✕</button>
+      </div>
+      <form id="customerEditForm" style="display:grid;gap:10px;">
+        <div class="grid-3">
+          <label class="field-lbl">ឈ្មោះអតិថិជន (Name)
+            <input class="field-control" name="name" required />
+          </label>
+          <label class="field-lbl">លេខទូរសព្ទ (Phone)
+            <input class="field-control" name="phone" required />
+          </label>
+          <label class="field-lbl">ភេទ (Gender)
+            <select class="field-control" name="gender">
+              <option value="ប្រុស">ប្រុស (Male)</option>
+              <option value="ស្រី">ស្រី (Female)</option>
+            </select>
+          </label>
+        </div>
+        <div class="status-msg" id="customerEditMsg"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button class="btn btn-sm" type="button" id="cancelCustomerEditBtn">បោះបង់</button>
+          <button class="btn btn-gold btn-sm" type="submit">✓ រក្សាទុកការកែ</button>
+        </div>
+      </form>
+      <div class="sub-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>កំណត់ត្រា Edit ឈ្មោះ (Audit Log)</strong>
+          <span class="save-hint" id="customerEditCountBadge">0 ដង</span>
+        </div>
+        <div class="list-scroll" id="customerEditHistoryList" style="max-height:220px;"></div>
+      </div>
     </div>
   </div>
 
@@ -820,7 +859,8 @@
         id:1,invNo:'INV-001',date:'2026-12-25',customer:'សុខ ដារ៉ា',phone:'012 345 678',gender:'ប្រុស',
         plate:'2CD-8899',engineNo:'2GR-998877',tech:'ជាង វណ្ណា',labor:65,discountPct:0,vatPct:0,paidAmount:205,status:'Paid',
         items:[{sku:'OIL-5W30',name:'ប្រេងម៉ាស៊ីន 5W-30',unit:'L',qty:5,price:28}]
-      }]
+      }],
+      customerEditLogs:[]
     });
 
     const makeForm = (type, customId='') => {
@@ -859,7 +899,11 @@
         columns:{...DEFAULT_COLUMNS,...(raw.columns||{})},
         userPerms:{tools:defaultUserPerms().tools,forms:{...defaultUserPerms().forms,...(raw.userPerms?.forms||{})}},
         flow:{...starter.flow,...(raw.flow||{})},
-        garage:{...defaultGarageData(),...(raw.garage||{})}
+        garage:{
+          ...defaultGarageData(),
+          ...(raw.garage||{}),
+          customerEditLogs:Array.isArray(raw.garage?.customerEditLogs)?raw.garage.customerEditLogs:[]
+        }
       };
     }
     const loadState=()=>{
@@ -915,6 +959,7 @@
     let invStatusFilter='all';
     let selectedCustomerName=savedRoute?.selectedCustomerName||'';
     let historyCustomerName='';
+    let editingCustomerOriginalName='';
     let reportPeriod='all',reportRefDate=todayISO(),selectedCardId=draftState.forms[1]?.id||draftState.forms[0]?.id;
     let activePaperInvId=null, paperToastText='';
     let modalDraftItems=[];
@@ -1229,6 +1274,126 @@
       if(period==='yearly')return d.getFullYear()===ref.getFullYear();
       return Math.abs(ref-d)/86400000<=7&&d.getFullYear()===ref.getFullYear();
     }
+
+    /* --- Invoice Customer Edit & Audit Log Helpers --- */
+    function formatDateTimeNow(){
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    function getCustomerEditLogs(name){
+      const logs = draftState.garage.customerEditLogs || [];
+      const q = (name || '').toLowerCase();
+      return logs.filter(x => (x.targetName || '').toLowerCase() === q || (x.oldName || '').toLowerCase() === q);
+    }
+    function renderCustomerEditHistory(name){
+      const logs = getCustomerEditLogs(name).slice().reverse();
+      customerEditCountBadge.textContent = `បាន Edit ${logs.length} ដង`;
+      if(!logs.length){
+        customerEditHistoryList.innerHTML = `<div class="save-hint">មិនទាន់មានប្រវត្តិ Edit សម្រាប់អតិថិជននេះទេ។</div>`;
+        return;
+      }
+      customerEditHistoryList.innerHTML = logs.map((log, i) => `
+        <div class="list-card">
+          <div class="list-main">
+            <span class="list-title">#${logs.length - i} · ${esc(log.oldName)} → <strong>${esc(log.newName)}</strong></span>
+            <span class="list-sub">
+              ដោយ: <strong>${esc(log.actorUser || 'unknown')}</strong> <span class="gender-tag">${esc((log.actorRole || 'user').toUpperCase())}</span>
+              · ពេលវេលា: <strong>${esc(log.editedAt || '')}</strong>
+              ${log.detail ? `· ${esc(log.detail)}` : ''}
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function openCustomerEditModal(customerName){
+      const g = draftState.garage;
+      const cust = g.customers.find(c => c.name === customerName);
+      const lastInv = [...g.invoices].reverse().find(i => i.customer === customerName);
+      const currentName = cust?.name || customerName || '';
+      const currentPhone = cust?.phone || lastInv?.phone || '';
+      const currentGender = cust?.gender || lastInv?.gender || 'ប្រុស';
+
+      editingCustomerOriginalName = currentName;
+      customerEditTitle.textContent = `Edit ព័ត៌មានអតិថិជន — ${currentName}`;
+      customerEditForm.name.value = currentName;
+      customerEditForm.phone.value = currentPhone;
+      customerEditForm.gender.value = currentGender;
+      customerEditMsg.className = 'status-msg';
+      customerEditMsg.textContent = '';
+
+      renderCustomerEditHistory(currentName);
+      customerEditModal.classList.add('open');
+    }
+    function closeCustomerEditModal(){
+      customerEditModal.classList.remove('open');
+      editingCustomerOriginalName = '';
+    }
+    closeCustomerEditBtn.onclick = cancelCustomerEditBtn.onclick = closeCustomerEditModal;
+    customerEditModal.onclick = e => { if(e.target === customerEditModal) closeCustomerEditModal(); };
+
+    customerEditForm.onsubmit = e => {
+      e.preventDefault();
+      const g = draftState.garage;
+      const oldName = editingCustomerOriginalName;
+      const newName = customerEditForm.name.value.trim();
+      const newPhone = customerEditForm.phone.value.trim();
+      const newGender = customerEditForm.gender.value;
+      if(!newName) return;
+
+      let cust = g.customers.find(c => c.name === oldName);
+      const oldPhone = cust?.phone || '';
+      const oldGender = cust?.gender || 'ប្រុស';
+
+      if(cust){
+        cust.name = newName;
+        cust.phone = newPhone;
+        cust.gender = newGender;
+      } else {
+        cust = { id: Date.now(), date: todayISO(), name: newName, phone: newPhone, gender: newGender };
+        g.customers.push(cust);
+      }
+
+      if(oldName && oldName !== newName){
+        g.vehicles.forEach(v => { if(v.owner === oldName) v.owner = newName; });
+        g.repairs.forEach(r => { if(r.owner === oldName) r.owner = newName; });
+        g.invoices.forEach(inv => { if(inv.customer === oldName) inv.customer = newName; });
+      }
+      g.invoices.forEach(inv => {
+        if(inv.customer === newName){
+          inv.phone = newPhone;
+          inv.gender = newGender;
+        }
+      });
+
+      const changes = [];
+      if(oldName !== newName) changes.push(`ឈ្មោះ: "${oldName}" → "${newName}"`);
+      if(oldPhone !== newPhone) changes.push(`ទូរសព្ទ: "${oldPhone}" → "${newPhone}"`);
+      if(oldGender !== newGender) changes.push(`ភេទ: "${oldGender}" → "${newGender}"`);
+
+      g.customerEditLogs = g.customerEditLogs || [];
+      g.customerEditLogs.push({
+        id: Date.now(),
+        targetName: newName,
+        oldName,
+        newName,
+        actorUser: session?.user || 'guest',
+        actorRole: session?.role || 'guest',
+        editedAt: formatDateTimeNow(),
+        detail: changes.join(', ') || 'កែព័ត៌មានអតិថិជន'
+      });
+
+      if(selectedCustomerName === oldName) selectedCustomerName = newName;
+      persistRoute();
+      savePersistent('Saved Customer Edit');
+      applyDraft(false);
+
+      editingCustomerOriginalName = newName;
+      customerEditTitle.textContent = `Edit ព័ត៌មានអតិថិជន — ${newName}`;
+      renderCustomerEditHistory(newName);
+      customerEditMsg.className = 'status-msg ok';
+      customerEditMsg.textContent = 'បានរក្សាទុកការកែ និងកត់ត្រាប្រវត្តិរួចរាល់!';
+    };
 
     function renderUnitSelectHtml(selectedUnit, idAttr=''){
       const cur=selectedUnit||'L';
@@ -1553,6 +1718,12 @@
       historyCustomerName = customerName;
       selectedCustomerName = customerName;
       persistRoute();
+      const editCnt = getCustomerEditLogs(customerName).length;
+      historyEditCustBtn.textContent = `✎ Edit ឈ្មោះ (${editCnt})`;
+      historyEditCustBtn.onclick = () => {
+        historyModal.classList.remove('open');
+        openCustomerEditModal(customerName);
+      };
       const invs=draftState.garage.invoices.filter(i=>(i.customer||'').toLowerCase()===customerName.toLowerCase());
       historyTitle.textContent=`${customerName} — ${T().historyBtn} (${invs.length})`;
       historyBody.innerHTML=invs.length
@@ -1640,7 +1811,7 @@
             </div>
             <div class="list-actions">
               <button class="btn btn-gold btn-sm" type="button" data-go-inv="${esc(v.owner)}">Invoice</button>
-              <button class="btn btn-danger btn-sm" data-del-arr="vehicles:${i}">✕</button>
+              <button class="btn btn-danger btn-sm" type="button" data-del-arr="vehicles:${i}">✕</button>
             </div>
           </div>`;}).join('')}</div>`;
         } else if(f.type==='invoice'){
@@ -1662,6 +1833,7 @@
             const hasPaid=custInvs.some(iv=>getInvoicePaymentState(iv).code==='paid');
             const hasUnpaid=custInvs.some(iv=>getInvoicePaymentState(iv).code==='unpaid');
             const hasDebt=custInvs.some(iv=>getInvoicePaymentState(iv).code==='debt') || debtSum > 0.009;
+            const editCount=getCustomerEditLogs(name).length;
 
             let matchesStatus = true;
             if(invStatusFilter==='paid') matchesStatus = hasPaid && !hasDebt && !hasUnpaid;
@@ -1673,7 +1845,7 @@
 
             const hay=`${name} ${phone} ${plates} ${custInvs.map(i=>i.invNo||'').join(' ')}`.toLowerCase();
             const isMatch=q ? hay.includes(q) : false;
-            return {name,phone,gender,plates,custInvs,totalSum,debtSum,statusCode,statusLabel,matchesStatus,isMatch};
+            return {name,phone,gender,plates,custInvs,totalSum,debtSum,editCount,statusCode,statusLabel,matchesStatus,isMatch};
           });
 
           const byStatus = custEntries.filter(x=>x.matchesStatus);
@@ -1705,6 +1877,7 @@
                     </div>
                     <div class="list-actions">
                       <span class="item-sub">$${entry.totalSum.toFixed(2)}</span>
+                      <button class="btn btn-sm" type="button" data-edit-cust="${esc(entry.name)}">✎ Edit ឈ្មោះ (${entry.editCount})</button>
                       <button class="btn btn-sm" type="button" data-hist-cust="${esc(entry.name)}">${t.historyBtn}</button>
                       <button class="btn btn-gold btn-sm" type="button" data-add-inv-cust="${esc(entry.name)}">${t.addInvoiceForCust}</button>
                     </div>
@@ -1927,6 +2100,11 @@
       if(e.target.dataset.goVeh){const vehForm=draftState.forms.find(x=>x.type==='vehicles');selectedCustomerName=e.target.dataset.goVeh;persistRoute();if(vehForm)navigateTo(vehForm.id);}
       if(e.target.dataset.vehNextInv){const invForm=draftState.forms.find(x=>x.type==='invoice');if(invForm){navigateTo(invForm.id);setTimeout(()=>openInvoiceFormModal('add',selectedCustomerName),40);}}
       if(e.target.dataset.goInv){const invForm=draftState.forms.find(x=>x.type==='invoice');selectedCustomerName=e.target.dataset.goInv;persistRoute();if(invForm)navigateTo(invForm.id);}
+      if(e.target.closest('[data-edit-cust]')){
+        const btn=e.target.closest('[data-edit-cust]');
+        openCustomerEditModal(btn.dataset.editCust);
+        return;
+      }
       if(e.target.closest('[data-add-inv-cust]')){
         const btn=e.target.closest('[data-add-inv-cust]');
         selectedCustomerName=btn.dataset.addInvCust;persistRoute();
